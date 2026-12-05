@@ -5,7 +5,9 @@ test.describe('CTMQ-53 - Admin General Settings: Edit Shifts, Order Types, and S
 
   test('TC-01 - Verify editing Shift Option updates times, default status, displays FeedbackBanner, and updates list', async ({
     authenticatedShiftsPage,
+    cleanup,
   }) => {
+    cleanup.trackCreated('shift');
     await authenticatedShiftsPage.gotoShifts();
     const shiftName = `Edit-Shift-${Date.now()}`;
     await authenticatedShiftsPage.createShift(
@@ -53,7 +55,9 @@ test.describe('CTMQ-53 - Admin General Settings: Edit Shifts, Order Types, and S
 
   test('TC-02 - Verify editing Order Type updates status, default setting, displays FeedbackBanner, and updates list', async ({
     authenticatedOrderTypesPage,
+    cleanup,
   }) => {
+    cleanup.trackCreated('orderType');
     await authenticatedOrderTypesPage.gotoOrderTypes();
     const orderTypeName = `Edit-OT-${Date.now()}`;
     await authenticatedOrderTypesPage.createOrderType({
@@ -99,7 +103,9 @@ test.describe('CTMQ-53 - Admin General Settings: Edit Shifts, Order Types, and S
 
   test('TC-03 - Verify editing Status Option updates description, active state, display order, displays FeedbackBanner, and updates list', async ({
     authenticatedStatusOptionsPage,
+    cleanup,
   }) => {
+    cleanup.trackCreated('statusOption');
     await authenticatedStatusOptionsPage.gotoStatusOptions();
     const statusName = `Edit-SO-${Date.now()}`;
     await authenticatedStatusOptionsPage.createStatusOption(
@@ -267,7 +273,9 @@ test.describe('CTMQ-53 - Admin General Settings: Edit Shifts, Order Types, and S
     authenticatedShiftsPage,
     authenticatedOrderTypesPage,
     authenticatedStatusOptionsPage,
+    cleanup,
   }) => {
+    cleanup.trackCreated('shift', 'orderType', 'statusOption');
     // 1. Shift: Modify Start Time then Cancel
     await authenticatedShiftsPage.gotoShifts();
     const shiftName = `Discard-Shift-${Date.now()}`;
@@ -305,7 +313,9 @@ test.describe('CTMQ-53 - Admin General Settings: Edit Shifts, Order Types, and S
 
   test('TC-09 - Verify Status Option Display Order boundary values (0, 999) persist accurately', async ({
     authenticatedStatusOptionsPage,
+    cleanup,
   }) => {
+    cleanup.trackCreated('statusOption');
     await authenticatedStatusOptionsPage.gotoStatusOptions();
     const statusName = `Boundary-SO-${Date.now()}`;
     await authenticatedStatusOptionsPage.createStatusOption(statusName, 'Boundary test');
@@ -341,7 +351,9 @@ test.describe('CTMQ-53 - Admin General Settings: Edit Shifts, Order Types, and S
   test('TC-10 - Verify toggling Default flag between Yes and No for Shifts and Order Types persists accurately', async ({
     authenticatedShiftsPage,
     authenticatedOrderTypesPage,
+    cleanup,
   }) => {
+    cleanup.trackCreated('shift', 'orderType');
     // 1. Shift: Toggle Default No -> Yes -> No
     await authenticatedShiftsPage.gotoShifts();
     const shiftName = `Toggle-Shift-${Date.now()}`;

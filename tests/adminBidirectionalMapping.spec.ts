@@ -35,7 +35,9 @@ test.describe('CTMQ-72 - Admin General Settings Certification and Specialty Bidi
   test('TC-02 - Verify reciprocal mapping reflection on Specialties table when mapping via Certification creation', async ({
     authenticatedCertificationsPage,
     authenticatedSpecialtiesPage,
+    cleanup,
   }) => {
+    cleanup.trackCreated('certification');
     const testCert = data.generators.generateCertName('TC02-CERT');
     const targetSpecialty = data.baseEntities.cardiology;
 
@@ -56,7 +58,9 @@ test.describe('CTMQ-72 - Admin General Settings Certification and Specialty Bidi
   test('TC-03 - Verify reciprocal mapping reflection on Certifications table when mapping via Specialty creation', async ({
     authenticatedSpecialtiesPage,
     authenticatedCertificationsPage,
+    cleanup,
   }) => {
+    cleanup.trackCreated('specialty');
     const testSpec = data.generators.generateSpecName('TC03-SPEC');
     const targetCert = data.baseEntities.bls;
 
@@ -81,7 +85,9 @@ test.describe('CTMQ-72 - Admin General Settings Certification and Specialty Bidi
   test('TC-04 - Verify multi-mapping (Many-to-Many) display on Specialties view', async ({
     authenticatedSpecialtiesPage,
     authenticatedCertificationsPage,
+    cleanup,
   }) => {
+    cleanup.trackCreated('certification', 'specialty');
     const testSpec = data.generators.generateSpecName('TC04-MULTI-SPEC');
     const certA = data.generators.generateCertName('TC04-CERTA');
     const certB = data.generators.generateCertName('TC04-CERTB');
@@ -105,7 +111,9 @@ test.describe('CTMQ-72 - Admin General Settings Certification and Specialty Bidi
   test('TC-05 - Verify multi-mapping (Many-to-Many) display on Certifications view', async ({
     authenticatedSpecialtiesPage,
     authenticatedCertificationsPage,
+    cleanup,
   }) => {
+    cleanup.trackCreated('certification', 'specialty');
     const spec1 = data.generators.generateSpecName('TC05-SPEC1');
     const spec2 = data.generators.generateSpecName('TC05-SPEC2');
     const testCert = data.generators.generateCertName('TC05-MULTI-CERT');
@@ -132,7 +140,9 @@ test.describe('CTMQ-72 - Admin General Settings Certification and Specialty Bidi
   test('TC-06 - Verify bidirectional synchronization when updating / editing Certification mappings', async ({
     authenticatedSpecialtiesPage,
     authenticatedCertificationsPage,
+    cleanup,
   }) => {
+    cleanup.trackCreated('certification', 'specialty');
     const specOrig = data.generators.generateSpecName('TC06-ORIG');
     const specNew = data.generators.generateSpecName('TC06-NEW');
     const testCert = data.generators.generateCertName('TC06-CERT');
@@ -169,7 +179,9 @@ test.describe('CTMQ-72 - Admin General Settings Certification and Specialty Bidi
   test('TC-07 - Verify bidirectional synchronization when updating / editing Specialty mappings', async ({
     authenticatedCertificationsPage,
     authenticatedSpecialtiesPage,
+    cleanup,
   }) => {
+    cleanup.trackCreated('certification', 'specialty');
     const certOrig = data.generators.generateCertName('TC07-CERT-ORIG');
     const certNew = data.generators.generateCertName('TC07-CERT-NEW');
     const testSpec = data.generators.generateSpecName('TC07-SPEC');
@@ -210,7 +222,9 @@ test.describe('CTMQ-72 - Admin General Settings Certification and Specialty Bidi
   test('TC-08 - Verify unmapped records display fallback placeholder hyphen ("-")', async ({
     authenticatedSpecialtiesPage,
     authenticatedCertificationsPage,
+    cleanup,
   }) => {
+    cleanup.trackCreated('certification', 'specialty');
     const unmappedSpec = data.generators.generateSpecName('TC08-UNMAPPED-SPEC');
     const unmappedCert = data.generators.generateCertName('TC08-UNMAPPED-CERT');
 
@@ -230,7 +244,9 @@ test.describe('CTMQ-72 - Admin General Settings Certification and Specialty Bidi
   test('TC-09 - Verify dissociation/unmapping resets reciprocal view to fallback hyphen ("-")', async ({
     authenticatedSpecialtiesPage,
     authenticatedCertificationsPage,
+    cleanup,
   }) => {
+    cleanup.trackCreated('certification', 'specialty');
     const soloSpec = data.generators.generateSpecName('TC09-SOLO-SPEC');
     const soloCert = data.generators.generateCertName('TC09-SOLO-CERT');
 
@@ -264,7 +280,9 @@ test.describe('CTMQ-72 - Admin General Settings Certification and Specialty Bidi
   test('TC-10 - Verify mapping persistence across browser reload and re-navigation', async ({
     authenticatedSpecialtiesPage,
     authenticatedCertificationsPage,
+    cleanup,
   }) => {
+    cleanup.trackCreated('certification', 'specialty');
     const persistSpec = data.generators.generateSpecName('TC10-PERSIST-SPEC');
     const persistCert = data.generators.generateCertName('TC10-PERSIST-CERT');
 
@@ -288,7 +306,9 @@ test.describe('CTMQ-72 - Admin General Settings Certification and Specialty Bidi
   test('TC-11 - Verify inactive Specialty/Certification mapping handling in data tables', async ({
     authenticatedSpecialtiesPage,
     authenticatedCertificationsPage,
+    cleanup,
   }) => {
+    cleanup.trackCreated('certification', 'specialty');
     const inactiveSpec = data.generators.generateSpecName('TC11-INACTIVE-SPEC');
     const inactiveCert = data.generators.generateCertName('TC11-INACTIVE-CERT');
 
@@ -336,7 +356,9 @@ test.describe('CTMQ-72 - Admin General Settings Certification and Specialty Bidi
   test('TC-13 - Verify UI handling of long entity names in mapping columns', async ({
     authenticatedSpecialtiesPage,
     authenticatedCertificationsPage,
+    cleanup,
   }) => {
+    cleanup.trackCreated('certification', 'specialty');
     const longCert = data.generators.generateLongName('TC13-LONG-CERT');
     const testSpec = data.generators.generateSpecName('TC13-BOUND-SPEC');
 
@@ -359,7 +381,9 @@ test.describe('CTMQ-72 - Admin General Settings Certification and Specialty Bidi
   test('TC-14 - Verify search and filtering compatibility with mapped values', async ({
     authenticatedSpecialtiesPage,
     authenticatedCertificationsPage,
+    cleanup,
   }) => {
+    cleanup.trackCreated('certification', 'specialty');
     const searchCert = data.generators.generateCertName('TC14-SEARCH-CERT');
     const searchSpec = data.generators.generateSpecName('TC14-SEARCH-SPEC');
 
@@ -388,7 +412,9 @@ test.describe('CTMQ-72 - Admin General Settings Certification and Specialty Bidi
   test('TC-15 - Verify rapid sequential mapping updates maintain state consistency', async ({
     authenticatedSpecialtiesPage,
     authenticatedCertificationsPage,
+    cleanup,
   }) => {
+    cleanup.trackCreated('certification', 'specialty');
     const rapidSpec1 = data.generators.generateSpecName('TC15-RAPID-SPEC1');
     const rapidSpec2 = data.generators.generateSpecName('TC15-RAPID-SPEC2');
     const rapidCert = data.generators.generateCertName('TC15-RAPID-CERT');

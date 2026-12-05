@@ -40,9 +40,14 @@ npm run corpus:query -- "<feature keywords>"
 *(Example: `npm run corpus:query -- "certifications specialties"` or `npm run corpus:query -- "status options"`)*
 
 Evaluate the returned AST chunks:
-1. **Existing Test Scenarios (Deduplication Check)**:
+1. **Existing Test Scenarios (Strict Deduplication & Pruning Check)**:
    - Review the listed test scenarios and fixtures returned by `corpus:query`.
-   - If a scenario (e.g., duplicate email checks, required field validations, unauthenticated redirect) is already automated by previous tickets, **do not write a duplicate test**. Flag it as already covered, link to the existing spec, or augment the existing test only if new assertions are needed.
+   - If a scenario (e.g., duplicate email checks, required field validations, unauthenticated redirect, responsive layout, page reload, modal cancel/close) is already automated by previous tickets, **do not write a duplicate test**. Skip it, note it as already covered in the summary, or augment an existing test only if genuinely new assertions are required.
+   - **Lean Consolidation & Loop-Driven Authoring (Anti-Bloat Rule)**:
+     - Do **not** blindly generate one Playwright `test(...)` block per Jira test case or per individual UI field.
+     - Combine related field presence, label, asterisk, default-state, and display verifications into **one consolidated test**.
+     - Use **data-driven loops** (`for (const field of ...)` over arrays in `test-data/`) for repetitive mandatory-field validations, invalid-format checks, or multi-entity assertions rather than writing a separate `test(...)` for each field.
+     - Automate **only** scenarios strictly required by the ticket's acceptance criteria and business logic so the suite stays lean and maintainable as the project scales.
 2. **Page Objects & Reusable Methods**:
    - Inspect which Page Object classes already exist and what properties and methods/signatures (`[Lstart-end]`) are returned by `corpus:query`.
    - Identify which existing methods can be called directly in the new spec vs. what truly needs to be created new.
@@ -85,11 +90,17 @@ The architecture strictly follows:
 $$\text{Spec} \longrightarrow \text{Pages} \longrightarrow \text{Utils} \longrightarrow \text{Test Data}$$
 
 #### Golden Rules:
-1. **Fixtures Handle Login**: Tests must leverage authenticated fixtures so the spec begins directly on the feature page under test.
-2. **Spec Cleanliness**:
+1. **Fixtures Handle Login & Selective Cleanup**:
+   - Tests must leverage authenticated fixtures so the spec begins directly on the feature page under test.
+   - **Mandatory Opt-In Cleanup (`cleanup` Fixture)**: Every test that creates standalone/deletable records (`Temp`, `Client`, `User`, `Certification`, `Specialty`, `Shift`, `OrderType`, `StatusOption`) **must** inject `cleanup` from `fixtures/customFixtures.ts` (`utils/testCleanup.ts`) and register created entities so DB counts never grow across runs:
+     - For API-seeded or intercepted IDs: call `cleanup.trackTemp(id)`, `cleanup.trackClient(id)`, `cleanup.trackUser(id)`, `cleanup.trackCertification(id)`, `cleanup.trackSpecialty(id)`, `cleanup.trackShift(id)`, `cleanup.trackOrderType(id)`, or `cleanup.trackStatusOption(id)`.
+     - For UI-created records (e.g., modal/form saves): call `cleanup.trackCreated('certification')` or `cleanup.trackCreated('certification', 'specialty')` at the top of the test.
+     - Teardown automatically deletes tracked records in **reverse dependency order (LIFO)** on both passed and failed tests. Never use blind global auto-delete; for tests verifying protected-delete dependency guards (records linked to Orders, Long-Term Orders, or Temps), only track records safe to delete (or track child + parent so LIFO deletes the child first).
+2. **Spec Cleanliness & Consolidation**:
    - Spec must **never** contain inline element locators (`page.locator()`), raw clicks, or raw fills.
    - Spec must **never** declare helper functions or action methods.
    - Spec calls readable Page Object methods, passes test data, and performs explicit assertions (`expect(...)`).
+   - Combine related UI/field display checks into a single test and use loops over `test-data/` arrays for repetitive per-field validations instead of separate `test(...)` blocks per field.
    - Every test step must read like self-documenting business flow.
 3. **Pages**:
    - Centralize all locators in the constructor.
@@ -158,21 +169,29 @@ import { profileData } from '../test-data/profileData';
 test.describe('User Profile - PROJ-123', () => {
   // Login is handled automatically by the fixture
 
-  test('TC01 - Successfully update profile name', async ({ profilePage }) => {
+  test('TC01 - Verify required form fields and default display state', async ({ profilePage }) => {
+    await profilePage.gotoProfile();
+    // Consolidate related field visibility & label checks in one loop instead of 1 test per field
+    for (const label of profileData.expectedFieldLabels) {
+      await expect(profilePage.getFieldLabel(label)).toBeVisible();
+    }
+  });
+
+  test('TC02 - Create/update record and auto-clean standalone test data', async ({ profilePage, cleanup }) => {
+    cleanup.trackCreated('certification'); // Opt-in selective cleanup for UI-created records
     await profilePage.gotoProfile();
     await profilePage.updateName(profileData.validUser.firstName, profileData.validUser.lastName);
-    
+
     await expect(profilePage.successBanner).toBeVisible();
     await expect(profilePage.nameDisplay).toHaveText(profileData.validUser.fullName);
   });
 
-  test('TC02 - Display validation error when name is empty', async ({ profilePage }) => {
+  test('TC03 - Enforce validation errors across invalid inputs (loop-driven)', async ({ profilePage }) => {
     await profilePage.gotoProfile();
-    await profilePage.clearName();
-    await profilePage.saveProfile();
-    
-    await expect(profilePage.errorMessage).toBeVisible();
-    await expect(profilePage.errorMessage).toHaveText(profileData.validationMessages.nameRequired);
+    for (const invalidCase of profileData.invalidInputs) {
+      await profilePage.updateName(invalidCase.firstName, invalidCase.lastName);
+      await expect(profilePage.errorMessage).toHaveText(invalidCase.expectedError);
+    }
   });
 });
 ```

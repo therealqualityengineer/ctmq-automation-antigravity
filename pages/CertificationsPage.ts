@@ -294,4 +294,9 @@ export class CertificationsPage extends BasePage {
   async goForward(): Promise<void> {
     await this.page.goForward({ waitUntil: 'domcontentloaded' });
   }
+
+  async deleteCertificationViaApi(id: number | string): Promise<number> {
+    const response = await this.page.request.delete(`/api/admin/certifications/${id}`);
+    return response.status();
+  }
 }

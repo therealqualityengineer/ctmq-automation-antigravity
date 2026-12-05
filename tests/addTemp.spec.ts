@@ -85,11 +85,12 @@ test.describe('CTMQ-9 - Add Temp Details Form & Persistence Suite', () => {
     await expect(authenticatedAddTempPage.maritalStatusSelect).toHaveValue(addTempData.maritalStatuses.single);
   });
 
-  test('TC-08 - Successful Temp record creation and persistence', async ({ authenticatedAddTempPage }) => {
+  test('TC-08 - Successful Temp record creation and persistence', async ({ authenticatedAddTempPage, cleanup }) => {
     const newTemp = addTempData.generateTemp('persist');
     await authenticatedAddTempPage.fillForm(newTemp);
 
     const { status, body } = await authenticatedAddTempPage.saveAndInterceptApiResponse();
+    cleanup.trackTemp(body?.id);
     expect(status).toBe(201);
     expect(body.firstName).toBe(newTemp.firstName);
     expect(body.lastName).toBe(newTemp.lastName);
@@ -194,12 +195,13 @@ test.describe('CTMQ-9 - Add Temp Details Form & Persistence Suite', () => {
     expect(JSON.stringify(body)).not.toMatch(/Npgsql|SqlException|stack trace/i);
   });
 
-  test('TC-17 - Leading zeros preservation in ZIP code', async ({ authenticatedAddTempPage }) => {
+  test('TC-17 - Leading zeros preservation in ZIP code', async ({ authenticatedAddTempPage, cleanup }) => {
     const tempWithZeroZip = addTempData.generateTemp('zerozip');
     tempWithZeroZip.zip = '01001';
     await authenticatedAddTempPage.fillForm(tempWithZeroZip);
 
     const { status, body } = await authenticatedAddTempPage.saveAndInterceptApiResponse();
+    cleanup.trackTemp(body?.id);
     expect(status).toBe(201);
     expect(typeof body.zip).toBe('string');
     expect(body.zip).toBe('01001');
@@ -220,17 +222,18 @@ test.describe('CTMQ-9 - Add Temp Details Form & Persistence Suite', () => {
     expect(isStacked).toBe(true);
   });
 
-  test('TC-20 - In-progress save and double-submission protection', async ({ authenticatedAddTempPage }) => {
+  test('TC-20 - In-progress save and double-submission protection', async ({ authenticatedAddTempPage, cleanup }) => {
     const newTemp = addTempData.generateTemp('double');
     await authenticatedAddTempPage.fillForm(newTemp);
 
     await expect(authenticatedAddTempPage.saveButton).toBeEnabled();
     const savePromise = authenticatedAddTempPage.saveAndInterceptApiResponse();
-    const { status } = await savePromise;
+    const { status, body } = await savePromise;
+    cleanup.trackTemp(body?.id);
     expect(status).toBe(201);
   });
 
-  test('TC-21 - Input whitespace trimming and normalization', async ({ authenticatedAddTempPage }) => {
+  test('TC-21 - Input whitespace trimming and normalization', async ({ authenticatedAddTempPage, cleanup }) => {
     const rawTemp = addTempData.generateTemp('trim');
     const trimmedFirstName = rawTemp.firstName;
     const trimmedLastName = rawTemp.lastName;
@@ -242,6 +245,7 @@ test.describe('CTMQ-9 - Add Temp Details Form & Persistence Suite', () => {
     });
 
     const { status, body } = await authenticatedAddTempPage.saveAndInterceptApiResponse();
+    cleanup.trackTemp(body?.id);
     expect(status).toBe(201);
     expect(body.firstName.trim()).toBe(trimmedFirstName);
     expect(body.lastName.trim()).toBe(trimmedLastName);

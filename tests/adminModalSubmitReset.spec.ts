@@ -5,7 +5,9 @@ test.describe('CTMQ-54 - Modal Submit Button Reset and Form Reusability in Admin
 
   test('TC-01 - Verify Shifts modal submit button resets to "Save" and remains enabled after successful save', async ({
     authenticatedShiftsPage,
+    cleanup,
   }) => {
+    cleanup.trackCreated('shift');
     const shiftNameA = `${adminModalSubmitResetData.testPayloads.shifts.first.namePrefix}${Date.now()}`;
     await authenticatedShiftsPage.createShift(
       shiftNameA,
@@ -44,7 +46,9 @@ test.describe('CTMQ-54 - Modal Submit Button Reset and Form Reusability in Admin
 
   test('TC-02 - Verify Order Types modal submit button resets to "Save" and remains enabled after successful save', async ({
     authenticatedOrderTypesPage,
+    cleanup,
   }) => {
+    cleanup.trackCreated('orderType');
     const otNameA = `${adminModalSubmitResetData.testPayloads.orderTypes.first.namePrefix}${Date.now()}`;
     await authenticatedOrderTypesPage.createOrderType({
       name: otNameA,
@@ -83,7 +87,9 @@ test.describe('CTMQ-54 - Modal Submit Button Reset and Form Reusability in Admin
 
   test('TC-03 - Verify Status Options modal submit button resets to "Save" and remains enabled after successful save', async ({
     authenticatedStatusOptionsPage,
+    cleanup,
   }) => {
+    cleanup.trackCreated('statusOption');
     const soNameA = `${adminModalSubmitResetData.testPayloads.statusOptions.first.namePrefix}${Date.now()}`;
     await authenticatedStatusOptionsPage.createStatusOption(
       soNameA,
@@ -120,7 +126,9 @@ test.describe('CTMQ-54 - Modal Submit Button Reset and Form Reusability in Admin
 
   test('TC-04 - Verify Certifications modal submit button resets to "Save" and remains enabled after successful save', async ({
     authenticatedCertificationsPage,
+    cleanup,
   }) => {
+    cleanup.trackCreated('certification');
     const certNameA = `${adminModalSubmitResetData.testPayloads.certifications.first.namePrefix}${Date.now()}`;
     await authenticatedCertificationsPage.createCertification(certNameA);
 
@@ -153,7 +161,9 @@ test.describe('CTMQ-54 - Modal Submit Button Reset and Form Reusability in Admin
 
   test('TC-05 - Verify Specialties modal submit button resets to "Save" and remains enabled after successful save', async ({
     authenticatedSpecialtiesPage,
+    cleanup,
   }) => {
+    cleanup.trackCreated('specialty');
     const specNameA = `${adminModalSubmitResetData.testPayloads.specialties.first.namePrefix}${Date.now()}`;
     await authenticatedSpecialtiesPage.createSpecialty(specNameA);
 
@@ -217,7 +227,9 @@ test.describe('CTMQ-54 - Modal Submit Button Reset and Form Reusability in Admin
 
   test('TC-07 - Verify validation failure does not permanently lock the modal submit button', async ({
     authenticatedShiftsPage,
+    cleanup,
   }) => {
+    cleanup.trackCreated('shift');
     // Open modal and submit empty form to trigger required field validation
     await authenticatedShiftsPage.openAddShiftModal();
     await expect(authenticatedShiftsPage.modalDialog).toBeVisible();

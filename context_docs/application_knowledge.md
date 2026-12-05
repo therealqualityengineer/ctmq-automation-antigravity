@@ -59,7 +59,12 @@ CTMQ is a healthcare staffing and facility management platform managing temps (h
   - Default initial selection on creation is `"Active"` when present in active options.
   - Inactive status options (`IsActive == false`) are excluded from create/edit dropdowns; however, existing records retaining a previously assigned (now inactivated) status continue to display that status in view/edit without data loss.
   - Backend `POST`/`PUT` endpoints for Temps and Clients dynamically validate submitted `Status` against active `status_options` for the matching `entityType`, returning `400 Bad Request` for unrecognized, inactive, or cross-entity statuses while preserving unchanged status on updates.
-- **Deletions / Cascades**: An admin option (e.g., Specialty or Certification) that is actively associated with existing Temps cannot be hard-deleted; it triggers a dependency warning or is soft-deactivated.
+- **Deletions & Dependency Guards**:
+  - Delete functionality (UI Delete button + REST `DELETE` endpoints) is implemented across Temps (`/api/temps/:id`), Clients (`/api/clients/:id`), Users (`/api/admin/users/:id`), and all 5 Admin Master modules: Certifications (`/api/admin/certifications/:id`), Specialties (`/api/admin/specialties/:id`), Shifts (`/api/admin/shifts/:id`), Order Types (`/api/admin/order-types/:id`), and Status Options (`/api/admin/status-options/:id`).
+  - **Referential Integrity Guards**:
+    - Admin master entities (`Certification`, `Specialty`, `Shift`, `OrderType`, `StatusOption`) **cannot be deleted** if linked to an existing Temp, Order, or Long-Term Order (blocked by dependency validation).
+    - `Temp` and `Client` records linked to Orders / Long-Term Orders **cannot be deleted** (Delete button disabled or blocked with a dependency message).
+    - Standalone/unlinked records created by automated tests should be cleaned up selectively per test via the opt-in `cleanup` fixture (`utils/testCleanup.ts`) in reverse dependency order (LIFO).
 - **Page Heading & Typography Standard**:
   - All Admin General Settings configuration views (`/admin/shifts`, `/admin/order-types`, `/admin/status-options`, `/admin/specialties`, `/admin/certifications`) must render a single semantic primary heading (`<h1>` with `text-xl font-semibold text-slate-900`) identifying the active configuration module.
   - Headings must persist across sub-tab navigation (e.g., entity tabs in Status Options, category tabs in Order Types) and maintain responsive alignment without collision with Add action buttons or filter search inputs.

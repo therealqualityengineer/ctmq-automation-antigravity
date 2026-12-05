@@ -151,7 +151,9 @@ test.describe('CTMQ-50 - Order Types Management under Admin General Settings', (
 
   test('TC-10 - Verify successful creation of Per Diem Order Type with default settings', async ({
     authenticatedOrderTypesPage,
+    cleanup,
   }) => {
+    cleanup.trackCreated('orderType');
     await authenticatedOrderTypesPage.clickPerDiemTab();
     const uniqueName = `${orderTypesData.testPayloads.perDiemValidDefault.namePrefix}${Date.now()}`;
 
@@ -174,7 +176,9 @@ test.describe('CTMQ-50 - Order Types Management under Admin General Settings', (
 
   test('TC-11 - Verify successful creation of Per Diem Order Type with Order Form Default: Yes and Hidden status', async ({
     authenticatedOrderTypesPage,
+    cleanup,
   }) => {
+    cleanup.trackCreated('orderType');
     await authenticatedOrderTypesPage.clickPerDiemTab();
     const uniqueName = `${orderTypesData.testPayloads.perDiemValidCustom.namePrefix}${Date.now()}`;
 
@@ -197,7 +201,9 @@ test.describe('CTMQ-50 - Order Types Management under Admin General Settings', (
 
   test('TC-12 - Verify successful creation of Long Term Order Type with Shift Order Type Default mapping', async ({
     authenticatedOrderTypesPage,
+    cleanup,
   }) => {
+    cleanup.trackCreated('orderType');
     await authenticatedOrderTypesPage.clickLongTermTab();
     const uniqueName = `${orderTypesData.testPayloads.longTermValid.namePrefix}${Date.now()}`;
 
@@ -257,7 +263,9 @@ test.describe('CTMQ-50 - Order Types Management under Admin General Settings', (
 
   test('TC-16 - Verify Order Type Name max length boundary (100 characters) and direct URL / page refresh stability', async ({
     authenticatedOrderTypesPage,
+    cleanup,
   }) => {
+    cleanup.trackCreated('orderType');
     const name100Char = orderTypesData.testPayloads.generate100CharName(Date.now());
     expect(name100Char.length).toBe(100);
 

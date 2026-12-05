@@ -99,7 +99,9 @@ test.describe('CTMQ-49 - Shifts Management under Admin General Settings', () => 
 
   test('TC-07 - Verify successful creation of a new non-default Shift Option', async ({
     authenticatedShiftsPage,
+    cleanup,
   }) => {
+    cleanup.trackCreated('shift');
     const shiftName = `${shiftsData.testPayloads.validNonDefault.namePrefix}${Date.now()}`;
     const startTime = shiftsData.testPayloads.validNonDefault.startTime;
     const endTime = shiftsData.testPayloads.validNonDefault.endTime;
@@ -131,7 +133,9 @@ test.describe('CTMQ-49 - Shifts Management under Admin General Settings', () => 
 
   test('TC-08 - Verify successful creation of a new default Shift Option', async ({
     authenticatedShiftsPage,
+    cleanup,
   }) => {
+    cleanup.trackCreated('shift');
     const shiftName = `${shiftsData.testPayloads.validDefault.namePrefix}${Date.now()}`;
     const startTime = shiftsData.testPayloads.validDefault.startTime;
     const endTime = shiftsData.testPayloads.validDefault.endTime;
@@ -220,7 +224,9 @@ test.describe('CTMQ-49 - Shifts Management under Admin General Settings', () => 
 
   test('TC-12 - Verify Shift Name maximum character length boundary (100 characters) and direct URL stability', async ({
     authenticatedShiftsPage,
+    cleanup,
   }) => {
+    cleanup.trackCreated('shift');
     const longName = shiftsData.testPayloads.generate100CharName(Date.now().toString().slice(-4));
 
     await authenticatedShiftsPage.createShift(
