@@ -117,7 +117,9 @@ test.describe('CTMQ-48 - Status Options Management under Admin General Settings'
 
   test('TC-08 - Verify successful creation of a new Status Option under Client tab', async ({
     authenticatedStatusOptionsPage,
+    cleanup,
   }) => {
+    cleanup.trackCreated('statusOption');
     // Ensure Client tab is active
     if (!(await authenticatedStatusOptionsPage.isClientTabActive())) {
       await authenticatedStatusOptionsPage.switchToClientTab();
@@ -152,7 +154,9 @@ test.describe('CTMQ-48 - Status Options Management under Admin General Settings'
 
   test('TC-09 - Verify successful creation of a new Status Option under Temp tab', async ({
     authenticatedStatusOptionsPage,
+    cleanup,
   }) => {
+    cleanup.trackCreated('statusOption');
     // Switch to Temp tab
     await authenticatedStatusOptionsPage.switchToTempTab();
     expect(await authenticatedStatusOptionsPage.isTempTabActive()).toBe(true);
@@ -183,7 +187,9 @@ test.describe('CTMQ-48 - Status Options Management under Admin General Settings'
 
   test('TC-10 - Verify creation of Status Option with Inactive status ("No") and empty description', async ({
     authenticatedStatusOptionsPage,
+    cleanup,
   }) => {
+    cleanup.trackCreated('statusOption');
     const optionName = `${statusOptionsData.testPayloads.inactiveOption.namePrefix}${Date.now()}`;
 
     await authenticatedStatusOptionsPage.createStatusOption(
@@ -251,7 +257,9 @@ test.describe('CTMQ-48 - Status Options Management under Admin General Settings'
 
   test('TC-13 - Verify status option with same name can exist across different entity types (Client vs Temp)', async ({
     authenticatedStatusOptionsPage,
+    cleanup,
   }) => {
+    cleanup.trackCreated('statusOption');
     const sharedName = `Shared-QA-${Date.now()}`;
 
     // Create under Client tab
@@ -284,7 +292,9 @@ test.describe('CTMQ-48 - Status Options Management under Admin General Settings'
 
   test('TC-15 - Verify maximum character length boundaries (100 chars name, 255 chars desc) and direct URL stability', async ({
     authenticatedStatusOptionsPage,
+    cleanup,
   }) => {
+    cleanup.trackCreated('statusOption');
     const name100 = statusOptionsData.testPayloads.generate100CharName(Date.now());
     const desc255 = statusOptionsData.testPayloads.generate255CharDesc(Date.now());
     expect(name100.length).toBe(100);

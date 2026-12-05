@@ -294,4 +294,9 @@ export class SpecialtiesPage extends BasePage {
   async goForward(): Promise<void> {
     await this.page.goForward({ waitUntil: 'domcontentloaded' });
   }
+
+  async deleteSpecialtyViaApi(id: number | string): Promise<number> {
+    const response = await this.page.request.delete(`/api/admin/specialties/${id}`);
+    return response.status();
+  }
 }

@@ -364,4 +364,9 @@ export class StatusOptionsPage extends BasePage {
     }
     return { status: response.status(), body };
   }
+
+  async deleteStatusOptionViaApi(id: number | string): Promise<number> {
+    const response = await this.page.request.delete(`/api/admin/status-options/${id}`);
+    return response.status();
+  }
 }

@@ -19,6 +19,7 @@ import { OrderTypesPage } from '../pages/OrderTypesPage';
 import { StatusOptionsPage } from '../pages/StatusOptionsPage';
 import { UserDetailPage } from '../pages/UserDetailPage';
 import { authData } from '../test-data/authData';
+import { TestCleanup } from '../utils/testCleanup';
 
 const COOKIE_FILE = path.resolve(__dirname, '../.auth_cookies.json');
 let cachedCookies: any[] | null = null;
@@ -123,6 +124,7 @@ type TestFixtures = {
   authenticatedStatusOptionsPage: StatusOptionsPage;
   userDetailPage: UserDetailPage;
   authenticatedUserDetailPage: UserDetailPage;
+  cleanup: TestCleanup;
 };
 
 export const test = baseTest.extend<TestFixtures>({
@@ -309,6 +311,14 @@ export const test = baseTest.extend<TestFixtures>({
     const userDetailPage = new UserDetailPage(page);
     await ensureAuthenticated(page, context);
     await use(userDetailPage);
+  },
+  cleanup: async ({ page }, use) => {
+    const cleanup = new TestCleanup(page);
+    try {
+      await use(cleanup);
+    } finally {
+      await cleanup.teardown();
+    }
   },
 });
 

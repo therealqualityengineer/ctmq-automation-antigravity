@@ -9,7 +9,9 @@ test.describe('CTMQ-52 - Specialties and Certifications Edit Functionality in Ad
 
   test('TC-01 - Verify clicking an existing Specialty opens Edit Specialty modal with pre-populated details', async ({
     authenticatedSpecialtiesPage,
+    cleanup,
   }) => {
+    cleanup.trackCreated('specialty');
     const testSpecialty = editData.specialties.generateUniqueName();
     await authenticatedSpecialtiesPage.createSpecialty(testSpecialty, ['RN'], 'Active');
 
@@ -28,7 +30,9 @@ test.describe('CTMQ-52 - Specialties and Certifications Edit Functionality in Ad
 
   test('TC-02 - Verify Specialty Name input is disabled and non-editable in Edit mode', async ({
     authenticatedSpecialtiesPage,
+    cleanup,
   }) => {
+    cleanup.trackCreated('specialty');
     const testSpecialty = editData.specialties.generateUniqueName();
     await authenticatedSpecialtiesPage.createSpecialty(testSpecialty, [], 'Active');
 
@@ -45,7 +49,9 @@ test.describe('CTMQ-52 - Specialties and Certifications Edit Functionality in Ad
 
   test('TC-03 - Verify updating Specialty Status (Active to Inactive) updates record, displays banner, and refreshes table', async ({
     authenticatedSpecialtiesPage,
+    cleanup,
   }) => {
+    cleanup.trackCreated('specialty');
     const testSpecialty = editData.specialties.generateUniqueName();
     await authenticatedSpecialtiesPage.createSpecialty(testSpecialty, [], 'Active');
 
@@ -65,7 +71,9 @@ test.describe('CTMQ-52 - Specialties and Certifications Edit Functionality in Ad
 
   test('TC-04 - Verify updating Specialty Certification Mappings updates record, displays banner, and refreshes table', async ({
     authenticatedSpecialtiesPage,
+    cleanup,
   }) => {
+    cleanup.trackCreated('specialty');
     const testSpecialty = editData.specialties.generateUniqueName();
     await authenticatedSpecialtiesPage.createSpecialty(testSpecialty, ['RN'], 'Active');
 
@@ -89,7 +97,9 @@ test.describe('CTMQ-52 - Specialties and Certifications Edit Functionality in Ad
 
   test('TC-05 - Verify clicking an existing Certification opens Edit Certification modal with pre-populated details', async ({
     authenticatedCertificationsPage,
+    cleanup,
   }) => {
+    cleanup.trackCreated('certification');
     const testCert = editData.certifications.generateUniqueName();
     await authenticatedCertificationsPage.createCertification(testCert, ['Cardiology'], 'Active');
 
@@ -106,7 +116,9 @@ test.describe('CTMQ-52 - Specialties and Certifications Edit Functionality in Ad
 
   test('TC-06 - Verify Certification Name input is disabled and non-editable in Edit mode', async ({
     authenticatedCertificationsPage,
+    cleanup,
   }) => {
+    cleanup.trackCreated('certification');
     const testCert = editData.certifications.generateUniqueName();
     await authenticatedCertificationsPage.createCertification(testCert, [], 'Active');
 
@@ -122,7 +134,9 @@ test.describe('CTMQ-52 - Specialties and Certifications Edit Functionality in Ad
 
   test('TC-07 - Verify updating Certification Status (Active to Inactive) updates record, displays banner, and refreshes table', async ({
     authenticatedCertificationsPage,
+    cleanup,
   }) => {
+    cleanup.trackCreated('certification');
     const testCert = editData.certifications.generateUniqueName();
     await authenticatedCertificationsPage.createCertification(testCert, [], 'Active');
 
@@ -140,7 +154,9 @@ test.describe('CTMQ-52 - Specialties and Certifications Edit Functionality in Ad
 
   test('TC-08 - Verify updating Certification Mapped Specialties updates record, displays banner, and refreshes table', async ({
     authenticatedCertificationsPage,
+    cleanup,
   }) => {
+    cleanup.trackCreated('certification');
     const testCert = editData.certifications.generateUniqueName();
     await authenticatedCertificationsPage.createCertification(testCert, ['Cardiology'], 'Active');
 
@@ -163,7 +179,9 @@ test.describe('CTMQ-52 - Specialties and Certifications Edit Functionality in Ad
 
   test('TC-09 - Verify dismissing Edit modal via Cancel or Close (X) leaves record unchanged', async ({
     authenticatedSpecialtiesPage,
+    cleanup,
   }) => {
+    cleanup.trackCreated('specialty');
     const testSpecialty = editData.specialties.generateUniqueName();
     await authenticatedSpecialtiesPage.createSpecialty(testSpecialty, ['RN'], 'Active');
 
@@ -208,7 +226,9 @@ test.describe('CTMQ-52 - Specialties and Certifications Edit Functionality in Ad
 
   test('TC-11 - Verify error banner display inside modal on API failure without closing modal', async ({
     authenticatedSpecialtiesPage,
+    cleanup,
   }) => {
+    cleanup.trackCreated('specialty');
     const testSpecialty = editData.specialties.generateUniqueName();
     await authenticatedSpecialtiesPage.createSpecialty(testSpecialty, [], 'Active');
 
@@ -255,7 +275,9 @@ test.describe('CTMQ-52 - Specialties and Certifications Edit Functionality in Ad
 
   test('TC-13 - Verify clearing all mapped associations (empty mapping) and saving successfully', async ({
     authenticatedSpecialtiesPage,
+    cleanup,
   }) => {
+    cleanup.trackCreated('specialty');
     const testSpecialty = editData.specialties.generateUniqueName();
     await authenticatedSpecialtiesPage.createSpecialty(testSpecialty, ['RN', 'BLS'], 'Active');
 
@@ -273,7 +295,9 @@ test.describe('CTMQ-52 - Specialties and Certifications Edit Functionality in Ad
 
   test('TC-14 - Verify selecting multiple mapped associations and saving successfully', async ({
     authenticatedCertificationsPage,
+    cleanup,
   }) => {
+    cleanup.trackCreated('certification');
     const testCert = editData.certifications.generateUniqueName();
     await authenticatedCertificationsPage.createCertification(testCert, [], 'Active');
 

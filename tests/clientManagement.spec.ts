@@ -34,13 +34,14 @@ test.describe('CTMQ-18 - Client Creation, Listing, Details, and Editing Suite', 
     await expect(authenticatedClientDetailPage.cancelButton).toBeVisible();
   });
 
-  test('TC-02 - Successful Client creation and persistence', async ({ authenticatedClientDetailPage }) => {
+  test('TC-02 - Successful Client creation and persistence', async ({ authenticatedClientDetailPage, cleanup }) => {
     await authenticatedClientDetailPage.gotoAddClient();
 
     const newClient = clientData.generateClient('create');
     await authenticatedClientDetailPage.fillForm(newClient);
 
     const { status, body } = await authenticatedClientDetailPage.saveAndInterceptPostResponse();
+    cleanup.trackClient(body?.id);
     expect(status).toBe(201);
     expect(body.fullName).toBe(newClient.fullName);
     expect(body.email).toBe(newClient.email);
@@ -205,7 +206,8 @@ test.describe('CTMQ-18 - Client Creation, Listing, Details, and Editing Suite', 
     expect(isZipInvalid).toBe(false);
   });
 
-  test('TC-15 - Client list search filtering finds matching record', async ({ authenticatedClientPage, clientDetailPage }) => {
+  test('TC-15 - Client list search filtering finds matching record', async ({ authenticatedClientPage, clientDetailPage, cleanup }) => {
+    cleanup.trackCreated('client');
     // 1. Create a known unique client first to ensure search target exists
     await clientDetailPage.gotoAddClient();
     const searchTarget = clientData.generateClient('searchable');

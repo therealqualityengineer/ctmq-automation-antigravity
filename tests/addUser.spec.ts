@@ -31,7 +31,7 @@ test.describe('CTMQ-6 - Add User Functionality Suite', () => {
     expect(defaultStatus).toBe(addUserData.statuses.active);
   });
 
-  test('TC-03 - Successful creation of active Staffing Admin account', async ({ authenticatedAddUserPage, userManagerPage, page }) => {
+  test('TC-03 - Successful creation of active Staffing Admin account', async ({ authenticatedAddUserPage, userManagerPage, page, cleanup }) => {
     const newUser = addUserData.generateUser('act');
     await authenticatedAddUserPage.fillForm({
       ...newUser,
@@ -39,6 +39,7 @@ test.describe('CTMQ-6 - Add User Functionality Suite', () => {
     });
 
     const { status, body } = await authenticatedAddUserPage.saveAndInterceptApiResponse();
+    cleanup.trackUser(body?.id);
     expect(status).toBe(201);
     expect(body.username).toBe(newUser.username);
     expect(body.isActive).toBe(true);
@@ -47,7 +48,7 @@ test.describe('CTMQ-6 - Add User Functionality Suite', () => {
     await expect(userManagerPage.userCreatedBanner).toBeVisible();
   });
 
-  test('TC-04 - Successful creation of inactive Staffing Admin account', async ({ authenticatedAddUserPage, userManagerPage, page }) => {
+  test('TC-04 - Successful creation of inactive Staffing Admin account', async ({ authenticatedAddUserPage, userManagerPage, page, cleanup }) => {
     const newUser = addUserData.generateUser('inact');
     await authenticatedAddUserPage.fillForm({
       ...newUser,
@@ -55,6 +56,7 @@ test.describe('CTMQ-6 - Add User Functionality Suite', () => {
     });
 
     const { status, body } = await authenticatedAddUserPage.saveAndInterceptApiResponse();
+    cleanup.trackUser(body?.id);
     expect(status).toBe(201);
     expect(body.username).toBe(newUser.username);
     expect(body.isActive).toBe(false);
@@ -68,14 +70,15 @@ test.describe('CTMQ-6 - Add User Functionality Suite', () => {
     await expect(userRow).toContainText(addUserData.statuses.inactiveDisplay);
   });
 
-  test('TC-05 - Newly created user visibility and accuracy in User Manager list', async ({ authenticatedAddUserPage, userManagerPage, page }) => {
+  test('TC-05 - Newly created user visibility and accuracy in User Manager list', async ({ authenticatedAddUserPage, userManagerPage, page, cleanup }) => {
     const newUser = addUserData.generateUser('vis');
     await authenticatedAddUserPage.fillForm({
       ...newUser,
       status: addUserData.statuses.active,
     });
 
-    const { status } = await authenticatedAddUserPage.saveAndInterceptApiResponse();
+    const { status, body } = await authenticatedAddUserPage.saveAndInterceptApiResponse();
+    cleanup.trackUser(body?.id);
     expect(status).toBe(201);
 
     await expect(page).toHaveURL(new RegExp(addUserData.urls.userManager));
@@ -201,7 +204,7 @@ test.describe('CTMQ-6 - Add User Functionality Suite', () => {
     expect(response.status()).toBe(401);
   });
 
-  test('TC-14 - Input sanitization and leading/trailing whitespace trimming', async ({ authenticatedAddUserPage }) => {
+  test('TC-14 - Input sanitization and leading/trailing whitespace trimming', async ({ authenticatedAddUserPage, cleanup }) => {
     const suffix = `${Date.now()}`;
     const rawUsername = `usr_trim_${suffix}`;
     const rawEmail = `usr_trim_${suffix}@example.com`;
@@ -216,12 +219,13 @@ test.describe('CTMQ-6 - Add User Functionality Suite', () => {
     });
 
     const { status, body } = await authenticatedAddUserPage.saveAndInterceptApiResponse();
+    cleanup.trackUser(body?.id);
     expect(status).toBe(201);
     expect(body.username).toBe(rawUsername);
     expect(body.email).toBe(rawEmail);
   });
 
-  test('TC-15 - Maximum boundary length handling on input fields', async ({ authenticatedAddUserPage }) => {
+  test('TC-15 - Maximum boundary length handling on input fields', async ({ authenticatedAddUserPage, cleanup }) => {
     const suffix = `${Date.now()}`;
     await authenticatedAddUserPage.fillForm({
       fullName: addUserData.boundaryLengths.longName,
@@ -232,11 +236,15 @@ test.describe('CTMQ-6 - Add User Functionality Suite', () => {
       confirmPassword: addUserData.defaultPassword,
     });
 
-    const { status } = await authenticatedAddUserPage.saveAndInterceptApiResponse();
+    const { status, body } = await authenticatedAddUserPage.saveAndInterceptApiResponse();
+    if (status === 201) {
+      cleanup.trackUser(body?.id);
+    }
     expect([201, 400]).toContain(status);
   });
 
-  test('TC-16 - Double-submission and in-progress save protection', async ({ authenticatedAddUserPage, userManagerPage, page }) => {
+  test('TC-16 - Double-submission and in-progress save protection', async ({ authenticatedAddUserPage, userManagerPage, page, cleanup }) => {
+    cleanup.trackCreated('user');
     const newUser = addUserData.generateUser('dblsub');
     await authenticatedAddUserPage.fillForm(newUser);
 
@@ -254,11 +262,12 @@ test.describe('CTMQ-6 - Add User Functionality Suite', () => {
     expect(apiRequests.length).toBe(1);
   });
 
-  test('TC-17 - Security: Password hash exclusion in API response', async ({ authenticatedAddUserPage }) => {
+  test('TC-17 - Security: Password hash exclusion in API response', async ({ authenticatedAddUserPage, cleanup }) => {
     const newUser = addUserData.generateUser('sec');
     await authenticatedAddUserPage.fillForm(newUser);
 
     const { status, body } = await authenticatedAddUserPage.saveAndInterceptApiResponse();
+    cleanup.trackUser(body?.id);
     expect(status).toBe(201);
     expect(body).not.toHaveProperty('password');
     expect(body).not.toHaveProperty('passwordHash');

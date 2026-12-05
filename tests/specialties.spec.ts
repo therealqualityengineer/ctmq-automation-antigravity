@@ -131,7 +131,9 @@ test.describe('CTMQ-46 - Specialties Management under Admin General Settings', (
 
   test('TC-08 - Verify successful creation of a new Specialty with mapped certifications and active status', async ({
     authenticatedSpecialtiesPage,
+    cleanup,
   }) => {
+    cleanup.trackCreated('specialty');
     const uniqueName = `${specialtiesData.testPayloads.validWithMapping.namePrefix}${Date.now()}`;
     await authenticatedSpecialtiesPage.createSpecialty(
       uniqueName,
@@ -160,7 +162,9 @@ test.describe('CTMQ-46 - Specialties Management under Admin General Settings', (
 
   test('TC-09 - Verify creation of Specialty without certification mapping', async ({
     authenticatedSpecialtiesPage,
+    cleanup,
   }) => {
+    cleanup.trackCreated('specialty');
     const uniqueName = `${specialtiesData.testPayloads.validWithoutMapping.namePrefix}${Date.now()}`;
     await authenticatedSpecialtiesPage.createSpecialty(
       uniqueName,
@@ -214,7 +218,9 @@ test.describe('CTMQ-46 - Specialties Management under Admin General Settings', (
 
   test('TC-12 - Verify Specialty Name maximum character length boundary (100 characters)', async ({
     authenticatedSpecialtiesPage,
+    cleanup,
   }) => {
+    cleanup.trackCreated('specialty');
     await authenticatedSpecialtiesPage.openAddSpecialtyModal();
     await expect(authenticatedSpecialtiesPage.specialtyNameInput).toHaveAttribute('maxlength', '100');
 

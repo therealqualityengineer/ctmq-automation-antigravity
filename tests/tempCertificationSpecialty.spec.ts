@@ -143,6 +143,7 @@ test.describe('CTMQ-70 - Add Certification and Specialty fields in Temp page Sui
 
   test('TC-07 - Verify successful creation of Temp record with both Certification and Specialty', async ({
     authenticatedAddTempPage,
+    cleanup,
   }) => {
     const tempPayload = tempCertSpecialtyData.testTemps.generateWithCertAndSpecialty(
       'full',
@@ -153,6 +154,7 @@ test.describe('CTMQ-70 - Add Certification and Specialty fields in Temp page Sui
     await authenticatedAddTempPage.fillForm(tempPayload);
 
     const { status, body } = await authenticatedAddTempPage.saveAndInterceptApiResponse();
+    cleanup.trackTemp(body?.id);
     expect(status).toBe(201);
     expect(body.certification).toBe(tempCertSpecialtyData.seedData.certWithMapping);
     expect(body.specialty).toBe(tempCertSpecialtyData.seedData.specialtyCardiology);
@@ -165,6 +167,7 @@ test.describe('CTMQ-70 - Add Certification and Specialty fields in Temp page Sui
 
   test('TC-08 - Verify creation of Temp record with Certification selected and Specialty omitted', async ({
     authenticatedAddTempPage,
+    cleanup,
   }) => {
     const tempPayload = tempCertSpecialtyData.testTemps.generateWithCertAndSpecialty(
       'certOnly',
@@ -174,6 +177,7 @@ test.describe('CTMQ-70 - Add Certification and Specialty fields in Temp page Sui
     await authenticatedAddTempPage.fillForm(tempPayload);
 
     const { status, body } = await authenticatedAddTempPage.saveAndInterceptApiResponse();
+    cleanup.trackTemp(body?.id);
     expect(status).toBe(201);
     expect(body.certification).toBe(tempCertSpecialtyData.seedData.certWithoutMapping);
     expect(body.specialty).toBeNull();
@@ -184,12 +188,14 @@ test.describe('CTMQ-70 - Add Certification and Specialty fields in Temp page Sui
 
   test('TC-09 - Verify creation of Temp record without Certification and Specialty (optional fields)', async ({
     authenticatedAddTempPage,
+    cleanup,
   }) => {
     const tempPayload = tempCertSpecialtyData.testTemps.generateWithoutCert('optional');
 
     await authenticatedAddTempPage.fillForm(tempPayload);
 
     const { status, body } = await authenticatedAddTempPage.saveAndInterceptApiResponse();
+    cleanup.trackTemp(body?.id);
     expect(status).toBe(201);
     expect(body.certification).toBeNull();
     expect(body.specialty).toBeNull();
@@ -201,6 +207,7 @@ test.describe('CTMQ-70 - Add Certification and Specialty fields in Temp page Sui
   test('TC-10 - Verify pre-population and read-only state of Certification and Specialty on existing Temp record', async ({
     authenticatedAddTempPage,
     authenticatedTempDetailPage,
+    cleanup,
   }) => {
     // Create a Temp record with Certification and Specialty
     const tempPayload = tempCertSpecialtyData.testTemps.generateWithCertAndSpecialty(
@@ -210,6 +217,7 @@ test.describe('CTMQ-70 - Add Certification and Specialty fields in Temp page Sui
     );
     await authenticatedAddTempPage.fillForm(tempPayload);
     const { body } = await authenticatedAddTempPage.saveAndInterceptApiResponse();
+    cleanup.trackTemp(body?.id);
 
     // Navigate to the created Temp Detail page
     await authenticatedTempDetailPage.gotoTempDetail(body.id);
@@ -226,6 +234,7 @@ test.describe('CTMQ-70 - Add Certification and Specialty fields in Temp page Sui
   test('TC-11 - Verify editing and updating Certification and Specialty on an existing Temp record', async ({
     authenticatedAddTempPage,
     authenticatedTempDetailPage,
+    cleanup,
   }) => {
     // Create a Temp record with Certification and Specialty
     const tempPayload = tempCertSpecialtyData.testTemps.generateWithCertAndSpecialty(
@@ -235,6 +244,7 @@ test.describe('CTMQ-70 - Add Certification and Specialty fields in Temp page Sui
     );
     await authenticatedAddTempPage.fillForm(tempPayload);
     const { body } = await authenticatedAddTempPage.saveAndInterceptApiResponse();
+    cleanup.trackTemp(body?.id);
 
     // Navigate to Temp Detail page and enter Edit mode
     await authenticatedTempDetailPage.gotoTempDetail(body.id);

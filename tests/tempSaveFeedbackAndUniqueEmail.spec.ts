@@ -3,11 +3,12 @@ import { addTempData } from '../test-data/addTempData';
 
 test.describe('CTMQ-12 - Improve Temp Save Feedback and Enforce Unique Email', () => {
 
-  test('TC-01 - Successful Temp save displays clear success message on the same details page without redirection', async ({ authenticatedAddTempPage, page }) => {
+  test('TC-01 - Successful Temp save displays clear success message on the same details page without redirection', async ({ authenticatedAddTempPage, page, cleanup }) => {
     const validTemp = addTempData.generateTemp('tc01_save');
     await authenticatedAddTempPage.fillForm(validTemp);
 
     const { status, body } = await authenticatedAddTempPage.saveAndInterceptApiResponse();
+    cleanup.trackTemp(body?.id);
     expect(status).toBe(201);
     expect(body.email).toBe(validTemp.email);
 
@@ -19,11 +20,12 @@ test.describe('CTMQ-12 - Improve Temp Save Feedback and Enforce Unique Email', (
     await expect(page).toHaveURL(new RegExp(addTempData.urls.addTemp));
   });
 
-  test('TC-02 - Reject exact-match duplicate email with field-level validation and retain form values', async ({ authenticatedAddTempPage, page }) => {
+  test('TC-02 - Reject exact-match duplicate email with field-level validation and retain form values', async ({ authenticatedAddTempPage, page, cleanup }) => {
     // 1. Seed an initial Temp record with a known unique email
     const seedTemp = addTempData.generateTemp('tc02_seed');
     await authenticatedAddTempPage.fillForm(seedTemp);
-    const { status: seedStatus } = await authenticatedAddTempPage.saveAndInterceptApiResponse();
+    const { status: seedStatus, body: seedBody } = await authenticatedAddTempPage.saveAndInterceptApiResponse();
+    cleanup.trackTemp(seedBody?.id);
     expect(seedStatus).toBe(201);
 
     // 2. Refresh form to reset state and attempt creating a new Temp with the same email
@@ -47,11 +49,12 @@ test.describe('CTMQ-12 - Improve Temp Save Feedback and Enforce Unique Email', (
     expect(retainedEmail).toBe(seedTemp.email);
   });
 
-  test('TC-03 - Reject duplicate email with leading/trailing whitespace via normalized comparison', async ({ authenticatedAddTempPage, page }) => {
+  test('TC-03 - Reject duplicate email with leading/trailing whitespace via normalized comparison', async ({ authenticatedAddTempPage, page, cleanup }) => {
     // 1. Seed an initial Temp record
     const seedTemp = addTempData.generateTemp('tc03_seed');
     await authenticatedAddTempPage.fillForm(seedTemp);
-    const { status: seedStatus } = await authenticatedAddTempPage.saveAndInterceptApiResponse();
+    const { status: seedStatus, body: seedBody } = await authenticatedAddTempPage.saveAndInterceptApiResponse();
+    cleanup.trackTemp(seedBody?.id);
     expect(seedStatus).toBe(201);
 
     // 2. Attempt to save new Temp with surrounding whitespace around the same email
@@ -71,11 +74,12 @@ test.describe('CTMQ-12 - Improve Temp Save Feedback and Enforce Unique Email', (
     await expect(page).toHaveURL(new RegExp(addTempData.urls.addTemp));
   });
 
-  test('TC-04 - Reject duplicate email with uppercase/mixed-case variants via case-insensitive comparison', async ({ authenticatedAddTempPage, page }) => {
+  test('TC-04 - Reject duplicate email with uppercase/mixed-case variants via case-insensitive comparison', async ({ authenticatedAddTempPage, page, cleanup }) => {
     // 1. Seed an initial Temp record
     const seedTemp = addTempData.generateTemp('tc04_seed');
     await authenticatedAddTempPage.fillForm(seedTemp);
-    const { status: seedStatus } = await authenticatedAddTempPage.saveAndInterceptApiResponse();
+    const { status: seedStatus, body: seedBody } = await authenticatedAddTempPage.saveAndInterceptApiResponse();
+    cleanup.trackTemp(seedBody?.id);
     expect(seedStatus).toBe(201);
 
     // 2. Attempt to save new Temp with uppercase variation of the same email
@@ -124,7 +128,8 @@ test.describe('CTMQ-12 - Improve Temp Save Feedback and Enforce Unique Email', (
     await expect(page).toHaveURL(new RegExp(addTempData.urls.addTemp));
   });
 
-  test('TC-06 - Prevent multiple API requests / duplicate records upon rapid repeated clicks on Save', async ({ authenticatedAddTempPage }) => {
+  test('TC-06 - Prevent multiple API requests / duplicate records upon rapid repeated clicks on Save', async ({ authenticatedAddTempPage, cleanup }) => {
+    cleanup.trackCreated('temp');
     const temp = addTempData.generateTemp('tc06_rapid');
     await authenticatedAddTempPage.fillForm(temp);
 

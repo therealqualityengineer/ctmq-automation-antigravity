@@ -39,10 +39,12 @@ test.describe('CTMQ-14 - Temp Details View & Edit Mode Suite', () => {
 
   test('TC-03 - Transition from View mode to Edit mode via Edit button', async ({
     authenticatedTempDetailPage,
+    cleanup,
   }) => {
     const seedRecord = await authenticatedTempDetailPage.createTempViaApi(
       tempDetailData.generateTemp('tc03')
     );
+    cleanup.trackTemp(seedRecord?.id);
     await authenticatedTempDetailPage.gotoTempDetail(seedRecord.id);
 
     await expect(authenticatedTempDetailPage.pageHeading).toHaveText(tempDetailData.headings.viewTemp);
@@ -59,10 +61,12 @@ test.describe('CTMQ-14 - Temp Details View & Edit Mode Suite', () => {
 
   test('TC-04 - Successful update and persistence in Edit mode', async ({
     authenticatedTempDetailPage,
+    cleanup,
   }) => {
     const seedRecord = await authenticatedTempDetailPage.createTempViaApi(
       tempDetailData.generateTemp('tc04')
     );
+    cleanup.trackTemp(seedRecord?.id);
     await authenticatedTempDetailPage.gotoTempDetail(seedRecord.id);
 
     await authenticatedTempDetailPage.clickEdit();
@@ -86,9 +90,11 @@ test.describe('CTMQ-14 - Temp Details View & Edit Mode Suite', () => {
 
   test('TC-05 - Cancel in Edit mode discards unsaved changes', async ({
     authenticatedTempDetailPage,
+    cleanup,
   }) => {
     const initialTemp = tempDetailData.generateTemp('tc05');
     const seedRecord = await authenticatedTempDetailPage.createTempViaApi(initialTemp);
+    cleanup.trackTemp(seedRecord?.id);
     await authenticatedTempDetailPage.gotoTempDetail(seedRecord.id);
 
     await authenticatedTempDetailPage.clickEdit();
@@ -120,12 +126,14 @@ test.describe('CTMQ-14 - Temp Details View & Edit Mode Suite', () => {
 
   test('TC-07 - Create mode persistence creates new Temp record', async ({
     authenticatedTempDetailPage,
+    cleanup,
   }) => {
     await authenticatedTempDetailPage.gotoAddTemp();
     const newTemp = tempDetailData.generateTemp('tc07');
     await authenticatedTempDetailPage.fillForm(newTemp);
 
     const { status, body } = await authenticatedTempDetailPage.saveAndInterceptPostResponse();
+    cleanup.trackTemp(body?.id);
     expect(status).toBe(201);
     expect(body.firstName).toBe(newTemp.firstName);
     expect(body.email).toBe(newTemp.email);
@@ -133,10 +141,12 @@ test.describe('CTMQ-14 - Temp Details View & Edit Mode Suite', () => {
 
   test('TC-08 - Two-column presentation and full-width layout retention', async ({
     authenticatedTempDetailPage,
+    cleanup,
   }) => {
     const seedRecord = await authenticatedTempDetailPage.createTempViaApi(
       tempDetailData.generateTemp('tc08')
     );
+    cleanup.trackTemp(seedRecord?.id);
     await authenticatedTempDetailPage.setViewport(
       tempDetailData.viewports.desktop.width,
       tempDetailData.viewports.desktop.height
@@ -158,10 +168,12 @@ test.describe('CTMQ-14 - Temp Details View & Edit Mode Suite', () => {
   test('TC-09 - View mode form submission prevention via Enter key', async ({
     authenticatedTempDetailPage,
     page,
+    cleanup,
   }) => {
     const seedRecord = await authenticatedTempDetailPage.createTempViaApi(
       tempDetailData.generateTemp('tc09')
     );
+    cleanup.trackTemp(seedRecord?.id);
     await authenticatedTempDetailPage.gotoTempDetail(seedRecord.id);
 
     let putOrPostTriggered = false;
@@ -183,10 +195,12 @@ test.describe('CTMQ-14 - Temp Details View & Edit Mode Suite', () => {
 
   test('TC-10 - Form controls tamper resistance and immutability in View mode', async ({
     authenticatedTempDetailPage,
+    cleanup,
   }) => {
     const seedRecord = await authenticatedTempDetailPage.createTempViaApi(
       tempDetailData.generateTemp('tc10')
     );
+    cleanup.trackTemp(seedRecord?.id);
     await authenticatedTempDetailPage.gotoTempDetail(seedRecord.id);
 
     await expect(authenticatedTempDetailPage.firstNameInput).toBeDisabled();
@@ -208,10 +222,12 @@ test.describe('CTMQ-14 - Temp Details View & Edit Mode Suite', () => {
 
   test('TC-11 - Mandatory field validation enforcement in Edit mode', async ({
     authenticatedTempDetailPage,
+    cleanup,
   }) => {
     const seedRecord = await authenticatedTempDetailPage.createTempViaApi(
       tempDetailData.generateTemp('tc11')
     );
+    cleanup.trackTemp(seedRecord?.id);
     await authenticatedTempDetailPage.gotoTempDetail(seedRecord.id);
 
     await authenticatedTempDetailPage.clickEdit();
@@ -228,10 +244,12 @@ test.describe('CTMQ-14 - Temp Details View & Edit Mode Suite', () => {
 
   test('TC-12 - Invalid email format validation enforcement in Edit mode', async ({
     authenticatedTempDetailPage,
+    cleanup,
   }) => {
     const seedRecord = await authenticatedTempDetailPage.createTempViaApi(
       tempDetailData.generateTemp('tc12')
     );
+    cleanup.trackTemp(seedRecord?.id);
     await authenticatedTempDetailPage.gotoTempDetail(seedRecord.id);
 
     await authenticatedTempDetailPage.clickEdit();
@@ -249,13 +267,16 @@ test.describe('CTMQ-14 - Temp Details View & Edit Mode Suite', () => {
 
   test('TC-13 - Unique email enforcement against other records in Edit mode', async ({
     authenticatedTempDetailPage,
+    cleanup,
   }) => {
     const tempA = await authenticatedTempDetailPage.createTempViaApi(
       tempDetailData.generateTemp('tc13_a')
     );
+    cleanup.trackTemp(tempA?.id);
     const tempB = await authenticatedTempDetailPage.createTempViaApi(
       tempDetailData.generateTemp('tc13_b')
     );
+    cleanup.trackTemp(tempB?.id);
 
     await authenticatedTempDetailPage.gotoTempDetail(tempA.id);
     await authenticatedTempDetailPage.clickEdit();
@@ -270,10 +291,12 @@ test.describe('CTMQ-14 - Temp Details View & Edit Mode Suite', () => {
 
   test('TC-14 - Self-email retention on update in Edit mode', async ({
     authenticatedTempDetailPage,
+    cleanup,
   }) => {
     const tempA = await authenticatedTempDetailPage.createTempViaApi(
       tempDetailData.generateTemp('tc14')
     );
+    cleanup.trackTemp(tempA?.id);
 
     await authenticatedTempDetailPage.gotoTempDetail(tempA.id);
     await authenticatedTempDetailPage.clickEdit();
@@ -309,10 +332,12 @@ test.describe('CTMQ-14 - Temp Details View & Edit Mode Suite', () => {
 
   test('TC-17 - Re-entering Edit mode after canceling edits', async ({
     authenticatedTempDetailPage,
+    cleanup,
   }) => {
     const seedRecord = await authenticatedTempDetailPage.createTempViaApi(
       tempDetailData.generateTemp('tc17')
     );
+    cleanup.trackTemp(seedRecord?.id);
     await authenticatedTempDetailPage.gotoTempDetail(seedRecord.id);
 
     // Step 1: Edit, Modify, and Cancel
@@ -338,10 +363,12 @@ test.describe('CTMQ-14 - Temp Details View & Edit Mode Suite', () => {
 
   test('TC-18 - Consecutive Edit-Save-Edit-Save cycles', async ({
     authenticatedTempDetailPage,
+    cleanup,
   }) => {
     const seedRecord = await authenticatedTempDetailPage.createTempViaApi(
       tempDetailData.generateTemp('tc18')
     );
+    cleanup.trackTemp(seedRecord?.id);
     await authenticatedTempDetailPage.gotoTempDetail(seedRecord.id);
 
     // First cycle: update phone
@@ -368,10 +395,12 @@ test.describe('CTMQ-14 - Temp Details View & Edit Mode Suite', () => {
 
   test('TC-19 - Dynamic ZIP-to-County lookup updating in Edit mode', async ({
     authenticatedTempDetailPage,
+    cleanup,
   }) => {
     const seedRecord = await authenticatedTempDetailPage.createTempViaApi(
       tempDetailData.generateTemp('tc19')
     );
+    cleanup.trackTemp(seedRecord?.id);
     await authenticatedTempDetailPage.gotoTempDetail(seedRecord.id);
 
     await authenticatedTempDetailPage.clickEdit();
@@ -393,10 +422,12 @@ test.describe('CTMQ-14 - Temp Details View & Edit Mode Suite', () => {
 
   test('TC-20 - Responsive two-box vertical stacking on narrow viewports', async ({
     authenticatedTempDetailPage,
+    cleanup,
   }) => {
     const seedRecord = await authenticatedTempDetailPage.createTempViaApi(
       tempDetailData.generateTemp('tc20')
     );
+    cleanup.trackTemp(seedRecord?.id);
     await authenticatedTempDetailPage.setViewport(
       tempDetailData.viewports.mobile.width,
       tempDetailData.viewports.mobile.height

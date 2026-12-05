@@ -44,13 +44,20 @@ Add Testcase {JiraTicket}
    npm run telemetry:emit -- --ticket {JiraTicket} --agent plan-agent --stage DEFINE --step testcase-design --status in_progress --message "Designing Positive, Negative, and Edge/BVA test scenarios"
    ```
 
-### Step 2: Analyze Requirements & Design Test Cases
+### Step 2: Analyze Requirements & Design Lean, High-Signal Test Cases
 Apply formal QA test engineering techniques:
 - **Equivalence Partitioning (EP)**: Valid vs. invalid partition ranges.
 - **Boundary Value Analysis (BVA)**: Min, min-1, max, max+1, empty, and limit thresholds.
 - **State Transition Testing**: User roles, auth states, session timeouts, and lifecycle changes.
 - **Decision Table Testing**: Complex business logic with multi-condition rules.
 - **Negative & Error Handling**: Missing fields, malicious input, network/API failure states.
+
+**Anti-Bloat & Consolidation Rules (Keep Scenarios Focused and Scalable)**:
+- Design **only** the scenarios directly required by the ticket's acceptance criteria and real business risk — avoid padding tickets to 15–20 fragmented test cases.
+- **Consolidate Field & Display Checks**: Combine related form field visibility, label/asterisk display, default values, and table column verifications into **one grouped scenario** rather than creating a separate test case per field.
+- **Consolidate Repetitive Validations (Data-Driven Matrix)**: Group per-field required checks, invalid formats, or boundary inputs into a single multi-case scenario instead of creating separate TCs for every individual field.
+- **Do Not Repeat Generic Boilerplate**: Skip repeating generic cross-cutting checks (unauthenticated route redirect, responsive mobile viewport, browser reload/back-forward, generic modal Cancel/X dismissal) unless the ticket explicitly introduces or changes that requirement.
+- **Avoid Cross-Ticket Duplication**: Ground against `context_docs/application_knowledge.md` so already-validated baseline behaviors are not duplicated across tickets.
 
 Structure test cases into three primary categories:
 1. **Positive (Happy Path)**

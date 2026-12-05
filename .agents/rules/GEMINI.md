@@ -9,9 +9,17 @@ These rules govern how AI agents generate test plans and automation code in this
 - Test data must never be hardcoded in test specs; import from `test-data/`.
 - Utility functions must live in `utils/`.
 - **Deduplication & DRY Principles**:
-  - **Specs**: Scan existing `tests/*.spec.ts` before creating new test files. Never duplicate test scenarios that are already covered by existing specs. Augment existing tests or reference them instead of creating redundant tests.
+  - **Specs**: Scan existing `tests/*.spec.ts` (via `npm run corpus:query`) before creating new test files. Never duplicate test scenarios that are already covered by existing specs. Augment existing tests or skip redundant scenarios instead of creating duplicate tests.
+  - **Lean, High-Signal Test Suite (Anti-Bloat Standard)**:
+    - Automate **only** what is required by the ticket's acceptance criteria and real business risk — never pad tickets with repetitive boilerplate (e.g., repeated unauthenticated redirect checks, responsive viewport checks, page reload stability, or modal Cancel/X checks) unless the ticket specifically introduces or changes that behavior.
+    - **Combine Related Verifications & Use Loops**: Never create a separate `test(...)` block for each individual field, label, column, or display check. Consolidate field/UI display checks into one test and use loops (`for (const item of ...)`) over `test-data/` matrices for repetitive mandatory/negative/boundary validations so test counts stay lean and scalable.
   - **Page Objects**: Never duplicate locators or action methods across multiple Page Objects. Global layout elements (header, nav links, logout) and generic browser interactions (`setViewport`, `pressTab`, validity checks) belong in `BasePage` or shared components. Shared forms (e.g. create vs edit) must inherit from a common base form class.
   - **Test Data**: Check `test-data/` to reuse existing interfaces, URLs, and data generators rather than duplicating data models.
+- **Selective Per-Test Data Cleanup (`cleanup` Fixture)**:
+  - Use the opt-in `cleanup` fixture from `fixtures/customFixtures.ts` (`utils/testCleanup.ts`) inside individual tests that create standalone/deletable records (`Temp`, `Client`, `User`, `Certification`, `Specialty`, `Shift`, `OrderType`, `StatusOption`).
+  - Call `cleanup.trackTemp(id)` / `cleanup.trackClient(id)` / `cleanup.trackUser(id)` / `cleanup.trackStatusOption(id)` etc. for API-seeded or intercepted IDs, or `cleanup.trackCreated('certification', 'specialty')` for UI-created records.
+  - Teardown runs automatically in **reverse dependency order (LIFO)** via `DELETE /api/.../:id` on both passed and failed tests.
+  - **Never use blind global auto-delete**: entities linked to Orders, Long-Term Orders, or Temps are protected by business-rule dependency guards; tests verifying protected-delete behavior must only track records that are safe to delete (or delete child records first).
 
 ## 2. Assertion & Verification Principles
 - **Never weaken assertions**: An assertion must verify genuine business intent. Do not replace strict assertions with loose checks (e.g. `toBeTruthy()`) just to force a pass.

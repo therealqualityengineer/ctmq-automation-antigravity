@@ -120,7 +120,9 @@ test.describe('CTMQ-47 - Certifications Management under Admin General Settings'
 
   test('TC-08 - Verify successful creation of a new Certification with mapped specialties and active status', async ({
     authenticatedCertificationsPage,
+    cleanup,
   }) => {
+    cleanup.trackCreated('certification');
     const certName = `${certificationsData.testPayloads.validWithMapping.namePrefix}${Date.now()}`;
     const specialties = certificationsData.testPayloads.validWithMapping.specialties;
 
@@ -155,7 +157,9 @@ test.describe('CTMQ-47 - Certifications Management under Admin General Settings'
 
   test('TC-09 - Verify creation of Certification without mapped specialties and inactive status', async ({
     authenticatedCertificationsPage,
+    cleanup,
   }) => {
+    cleanup.trackCreated('certification');
     const certName = `${certificationsData.testPayloads.validWithoutMapping.namePrefix}${Date.now()}`;
 
     await authenticatedCertificationsPage.createCertification(
@@ -182,7 +186,9 @@ test.describe('CTMQ-47 - Certifications Management under Admin General Settings'
 
   test('TC-10 - Verify creation of Certification with single mapped specialty', async ({
     authenticatedCertificationsPage,
+    cleanup,
   }) => {
+    cleanup.trackCreated('certification');
     const certName = `${certificationsData.testPayloads.validWithSingleMapping.namePrefix}${Date.now()}`;
     const specialties = certificationsData.testPayloads.validWithSingleMapping.specialties;
 
@@ -251,7 +257,9 @@ test.describe('CTMQ-47 - Certifications Management under Admin General Settings'
 
   test('TC-14 - Verify Certification Name maximum character length boundary (100 characters) and direct URL stability', async ({
     authenticatedCertificationsPage,
+    cleanup,
   }) => {
+    cleanup.trackCreated('certification');
     const cert100Char = certificationsData.testPayloads.generate100CharName(Date.now());
     expect(cert100Char.length).toBe(100);
 
