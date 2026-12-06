@@ -232,7 +232,12 @@
     const wfState = t.workflowState || 'completed';
     const execCtx = resolveExecutionContext(state);
 
-    if (wfState === 'failed') {
+    if (wfState === 'waiting') {
+      chip.className = 'status-chip waiting';
+      statusText.textContent = 'Waiting • Pending';
+      document.getElementById('modeBadge').textContent = '○ waiting';
+      document.getElementById('recordedStateLabel').textContent = `WAITING FOR AGENT START • ALL STAGES PENDING (${t.ticket})`;
+    } else if (wfState === 'failed') {
       chip.className = 'status-chip failed';
       statusText.textContent =
         execCtx.mode === 'standalone'
@@ -312,7 +317,7 @@
     const hasManualStageEvents = events.some(
       (e) => e.stage === 'MANUAL_QA' || e.agent === 'manual-qa-agent'
     );
-    const includeManualLane = hasManualStageEvents || execCtx.hasOrchestratorEvent;
+    const includeManualLane = hasManualStageEvents || execCtx.hasOrchestratorEvent || events.length === 0;
     const baseSchema = includeManualLane
       ? SWIMLANE_SCHEMA
       : SWIMLANE_SCHEMA.filter((l) => l.stage !== 'MANUAL_QA');
@@ -408,7 +413,9 @@
     }
 
     const stateClass =
-      wfState === 'failed'
+      wfState === 'waiting'
+        ? 'orch-waiting'
+        : wfState === 'failed'
         ? 'orch-failed'
         : wfState === 'in_progress' || wfState === 'pr_raised'
         ? 'orch-running'
@@ -418,7 +425,10 @@
 
     if (orchNode) orchNode.className = `orchestrator-box ${modeClass} ${stateClass}`;
 
-    if (wfState === 'failed') {
+    if (wfState === 'waiting') {
+      orchBadge.textContent = '○ Waiting';
+      orchSub.textContent = `⇢ Ready for ${t.ticket} — waiting for initial agent execution (all stages pending)`;
+    } else if (wfState === 'failed') {
       orchBadge.textContent = `✗ Failed (${lastEvt ? lastEvt.step : 'Blocker'})`;
       orchSub.textContent = isStandalone
         ? `⚠ Standalone ${execCtx.primaryAgent} halted — ${lastEvt ? lastEvt.message : 'Failure detected'} (qa-orchestrator-agent not active)`
@@ -426,14 +436,19 @@
         ? `⚠ Skill ${lastEvt ? lastEvt.agent : execCtx.primaryAgent} halted — ${lastEvt ? lastEvt.message : 'Failure detected'}`
         : `⚠ Workflow stopped by qa-orchestrator-agent — ${lastEvt ? lastEvt.message : 'Bug or test failure detected'}`;
     } else if (lastEvt && wfState === 'in_progress') {
-      orchBadge.textContent = isStandalone
-        ? `⟳ Running ${lastEvt.step}`
-        : `⚡ Active → ${lastEvt.agent}`;
-      orchSub.textContent = isStandalone
-        ? `⇢ Direct standalone execution of ${execCtx.primaryAgent} (${lastEvt.stage}:${lastEvt.step}) — ${lastEvt.message}`
-        : isManualChain
-        ? `⇢ Step-by-step skill run (${lastEvt.agent} • ${lastEvt.stage}:${lastEvt.step}) — ${lastEvt.message}`
-        : `⇢ Delegating ${lastEvt.stage}:${lastEvt.step} — ${lastEvt.message}`;
+      if (lastEvt.step === 'orchestrator-start') {
+        orchBadge.textContent = '⚡ Starting E2E';
+        orchSub.textContent = `⇢ Initialized autonomous E2E workflow for ${t.ticket} — waiting for first stage to start...`;
+      } else {
+        orchBadge.textContent = isStandalone
+          ? `⟳ Running ${lastEvt.step}`
+          : `⚡ Active → ${lastEvt.agent}`;
+        orchSub.textContent = isStandalone
+          ? `⇢ Direct standalone execution of ${execCtx.primaryAgent} (${lastEvt.stage}:${lastEvt.step}) — ${lastEvt.message}`
+          : isManualChain
+          ? `⇢ Step-by-step skill run (${lastEvt.agent} • ${lastEvt.stage}:${lastEvt.step}) — ${lastEvt.message}`
+          : `⇢ Delegating ${lastEvt.stage}:${lastEvt.step} — ${lastEvt.message}`;
+      }
     } else if (wfState === 'skill_completed') {
       const doneSteps = Object.values(stepMap).filter(
         (e) => e.status === 'passed' || e.status === 'repaired' || e.status === 'skipped'
@@ -454,6 +469,10 @@
     }
 
     // Compute per-swimlane status
+    const anyLaneHasInProgress = baseSchema.some((lane) =>
+      lane.steps.some((s) => stepMap[s.step]?.status === 'in_progress')
+    );
+
     const laneStates = baseSchema.map((lane, idx) => {
       const laneEvents = lane.steps.map((s) => stepMap[s.step]).filter(Boolean);
       const anyFailed = laneEvents.some((e) => e.status === 'failed');
@@ -471,8 +490,10 @@
         ? 'in_progress'
         : allDone || standalonePartialPass
         ? 'passed'
-        : someDone
+        : someDone && !anyLaneHasInProgress
         ? 'in_progress'
+        : someDone
+        ? 'partial'
         : 'waiting';
       const isInScope = activeStageSet.has(lane.stage);
       return {
@@ -589,7 +610,9 @@
           : 'url(#arrow-waiting)';
 
       const trunkStatus =
-        wfState === 'failed'
+        wfState === 'waiting'
+          ? 'waiting'
+          : wfState === 'failed'
           ? 'failed'
           : wfState === 'in_progress' || wfState === 'pr_raised'
           ? 'in_progress'
@@ -670,8 +693,12 @@
         ? 'Not invoked'
         : stageStatus === 'passed'
         ? '✓ Passed'
+        : ls.anyInProgress
+        ? '⟳ Running'
         : stageStatus === 'in_progress'
         ? '⟳ Active'
+        : stageStatus === 'partial'
+        ? 'In Progress'
         : stageStatus === 'failed'
         ? '✗ Halted'
         : 'Waiting';
@@ -865,25 +892,31 @@
     }
 
     const totalSegMin = segments.reduce((a, b) => a + b.min, 0) || 1;
-    document.getElementById('handoffTimelineBar').innerHTML = segments
-      .map(
-        (s) =>
-          `<div class="handoff-segment" style="width:${((s.min / totalSegMin) * 100).toFixed(
-            1
-          )}%;background:${s.color};" title="${s.label}: ${formatMinToClock(s.min)}"></div>`
-      )
-      .join('');
+    document.getElementById('handoffTimelineBar').innerHTML =
+      segments.length > 0
+        ? segments
+            .map(
+              (s) =>
+                `<div class="handoff-segment" style="width:${((s.min / totalSegMin) * 100).toFixed(
+                  1
+                )}%;background:${s.color};" title="${s.label}: ${formatMinToClock(s.min)}"></div>`
+            )
+            .join('')
+        : `<div class="handoff-segment" style="width:100%;background:#e2e8f0;" title="Waiting for first completed stage"></div>`;
 
-    document.getElementById('handoffLegend').innerHTML = segments
-      .map(
-        (s) => `
-        <span class="legend-item">
-          <span class="legend-dot" style="background:${s.color}"></span>
-          <strong>${s.label}</strong> ${formatMinToClock(s.min)}
-        </span>
-      `
-      )
-      .join('');
+    document.getElementById('handoffLegend').innerHTML =
+      segments.length > 0
+        ? segments
+            .map(
+              (s) => `
+              <span class="legend-item">
+                <span class="legend-dot" style="background:${s.color}"></span>
+                <strong>${s.label}</strong> ${formatMinToClock(s.min)}
+              </span>
+            `
+            )
+            .join('')
+        : `<span class="legend-item" style="color:var(--text-muted);">○ Waiting for agent stages to complete...</span>`;
 
     // RCA Trace Rows (R1, R2...)
     const rcaTraceEl = document.getElementById('rcaTraceList');
@@ -899,13 +932,17 @@
         `
         )
         .join('');
-    } else if (!hasPlaywrightStep && (isStandalone || isManualChain)) {
+    } else if (!hasPlaywrightStep) {
       rcaTraceEl.innerHTML = `
         <div class="rca-row">
-          <span class="rca-tag neutral">INFO • NO TEST RUN</span>
-          <span>Playwright execution &amp; RCA are not part of this ${
-            isStandalone ? `standalone ${execCtx.primaryAgent}` : 'partial manual'
-          } run yet.</span>
+          <span class="rca-tag neutral">PENDING • AWAITING PLAYWRIGHT</span>
+          <span>Playwright execution &amp; RCA have not run yet in this ${
+            isStandalone
+              ? `standalone ${execCtx.primaryAgent}`
+              : isManualChain
+              ? 'manual pipeline'
+              : 'orchestrated'
+          } session.</span>
         </div>
       `;
     } else {
@@ -1007,7 +1044,7 @@
       <div class="kpi-card">
         <div class="kpi-label">Stage Bottleneck Detector</div>
         <div class="kpi-value" style="font-size:15px;">${ev.primaryBottleneckStage}</div>
-        <div class="kpi-trend warn">⏱ ${ev.primaryBottleneckMin} min (${Math.round((ev.primaryBottleneckMin / t.totalAgentMin) * 100)}% of ticket)</div>
+        <div class="kpi-trend warn">⏱ ${ev.primaryBottleneckMin} min (${t.totalAgentMin > 0 ? Math.round((ev.primaryBottleneckMin / Math.max(0.1, t.totalAgentMin)) * 100) : 0}% of ticket)</div>
       </div>
     `;
 

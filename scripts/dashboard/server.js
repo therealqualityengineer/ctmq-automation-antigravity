@@ -10,7 +10,7 @@ const path = require('path');
 const { execSync } = require('child_process');
 require('dotenv').config({ path: path.resolve(__dirname, '../../.env') });
 const { seedHistory } = require('../telemetry/seed-history');
-const { emitEvent, TELEMETRY_DIR, STEP_LABELS } = require('../telemetry/emit');
+const { emitEvent, sliceLatestRun, TELEMETRY_DIR, STEP_LABELS } = require('../telemetry/emit');
 
 const ROOT_DIR = path.resolve(__dirname, '../..');
 const PUBLIC_DIR = path.join(__dirname, 'public');
@@ -165,9 +165,12 @@ function readLedgerEvents(ticket) {
     })
     .filter(Boolean);
 
+  // Scope strictly to the latest/active run so re-runs never inherit stale "Passed" steps from earlier runs
+  const activeRunEvents = sliceLatestRun(rawEvents);
+
   // Ensure every completed/failed/repaired event has a numeric durationSec and clean label
-  for (let i = 0; i < rawEvents.length; i++) {
-    const e = rawEvents[i];
+  for (let i = 0; i < activeRunEvents.length; i++) {
+    const e = activeRunEvents[i];
     if (!e.label || e.label === e.step) {
       e.label = STEP_LABELS[e.step] || e.label || e.step;
     }
@@ -175,7 +178,7 @@ function readLedgerEvents(ticket) {
       e.durationSec === undefined &&
       (e.status === 'passed' || e.status === 'repaired' || e.status === 'failed')
     ) {
-      const prev = i > 0 ? rawEvents[i - 1] : null;
+      const prev = i > 0 ? activeRunEvents[i - 1] : null;
       if (prev && prev.timestamp && e.timestamp) {
         const diff = Math.round(
           (new Date(e.timestamp).getTime() - new Date(prev.timestamp).getTime()) / 1000
@@ -187,7 +190,7 @@ function readLedgerEvents(ticket) {
     }
   }
 
-  return synthesizeImplicitStageSteps(ticket, rawEvents);
+  return synthesizeImplicitStageSteps(ticket, activeRunEvents);
 }
 
 /**
@@ -421,27 +424,35 @@ function buildLiveTicketSummary(tId, evts) {
     ).toFixed(1)
   );
 
-  // Extract test metrics from Playwright suite runs
+  // Extract test metrics from Playwright suite runs (0 until tests actually run)
   const firstRun = suiteRuns[0] || stepMap['playwright-run'];
   const finalRun = suiteRuns[suiteRuns.length - 1] || stepMap['playwright-run'];
-  const testsTotal = finalRun?.testsTotal || firstRun?.testsTotal || 11;
-  const testsAutomated = testsTotal;
+  const testsTotal =
+    finalRun?.testsTotal ||
+    firstRun?.testsTotal ||
+    stepMap['subtask-sync']?.testsTotal ||
+    stepMap['testcase-design']?.testsTotal ||
+    0;
+  const testsAutomated = finalRun?.testsTotal || firstRun?.testsTotal || 0;
   const testsPassedFirstRun =
-    firstRun && firstRun.testsPassed !== undefined ? firstRun.testsPassed : testsTotal;
+    firstRun && firstRun.testsPassed !== undefined ? firstRun.testsPassed : 0;
   const testsPassedFinal =
-    finalRun && finalRun.testsPassed !== undefined ? finalRun.testsPassed : testsTotal;
+    finalRun && finalRun.testsPassed !== undefined ? finalRun.testsPassed : 0;
 
-  // Extract corpus reuse metrics
-  let reusedMethods = 14;
-  let createdMethods = 3;
+  // Extract corpus reuse metrics (0 until corpus-query / code-author runs)
+  let reusedMethods = 0;
+  let createdMethods = 0;
   for (const e of evts) {
     if (e.reusedCount !== undefined) reusedMethods = e.reusedCount;
     if (e.newCount !== undefined) createdMethods = e.newCount;
   }
-  const dryReusePct = Math.round((reusedMethods / Math.max(1, reusedMethods + createdMethods)) * 100);
+  const hasCorpusMetrics = reusedMethods > 0 || createdMethods > 0;
+  const dryReusePct = hasCorpusMetrics
+    ? Math.round((reusedMethods / Math.max(1, reusedMethods + createdMethods)) * 100)
+    : 0;
 
   // Extract PR number if raised
-  let prNumber = 'LIVE';
+  let prNumber = evts.length === 0 ? 'PENDING' : 'LIVE';
   if (stepMap['raise-pr']?.message) {
     const prMatch = stepMap['raise-pr'].message.match(/#(\d+)/);
     if (prMatch) prNumber = `#${prMatch[1]}`;
@@ -495,7 +506,9 @@ function buildLiveTicketSummary(tId, evts) {
   const isPrRaised = stepMap['raise-pr']?.status === 'passed';
 
   let workflowState;
-  if (anyStepFailed) {
+  if (evts.length === 0) {
+    workflowState = 'waiting';
+  } else if (anyStepFailed) {
     workflowState = 'failed';
   } else if (anyStepInProgress) {
     workflowState = 'in_progress';
@@ -527,17 +540,21 @@ function buildLiveTicketSummary(tId, evts) {
     testsAutomated,
     testsPassedFirstRun,
     testsPassedFinal,
-    testsDeduplicated: 2,
+    testsDeduplicated: hasCorpusMetrics ? 2 : 0,
     reusedMethods,
     createdMethods,
     dryReusePct,
     rcaLoops: rcaDetails.length,
     rcaDetails,
-    skippedSteps: ['full-file-reads'],
+    skippedSteps: hasCorpusMetrics ? ['full-file-reads'] : [],
     strategyDecision: {
       recommended: 'AST Corpus Surgical Read + Existing Page Objects',
-      chosen: `Reused ${reusedMethods} methods (${dryReusePct}% DRY)`,
-      gotchaApplied: 'Active Gotchas Guardrails (#1-#8)'
+      chosen: hasCorpusMetrics
+        ? `Reused ${reusedMethods} methods (${dryReusePct}% DRY)`
+        : 'Pending AST corpus query...',
+      gotchaApplied: stepMap['gotchas-check']
+        ? 'Active Gotchas Guardrails (#1-#8)'
+        : 'Pending Gotchas Memory check...'
     },
     artifacts: Array.from(artifactMap.values())
   };
@@ -546,21 +563,26 @@ function buildLiveTicketSummary(tId, evts) {
 function computeAgentEvaluationMetrics(tickets) {
   if (!tickets || tickets.length === 0) return {};
 
-  const firstTicket = tickets[0];
-  const latestTicket = tickets[tickets.length - 1];
-  const prev3 = tickets.slice(Math.max(0, tickets.length - 4), tickets.length - 1);
+  const completedTickets = tickets.filter(
+    (t) => (t.totalAgentMin || 0) > 0 && (t.testsAutomated || 0) > 0 && t.workflowState !== 'waiting'
+  );
+  const evalTickets = completedTickets.length > 0 ? completedTickets : tickets;
+
+  const firstTicket = evalTickets[0];
+  const latestTicket = evalTickets[evalTickets.length - 1];
+  const prev3 = evalTickets.slice(Math.max(0, evalTickets.length - 4), evalTickets.length - 1);
   const prev3AvgMin =
     prev3.reduce((acc, t) => acc + t.totalAgentMin, 0) / Math.max(1, prev3.length);
 
   const overallReductionPct = Math.round(
-    ((firstTicket.totalAgentMin - latestTicket.totalAgentMin) / firstTicket.totalAgentMin) * 100
+    ((firstTicket.totalAgentMin - latestTicket.totalAgentMin) / Math.max(0.1, firstTicket.totalAgentMin)) * 100
   );
   const recentDeltaPct = Math.round(
-    ((latestTicket.totalAgentMin - prev3AvgMin) / prev3AvgMin) * 100
+    ((latestTicket.totalAgentMin - prev3AvgMin) / Math.max(0.1, prev3AvgMin)) * 100
   );
 
   // Normalized time per automated test (minutes per test)
-  const ticketEfficiencySeries = tickets.map((t) => {
+  const ticketEfficiencySeries = evalTickets.map((t) => {
     const minPerTest = Number((t.totalAgentMin / Math.max(1, t.testsAutomated)).toFixed(2));
     const firstPassPct = Math.round((t.testsPassedFirstRun / Math.max(1, t.testsAutomated)) * 100);
     return {
@@ -581,7 +603,7 @@ function computeAgentEvaluationMetrics(tickets) {
   const firstMinPerTest = ticketEfficiencySeries[0].minPerTest;
   const latestMinPerTest = ticketEfficiencySeries[ticketEfficiencySeries.length - 1].minPerTest;
   const perTestImprovementPct = Math.round(
-    ((firstMinPerTest - latestMinPerTest) / firstMinPerTest) * 100
+    ((firstMinPerTest - latestMinPerTest) / Math.max(0.01, firstMinPerTest)) * 100
   );
 
   const isImproving = latestTicket.totalAgentMin <= prev3AvgMin * 1.05;
@@ -650,13 +672,19 @@ function buildFullDashboardState(requestedTicket) {
       summary.tickets.push(buildLiveTicketSummary(tId, evts));
     } else {
       const hasLiveActivity =
-        tId === activeState.activeTicket &&
+        (tId === activeState.activeTicket &&
+          evts.some(
+            (e) =>
+              e.status === 'in_progress' ||
+              e.status === 'failed' ||
+              e.agent === 'qa-orchestrator-agent' ||
+              (e.id && e.id.startsWith('evt_'))
+          )) ||
         evts.some(
           (e) =>
             e.status === 'in_progress' ||
             e.status === 'failed' ||
-            e.agent === 'qa-orchestrator-agent' ||
-            (e.id && e.id.startsWith('evt_'))
+            e.step === 'orchestrator-start'
         );
       if (hasLiveActivity) {
         const idx = knownTicketMap.get(tId);
@@ -674,8 +702,16 @@ function buildFullDashboardState(requestedTicket) {
     }
   }
 
+  // If a brand-new ticket is requested via ?ticket=CTMQ-XX before any telemetry event exists,
+  // create a clean "waiting" placeholder so all agents/stages display as Waiting/Pending
+  // instead of falling back to an older completed ticket.
+  const normalizedRequested = requestedTicket ? String(requestedTicket).trim().toUpperCase() : '';
+  if (normalizedRequested && !summary.tickets.some((t) => t.ticket === normalizedRequested)) {
+    summary.tickets.push(buildLiveTicketSummary(normalizedRequested, []));
+  }
+
   const selectedTicketId =
-    requestedTicket || activeState.activeTicket || summary.tickets[summary.tickets.length - 1].ticket;
+    normalizedRequested || activeState.activeTicket || summary.tickets[summary.tickets.length - 1].ticket;
   const selectedTicket =
     summary.tickets.find((t) => t.ticket === selectedTicketId) ||
     summary.tickets[summary.tickets.length - 1];
