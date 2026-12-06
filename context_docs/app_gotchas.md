@@ -125,13 +125,14 @@ This living register records practical DOM quirks, timing workarounds, locator p
 
 ---
 
-## 11. Primary Navigation Evolution & `AdminSubNav` DOM Structure (`CTMQ-85`)
+## 11. Primary Navigation Evolution & `AdminSubNav` DOM Structure (`CTMQ-85` & `CTMQ-88`)
 - **Symptom / Quirk**:
   1. `AdminSubNav` renders as `<div class="bg-slate-100 ...">` containing `<a href="/admin/users">User Manager</a>` rather than a second `<nav>` element. Counting `<nav>` tags to verify `AdminSubNav` visibility returns `1` even on `/admin`.
-  2. On the shared Render staging deployment, follow-up stories can already be deployed alongside an earlier story under test (e.g., `CTMQ-88` adds `Reports` between `Client` and `Admin`, and `CTMQ-86`/`CTMQ-87` add `New` buttons to `/orders` and `/long-term`). Asserting strict exact full-array tab equality (`['Home', 'Orders', 'Long Term', 'Temp', 'Client', 'Admin']`) fails once subsequent tabs are deployed.
+  2. On the shared Render staging deployment, follow-up stories can already be deployed alongside an earlier story under test (e.g., `CTMQ-88` adds `Reports` between `Client` and `Admin`, `CTMQ-86`/`CTMQ-87` add `New` buttons to `/orders` and `/long-term`, and `CTMQ-89` replaces the minimal `/reports` `<h1>` placeholder with a `<section aria-label="Temp Reports">` card containing `<h3 ...>Temp</h3>` and `<a href="/reports/temp-profile">Temp Profile</a>`). Asserting strict full-array tab equality or an empty `<h1>Reports</h1>` placeholder breaks once downstream stories are deployed.
 - **Solution**:
   - Reuse `AdminPage.adminSubNav` (`page.locator('div.bg-slate-100').first()`) via the unauthenticated `adminPage` fixture alongside `authenticatedNavigationPage` to verify `AdminSubNav` visibility/hiding cleanly without fixture chaining.
-  - Assert exact positional adjacency for newly added tabs (`homeIdx === 0`, `ordersIdx === homeIdx + 1`, `longTermIdx === ordersIdx + 1`, `tempIdx === longTermIdx + 1`, `clientIdx === tempIdx + 1`, `adminIdx > clientIdx`) so tests strictly enforce ordering without breaking when future tabs are added downstream.
+  - Assert exact positional adjacency for newly added tabs (`homeIdx === 0`, `ordersIdx === homeIdx + 1`, `longTermIdx === ordersIdx + 1`, `tempIdx === longTermIdx + 1`, `clientIdx === tempIdx + 1`, `reportsIdx === clientIdx + 1`, `adminIdx > reportsIdx`) so tests strictly enforce ordering without breaking when future tabs are added downstream.
+  - On `/reports`, assert `NavigationPage.mainContent` (`main`) visibility and zero report widgets (`NavigationPage.mainReportWidgets` — `main table, main form, main input, main select, main canvas`) rather than assuming a blank `<h1>` placeholder.
 - **Reference Probe**: [scratch/probe-ctmq85-manual.mjs](file:///Users/arunramalingam/Documents/GitHub/ctmq-automation-antigravity/scratch/probe-ctmq85-manual.mjs)
 
 ---

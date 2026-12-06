@@ -9,11 +9,14 @@ export class NavigationPage extends BasePage {
   readonly longTermLink: Locator;
   readonly tempLink: Locator;
   readonly clientLink: Locator;
+  readonly reportsLink: Locator;
   readonly adminLink: Locator;
   readonly headerLogo: Locator;
   readonly logoutButton: Locator;
   readonly userIdentity: Locator;
   readonly pageHeading: Locator;
+  readonly mainContent: Locator;
+  readonly mainReportWidgets: Locator;
   readonly leftSidebar: Locator;
 
   constructor(page: Page) {
@@ -25,11 +28,14 @@ export class NavigationPage extends BasePage {
     this.longTermLink = page.getByRole('link', { name: 'Long Term', exact: true });
     this.tempLink = page.getByRole('link', { name: 'Temp', exact: true });
     this.clientLink = page.getByRole('link', { name: 'Client', exact: true });
+    this.reportsLink = page.getByRole('link', { name: 'Reports', exact: true });
     this.adminLink = page.getByRole('link', { name: 'Admin', exact: true });
     this.headerLogo = page.getByAltText('CTMQ — Contractor & Talent Management');
     this.logoutButton = page.getByRole('button', { name: /Logout/i });
     this.userIdentity = page.locator('header span').first();
     this.pageHeading = page.locator('h1').first();
+    this.mainContent = page.locator('main').first();
+    this.mainReportWidgets = page.locator('main table, main form, main input, main select, main canvas');
     this.leftSidebar = page.locator('aside, [role="navigation"].sidebar');
   }
 
@@ -51,6 +57,10 @@ export class NavigationPage extends BasePage {
 
   async gotoClient(): Promise<void> {
     await this.navigate('/client');
+  }
+
+  async gotoReports(): Promise<void> {
+    await this.navigate('/reports');
   }
 
   async gotoAdmin(): Promise<void> {
@@ -87,6 +97,10 @@ export class NavigationPage extends BasePage {
 
   async clickClient(): Promise<void> {
     await this.clientLink.click();
+  }
+
+  async clickReports(): Promise<void> {
+    await this.reportsLink.click();
   }
 
   async clickAdmin(): Promise<void> {

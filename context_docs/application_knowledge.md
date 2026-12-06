@@ -25,9 +25,10 @@ CTMQ is a healthcare staffing and facility management platform managing temps (h
 | Module | Route | Key Entities & Capabilities | Associated Page Objects |
 | :--- | :--- | :--- | :--- |
 | **Authentication** | `/login` | Username/password login, session cookie storage (`.auth_cookies.json`), redirect to dashboard | `LoginPage.ts` |
-| **Global Shell** | `/*` | Horizontal `PrimaryNav` (`Home \| Orders \| Long Term \| Temp \| Client \| Admin`), top bar with CTMQ logo, user full name, logout, conditional `AdminSubNav` (only under `/admin`), full-width layout (no left sidebar), `select-none` chrome | `NavigationPage.ts`, `LayoutPage.ts` |
+| **Global Shell** | `/*` | Horizontal `PrimaryNav` (`Home \| Orders \| Long Term \| Temp \| Client \| Reports \| Admin`), top bar with CTMQ logo, user full name, logout, conditional `AdminSubNav` (only under `/admin`), full-width layout (no left sidebar), `select-none` chrome | `NavigationPage.ts`, `LayoutPage.ts` |
 | **Orders** | `/orders` | Authenticated minimal placeholder module (`OrdersPage`, standard heading `text-xl font-semibold text-slate-900`, no forms/tables/actions yet) | `NavigationPage.ts` |
 | **Long Term** | `/long-term` | Authenticated minimal placeholder module (`LongTermPage`, standard heading `text-xl font-semibold text-slate-900`, no forms/tables/actions yet) | `NavigationPage.ts` |
+| **Reports** | `/reports` | Authenticated minimal placeholder module (`ReportsPage`, standard heading `text-xl font-semibold text-slate-900`, no report filters/tables/charts/exports or backend APIs yet) | `NavigationPage.ts` |
 | **Temps (Workers)** | `/temps`<br>`/temps/add`<br>`/temps/:id` | Healthcare worker profiles, contact info, SSN/tax info, status tracking, active certifications, specialties | `TempPage.ts`<br>`AddTempPage.ts`<br>`TempDetailPage.ts`<br>`BaseTempFormPage.ts` |
 | **Clients (Facilities)**| `/clients`<br>`/clients/add`<br>`/clients/:id` | Healthcare facilities, billing addresses, contact persons, contracted specialties, active status | `ClientPage.ts`<br>`ClientDetailPage.ts` |
 | **User Manager** | `/users`<br>`/users/add`<br>`/users/:id` | System accounts, credentials, role assignments, activation/deactivation | `UserManagerPage.ts`<br>`AddUserPage.ts`<br>`UserDetailPage.ts` |
