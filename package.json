@@ -10,6 +10,7 @@
     "report": "playwright show-report",
     "build:corpus": "node scripts/context-engine/ast-chunker.js",
     "corpus:query": "node scripts/context-engine/query-corpus.js",
+    "corpus:verify": "node scripts/context-engine/verify-bm25.js",
     "dashboard": "node scripts/dashboard/server.js",
     "dashboard:status": "node scripts/dashboard/check.js",
     "staging:check": "node scripts/staging-wakeup.js",
