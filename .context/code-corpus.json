@@ -1,15 +1,15 @@
 {
   "metadata": {
-    "generatedAt": "2026-12-06T07:37:32.343Z",
+    "generatedAt": "2026-12-06T09:42:26.064Z",
     "generator": "AST Symbol Chunker v1.1",
-    "totalFilesScanned": 76,
-    "totalChunks": 850,
+    "totalFilesScanned": 78,
+    "totalChunks": 863,
     "stats": {
       "pageObjects": 19,
-      "methods": 401,
-      "tests": 384,
-      "testData": 46,
-      "filesProcessed": 76
+      "methods": 408,
+      "tests": 388,
+      "testData": 48,
+      "filesProcessed": 78
     }
   },
   "chunks": [
@@ -4383,10 +4383,13 @@
       "parent": "BasePage",
       "name": "NavigationPage",
       "startLine": 4,
-      "endLine": 94,
+      "endLine": 128,
       "properties": [
         "navContainer",
+        "appShellRoot",
         "homeLink",
+        "ordersLink",
+        "longTermLink",
         "tempLink",
         "clientLink",
         "adminLink",
@@ -4399,7 +4402,11 @@
       "locatorsDefined": [
         "page.locator('div.flex.gap-2.px-4, nav').first()",
         "page.locator('div.flex.gap-2.px-4, nav')",
+        "page.locator('div.min-h-screen').first()",
+        "page.locator('div.min-h-screen')",
         "page.getByRole('link', { name: 'Home', exact: true })",
+        "page.getByRole('link', { name: 'Orders', exact: true })",
+        "page.getByRole('link', { name: 'Long Term', exact: true })",
         "page.getByRole('link', { name: 'Temp', exact: true })",
         "page.getByRole('link', { name: 'Client', exact: true })",
         "page.getByRole('link', { name: 'Admin', exact: true })",
@@ -4415,90 +4422,132 @@
         {
           "name": "gotoHome",
           "signature": "async gotoHome()",
-          "startLine": 30,
-          "endLine": 32
+          "startLine": 36,
+          "endLine": 38
+        },
+        {
+          "name": "gotoOrders",
+          "signature": "async gotoOrders()",
+          "startLine": 40,
+          "endLine": 42
+        },
+        {
+          "name": "gotoLongTerm",
+          "signature": "async gotoLongTerm()",
+          "startLine": 44,
+          "endLine": 46
         },
         {
           "name": "gotoTemp",
           "signature": "async gotoTemp()",
-          "startLine": 34,
-          "endLine": 36
+          "startLine": 48,
+          "endLine": 50
         },
         {
           "name": "gotoClient",
           "signature": "async gotoClient()",
-          "startLine": 38,
-          "endLine": 40
+          "startLine": 52,
+          "endLine": 54
         },
         {
           "name": "gotoAdmin",
           "signature": "async gotoAdmin()",
-          "startLine": 42,
-          "endLine": 44
+          "startLine": 56,
+          "endLine": 58
         },
         {
           "name": "gotoAdminUsers",
           "signature": "async gotoAdminUsers()",
-          "startLine": 46,
-          "endLine": 48
+          "startLine": 60,
+          "endLine": 62
         },
         {
           "name": "clickHome",
           "signature": "async clickHome()",
-          "startLine": 50,
-          "endLine": 52
+          "startLine": 64,
+          "endLine": 66
+        },
+        {
+          "name": "clickOrders",
+          "signature": "async clickOrders()",
+          "startLine": 68,
+          "endLine": 70
+        },
+        {
+          "name": "clickLongTerm",
+          "signature": "async clickLongTerm()",
+          "startLine": 72,
+          "endLine": 74
+        },
+        {
+          "name": "getPrimaryTabLink",
+          "signature": "getPrimaryTabLink(name: string)",
+          "startLine": 76,
+          "endLine": 78
+        },
+        {
+          "name": "clickPrimaryTab",
+          "signature": "async clickPrimaryTab(name: string)",
+          "startLine": 80,
+          "endLine": 82
         },
         {
           "name": "clickTemp",
           "signature": "async clickTemp()",
-          "startLine": 54,
-          "endLine": 56
+          "startLine": 84,
+          "endLine": 86
         },
         {
           "name": "clickClient",
           "signature": "async clickClient()",
-          "startLine": 58,
-          "endLine": 60
+          "startLine": 88,
+          "endLine": 90
         },
         {
           "name": "clickAdmin",
           "signature": "async clickAdmin()",
-          "startLine": 62,
-          "endLine": 64
+          "startLine": 92,
+          "endLine": 94
         },
         {
           "name": "clickLogout",
           "signature": "async clickLogout()",
-          "startLine": 66,
-          "endLine": 68
+          "startLine": 96,
+          "endLine": 98
         },
         {
           "name": "getPrimaryTabNames",
           "signature": "async getPrimaryTabNames()",
-          "startLine": 70,
-          "endLine": 79
+          "startLine": 100,
+          "endLine": 109
         },
         {
           "name": "isTabActive",
           "signature": "async isTabActive(tabLocator: Locator)",
-          "startLine": 81,
-          "endLine": 85
+          "startLine": 111,
+          "endLine": 115
+        },
+        {
+          "name": "reloadPage",
+          "signature": "async reloadPage()",
+          "startLine": 117,
+          "endLine": 119
         },
         {
           "name": "goBack",
           "signature": "async goBack()",
-          "startLine": 87,
-          "endLine": 89
+          "startLine": 121,
+          "endLine": 123
         },
         {
           "name": "goForward",
           "signature": "async goForward()",
-          "startLine": 91,
-          "endLine": 93
+          "startLine": 125,
+          "endLine": 127
         }
       ],
       "signature": "class NavigationPage extends BasePage",
-      "code": "export class NavigationPage extends BasePage {\n  readonly navContainer: Locator;\n  readonly homeLink: Locator;\n  readonly tempLink: Locator;\n  readonly clientLink: Locator;\n  readonly adminLink: Locator;\n  readonly headerLogo: Locator;\n  readonly logoutButton: Locator;\n  readonly userIdentity: Locator;\n  readonly pageHeading: Locator;\n  readonly leftSidebar: Locator;\n\n  constructor(page: Page) {\n ..."
+      "code": "export class NavigationPage extends BasePage {\n  readonly navContainer: Locator;\n  readonly appShellRoot: Locator;\n  readonly homeLink: Locator;\n  readonly ordersLink: Locator;\n  readonly longTermLink: Locator;\n  readonly tempLink: Locator;\n  readonly clientLink: Locator;\n  readonly adminLink: Locator;\n  readonly headerLogo: Locator;\n  readonly logoutButton: Locator;\n  readonly userIdentity: Locat..."
     },
     {
       "id": "pages/NavigationPage.ts#NavigationPage.gotoHome",
@@ -4506,11 +4555,35 @@
       "kind": "method",
       "parent": "NavigationPage",
       "name": "gotoHome",
-      "startLine": 30,
-      "endLine": 32,
+      "startLine": 36,
+      "endLine": 38,
       "signature": "async gotoHome()",
       "locatorsUsed": [],
       "code": "async gotoHome(): Promise<void> {\n    await this.navigate('/');\n  }"
+    },
+    {
+      "id": "pages/NavigationPage.ts#NavigationPage.gotoOrders",
+      "file": "pages/NavigationPage.ts",
+      "kind": "method",
+      "parent": "NavigationPage",
+      "name": "gotoOrders",
+      "startLine": 40,
+      "endLine": 42,
+      "signature": "async gotoOrders()",
+      "locatorsUsed": [],
+      "code": "async gotoOrders(): Promise<void> {\n    await this.navigate('/orders');\n  }"
+    },
+    {
+      "id": "pages/NavigationPage.ts#NavigationPage.gotoLongTerm",
+      "file": "pages/NavigationPage.ts",
+      "kind": "method",
+      "parent": "NavigationPage",
+      "name": "gotoLongTerm",
+      "startLine": 44,
+      "endLine": 46,
+      "signature": "async gotoLongTerm()",
+      "locatorsUsed": [],
+      "code": "async gotoLongTerm(): Promise<void> {\n    await this.navigate('/long-term');\n  }"
     },
     {
       "id": "pages/NavigationPage.ts#NavigationPage.gotoTemp",
@@ -4518,8 +4591,8 @@
       "kind": "method",
       "parent": "NavigationPage",
       "name": "gotoTemp",
-      "startLine": 34,
-      "endLine": 36,
+      "startLine": 48,
+      "endLine": 50,
       "signature": "async gotoTemp()",
       "locatorsUsed": [],
       "code": "async gotoTemp(): Promise<void> {\n    await this.navigate('/temp');\n  }"
@@ -4530,8 +4603,8 @@
       "kind": "method",
       "parent": "NavigationPage",
       "name": "gotoClient",
-      "startLine": 38,
-      "endLine": 40,
+      "startLine": 52,
+      "endLine": 54,
       "signature": "async gotoClient()",
       "locatorsUsed": [],
       "code": "async gotoClient(): Promise<void> {\n    await this.navigate('/client');\n  }"
@@ -4542,8 +4615,8 @@
       "kind": "method",
       "parent": "NavigationPage",
       "name": "gotoAdmin",
-      "startLine": 42,
-      "endLine": 44,
+      "startLine": 56,
+      "endLine": 58,
       "signature": "async gotoAdmin()",
       "locatorsUsed": [],
       "code": "async gotoAdmin(): Promise<void> {\n    await this.navigate('/admin');\n  }"
@@ -4554,8 +4627,8 @@
       "kind": "method",
       "parent": "NavigationPage",
       "name": "gotoAdminUsers",
-      "startLine": 46,
-      "endLine": 48,
+      "startLine": 60,
+      "endLine": 62,
       "signature": "async gotoAdminUsers()",
       "locatorsUsed": [],
       "code": "async gotoAdminUsers(): Promise<void> {\n    await this.navigate('/admin/users');\n  }"
@@ -4566,11 +4639,61 @@
       "kind": "method",
       "parent": "NavigationPage",
       "name": "clickHome",
-      "startLine": 50,
-      "endLine": 52,
+      "startLine": 64,
+      "endLine": 66,
       "signature": "async clickHome()",
       "locatorsUsed": [],
       "code": "async clickHome(): Promise<void> {\n    await this.homeLink.click();\n  }"
+    },
+    {
+      "id": "pages/NavigationPage.ts#NavigationPage.clickOrders",
+      "file": "pages/NavigationPage.ts",
+      "kind": "method",
+      "parent": "NavigationPage",
+      "name": "clickOrders",
+      "startLine": 68,
+      "endLine": 70,
+      "signature": "async clickOrders()",
+      "locatorsUsed": [],
+      "code": "async clickOrders(): Promise<void> {\n    await this.ordersLink.click();\n  }"
+    },
+    {
+      "id": "pages/NavigationPage.ts#NavigationPage.clickLongTerm",
+      "file": "pages/NavigationPage.ts",
+      "kind": "method",
+      "parent": "NavigationPage",
+      "name": "clickLongTerm",
+      "startLine": 72,
+      "endLine": 74,
+      "signature": "async clickLongTerm()",
+      "locatorsUsed": [],
+      "code": "async clickLongTerm(): Promise<void> {\n    await this.longTermLink.click();\n  }"
+    },
+    {
+      "id": "pages/NavigationPage.ts#NavigationPage.getPrimaryTabLink",
+      "file": "pages/NavigationPage.ts",
+      "kind": "method",
+      "parent": "NavigationPage",
+      "name": "getPrimaryTabLink",
+      "startLine": 76,
+      "endLine": 78,
+      "signature": "getPrimaryTabLink(name: string)",
+      "locatorsUsed": [
+        "this.page.getByRole('link', { name, exact: true })"
+      ],
+      "code": "getPrimaryTabLink(name: string): Locator {\n    return this.page.getByRole('link', { name, exact: true });\n  }"
+    },
+    {
+      "id": "pages/NavigationPage.ts#NavigationPage.clickPrimaryTab",
+      "file": "pages/NavigationPage.ts",
+      "kind": "method",
+      "parent": "NavigationPage",
+      "name": "clickPrimaryTab",
+      "startLine": 80,
+      "endLine": 82,
+      "signature": "async clickPrimaryTab(name: string)",
+      "locatorsUsed": [],
+      "code": "async clickPrimaryTab(name: string): Promise<void> {\n    await this.getPrimaryTabLink(name).click();\n  }"
     },
     {
       "id": "pages/NavigationPage.ts#NavigationPage.clickTemp",
@@ -4578,8 +4701,8 @@
       "kind": "method",
       "parent": "NavigationPage",
       "name": "clickTemp",
-      "startLine": 54,
-      "endLine": 56,
+      "startLine": 84,
+      "endLine": 86,
       "signature": "async clickTemp()",
       "locatorsUsed": [],
       "code": "async clickTemp(): Promise<void> {\n    await this.tempLink.click();\n  }"
@@ -4590,8 +4713,8 @@
       "kind": "method",
       "parent": "NavigationPage",
       "name": "clickClient",
-      "startLine": 58,
-      "endLine": 60,
+      "startLine": 88,
+      "endLine": 90,
       "signature": "async clickClient()",
       "locatorsUsed": [],
       "code": "async clickClient(): Promise<void> {\n    await this.clientLink.click();\n  }"
@@ -4602,8 +4725,8 @@
       "kind": "method",
       "parent": "NavigationPage",
       "name": "clickAdmin",
-      "startLine": 62,
-      "endLine": 64,
+      "startLine": 92,
+      "endLine": 94,
       "signature": "async clickAdmin()",
       "locatorsUsed": [],
       "code": "async clickAdmin(): Promise<void> {\n    await this.adminLink.click();\n  }"
@@ -4614,8 +4737,8 @@
       "kind": "method",
       "parent": "NavigationPage",
       "name": "clickLogout",
-      "startLine": 66,
-      "endLine": 68,
+      "startLine": 96,
+      "endLine": 98,
       "signature": "async clickLogout()",
       "locatorsUsed": [],
       "code": "async clickLogout(): Promise<void> {\n    await this.logoutButton.click();\n  }"
@@ -4626,8 +4749,8 @@
       "kind": "method",
       "parent": "NavigationPage",
       "name": "getPrimaryTabNames",
-      "startLine": 70,
-      "endLine": 79,
+      "startLine": 100,
+      "endLine": 109,
       "signature": "async getPrimaryTabNames()",
       "locatorsUsed": [
         "this.navContainer.locator('a')"
@@ -4640,11 +4763,23 @@
       "kind": "method",
       "parent": "NavigationPage",
       "name": "isTabActive",
-      "startLine": 81,
-      "endLine": 85,
+      "startLine": 111,
+      "endLine": 115,
       "signature": "async isTabActive(tabLocator: Locator)",
       "locatorsUsed": [],
       "code": "async isTabActive(tabLocator: Locator): Promise<boolean> {\n    const ariaCurrent = await tabLocator.getAttribute('aria-current');\n    const className = await tabLocator.getAttribute('class');\n    return ariaCurrent === 'page' || (className ? className.includes('border-blue-900') : false);\n  }"
+    },
+    {
+      "id": "pages/NavigationPage.ts#NavigationPage.reloadPage",
+      "file": "pages/NavigationPage.ts",
+      "kind": "method",
+      "parent": "NavigationPage",
+      "name": "reloadPage",
+      "startLine": 117,
+      "endLine": 119,
+      "signature": "async reloadPage()",
+      "locatorsUsed": [],
+      "code": "async reloadPage(): Promise<void> {\n    await this.page.reload({ waitUntil: 'domcontentloaded' });\n  }"
     },
     {
       "id": "pages/NavigationPage.ts#NavigationPage.goBack",
@@ -4652,8 +4787,8 @@
       "kind": "method",
       "parent": "NavigationPage",
       "name": "goBack",
-      "startLine": 87,
-      "endLine": 89,
+      "startLine": 121,
+      "endLine": 123,
       "signature": "async goBack()",
       "locatorsUsed": [],
       "code": "async goBack(): Promise<void> {\n    await this.page.goBack();\n  }"
@@ -4664,8 +4799,8 @@
       "kind": "method",
       "parent": "NavigationPage",
       "name": "goForward",
-      "startLine": 91,
-      "endLine": 93,
+      "startLine": 125,
+      "endLine": 127,
       "signature": "async goForward()",
       "locatorsUsed": [],
       "code": "async goForward(): Promise<void> {\n    await this.page.goForward();\n  }"
@@ -11935,6 +12070,66 @@
       "code": "test('TC-16 - Verify Order Type Name max length boundary (100 characters) and direct URL / page refresh stability', async ({\n    authenticatedOrderTypesPage,\n    cleanup,\n  }) => {\n    cleanup.trackCreated('orderType');\n    const name100Char = orderTypesData.testPayloads.generate100CharName(Date.now());\n    expect(name100Char.length).toBe(100);\n\n    await authenticatedOrderTypesPage.createOrderType({\n      name: name100Char,\n      status: orderTypesData.status.active as 'Active',\n      isDefault: 'No',\n    });\n\n    await expect(authenticatedOrderTypesPage.modalDialog).toBeHidden();\n    await expect(authenticatedOrderTypesPage.feedbackBanner).toBeVisible();\n\n    // Reload page to verify stability and persistence\n    await authenticatedOrderTypesPage.reloadPage();\n    const createdRow = authenticatedOrderTypesPage.getOrderTypeRow(name100Char);\n    await expect(createdRow).toBeVisible();\n  })"
     },
     {
+      "id": "tests/ordersLongTermNavigation.spec.ts#TC-01_-_Primary_navigation_tab_order__styling_pari",
+      "file": "tests/ordersLongTermNavigation.spec.ts",
+      "kind": "test",
+      "parent": "CTMQ-85 - Orders and Long Term Primary Navigation Tabs",
+      "name": "TC-01 - Primary navigation tab order, styling parity, and global chrome preservation",
+      "startLine": 5,
+      "endLine": 61,
+      "fixtures": [
+        "authenticatedNavigationPage"
+      ],
+      "locatorsUsed": [],
+      "code": "test('TC-01 - Primary navigation tab order, styling parity, and global chrome preservation', async ({\n    authenticatedNavigationPage,\n  }) => {\n    await expect(authenticatedNavigationPage.homeLink).toBeVisible();\n    await expect(authenticatedNavigationPage.ordersLink).toBeVisible();\n    await expect(authenticatedNavigationPage.longTermLink).toBeVisible();\n    await expect(authenticatedNavigationPage.tempLink).toBeVisible();\n    await expect(authenticatedNavigationPage.clientLink).toBeVisible();\n    await expect(authenticatedNavigationPage.adminLink).toBeVisible();\n\n    const tabNames = await authenticatedNavigationPage.getPrimaryTabNames();\n    const homeIdx = tabNames.indexOf(ordersNavData.tabs.home);\n    const ordersIdx = tabNames.indexOf(ordersNavData.tabs.orders);\n    const longTermIdx = tabNames.indexOf(ordersNavData.tabs.longTerm);\n    const tempIdx = tabNames.indexOf(ordersNavData.tabs.temp);\n    const clientIdx = tabNames.indexOf(ordersNavData.tabs.client);\n    const adminIdx = tabNames.indexOf(ordersNavData.tabs.admin);\n\n    // Orders immediately after Home, Long Term immediately after Orders, followed by Temp, Client, ..., Admin\n    expect(homeIdx).toBe(0);\n    expect(ordersIdx).toBe(homeIdx + 1);\n    expect(longTermIdx).toBe(ordersIdx + 1);\n    expect(tempIdx).toBe(longTermIdx + 1);\n    expect(clientIdx).toBe(tempIdx + 1);\n    expect(adminIdx).toBeGreaterThan(clientIdx);\n\n    // Verify styling parity of new inactive tabs against existing Temp tab\n    const tempStyles = await authenticatedNavigationPage.getElementComputedStyles(\n      authenticatedNavigationPage.tempLink,\n      ['fontSize', 'fontWeight', 'paddingLeft', 'paddingRight', 'borderBottomWidth']\n    );\n    for (const tabCase of ordersNavData.newTabs) {\n      const tabLink = authenticatedNavigationPage.getPrimaryTabLink(tabCase.name);\n      const tabClasses = await authenticatedNavigationPage.getElementClassName(tabLink);\n      for (const cls of ordersNavData.styles.inactiveHoverClasses) {\n        expect(tabClasses).toContain(cls);\n      }\n      const tabStyles = await authenticatedNavigationPage.getElementComputedStyles(tabLink, [\n        'fontSize',\n        'fontWeight',\n        'paddingLeft',\n        'paddingRight',\n        'borderBottomWidth',\n      ]);\n      expect(tabStyles).toEqual(tempStyles);\n    }\n\n    // Verify global header chrome, select-none shell behavior, and absence of left sidebar\n    await expect(authenticatedNavigationPage.headerLogo).toBeVisible();\n    await expect(authenticatedNavigationPage.userIdentity).toBeVisible();\n    await expect(authenticatedNavigationPage.logoutButton).toBeVisible();\n    await expect(authenticatedNavigationPage.leftSidebar).toHaveCount(0);\n    const shellClass = await authenticatedNavigationPage.getElementClassName(\n      authenticatedNavigationPage.appShellRoot\n    );\n    expect(shellClass).toContain(ordersNavData.styles.selectNoneClass);\n  })"
+    },
+    {
+      "id": "tests/ordersLongTermNavigation.spec.ts#TC-02___TC-05_-_Orders_and_Long_Term_navigation__e",
+      "file": "tests/ordersLongTermNavigation.spec.ts",
+      "kind": "test",
+      "parent": "CTMQ-85 - Orders and Long Term Primary Navigation Tabs",
+      "name": "TC-02 & TC-05 - Orders and Long Term navigation, exclusive active styling, headings, and AdminSubNav isolation",
+      "startLine": 63,
+      "endLine": 101,
+      "fixtures": [
+        "authenticatedNavigationPage",
+        "adminPage",
+        "page"
+      ],
+      "locatorsUsed": [],
+      "code": "test('TC-02 & TC-05 - Orders and Long Term navigation, exclusive active styling, headings, and AdminSubNav isolation', async ({\n    authenticatedNavigationPage,\n    adminPage,\n    page,\n  }) => {\n    // Confirm AdminSubNav appears on /admin before switching to Orders & Long Term\n    await authenticatedNavigationPage.clickAdmin();\n    await expect(adminPage.adminSubNav).toBeVisible();\n\n    for (const tabCase of ordersNavData.newTabs) {\n      const targetTab = authenticatedNavigationPage.getPrimaryTabLink(tabCase.name);\n      await authenticatedNavigationPage.clickPrimaryTab(tabCase.name);\n      await expect(page).toHaveURL(tabCase.urlPattern);\n\n      // Verify standard page heading inside AppShell\n      await expect(authenticatedNavigationPage.pageHeading).toBeVisible();\n      await expect(authenticatedNavigationPage.pageHeading).toHaveText(tabCase.expectedHeading);\n      const headingClasses = await authenticatedNavigationPage.getElementClassName(\n        authenticatedNavigationPage.pageHeading\n      );\n      for (const cls of ordersNavData.styles.headingClasses) {\n        expect(headingClasses).toContain(cls);\n      }\n\n      // Verify active tab highlight classes and exclusivity\n      expect(await authenticatedNavigationPage.isTabActive(targetTab)).toBe(true);\n      const activeClasses = await authenticatedNavigationPage.getElementClassName(targetTab);\n      for (const cls of ordersNavData.styles.activeClasses) {\n        expect(activeClasses).toContain(cls);\n      }\n      for (const siblingName of Object.values(ordersNavData.tabs).filter((n) => n !== tabCase.name)) {\n        const siblingTab = authenticatedNavigationPage.getPrimaryTabLink(siblingName);\n        expect(await authenticatedNavigationPage.isTabActive(siblingTab)).toBe(false);\n      }\n\n      // Verify AdminSubNav remains hidden on /orders and /long-term\n      await expect(adminPage.adminSubNav).toBeHidden();\n    }\n  })"
+    },
+    {
+      "id": "tests/ordersLongTermNavigation.spec.ts#TC-03_-_Direct_URL_navigation__page_reload__and_br",
+      "file": "tests/ordersLongTermNavigation.spec.ts",
+      "kind": "test",
+      "parent": "CTMQ-85 - Orders and Long Term Primary Navigation Tabs",
+      "name": "TC-03 - Direct URL navigation, page reload, and browser back/forward preserve route and active tab",
+      "startLine": 103,
+      "endLine": 136,
+      "fixtures": [
+        "authenticatedNavigationPage",
+        "page"
+      ],
+      "locatorsUsed": [],
+      "code": "test('TC-03 - Direct URL navigation, page reload, and browser back/forward preserve route and active tab', async ({\n    authenticatedNavigationPage,\n    page,\n  }) => {\n    // Direct URL + reload on /orders\n    await authenticatedNavigationPage.gotoOrders();\n    await expect(page).toHaveURL(ordersNavData.newTabs[0].urlPattern);\n    await expect(authenticatedNavigationPage.pageHeading).toHaveText(ordersNavData.newTabs[0].expectedHeading);\n    await authenticatedNavigationPage.reloadPage();\n    await expect(page).toHaveURL(ordersNavData.newTabs[0].urlPattern);\n    await expect(authenticatedNavigationPage.pageHeading).toHaveText(ordersNavData.newTabs[0].expectedHeading);\n    expect(await authenticatedNavigationPage.isTabActive(authenticatedNavigationPage.ordersLink)).toBe(true);\n\n    // Direct URL + reload on /long-term\n    await authenticatedNavigationPage.gotoLongTerm();\n    await expect(page).toHaveURL(ordersNavData.newTabs[1].urlPattern);\n    await expect(authenticatedNavigationPage.pageHeading).toHaveText(ordersNavData.newTabs[1].expectedHeading);\n    await authenticatedNavigationPage.reloadPage();\n    await expect(page).toHaveURL(ordersNavData.newTabs[1].urlPattern);\n    await expect(authenticatedNavigationPage.pageHeading).toHaveText(ordersNavData.newTabs[1].expectedHeading);\n    expect(await authenticatedNavigationPage.isTabActive(authenticatedNavigationPage.longTermLink)).toBe(true);\n\n    // Browser Back -> /orders\n    await authenticatedNavigationPage.goBack();\n    await expect(page).toHaveURL(ordersNavData.newTabs[0].urlPattern);\n    await expect(authenticatedNavigationPage.pageHeading).toHaveText(ordersNavData.newTabs[0].expectedHeading);\n    expect(await authenticatedNavigationPage.isTabActive(authenticatedNavigationPage.ordersLink)).toBe(true);\n\n    // Browser Forward -> /long-term\n    await authenticatedNavigationPage.goForward();\n    await expect(page).toHaveURL(ordersNavData.newTabs[1].urlPattern);\n    await expect(authenticatedNavigationPage.pageHeading).toHaveText(ordersNavData.newTabs[1].expectedHeading);\n    expect(await authenticatedNavigationPage.isTabActive(authenticatedNavigationPage.longTermLink)).toBe(true);\n  })"
+    },
+    {
+      "id": "tests/ordersLongTermNavigation.spec.ts#TC-04_-_Unauthenticated_direct_access_to__orders_a",
+      "file": "tests/ordersLongTermNavigation.spec.ts",
+      "kind": "test",
+      "parent": "CTMQ-85 - Orders and Long Term Primary Navigation Tabs",
+      "name": "TC-04 - Unauthenticated direct access to /orders and /long-term redirects to /login",
+      "startLine": 138,
+      "endLine": 148,
+      "fixtures": [
+        "navigationPage",
+        "page"
+      ],
+      "locatorsUsed": [],
+      "code": "test('TC-04 - Unauthenticated direct access to /orders and /long-term redirects to /login', async ({\n    navigationPage,\n    page,\n  }) => {\n    for (const tabCase of ordersNavData.newTabs) {\n      await navigationPage.navigate(tabCase.route);\n      await expect(page).toHaveURL(ordersNavData.urls.loginPattern);\n      await expect(navigationPage.ordersLink).toBeHidden();\n      await expect(navigationPage.longTermLink).toBeHidden();\n    }\n  })"
+    },
+    {
       "id": "tests/shifts.spec.ts#TC-01_-_Verify_navigation_to_Shifts_page_from_Admi",
       "file": "tests/shifts.spec.ts",
       "kind": "test",
@@ -14719,6 +14914,40 @@
       "properties": [],
       "signature": "const prefix ()",
       "code": "const prefix = `OT-100-Char-Boundary-${uniqueSuffix}-`;"
+    },
+    {
+      "id": "test-data/ordersNavData.ts#PrimaryNavTabCase",
+      "file": "test-data/ordersNavData.ts",
+      "kind": "data",
+      "parent": "interface",
+      "name": "PrimaryNavTabCase",
+      "startLine": 1,
+      "endLine": 6,
+      "properties": [
+        "name",
+        "route",
+        "urlPattern",
+        "expectedHeading"
+      ],
+      "signature": "interface PrimaryNavTabCase { name, route, urlPattern, expectedHeading }",
+      "code": "export interface PrimaryNavTabCase {\n  name: string;\n  route: string;\n  urlPattern: RegExp;\n  expectedHeading: string;\n}"
+    },
+    {
+      "id": "test-data/ordersNavData.ts#ordersNavData",
+      "file": "test-data/ordersNavData.ts",
+      "kind": "data",
+      "parent": "const",
+      "name": "ordersNavData",
+      "startLine": 8,
+      "endLine": 44,
+      "properties": [
+        "tabs",
+        "urls",
+        "newTabs",
+        "styles"
+      ],
+      "signature": "const ordersNavData (tabs, urls, newTabs, styles)",
+      "code": "export const ordersNavData = {\n  tabs: {\n    home: 'Home',\n    orders: 'Orders',\n    longTerm: 'Long Term',\n    temp: 'Temp',\n    client: 'Client',\n    admin: 'Admin',\n  },\n  urls: {\n    home: '/',\n    orders: '/orders',\n    longTerm: '/long-term',\n    admin: '/admin',\n    loginPattern: /\\/login/,\n  },\n  newTabs: [\n    {\n      name: 'Orders',\n      route: '/orders',\n      urlPattern: /\\/orders$/,\n"
     },
     {
       "id": "test-data/shiftsData.ts#shiftsData",
