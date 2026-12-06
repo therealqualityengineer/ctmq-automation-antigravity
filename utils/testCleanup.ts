@@ -214,7 +214,7 @@ export class TestCleanup {
       for (const record of remaining) {
         const endpoint = `${ENTITY_ENDPOINTS[record.entity]}/${record.id}`;
         try {
-          const response = await this.page.request.delete(endpoint, { timeout: 5000 });
+          const response = await this.page.request.delete(endpoint, { timeout: 15000 });
           const status = response.status();
 
           if (status >= 200 && status < 300) {

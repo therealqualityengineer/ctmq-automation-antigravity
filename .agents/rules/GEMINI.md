@@ -117,8 +117,11 @@ To give clear visibility into ongoing work without forcing the user to expand co
   - **Knowledge Sync**: Status of `code-corpus.json` and gotchas updates
   - **Next Step**: Immediate next trigger (e.g., `Raise PR`).
 
-## 9. QA-SDLC Live Dashboard & Real-Time Telemetry (`http://127.0.0.1:5174`)
-- **Port Separation**: The CTMQ application under test runs on `http://localhost:5173`. The **QA-SDLC Live Dashboard** runs on `http://127.0.0.1:5174` (`npm run dashboard`) or inside VS Code Simple Browser.
+## 9. Staging Environment (Render + Neon) & QA-SDLC Live Dashboard (`http://127.0.0.1:5174`)
+- **Staging-Only Target (No Localhost Testing)**: All manual, exploratory, probe, and Playwright automation tests run **exclusively** against the deployed **Render + Neon staging environment** configured via `URL` / `BASE_URL` in `.env` (single-container deployment serving both UI and `/api/*`). Never target `localhost` or `127.0.0.1` for application testing (`utils/envConfig.ts` enforces this guardrail).
+- **Render Cold-Start Warm-Up**: Render free tier spins down after ~15 minutes of inactivity (50s+ cold start) and Neon scales compute to zero when idle. `utils/globalSetup.ts` automatically runs before every Playwright test execution to check UI (`/login`) + API (`/api/temps`) readiness, spin up Render on idle, optionally trigger `RENDER_DEPLOY_HOOK_URL` if still down, and wake Neon PostgreSQL. You can also run `npm run staging:check` anytime before manual probes.
+- **Neon PostgreSQL DB Verification**: Direct database assertions use `utils/dbClient.ts` (`queryDb`, `queryOne`, `verifyDbConnection`, `closeDbPool`) backed by `DATABASE_URL` in gitignored `.env`. Never commit database credentials.
+- **QA-SDLC Live Dashboard**: The local observability dashboard runs on `http://127.0.0.1:5174` (`npm run dashboard`) or inside VS Code Simple Browser.
 - **Live Telemetry Emission**:
   - Each agent (`plan-agent`, `git-agent`, `script-agent`, `jira-agent`) must emit structured telemetry events to `.context/telemetry/<JiraTicket>.jsonl` via `npm run telemetry:emit -- --ticket <Ticket> --agent <agent> --stage <DEFINE|BRANCH|BUILD|VERIFY|SHIP> --step <step> --status <in_progress|passed|skipped|failed|repaired> --message "<detail>"` at major workflow transitions (including when a step is skipped or when RCA repairs a failure).
   - Playwright test runs automatically stream test-level telemetry via `utils/telemetryReporter.ts` registered in `playwright.config.ts`.

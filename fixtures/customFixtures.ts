@@ -20,22 +20,36 @@ import { StatusOptionsPage } from '../pages/StatusOptionsPage';
 import { UserDetailPage } from '../pages/UserDetailPage';
 import { authData } from '../test-data/authData';
 import { TestCleanup } from '../utils/testCleanup';
+import { getStagingHostname } from '../utils/envConfig';
 
 const COOKIE_FILE = path.resolve(__dirname, '../.auth_cookies.json');
 let cachedCookies: any[] | null = null;
 
+function cookiesMatchStagingHost(cookies: any[]): boolean {
+  const expectedHost = getStagingHostname().toLowerCase();
+  return cookies.every((c) => {
+    const domain = String(c?.domain || '').replace(/^\./, '').toLowerCase();
+    return domain === expectedHost || expectedHost.endsWith(`.${domain}`);
+  });
+}
+
 async function ensureAuthenticated(page: any, context: any): Promise<void> {
-  if (cachedCookies && cachedCookies.length > 0) {
+  if (cachedCookies && cachedCookies.length > 0 && cookiesMatchStagingHost(cachedCookies)) {
     await context.addCookies(cachedCookies);
-  } else if (fs.existsSync(COOKIE_FILE)) {
-    try {
-      const stored = JSON.parse(fs.readFileSync(COOKIE_FILE, 'utf-8'));
-      if (Array.isArray(stored) && stored.length > 0) {
-        cachedCookies = stored;
-        await context.addCookies(cachedCookies);
+  } else {
+    cachedCookies = null;
+    if (fs.existsSync(COOKIE_FILE)) {
+      try {
+        const stored = JSON.parse(fs.readFileSync(COOKIE_FILE, 'utf-8'));
+        if (Array.isArray(stored) && stored.length > 0 && cookiesMatchStagingHost(stored)) {
+          cachedCookies = stored;
+          await context.addCookies(cachedCookies);
+        } else {
+          fs.unlinkSync(COOKIE_FILE);
+        }
+      } catch {
+        // ignore and perform login
       }
-    } catch {
-      // ignore and perform login
     }
   }
 
@@ -45,8 +59,8 @@ async function ensureAuthenticated(page: any, context: any): Promise<void> {
     }
     await page.goto('/', { waitUntil: 'domcontentloaded' });
     const isLoggedIn = await Promise.race([
-      page.waitForURL(/\/login/, { timeout: 2000 }).then(() => false).catch(() => false),
-      page.locator('header nav, header span').first().waitFor({ state: 'visible', timeout: 2000 }).then(() => true).catch(() => false),
+      page.waitForURL(/\/login/, { timeout: 8000 }).then(() => false).catch(() => false),
+      page.locator('header nav, header span').first().waitFor({ state: 'visible', timeout: 8000 }).then(() => true).catch(() => false),
     ]);
     if (isLoggedIn && !page.url().includes('/login')) {
       return;
@@ -66,7 +80,8 @@ async function ensureAuthenticated(page: any, context: any): Promise<void> {
 
   for (let attempt = 0; attempt < 3; attempt++) {
     const loginResponsePromise = page.waitForResponse(
-      (response: any) => response.url().includes('/api/auth/login') && response.request().method() === 'POST'
+      (response: any) => response.url().includes('/api/auth/login') && response.request().method() === 'POST',
+      { timeout: 30000 }
     );
     await loginPage.login(authData.validUser.username, authData.validUser.password);
     const response = await loginResponsePromise;

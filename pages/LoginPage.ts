@@ -24,8 +24,7 @@ export class LoginPage extends BasePage {
   }
 
   async gotoLoginPage(): Promise<void> {
-    const targetUrl = process.env.URL || '/login';
-    await this.navigate(targetUrl.startsWith('http') ? targetUrl : '/login');
+    await this.navigate('/login');
   }
 
   async enterUsername(username: string): Promise<void> {

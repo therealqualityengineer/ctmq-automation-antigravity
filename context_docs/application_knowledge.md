@@ -88,7 +88,10 @@ CTMQ is a healthcare staffing and facility management platform managing temps (h
 
 ---
 
-## 4. Test Data & State Dependencies
-- **Authentication**: All authenticated tests use `.auth_cookies.json` seeded via custom fixtures or probe scripts to bypass repetitive manual UI login.
+## 4. Test Environment, Data & State Dependencies
+- **Target Environment (Staging Only)**: All QA testing runs against the deployed **Render (single-container SPA + ASP.NET Core API)** + **Neon PostgreSQL (`ctmq-qa` / `neondb`)** staging environment configured in `.env` (`URL` / `BASE_URL` and `DATABASE_URL`). Localhost is reserved for development and is blocked by `utils/envConfig.ts`.
+- **Render & Neon Cold Start**: Both Render free tier and Neon free compute spin down after ~10–15 minutes of inactivity. `utils/globalSetup.ts` wakes the staging URL prior to test execution.
+- **Database Verification**: Direct SQL table checks against Neon staging use `utils/dbClient.ts` (`DATABASE_URL` in gitignored `.env`).
+- **Authentication**: All authenticated tests use `.auth_cookies.json` seeded via custom fixtures (validated against the staging hostname) to bypass repetitive manual UI login.
 - **Shared Form Components**: Temp Creation (`AddTempPage`) and Temp Details (`TempDetailPage`) share core form controls inherited from `BaseTempFormPage`.
 - **Dynamic Entities**: Generated test entities (temps, clients, custom statuses) must use unique timestamped or random suffixes (`utils/`) to prevent conflict during parallel or consecutive test execution.

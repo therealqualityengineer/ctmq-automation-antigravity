@@ -1,13 +1,14 @@
 #!/usr/bin/env node
 /**
  * QA-SDLC Live Dashboard Server
- * Default URL: http://127.0.0.1:5174 (avoids CTMQ app on localhost:5173)
+ * Default URL: http://127.0.0.1:5174 (CTMQ tests run against Render staging)
  */
 
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const { execSync } = require('child_process');
+require('dotenv').config({ path: path.resolve(__dirname, '../../.env') });
 const { seedHistory } = require('../telemetry/seed-history');
 const { emitEvent, TELEMETRY_DIR, STEP_LABELS } = require('../telemetry/emit');
 
@@ -602,7 +603,7 @@ function buildFullDashboardState(requestedTicket) {
 
   return {
     serverPort: PORT,
-    ctmqAppUrl: process.env.URL || 'http://localhost:5173/login',
+    ctmqAppUrl: process.env.BASE_URL || process.env.URL || 'Not configured (set URL in .env)',
     gitInfo,
     activeState,
     selectedTicket,
@@ -730,9 +731,10 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, HOST, () => {
+  const stagingTarget = process.env.BASE_URL || process.env.URL || 'Not configured (set URL in .env)';
   console.log(`\n==================================================================`);
   console.log(`  🚀 QA-SDLC Live Dashboard running at: http://${HOST}:${PORT}`);
-  console.log(`  🛡️  CTMQ Application Port Preserved:   http://localhost:5173`);
+  console.log(`  🌐 CTMQ Staging Target:               ${stagingTarget}`);
   console.log(`  📡 Real-time SSE Telemetry Stream:    http://${HOST}:${PORT}/api/stream`);
   console.log(`==================================================================\n`);
 });
