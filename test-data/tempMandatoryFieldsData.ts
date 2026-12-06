@@ -35,6 +35,21 @@ export const tempMandatoryFieldsData = {
     unmappedFallbackSpecialty: 'NonExistent_Unmapped_Specialty_CTMQ78',
   },
 
+  apiInvalidPostCases: [
+    { label: 'missing Certification', field: 'certification' as const, value: '' },
+    { label: 'missing Specialty', field: 'specialty' as const, value: '' },
+    { label: 'whitespace-only FirstName', field: 'firstName' as const, value: '   ' },
+  ],
+
+  apiInvalidPutCases: [
+    { label: 'empty Certification', field: 'certification' as const, value: '' },
+    { label: 'whitespace Specialty', field: 'specialty' as const, value: '   ' },
+    { label: 'empty LastName', field: 'lastName' as const, value: '' },
+  ],
+
+  generateUniqueEmail: (tag: string): string =>
+    `ctmq78_${tag}_${Date.now()}_${Math.floor(Math.random() * 1000)}@example.com`,
+
   generateValidTemp: (tag: string, certification: string, specialty: string): TempPayload => {
     const unique = `${tag}_${Date.now()}_${Math.floor(Math.random() * 1000)}`;
     return {
