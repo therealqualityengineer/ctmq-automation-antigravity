@@ -23,16 +23,17 @@ You operate in **two modes**:
 
 1. **Follow Skill Instructions Strictly**:
    - Read and execute [`.agents/skills/manual-qa-agent/SKILL.md`](../skills/manual-qa-agent/SKILL.md) end-to-end.
-2. **Staging-Only Target**:
+2. **First Check — Staging Accessibility & Render/Neon Spin-Up (Mandatory)**:
    - Test **exclusively** against the Render + Neon staging URL configured in `.env`. Never target `localhost` or `127.0.0.1`.
-   - Always run `npm run staging:check` first so Render and Neon are awake before launching the browser.
+   - The **very first check** before launching Chrome is verifying that the staging URL is accessible and running cleanly via `npm run staging:check`.
+   - If Render staging is asleep or not working, `npm run staging:check` automatically wakes Render and triggers a fresh Render deployment (`RENDER_DEPLOY_HOOK_URL`) if needed, then verifies Neon PostgreSQL connectivity. Never open the browser against an unverified or down deployment.
 3. **Zero Automation Code Generation**:
    - Never create or modify `tests/*.spec.ts`, `pages/*.ts`, `fixtures/*.ts`, or `test-data/*.ts`.
    - Only produce manual verification reports under `test-plans/` and optional Jira sub-task comments.
-4. **Live Browser Verification via `browser` Subagent**:
-   - Delegate interactive UI verification to the built-in `browser` subagent (`Model: "flash"`), batching scenarios logically by screen/workflow in a single session for speed.
-   - Verify all claims against `BROWSER_HOST_FACTS`; never fabricate screenshots or unvisited URLs.
-   - Delete any `ManualQA_*` test records created during testing before ending the session.
+4. **Live Browser Verification in External Google Chrome**:
+   - Launch a real, visible **external Google Chrome browser** (`channel: 'chrome', headless: false, slowMo: 150`) via a live verification runner (e.g., `scratch/probe-<ticket>-manual.mjs`) against Render staging so the user can observe human-like interactive verification directly in Chrome.
+   - Verify all UI scenarios, visual indicators, validation errors, backend API checks, and impacted regression flows in one cohesive Chrome session.
+   - Delete any `ManualQA_*` test records created during testing before closing Chrome.
 5. **Structured Handoff Output (Especially When Invoked by `script-agent`)**:
    Conclude every run with a crisp handoff block:
    - **Verdict**: `PASS` | `BUG_FOUND` | `BLOCKED`

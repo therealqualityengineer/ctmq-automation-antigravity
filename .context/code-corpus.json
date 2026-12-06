@@ -1,13 +1,13 @@
 {
   "metadata": {
-    "generatedAt": "2026-12-06T03:37:48.672Z",
+    "generatedAt": "2026-12-06T07:37:32.343Z",
     "generator": "AST Symbol Chunker v1.1",
     "totalFilesScanned": 76,
-    "totalChunks": 853,
+    "totalChunks": 850,
     "stats": {
       "pageObjects": 19,
       "methods": 401,
-      "tests": 387,
+      "tests": 384,
       "testData": 46,
       "filesProcessed": 76
     }
@@ -13352,32 +13352,18 @@
       "code": "test('TC-20 - Responsive two-box vertical stacking on narrow viewports', async ({\n    authenticatedTempDetailPage,\n    cleanup,\n  }) => {\n    const seedRecord = await authenticatedTempDetailPage.createTempViaApi(\n      tempDetailData.generateTemp('tc20')\n    );\n    cleanup.trackTemp(seedRecord?.id);\n    await authenticatedTempDetailPage.setViewport(\n      tempDetailData.viewports.mobile.width,\n      tempDetailData.viewports.mobile.height\n    );\n    await authenticatedTempDetailPage.gotoTempDetail(seedRecord.id);\n\n    // Stacking in View mode\n    await expect(authenticatedTempDetailPage.pageHeading).toHaveText(tempDetailData.headings.viewTemp);\n    const viewStacked = await authenticatedTempDetailPage.isStackedLayout();\n    expect(viewStacked).toBe(true);\n\n    // Stacking in Edit mode\n    await authenticatedTempDetailPage.clickEdit();\n    await expect(authenticatedTempDetailPage.pageHeading).toHaveText(tempDetailData.headings.editTemp);\n    const editStacked = await authenticatedTempDetailPage.isStackedLayout();\n    expect(editStacked).toBe(true);\n  })"
     },
     {
-      "id": "tests/tempMandatoryFields.spec.ts#TC-01_-_Red_asterisk_____displayed_for_all_10_mand",
+      "id": "tests/tempMandatoryFields.spec.ts#TC-01___TC-02_-_Red_asterisk_____displayed_on_all_",
       "file": "tests/tempMandatoryFields.spec.ts",
       "kind": "test",
       "parent": "CTMQ-78 - Temp Mandatory Fields & Red Asterisk Indicators",
-      "name": "TC-01 - Red asterisk (*) displayed for all 10 mandatory fields on Add Temp (/temp/new)",
+      "name": "TC-01 + TC-02 - Red asterisk (*) displayed on all 10 mandatory fields and absent on 5 non-marked fields on Add Temp (/temp/new)",
       "startLine": 5,
-      "endLine": 18,
+      "endLine": 29,
       "fixtures": [
         "authenticatedAddTempPage"
       ],
       "locatorsUsed": [],
-      "code": "test('TC-01 - Red asterisk (*) displayed for all 10 mandatory fields on Add Temp (/temp/new)', async ({\n    authenticatedAddTempPage,\n  }) => {\n    await expect(authenticatedAddTempPage.pageHeading).toBeVisible();\n\n    for (const label of tempMandatoryFieldsData.mandatoryLabels) {\n      const labelLocator = authenticatedAddTempPage.getFieldLabel(label);\n      const asteriskLocator = authenticatedAddTempPage.getRequiredAsterisk(label);\n\n      await expect(labelLocator, `Label \"${label}\" should be visible`).toBeVisible();\n      await expect(asteriskLocator, `Mandatory field \"${label}\" should display a red asterisk (*)`).toBeVisible();\n      await expect(asteriskLocator).toHaveText('*');\n    }\n  })"
-    },
-    {
-      "id": "tests/tempMandatoryFields.spec.ts#TC-02_-_No_red_asterisk_displayed_on_non-marked_fi",
-      "file": "tests/tempMandatoryFields.spec.ts",
-      "kind": "test",
-      "parent": "CTMQ-78 - Temp Mandatory Fields & Red Asterisk Indicators",
-      "name": "TC-02 - No red asterisk displayed on non-marked fields on Add Temp (/temp/new)",
-      "startLine": 20,
-      "endLine": 35,
-      "fixtures": [
-        "authenticatedAddTempPage"
-      ],
-      "locatorsUsed": [],
-      "code": "test('TC-02 - No red asterisk displayed on non-marked fields on Add Temp (/temp/new)', async ({\n    authenticatedAddTempPage,\n  }) => {\n    await expect(authenticatedAddTempPage.pageHeading).toBeVisible();\n\n    for (const label of tempMandatoryFieldsData.nonMarkedLabels) {\n      const labelLocator = authenticatedAddTempPage.getFieldLabel(label);\n      const asteriskLocator = authenticatedAddTempPage.getRequiredAsterisk(label);\n\n      await expect(labelLocator, `Label \"${label}\" should be visible`).toBeVisible();\n      await expect(\n        asteriskLocator,\n        `Non-marked field \"${label}\" should NOT display a red asterisk (*)`\n      ).toHaveCount(0);\n    }\n  })"
+      "code": "test('TC-01 + TC-02 - Red asterisk (*) displayed on all 10 mandatory fields and absent on 5 non-marked fields on Add Temp (/temp/new)', async ({\n    authenticatedAddTempPage,\n  }) => {\n    await expect(authenticatedAddTempPage.pageHeading).toBeVisible();\n\n    for (const label of tempMandatoryFieldsData.mandatoryLabels) {\n      const labelLocator = authenticatedAddTempPage.getFieldLabel(label);\n      const asteriskLocator = authenticatedAddTempPage.getRequiredAsterisk(label);\n\n      await expect(labelLocator, `Label \"${label}\" should be visible`).toBeVisible();\n      await expect(asteriskLocator, `Mandatory field \"${label}\" should display a red asterisk (*)`).toBeVisible();\n      await expect(asteriskLocator).toHaveText('*');\n    }\n\n    for (const label of tempMandatoryFieldsData.nonMarkedLabels) {\n      const labelLocator = authenticatedAddTempPage.getFieldLabel(label);\n      const asteriskLocator = authenticatedAddTempPage.getRequiredAsterisk(label);\n\n      await expect(labelLocator, `Label \"${label}\" should be visible`).toBeVisible();\n      await expect(\n        asteriskLocator,\n        `Non-marked field \"${label}\" should NOT display a red asterisk (*)`\n      ).toHaveCount(0);\n    }\n  })"
     },
     {
       "id": "tests/tempMandatoryFields.spec.ts#TC-03_-_Red_asterisk_indicator_parity_on_View_Edit",
@@ -13385,14 +13371,15 @@
       "kind": "test",
       "parent": "CTMQ-78 - Temp Mandatory Fields & Red Asterisk Indicators",
       "name": "TC-03 - Red asterisk indicator parity on View/Edit Temp (/temp/:id) in View and Edit modes",
-      "startLine": 37,
-      "endLine": 83,
+      "startLine": 31,
+      "endLine": 75,
       "fixtures": [
         "authenticatedAddTempPage",
-        "tempDetailPage"
+        "tempDetailPage",
+        "cleanup"
       ],
       "locatorsUsed": [],
-      "code": "test('TC-03 - Red asterisk indicator parity on View/Edit Temp (/temp/:id) in View and Edit modes', async ({\n    authenticatedAddTempPage,\n    tempDetailPage,\n  }) => {\n    const { certification, specialty } = await authenticatedAddTempPage.getActiveMappedCertAndSpecialtyViaApi();\n    const payload = tempMandatoryFieldsData.generateValidTemp('tc03', certification, specialty);\n    const created = await tempDetailPage.createTempViaApi(payload);\n    expect(created.id).toBeTruthy();\n\n    try {\n      await tempDetailPage.gotoTempDetail(created.id);\n      await expect(tempDetailPage.editButton).toBeVisible();\n\n      // View mode parity\n      for (const label of tempMandatoryFieldsData.mandatoryLabels) {\n        await expect(\n          tempDetailPage.getRequiredAsterisk(label),\n          `View mode: mandatory field \"${label}\" should display red asterisk`\n        ).toBeVisible();\n      }\n      for (const label of tempMandatoryFieldsData.nonMarkedLabels) {\n        await expect(\n          tempDetailPage.getRequiredAsterisk(label),\n          `View mode: non-marked field \"${label}\" should NOT display red asterisk`\n        ).toHaveCount(0);\n      }\n\n      // Edit mode parity\n      await tempDetailPage.clickEdit();\n      await expect(tempDetailPage.saveButton).toBeVisible();\n\n      for (const label of tempMandatoryFieldsData.mandatoryLabels) {\n        await expect(\n          tempDetailPage.getRequiredAsterisk(label),\n          `Edit mode: mandatory field \"${label}\" should display red asterisk`\n        ).toBeVisible();\n      }\n      for (const label of tempMandatoryFieldsData.nonMarkedLabels) {\n        await expect(\n          tempDetailPage.getRequiredAsterisk(label),\n          `Edit mode: non-marked field \"${label}\" should NOT display red asterisk`\n        ).toHaveCount(0);\n      }\n    } finally {\n      await tempDetailPage.deleteTempViaApi(created.id);\n    }\n  })"
+      "code": "test('TC-03 - Red asterisk indicator parity on View/Edit Temp (/temp/:id) in View and Edit modes', async ({\n    authenticatedAddTempPage,\n    tempDetailPage,\n    cleanup,\n  }) => {\n    const { certification, specialty } = await authenticatedAddTempPage.getActiveMappedCertAndSpecialtyViaApi();\n    const payload = tempMandatoryFieldsData.generateValidTemp('tc03', certification, specialty);\n    const created = await tempDetailPage.createTempViaApi(payload);\n    expect(created.id).toBeTruthy();\n    cleanup.trackTemp(created.id);\n\n    await tempDetailPage.gotoTempDetail(created.id);\n    await expect(tempDetailPage.editButton).toBeVisible();\n\n    // View mode: all 10 mandatory labels display red asterisk, 5 non-marked do not\n    for (const label of tempMandatoryFieldsData.mandatoryLabels) {\n      await expect(\n        tempDetailPage.getRequiredAsterisk(label),\n        `View mode: mandatory field \"${label}\" should display red asterisk`\n      ).toBeVisible();\n    }\n    for (const label of tempMandatoryFieldsData.nonMarkedLabels) {\n      await expect(\n        tempDetailPage.getRequiredAsterisk(label),\n        `View mode: non-marked field \"${label}\" should NOT display red asterisk`\n      ).toHaveCount(0);\n    }\n\n    // Switch to Edit mode and verify parity\n    await tempDetailPage.clickEdit();\n    await expect(tempDetailPage.saveButton).toBeVisible();\n\n    for (const label of tempMandatoryFieldsData.mandatoryLabels) {\n      await expect(\n        tempDetailPage.getRequiredAsterisk(label),\n        `Edit mode: mandatory field \"${label}\" should display red asterisk`\n      ).toBeVisible();\n    }\n    for (const label of tempMandatoryFieldsData.nonMarkedLabels) {\n      await expect(\n        tempDetailPage.getRequiredAsterisk(label),\n        `Edit mode: non-marked field \"${label}\" should NOT display red asterisk`\n      ).toHaveCount(0);\n    }\n  })"
     },
     {
       "id": "tests/tempMandatoryFields.spec.ts#TC-04_-_Create_Temp_succeeds_with_all_10_mandatory",
@@ -13400,37 +13387,23 @@
       "kind": "test",
       "parent": "CTMQ-78 - Temp Mandatory Fields & Red Asterisk Indicators",
       "name": "TC-04 - Create Temp succeeds with all 10 mandatory fields populated",
-      "startLine": 85,
-      "endLine": 108,
+      "startLine": 77,
+      "endLine": 95,
       "fixtures": [
         "authenticatedAddTempPage",
-        "tempDetailPage"
+        "cleanup"
       ],
       "locatorsUsed": [],
-      "code": "test('TC-04 - Create Temp succeeds with all 10 mandatory fields populated', async ({\n    authenticatedAddTempPage,\n    tempDetailPage,\n  }) => {\n    const { certification, specialty } = await authenticatedAddTempPage.getActiveMappedCertAndSpecialtyViaApi();\n    const payload = tempMandatoryFieldsData.generateValidTemp('tc04', certification, specialty);\n\n    await authenticatedAddTempPage.fillForm(payload);\n    const apiRes = await authenticatedAddTempPage.saveAndInterceptApiResponse();\n\n    expect(apiRes.status).toBe(201);\n    expect(apiRes.body?.id).toBeTruthy();\n    await expect(authenticatedAddTempPage.successBanner).toBeVisible();\n\n    try {\n      expect(apiRes.body.firstName).toBe(payload.firstName);\n      expect(apiRes.body.certification).toBe(certification);\n      expect(apiRes.body.specialty).toBe(specialty);\n    } finally {\n      if (apiRes.body?.id) {\n        await tempDetailPage.deleteTempViaApi(apiRes.body.id);\n      }\n    }\n  })"
+      "code": "test('TC-04 - Create Temp succeeds with all 10 mandatory fields populated', async ({\n    authenticatedAddTempPage,\n    cleanup,\n  }) => {\n    const { certification, specialty } = await authenticatedAddTempPage.getActiveMappedCertAndSpecialtyViaApi();\n    const payload = tempMandatoryFieldsData.generateValidTemp('tc04', certification, specialty);\n\n    await authenticatedAddTempPage.fillForm(payload);\n    const apiRes = await authenticatedAddTempPage.saveAndInterceptApiResponse();\n\n    expect(apiRes.status).toBe(201);\n    expect(apiRes.body?.id).toBeTruthy();\n    cleanup.trackTemp(apiRes.body.id);\n\n    await expect(authenticatedAddTempPage.successBanner).toBeVisible();\n    expect(apiRes.body.firstName).toBe(payload.firstName);\n    expect(apiRes.body.certification).toBe(certification);\n    expect(apiRes.body.specialty).toBe(specialty);\n  })"
     },
     {
-      "id": "tests/tempMandatoryFields.spec.ts#TC-05_-_Add_Temp_blocks_save_when_Certification_or",
+      "id": "tests/tempMandatoryFields.spec.ts#TC-05___TC-06_-_Add_Temp_blocks_save_when_Certific",
       "file": "tests/tempMandatoryFields.spec.ts",
       "kind": "test",
       "parent": "CTMQ-78 - Temp Mandatory Fields & Red Asterisk Indicators",
-      "name": "TC-05 - Add Temp blocks save when Certification or Specialty is unselected",
-      "startLine": 110,
-      "endLine": 135,
-      "fixtures": [
-        "authenticatedAddTempPage"
-      ],
-      "locatorsUsed": [],
-      "code": "test('TC-05 - Add Temp blocks save when Certification or Specialty is unselected', async ({\n    authenticatedAddTempPage,\n  }) => {\n    const { certification } = await authenticatedAddTempPage.getActiveMappedCertAndSpecialtyViaApi();\n    const partialPayload = tempMandatoryFieldsData.generateValidTemp('tc05', certification, '');\n    const { certification: _c, specialty: _s, ...textOnlyPayload } = partialPayload;\n\n    // 1. Missing Certification (and Specialty)\n    await authenticatedAddTempPage.fillForm(textOnlyPayload);\n    await authenticatedAddTempPage.clickSave();\n\n    const certInvalid = await authenticatedAddTempPage.isFieldInvalid(authenticatedAddTempPage.certificationSelect);\n    const errorBannerVisibleAfterCert = await authenticatedAddTempPage.feedbackErrorBanner.isVisible().catch(() => false);\n    expect(certInvalid || errorBannerVisibleAfterCert).toBe(true);\n    await expect(authenticatedAddTempPage.successBanner).toHaveCount(0);\n\n    // 2. Certification selected, Specialty left unselected\n    await authenticatedAddTempPage.selectCertification(certification);\n    await expect(authenticatedAddTempPage.specialtySelect).toBeEnabled();\n    await authenticatedAddTempPage.clickSave();\n\n    const specInvalid = await authenticatedAddTempPage.isFieldInvalid(authenticatedAddTempPage.specialtySelect);\n    const errorBannerVisibleAfterSpec = await authenticatedAddTempPage.feedbackErrorBanner.isVisible().catch(() => false);\n    expect(specInvalid || errorBannerVisibleAfterSpec).toBe(true);\n    await expect(authenticatedAddTempPage.successBanner).toHaveCount(0);\n  })"
-    },
-    {
-      "id": "tests/tempMandatoryFields.spec.ts#TC-06_-_Add_Temp_blocks_save_when_any_required_tex",
-      "file": "tests/tempMandatoryFields.spec.ts",
-      "kind": "test",
-      "parent": "CTMQ-78 - Temp Mandatory Fields & Red Asterisk Indicators",
-      "name": "TC-06 - Add Temp blocks save when any required text field is empty",
-      "startLine": 137,
-      "endLine": 166,
+      "name": "TC-05 + TC-06 - Add Temp blocks save when Certification, Specialty, or any required text field is empty",
+      "startLine": 97,
+      "endLine": 147,
       "fixtures": [
         "authenticatedAddTempPage"
       ],
@@ -13438,7 +13411,7 @@
         "field.locator.clear()",
         "field.locator.fill(field.restore)"
       ],
-      "code": "test('TC-06 - Add Temp blocks save when any required text field is empty', async ({\n    authenticatedAddTempPage,\n  }) => {\n    const { certification, specialty } = await authenticatedAddTempPage.getActiveMappedCertAndSpecialtyViaApi();\n    const basePayload = tempMandatoryFieldsData.generateValidTemp('tc06', certification, specialty);\n\n    await authenticatedAddTempPage.fillForm(basePayload);\n\n    const requiredTextFields = [\n      { name: 'First Name', locator: authenticatedAddTempPage.firstNameInput, restore: basePayload.firstName },\n      { name: 'Last Name', locator: authenticatedAddTempPage.lastNameInput, restore: basePayload.lastName },\n      { name: 'Cell Phone', locator: authenticatedAddTempPage.cellPhoneInput, restore: basePayload.cellPhone },\n      { name: 'Email', locator: authenticatedAddTempPage.emailInput, restore: basePayload.email },\n      { name: 'Address', locator: authenticatedAddTempPage.addressInput, restore: basePayload.address },\n      { name: 'City', locator: authenticatedAddTempPage.cityInput, restore: basePayload.city },\n      { name: 'ZIP', locator: authenticatedAddTempPage.zipInput, restore: basePayload.zip },\n    ];\n\n    for (const field of requiredTextFields) {\n      await field.locator.clear();\n      await authenticatedAddTempPage.clickSave();\n\n      const isInvalid = await authenticatedAddTempPage.isFieldInvalid(field.locator);\n      const isAlertVisible = await authenticatedAddTempPage.feedbackErrorBanner.isVisible().catch(() => false);\n      expect(isInvalid || isAlertVisible, `Empty \"${field.name}\" should block form submission`).toBe(true);\n      await expect(authenticatedAddTempPage.successBanner).toHaveCount(0);\n\n      await field.locator.fill(field.restore);\n    }\n  })"
+      "code": "test('TC-05 + TC-06 - Add Temp blocks save when Certification, Specialty, or any required text field is empty', async ({\n    authenticatedAddTempPage,\n  }) => {\n    const { certification, specialty } = await authenticatedAddTempPage.getActiveMappedCertAndSpecialtyViaApi();\n    const basePayload = tempMandatoryFieldsData.generateValidTemp('tc0506', certification, specialty);\n    const { certification: _c, specialty: _s, ...textOnlyPayload } = basePayload;\n\n    // 1. Missing Certification (and Specialty)\n    await authenticatedAddTempPage.fillForm(textOnlyPayload);\n    await authenticatedAddTempPage.clickSave();\n\n    const certInvalid = await authenticatedAddTempPage.isFieldInvalid(authenticatedAddTempPage.certificationSelect);\n    const errorBannerVisibleAfterCert = await authenticatedAddTempPage.feedbackErrorBanner.isVisible().catch(() => false);\n    expect(certInvalid || errorBannerVisibleAfterCert).toBe(true);\n    await expect(authenticatedAddTempPage.successBanner).toHaveCount(0);\n\n    // 2. Certification selected, Specialty left unselected\n    await authenticatedAddTempPage.selectCertification(certification);\n    await expect(authenticatedAddTempPage.specialtySelect).toBeEnabled();\n    await authenticatedAddTempPage.clickSave();\n\n    const specInvalid = await authenticatedAddTempPage.isFieldInvalid(authenticatedAddTempPage.specialtySelect);\n    const errorBannerVisibleAfterSpec = await authenticatedAddTempPage.feedbackErrorBanner.isVisible().catch(() => false);\n    expect(specInvalid || errorBannerVisibleAfterSpec).toBe(true);\n    await expect(authenticatedAddTempPage.successBanner).toHaveCount(0);\n\n    // 3. Select valid Specialty, then verify each required text field blocks submission when cleared\n    await authenticatedAddTempPage.selectSpecialty(specialty);\n\n    const requiredTextFields = [\n      { name: 'First Name', locator: authenticatedAddTempPage.firstNameInput, restore: basePayload.firstName },\n      { name: 'Last Name', locator: authenticatedAddTempPage.lastNameInput, restore: basePayload.lastName },\n      { name: 'Cell Phone', locator: authenticatedAddTempPage.cellPhoneInput, restore: basePayload.cellPhone },\n      { name: 'Email', locator: authenticatedAddTempPage.emailInput, restore: basePayload.email },\n      { name: 'Address', locator: authenticatedAddTempPage.addressInput, restore: basePayload.address },\n      { name: 'City', locator: authenticatedAddTempPage.cityInput, restore: basePayload.city },\n      { name: 'ZIP', locator: authenticatedAddTempPage.zipInput, restore: basePayload.zip },\n    ];\n\n    for (const field of requiredTextFields) {\n      await field.locator.clear();\n      await authenticatedAddTempPage.clickSave();\n\n      const isInvalid = await authenticatedAddTempPage.isFieldInvalid(field.locator);\n      const isAlertVisible = await authenticatedAddTempPage.feedbackErrorBanner.isVisible().catch(() => false);\n      expect(isInvalid || isAlertVisible, `Empty \"${field.name}\" should block form submission`).toBe(true);\n      await expect(authenticatedAddTempPage.successBanner).toHaveCount(0);\n\n      await field.locator.fill(field.restore);\n    }\n  })"
     },
     {
       "id": "tests/tempMandatoryFields.spec.ts#TC-07_-_Edit_Temp_blocks_save_and_displays_Feedbac",
@@ -13446,14 +13419,15 @@
       "kind": "test",
       "parent": "CTMQ-78 - Temp Mandatory Fields & Red Asterisk Indicators",
       "name": "TC-07 - Edit Temp blocks save and displays FeedbackBanner error when mandatory fields are cleared",
-      "startLine": 168,
-      "endLine": 213,
+      "startLine": 149,
+      "endLine": 200,
       "fixtures": [
         "authenticatedAddTempPage",
-        "tempDetailPage"
+        "tempDetailPage",
+        "cleanup"
       ],
       "locatorsUsed": [],
-      "code": "test('TC-07 - Edit Temp blocks save and displays FeedbackBanner error when mandatory fields are cleared', async ({\n    authenticatedAddTempPage,\n    tempDetailPage,\n  }) => {\n    const { certification, specialty } = await authenticatedAddTempPage.getActiveMappedCertAndSpecialtyViaApi();\n    const payload = tempMandatoryFieldsData.generateValidTemp('tc07', certification, specialty);\n    const created = await tempDetailPage.createTempViaApi(payload);\n    expect(created.id).toBeTruthy();\n\n    try {\n      await tempDetailPage.gotoTempDetail(created.id);\n      await tempDetailPage.clickEdit();\n\n      // 1. Clear First Name and attempt save\n      await tempDetailPage.clearFirstName();\n      await tempDetailPage.clickSave();\n      await expect(tempDetailPage.feedbackErrorBanner).toBeVisible();\n      await expect(tempDetailPage.feedbackErrorBanner).toContainText(tempMandatoryFieldsData.messages.requiredErrorPattern);\n\n      // Restore First Name, clear Specialty and attempt save\n      await tempDetailPage.firstNameInput.fill(payload.firstName);\n      await tempDetailPage.clearSelect(tempDetailPage.specialtySelect);\n      await tempDetailPage.clickSave();\n      await expect(tempDetailPage.feedbackErrorBanner).toBeVisible();\n      await expect(tempDetailPage.feedbackErrorBanner).toContainText(\n        tempMandatoryFieldsData.messages.certOrSpecialtyErrorPattern\n      );\n\n      // Clear Certification and attempt save\n      await tempDetailPage.clearSelect(tempDetailPage.certificationSelect);\n      await tempDetailPage.clickSave();\n      await expect(tempDetailPage.feedbackErrorBanner).toBeVisible();\n      await expect(tempDetailPage.feedbackErrorBanner).toContainText(\n        tempMandatoryFieldsData.messages.certOrSpecialtyErrorPattern\n      );\n\n      // Verify persisted record remains intact (Zero Data Loss)\n      const fetched = await tempDetailPage.getTempViaApi(created.id);\n      expect(fetched.status).toBe(200);\n      expect(fetched.body.firstName).toBe(payload.firstName);\n      expect(fetched.body.certification).toBe(certification);\n      expect(fetched.body.specialty).toBe(specialty);\n    } finally {\n      await tempDetailPage.deleteTempViaApi(created.id);\n    }\n  })"
+      "code": "test('TC-07 - Edit Temp blocks save and displays FeedbackBanner error when mandatory fields are cleared', async ({\n    authenticatedAddTempPage,\n    tempDetailPage,\n    cleanup,\n  }) => {\n    const { certification, specialty } = await authenticatedAddTempPage.getActiveMappedCertAndSpecialtyViaApi();\n    const payload = tempMandatoryFieldsData.generateValidTemp('tc07', certification, specialty);\n    const created = await tempDetailPage.createTempViaApi(payload);\n    expect(created.id).toBeTruthy();\n    cleanup.trackTemp(created.id);\n\n    await tempDetailPage.gotoTempDetail(created.id);\n    await tempDetailPage.clickEdit();\n\n    // 1. Clear First Name and attempt save\n    await tempDetailPage.clearFirstName();\n    await tempDetailPage.clickSave();\n    await expect(tempDetailPage.feedbackErrorBanner).toBeVisible();\n    await expect(tempDetailPage.feedbackErrorBanner).toContainText(tempMandatoryFieldsData.messages.requiredErrorPattern);\n\n    // 2. Restore First Name, clear Email and attempt save\n    await tempDetailPage.firstNameInput.fill(payload.firstName);\n    await tempDetailPage.clearEmail();\n    await tempDetailPage.clickSave();\n    await expect(tempDetailPage.feedbackErrorBanner).toBeVisible();\n    await expect(tempDetailPage.feedbackErrorBanner).toContainText(tempMandatoryFieldsData.messages.requiredErrorPattern);\n\n    // 3. Restore Email, clear Specialty and attempt save\n    await tempDetailPage.emailInput.fill(payload.email);\n    await tempDetailPage.clearSelect(tempDetailPage.specialtySelect);\n    await tempDetailPage.clickSave();\n    await expect(tempDetailPage.feedbackErrorBanner).toBeVisible();\n    await expect(tempDetailPage.feedbackErrorBanner).toContainText(\n      tempMandatoryFieldsData.messages.certOrSpecialtyErrorPattern\n    );\n\n    // 4. Clear Certification and attempt save\n    await tempDetailPage.clearSelect(tempDetailPage.certificationSelect);\n    await tempDetailPage.clickSave();\n    await expect(tempDetailPage.feedbackErrorBanner).toBeVisible();\n    await expect(tempDetailPage.feedbackErrorBanner).toContainText(\n      tempMandatoryFieldsData.messages.certOrSpecialtyErrorPattern\n    );\n\n    // Verify persisted record remains intact (Zero Data Loss)\n    const fetched = await tempDetailPage.getTempViaApi(created.id);\n    expect(fetched.status).toBe(200);\n    expect(fetched.body.firstName).toBe(payload.firstName);\n    expect(fetched.body.email).toBe(payload.email);\n    expect(fetched.body.certification).toBe(certification);\n    expect(fetched.body.specialty).toBe(specialty);\n  })"
     },
     {
       "id": "tests/tempMandatoryFields.spec.ts#TC-08_-_Edit_Temp_saves_cleanly_when_all_10_mandat",
@@ -13461,44 +13435,31 @@
       "kind": "test",
       "parent": "CTMQ-78 - Temp Mandatory Fields & Red Asterisk Indicators",
       "name": "TC-08 - Edit Temp saves cleanly when all 10 mandatory fields are valid",
-      "startLine": 215,
-      "endLine": 243,
+      "startLine": 202,
+      "endLine": 228,
       "fixtures": [
         "authenticatedAddTempPage",
-        "tempDetailPage"
+        "tempDetailPage",
+        "cleanup"
       ],
       "locatorsUsed": [],
-      "code": "test('TC-08 - Edit Temp saves cleanly when all 10 mandatory fields are valid', async ({\n    authenticatedAddTempPage,\n    tempDetailPage,\n  }) => {\n    const { certification, specialty } = await authenticatedAddTempPage.getActiveMappedCertAndSpecialtyViaApi();\n    const payload = tempMandatoryFieldsData.generateValidTemp('tc08', certification, specialty);\n    const created = await tempDetailPage.createTempViaApi(payload);\n    expect(created.id).toBeTruthy();\n\n    try {\n      await tempDetailPage.gotoTempDetail(created.id);\n      await tempDetailPage.clickEdit();\n\n      const updatedFirstName = `${payload.firstName}_Updated`;\n      await tempDetailPage.firstNameInput.fill(updatedFirstName);\n\n      const putRes = await tempDetailPage.saveAndInterceptPutResponse();\n      expect(putRes.status).toBe(200);\n      await expect(tempDetailPage.feedbackSuccessBanner).toBeVisible();\n\n      const fetched = await tempDetailPage.getTempViaApi(created.id);\n      expect(fetched.status).toBe(200);\n      expect(fetched.body.firstName).toBe(updatedFirstName);\n      expect(fetched.body.certification).toBe(certification);\n      expect(fetched.body.specialty).toBe(specialty);\n    } finally {\n      await tempDetailPage.deleteTempViaApi(created.id);\n    }\n  })"
+      "code": "test('TC-08 - Edit Temp saves cleanly when all 10 mandatory fields are valid', async ({\n    authenticatedAddTempPage,\n    tempDetailPage,\n    cleanup,\n  }) => {\n    const { certification, specialty } = await authenticatedAddTempPage.getActiveMappedCertAndSpecialtyViaApi();\n    const payload = tempMandatoryFieldsData.generateValidTemp('tc08', certification, specialty);\n    const created = await tempDetailPage.createTempViaApi(payload);\n    expect(created.id).toBeTruthy();\n    cleanup.trackTemp(created.id);\n\n    await tempDetailPage.gotoTempDetail(created.id);\n    await tempDetailPage.clickEdit();\n\n    const updatedFirstName = `${payload.firstName}_Updated`;\n    await tempDetailPage.firstNameInput.fill(updatedFirstName);\n\n    const putRes = await tempDetailPage.saveAndInterceptPutResponse();\n    expect(putRes.status).toBe(200);\n    await expect(tempDetailPage.feedbackSuccessBanner).toBeVisible();\n\n    const fetched = await tempDetailPage.getTempViaApi(created.id);\n    expect(fetched.status).toBe(200);\n    expect(fetched.body.firstName).toBe(updatedFirstName);\n    expect(fetched.body.certification).toBe(certification);\n    expect(fetched.body.specialty).toBe(specialty);\n  })"
     },
     {
-      "id": "tests/tempMandatoryFields.spec.ts#TC-09_-_Backend_POST__api_temps_rejects_missing_or",
+      "id": "tests/tempMandatoryFields.spec.ts#TC-09___TC-10_-_Backend_POST_and_PUT__api_temps_re",
       "file": "tests/tempMandatoryFields.spec.ts",
       "kind": "test",
       "parent": "CTMQ-78 - Temp Mandatory Fields & Red Asterisk Indicators",
-      "name": "TC-09 - Backend POST /api/temps rejects missing or whitespace mandatory fields with 400",
-      "startLine": 245,
-      "endLine": 275,
+      "name": "TC-09 + TC-10 - Backend POST and PUT /api/temps reject missing or whitespace mandatory fields with 400 without data loss",
+      "startLine": 230,
+      "endLine": 267,
       "fixtures": [
         "authenticatedAddTempPage",
-        "tempDetailPage"
+        "tempDetailPage",
+        "cleanup"
       ],
       "locatorsUsed": [],
-      "code": "test('TC-09 - Backend POST /api/temps rejects missing or whitespace mandatory fields with 400', async ({\n    authenticatedAddTempPage,\n    tempDetailPage,\n  }) => {\n    const { certification, specialty } = await authenticatedAddTempPage.getActiveMappedCertAndSpecialtyViaApi();\n    const validBase = tempMandatoryFieldsData.generateValidTemp('tc09', certification, specialty);\n\n    // Missing Certification\n    const resNoCert = await tempDetailPage.createTempRawViaApi({\n      ...validBase,\n      email: `ctmq78_nocert_${Date.now()}@example.com`,\n      certification: tempMandatoryFieldsData.invalidValues.empty,\n    });\n    expect(resNoCert.status).toBe(400);\n\n    // Missing Specialty\n    const resNoSpec = await tempDetailPage.createTempRawViaApi({\n      ...validBase,\n      email: `ctmq78_nospec_${Date.now()}@example.com`,\n      specialty: tempMandatoryFieldsData.invalidValues.empty,\n    });\n    expect(resNoSpec.status).toBe(400);\n\n    // Whitespace-only FirstName\n    const resBlankName = await tempDetailPage.createTempRawViaApi({\n      ...validBase,\n      email: `ctmq78_blankname_${Date.now()}@example.com`,\n      firstName: tempMandatoryFieldsData.invalidValues.whitespace,\n    });\n    expect(resBlankName.status).toBe(400);\n  })"
-    },
-    {
-      "id": "tests/tempMandatoryFields.spec.ts#TC-10_-_Backend_PUT__api_temps__id__rejects_missin",
-      "file": "tests/tempMandatoryFields.spec.ts",
-      "kind": "test",
-      "parent": "CTMQ-78 - Temp Mandatory Fields & Red Asterisk Indicators",
-      "name": "TC-10 - Backend PUT /api/temps/{id} rejects missing mandatory fields without data loss",
-      "startLine": 277,
-      "endLine": 317,
-      "fixtures": [
-        "authenticatedAddTempPage",
-        "tempDetailPage"
-      ],
-      "locatorsUsed": [],
-      "code": "test('TC-10 - Backend PUT /api/temps/{id} rejects missing mandatory fields without data loss', async ({\n    authenticatedAddTempPage,\n    tempDetailPage,\n  }) => {\n    const { certification, specialty } = await authenticatedAddTempPage.getActiveMappedCertAndSpecialtyViaApi();\n    const validBase = tempMandatoryFieldsData.generateValidTemp('tc10', certification, specialty);\n    const created = await tempDetailPage.createTempViaApi(validBase);\n    expect(created.id).toBeTruthy();\n\n    try {\n      // PUT with blank Certification\n      const putNoCert = await tempDetailPage.updateTempRawViaApi(created.id, {\n        ...validBase,\n        certification: tempMandatoryFieldsData.invalidValues.empty,\n      });\n      expect(putNoCert.status).toBe(400);\n\n      // PUT with blank Specialty\n      const putNoSpec = await tempDetailPage.updateTempRawViaApi(created.id, {\n        ...validBase,\n        specialty: tempMandatoryFieldsData.invalidValues.whitespace,\n      });\n      expect(putNoSpec.status).toBe(400);\n\n      // PUT with blank LastName\n      const putNoLast = await tempDetailPage.updateTempRawViaApi(created.id, {\n        ...validBase,\n        lastName: tempMandatoryFieldsData.invalidValues.empty,\n      });\n      expect(putNoLast.status).toBe(400);\n\n      // Confirm original data untouched\n      const fetched = await tempDetailPage.getTempViaApi(created.id);\n      expect(fetched.status).toBe(200);\n      expect(fetched.body.lastName).toBe(validBase.lastName);\n      expect(fetched.body.certification).toBe(certification);\n      expect(fetched.body.specialty).toBe(specialty);\n    } finally {\n      await tempDetailPage.deleteTempViaApi(created.id);\n    }\n  })"
+      "code": "test('TC-09 + TC-10 - Backend POST and PUT /api/temps reject missing or whitespace mandatory fields with 400 without data loss', async ({\n    authenticatedAddTempPage,\n    tempDetailPage,\n    cleanup,\n  }) => {\n    const { certification, specialty } = await authenticatedAddTempPage.getActiveMappedCertAndSpecialtyViaApi();\n    const validBase = tempMandatoryFieldsData.generateValidTemp('tc0910', certification, specialty);\n\n    // POST negative cases (parameterized loop)\n    for (const invalidCase of tempMandatoryFieldsData.apiInvalidPostCases) {\n      const postRes = await tempDetailPage.createTempRawViaApi({\n        ...validBase,\n        email: tempMandatoryFieldsData.generateUniqueEmail(`post_${invalidCase.field}`),\n        [invalidCase.field]: invalidCase.value,\n      });\n      expect(postRes.status, `POST with ${invalidCase.label} should return 400`).toBe(400);\n    }\n\n    // Create valid Temp, verify PUT negative cases reject without corrupting persisted data\n    const created = await tempDetailPage.createTempViaApi(validBase);\n    expect(created.id).toBeTruthy();\n    cleanup.trackTemp(created.id);\n\n    for (const invalidCase of tempMandatoryFieldsData.apiInvalidPutCases) {\n      const putRes = await tempDetailPage.updateTempRawViaApi(created.id, {\n        ...validBase,\n        [invalidCase.field]: invalidCase.value,\n      });\n      expect(putRes.status, `PUT with ${invalidCase.label} should return 400`).toBe(400);\n    }\n\n    // Confirm original persisted data untouched\n    const fetched = await tempDetailPage.getTempViaApi(created.id);\n    expect(fetched.status).toBe(200);\n    expect(fetched.body.lastName).toBe(validBase.lastName);\n    expect(fetched.body.certification).toBe(certification);\n    expect(fetched.body.specialty).toBe(specialty);\n  })"
     },
     {
       "id": "tests/tempMandatoryFields.spec.ts#TC-11_-_Backend_rejects_unmapped_Specialty_for_sel",
@@ -13506,14 +13467,15 @@
       "kind": "test",
       "parent": "CTMQ-78 - Temp Mandatory Fields & Red Asterisk Indicators",
       "name": "TC-11 - Backend rejects unmapped Specialty for selected active Certification on POST and PUT",
-      "startLine": 319,
-      "endLine": 349,
+      "startLine": 269,
+      "endLine": 297,
       "fixtures": [
         "authenticatedAddTempPage",
-        "tempDetailPage"
+        "tempDetailPage",
+        "cleanup"
       ],
       "locatorsUsed": [],
-      "code": "test('TC-11 - Backend rejects unmapped Specialty for selected active Certification on POST and PUT', async ({\n    authenticatedAddTempPage,\n    tempDetailPage,\n  }) => {\n    const { certification, specialty, unmappedSpecialty } =\n      await authenticatedAddTempPage.getActiveMappedCertAndSpecialtyViaApi();\n    const invalidSpecialty = unmappedSpecialty ?? tempMandatoryFieldsData.invalidValues.unmappedFallbackSpecialty;\n    const validBase = tempMandatoryFieldsData.generateValidTemp('tc11', certification, specialty);\n\n    // POST with unmapped specialty\n    const postRes = await tempDetailPage.createTempRawViaApi({\n      ...validBase,\n      email: `ctmq78_unmapped_${Date.now()}@example.com`,\n      specialty: invalidSpecialty,\n    });\n    expect(postRes.status).toBe(400);\n\n    // PUT with unmapped specialty on valid temp\n    const created = await tempDetailPage.createTempViaApi(validBase);\n    expect(created.id).toBeTruthy();\n\n    try {\n      const putRes = await tempDetailPage.updateTempRawViaApi(created.id, {\n        ...validBase,\n        specialty: invalidSpecialty,\n      });\n      expect(putRes.status).toBe(400);\n    } finally {\n      await tempDetailPage.deleteTempViaApi(created.id);\n    }\n  })"
+      "code": "test('TC-11 - Backend rejects unmapped Specialty for selected active Certification on POST and PUT', async ({\n    authenticatedAddTempPage,\n    tempDetailPage,\n    cleanup,\n  }) => {\n    const { certification, specialty, unmappedSpecialty } =\n      await authenticatedAddTempPage.getActiveMappedCertAndSpecialtyViaApi();\n    const invalidSpecialty = unmappedSpecialty ?? tempMandatoryFieldsData.invalidValues.unmappedFallbackSpecialty;\n    const validBase = tempMandatoryFieldsData.generateValidTemp('tc11', certification, specialty);\n\n    // POST with unmapped specialty\n    const postRes = await tempDetailPage.createTempRawViaApi({\n      ...validBase,\n      email: tempMandatoryFieldsData.generateUniqueEmail('unmapped'),\n      specialty: invalidSpecialty,\n    });\n    expect(postRes.status).toBe(400);\n\n    // PUT with unmapped specialty on valid temp\n    const created = await tempDetailPage.createTempViaApi(validBase);\n    expect(created.id).toBeTruthy();\n    cleanup.trackTemp(created.id);\n\n    const putRes = await tempDetailPage.updateTempRawViaApi(created.id, {\n      ...validBase,\n      specialty: invalidSpecialty,\n    });\n    expect(putRes.status).toBe(400);\n  })"
     },
     {
       "id": "tests/tempNavigation.spec.ts#TC-01_-_Primary_navigation_tab_order_and_visibilit",
@@ -14974,15 +14936,18 @@
       "parent": "const",
       "name": "tempMandatoryFieldsData",
       "startLine": 3,
-      "endLine": 58,
+      "endLine": 73,
       "properties": [
         "mandatoryLabels",
         "nonMarkedLabels",
         "messages",
         "invalidValues",
+        "apiInvalidPostCases",
+        "apiInvalidPutCases",
+        "generateUniqueEmail",
         "generateValidTemp"
       ],
-      "signature": "const tempMandatoryFieldsData (mandatoryLabels, nonMarkedLabels, messages, invalidValues, generateValidTemp)",
+      "signature": "const tempMandatoryFieldsData (mandatoryLabels, nonMarkedLabels, messages, invalidValues, apiInvalidPostCases, apiInvalidPutCases, generateUniqueEmail, generateValidTemp)",
       "code": "export const tempMandatoryFieldsData = {\n  mandatoryLabels: [\n    'First Name',\n    'Last Name',\n    'Cell Phone',\n    'Email',\n    'Address',\n    'City',\n    'State',\n    'ZIP',\n    'Certification',\n    'Specialty',\n  ] as const,\n\n  nonMarkedLabels: [\n    'County',\n    'Status',\n    'Date of Birth',\n    'Gender',\n    'Marital Status',\n  ] as const,\n\n  messages: {\n    tempCreated: 'Temp created su"
     },
     {
@@ -14991,8 +14956,8 @@
       "kind": "data",
       "parent": "const",
       "name": "unique",
-      "startLine": 39,
-      "endLine": 39,
+      "startLine": 54,
+      "endLine": 54,
       "properties": [],
       "signature": "const unique ()",
       "code": "const unique = `${tag}_${Date.now()}_${Math.floor(Math.random() * 1000)}`;"

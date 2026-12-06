@@ -65,7 +65,7 @@ These rules govern how AI agents generate test plans and automation code in this
 - **`manual-qa-agent` (Live Human-Like Exploratory & Manual Verification Master)**:
   - **Definition**: `.agents/agents/manual-qa-agent.md` & `.agents/skills/manual-qa-agent/SKILL.md`
   - **Trigger Prompts**: `Manual Test {JiraTicket}` (standalone ticket check) or `Manual Test {scenarios}` (ad-hoc / regression testing); also invoked automatically as a sub-agent by `script-agent`.
-  - Runs interactive browser verification against Render staging via the built-in `browser` subagent (`Model: "flash"`), verifies **all** scenarios (including one-time/visual checks and impacted existing flows), cleans up `ManualQA_*` test records, saves live UI/API ground-truth intelligence to `test-plans/{JiraTicket}-manual-report.md`, and **never** writes Playwright spec files.
+  - Always verifies Render + Neon staging URL accessibility first via `npm run staging:check` (waking Render and triggering a Render deployment via `RENDER_DEPLOY_HOOK_URL` if down), then runs interactive browser verification in an **external visible Google Chrome browser** (`channel: 'chrome', headless: false`), verifies **all** scenarios (including one-time/visual checks and impacted existing flows), cleans up `ManualQA_*` test records, saves live UI/API ground-truth intelligence to `test-plans/{JiraTicket}-manual-report.md`, and **never** writes Playwright spec files.
   - Halts immediately with a Bug Evidence Report if a real application defect is found.
 - **`script-agent` (Master of Test Write & Execution)**:
   - **Trigger Prompt**: `Write test {JiraTicket}` (e.g., `Write test CTMQ-10`; optional `--skip-manual` for code-only runs)

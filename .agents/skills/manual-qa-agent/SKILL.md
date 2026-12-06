@@ -15,7 +15,8 @@ It works in **two modes**:
 > **Strict Role Boundary**:
 > - ManualQAAgent **NEVER** writes, edits, or commits Playwright specs (`tests/`), Page Objects (`pages/`), fixtures (`fixtures/`), or `test-data/` files.
 > - ManualQAAgent tests **exclusively** against the deployed **Render + Neon staging environment** configured via `URL` / `BASE_URL` in `.env` — never `localhost` or `127.0.0.1`.
-> - ManualQAAgent uses the built-in **`browser` subagent** (`Model: "flash"`) to interact with the live UI like a human QA.
+> - **First Check (Mandatory)**: Always verify staging URL accessibility and Render + Neon health via `npm run staging:check` first; if the site is down or unresponsive, spin up a fresh Render deployment (`RENDER_DEPLOY_HOOK_URL`) and confirm it is running before testing.
+> - **External Google Chrome Browser**: Always run live interactive verification in an **external visible Google Chrome browser** (`channel: 'chrome', headless: false, slowMo: 150`) rather than an embedded IDE webview so every user flow is verified in real Chrome.
 
 ---
 
@@ -62,18 +63,18 @@ Manual Test {scenarios or feature description}
   1. Parse the user's requested scenarios or feature areas into a numbered verification checklist (`M01`, `M02`, ...).
   2. Read `context_docs/application_knowledge.md` to ground expected routes, permissions, and cross-feature behaviors.
 
-### Step 2: Warm Up Render + Neon Staging Environment
-1. Read `.env` (never print secrets to chat or reports) to confirm staging `URL` / `BASE_URL` and login credentials.
-2. Run the staging readiness check so Render cold-start and Neon wake-up complete before launching the browser:
+### Step 2: First Check — Verify Staging Accessibility & Spin Up Render + Neon Deployment
+1. Read `.env` (never print secrets to chat or reports) to confirm staging `URL` / `BASE_URL`, `RENDER_DEPLOY_HOOK_URL` (if configured), and login credentials.
+2. **First mandatory check**: Run the staging readiness & deployment spin-up check so Render accessibility is verified, idle containers are woken, any broken/down deployment is spun up via `RENDER_DEPLOY_HOOK_URL`, and Neon PostgreSQL is confirmed online **before** launching Chrome:
    ```bash
    npm run staging:check
    ```
-   *(If staging is completely unreachable after retries, emit `--status failed` and halt immediately with an Environment Blocker report.)*
+   *(If staging is still unreachable after spin-up and Render deploy hook retry, emit `--status failed` and halt immediately with an Environment Blocker report.)*
 
-### Step 3: Live Interactive Verification in Browser (`browser` Subagent)
-Invoke the built-in **`browser` subagent** (`Model: "flash"`) with a clear, batched verification brief covering all scenarios in **one cohesive browser session** (to stay fast and avoid unnecessary re-logins):
+### Step 3: Live Interactive Verification in External Google Chrome
+Launch a real, visible **external Google Chrome browser** (`chromium.launch({ channel: 'chrome', headless: false, slowMo: 150 })`) in one cohesive session against the verified Render staging URL (using a temporary diagnostic script in `scratch/` that is never committed as a Playwright spec):
 
-1. **Authenticate on Render Staging**: Navigate to the staging login URL and sign in using the configured staging credentials.
+1. **Authenticate on Render Staging**: Open the staging login URL in external Chrome and sign in using the configured staging credentials.
 2. **Execute ALL Test Scenarios Systematically**:
    - Group checks logically by page/workflow:
      - **UI & Visual Inspection**: Verify labels, headings, placeholders, required asterisks, button states, empty states, table columns, alignment, and modal layout visually.
