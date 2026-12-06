@@ -1,17 +1,17 @@
 # CTMQ Antigravity Automation Framework — Master Roadmap (v3.0)
 
-> **Current Status — Phase 5.1 Complete (Incremental Rollout):**
-> Phases **0–4** + **Phase 5.1 (Shared-Tokenizer BM25F Ranked Search)** are complete and operational. We are validating BM25F across multiple real CTMQ tickets before advancing one step at a time to **Phase 5.2 (3-Corpus Multi-Source Chunking: Jira + Test Plans + Docs)** and **Phase 5.3 (Local `int8` Vector Store)**.
+> **Current Status — Phase 5 Complete (5.1 + 5.2 + 5.3 ✅):**
+> Phases **0–5** are complete and operational: **Phase 5.1 (Shared-Tokenizer BM25F Ranked Search)**, **Phase 5.2 (3-Corpus Multi-Source Chunking: Jira + Test Plans + Domain/Gotcha Docs + Code AST v2 + Index-Time Secret Redaction)**, and **Phase 5.3 (Local ONNX `Xenova/bge-small-en-v1.5` Embeddings + Zero-Server `int8` Binary Vector Stores)**. Next up: **Phase 6 (Role-Scoped Hybrid RAG, Cross-Encoder Reranking, `ABSTAIN` Gate & Knowledge Graph)**.
 
 ---
 
-## 1. Current Maturity Snapshot (Phases 0–4 + 5.1 ✅ Complete)
+## 1. Current Maturity Snapshot (Phases 0–5 ✅ Complete)
 
 | Layer | What Is Built Today | Live Metrics / Files |
 | :--- | :--- | :--- |
-| **Layer 1 — Playwright Automation** | Layered TypeScript POM, fixtures, test data, selective cleanup, custom telemetry reporter | `31` specs (`388` tests), `19` Page Objects (`408` methods), `27` test-data modules |
+| **Layer 1 — Playwright Automation** | Layered TypeScript POM, fixtures, test data, selective cleanup, custom telemetry reporter | `31` specs (`388` tests), `19` Page Objects (`426` methods), `37` fixtures, `20` utils, `27` test-data modules |
 | **Layer 2 — Agents & Skills** | Autonomous [`qa-orchestrator-agent`](../.agents/agents/qa-orchestrator-agent.md) + [`manual-qa-agent`](../.agents/agents/manual-qa-agent.md) + 4 skills (`git-agent`, `plan-agent`, `script-agent`, `jira-agent`) + [`GEMINI.md`](../.agents/rules/GEMINI.md) | Live Chrome manual QA + Atlassian MCP sync (`QA Testing Antigravity` sub-task + sibling audit + closure) |
-| **Layer 3 — Knowledge (v1.5 — BM25F)** | TypeScript AST Chunker + **Shared-Tokenizer BM25F Ranked Search** (`--explain` / `--compare`) + Continuous Learning Docs | `863` AST chunks in [`.context/code-corpus.json`](../.context/code-corpus.json), `2,756` terms in [`.context/bm25-code.json`](../.context/bm25-code.json), `32` test plans, [`application_knowledge.md`](./application_knowledge.md), [`app_gotchas.md`](./app_gotchas.md) |
+| **Layer 3 — Knowledge (v2.0 — 3-Corpus BM25F + Local `int8` Vectors)** | 3-Corpus Chunker (Jira + Test Plans, Domain/Gotcha Docs with Evidence Tiering, TS Code AST v2) + Secret Redaction (`redact.js`) + Shared-Tokenizer BM25F + Local ONNX `bge-small-en-v1.5` `int8` Vector Stores (`queryTimeNetworkCall: false`) | `1,492` total chunks (`533` Jira/Test Plans + `21` Docs + `938` Code), `3` BM25F indexes (`bm25-jira.json`, `bm25-docs.json`, `bm25-code.json`), `3` `int8` binary stores (`jira.i8`, `docs.i8`, `code.i8` — `559.5 KB` binary total), `0.73s` incremental sync |
 | **Observability** | Real-time SSE **QA-SDLC Live Dashboard** (`http://127.0.0.1:5174`) | [`scripts/dashboard/server.js`](../scripts/dashboard/server.js), [`utils/telemetryReporter.ts`](../utils/telemetryReporter.ts) |
 
 ---
@@ -92,26 +92,24 @@ flowchart LR
 
 > **Working Principle:** Before implementing any phase below, always start with **Current Drawback → Why We Need It → Design → Build & Verify**, and never build two unvalidated layers at once.
 
-### Phase 5 — 3-Corpus Multi-Source Chunking (Jira + Docs + Code), BM25 & Local `int8` Vector Store
-**Why (Drawback Today):** Keyword search ([`query-corpus.js`](../scripts/context-engine/query-corpus.js)) only scans TypeScript code using substring matching. It cannot see **historical Jira tickets (500–2,000+)**, **existing test plans**, or **domain docs**, and misses synonyms (*"required"* vs. *"mandatory"*, *"long-term order"* vs. *"recurring shift assignment"*).
+### Phase 5 — ✅ Complete: 3-Corpus Multi-Source Chunking (Jira + Docs + Code), BM25F & Local `int8` Vector Store
+**Why (Solved):** Legacy keyword search only scanned TypeScript code via substring matching and missed historical Jira tickets, test plans, domain docs, and semantic synonyms.
 
-**Deliverables:**
-1. **Jira Ticket & Test-Plan Ingestion Pipeline (`scripts/context-engine/jira-chunker.js`)**:
-   - Pulls Jira tickets via Atlassian API/MCP (Summary, Description, Acceptance Criteria, Labels, Linked Issues, Status, Comments) with **incremental `--since` sync** so scaling to 500 → 2,000+ tickets takes seconds.
-   - Chunks every ticket and every `test-plans/CTMQ-*.md` scenario into structured chunks tagged with `ticketKey`, `module`, `issueType`, `status`, and `contentHash` (SHA-256).
-   - **Rule baked into every ticket chunk:** *"Ticket text is REQUIREMENT INPUT, not proven runtime behavior."*
-2. **Domain Docs & TS Code Chunker v2 (`ast-chunker.js` + `doc-chunker.js`)**:
-   - Keeps true TypeScript Compiler AST symbol chunking for `pages/`, `tests/`, `fixtures/`, `test-data/`, `utils/`.
-   - Adds Markdown `h1`/`h2` chunking for `context_docs/` (`application_knowledge.md`, `app_gotchas.md`) and future exploration reports with **Evidence Tiering** (`Active = 1.0`, `Observed: = 0.75`, `Needs Verification: = 0.60`, `Refuted: = 0.05`).
-   - Runs **index-time secret redaction** (`scripts/verify/redact.js`) across all 3 corpora.
+**Completed Deliverables:**
+1. **✅ Jira Ticket & Test-Plan Ingestion Pipeline (`scripts/context-engine/jira-chunker.js`) — *(Phase 5.2 Complete)***:
+   - Supports dual ingestion: Atlassian MCP snapshot import (`--import`) into `.context/jira-raw-cache.json` + optional direct Jira Cloud REST API v3 incremental `--since` sync, plus full local `test-plans/CTMQ-*.md` (overview + individual `TC-XX` rows) and `*-manual-report.md` chunking (`533` chunks).
+   - Tags every chunk with `ticketKey`, `module`, `issueType`, `status`, `contentHash` (SHA-256), and stamps *"Ticket text is REQUIREMENT INPUT, not proven runtime behavior."* on all Jira requirement chunks.
+2. **✅ Domain Docs & TS Code Chunker v2 (`ast-chunker.js` + `doc-chunker.js` + `scripts/verify/redact.js`) — *(Phase 5.2 Complete)***:
+   - Upgraded TypeScript AST symbol chunking across all 5 code directories (`pages/`, `tests/`, `fixtures/`, `test-data/`, `utils/` — `938` chunks).
+   - Added Markdown `h1`/`h2`/`h3` chunking for `context_docs/` (`application_knowledge.md`, `app_gotchas.md`, and future exploration reports — `21` chunks) with **Evidence Tiering** (`Active = 1.0`, `Observed: = 0.75`, `Needs Verification: = 0.60`, `Refuted: = 0.05`).
+   - Added **index-time secret redaction** (`scripts/verify/redact.js`) across all 3 corpora (catching & redacting passwords, DB URLs, tokens, and deploy hook keys before persistence).
 3. **✅ Shared-Tokenizer BM25F Index (`tokenizer.js`, `bm25-index.js`) — *(Phase 5.1 Complete)***:
-   - One exported `tokenize()` shared by index builder and query engine (preserving atomic Jira keys like `CTMQ-85`, route paths like `/api/temps`, hyphenated tokens, and splitting `camelCase`/`PascalCase` symbols) with per-field length-normalized Okapi BM25F (`k1 = 1.2, b = 0.75`), kind-balanced top-K selection, and `--explain` / `--compare` modes in `query-corpus.js`.
-   - Verified via `npm run corpus:verify`; auto-rebuilt on every `npm run build:corpus` into `.context/bm25-code.json`.
-4. **Local Embeddings + Zero-Server `int8` Binary Vector Store (`embeddings.js`, `vector-store.js`)**:
-   - Local ONNX model (`Xenova/bge-small-en-v1.5`, 384d, `queryTimeNetworkCall: false`) with BGE query-prefix separation (`embedQuery` vs `embedBatch`) and offline hashed-vector fallback.
-   - Quantized symmetric `int8` binary store (`.i8` + `.json` sidecar per corpus: `jira.i8`, `docs.i8`, `code.i8`) — **22× smaller** than JSON floats, zero external Vector DB required.
+   - Shared `tokenize()` with Okapi BM25F across all 3 corpora (`bm25-jira.json`, `bm25-docs.json`, `bm25-code.json`), evidence-tier weighting, kind-balanced top-K selection, and `--corpus code|jira|docs|all` + `--explain` / `--compare` in `query-corpus.js`.
+4. **✅ Local Embeddings + Zero-Server `int8` Binary Vector Store (`embeddings.js`, `vector-store.js`) — *(Phase 5.3 Complete)***:
+   - Local quantized ONNX **`Xenova/bge-small-en-v1.5`** (384d, `queryTimeNetworkCall: false`) with BGE query-prefix separation (`embedQuery` vs `embedBatch`), incremental `contentHash` reuse (`0.73s` sync when unchanged), and offline deterministic hashed-vector fallback.
+   - Symmetric `int8` binary stores (`.context/jira.i8`, `docs.i8`, `code.i8` + `.i8.json` sidecars — `559.5 KB` raw binary for `1,492` vectors, cosine delta `< 0.001` vs float32, `5–9ms` local search).
 
-**Commands:** `npm run index:jira`, `npm run index:build`, `npm run index:sync`
+**Commands:** `npm run index:jira`, `npm run index:build`, `npm run index:sync`, `npm run corpus:verify`, `npm run corpora:verify`, `npm run vectors:verify`
 
 ---
 
