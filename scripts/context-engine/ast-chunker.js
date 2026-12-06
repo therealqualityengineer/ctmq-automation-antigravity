@@ -1,10 +1,12 @@
 const fs = require('fs');
 const path = require('path');
 const ts = require('typescript');
+const { buildBm25Index, saveBm25Index } = require('./bm25-index');
 
 const REPO_ROOT = path.resolve(__dirname, '../../');
 const OUTPUT_DIR = path.join(REPO_ROOT, '.context');
 const OUTPUT_FILE = path.join(OUTPUT_DIR, 'code-corpus.json');
+const BM25_OUTPUT_FILE = path.join(OUTPUT_DIR, 'bm25-code.json');
 
 const TARGET_DIRECTORIES = [
   { dir: 'pages', kind: 'page_object' },
@@ -331,7 +333,16 @@ function buildCodeCorpus() {
 
   fs.writeFileSync(OUTPUT_FILE, JSON.stringify(corpus, null, 2), 'utf-8');
 
+  const bm25Start = Date.now();
+  const bm25Index = buildBm25Index(allChunks, {
+    corpusName: 'code',
+    corpusGeneratedAt: corpus.metadata.generatedAt
+  });
+  saveBm25Index(bm25Index, BM25_OUTPUT_FILE);
+  const bm25ElapsedMs = Date.now() - bm25Start;
+
   console.log(`✅ Code Corpus successfully generated at: ${path.relative(REPO_ROOT, OUTPUT_FILE)}`);
+  console.log(`✅ BM25 Index successfully generated at: ${path.relative(REPO_ROOT, BM25_OUTPUT_FILE)} (${bm25ElapsedMs}ms)`);
   console.log(`📊 Statistics:`);
   console.log(`   - Files Processed: ${stats.filesProcessed}`);
   console.log(`   - Page Object Classes: ${stats.pageObjects}`);
@@ -339,6 +350,7 @@ function buildCodeCorpus() {
   console.log(`   - Test Data Exports: ${stats.testData}`);
   console.log(`   - Test Scenarios: ${stats.tests}`);
   console.log(`   - Total Chunks: ${allChunks.length}`);
+  console.log(`   - BM25 Vocabulary: ${bm25Index.metadata.vocabSize} unique terms (avgDocLen: ${bm25Index.metadata.avgDocLength})`);
 
   return corpus;
 }

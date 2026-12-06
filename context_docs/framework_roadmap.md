@@ -1,17 +1,17 @@
 # CTMQ Antigravity Automation Framework — Master Roadmap (v3.0)
 
-> **Current Status — App & Jira Growth Phase (Pause Before Phase 5):**
-> Phases **0–4** are complete and operational. We are intentionally pausing Phase 5 implementation while the CTMQ application expands (e.g., **Long-Term Orders** and multi-module workflows) and the Jira backlog grows to **500–2,000+ tickets**. Once the application and Jira history reach scale, we resume cleanly at **Phase 5**.
+> **Current Status — Phase 5.1 Complete (Incremental Rollout):**
+> Phases **0–4** + **Phase 5.1 (Shared-Tokenizer BM25F Ranked Search)** are complete and operational. We are validating BM25F across multiple real CTMQ tickets before advancing one step at a time to **Phase 5.2 (3-Corpus Multi-Source Chunking: Jira + Test Plans + Docs)** and **Phase 5.3 (Local `int8` Vector Store)**.
 
 ---
 
-## 1. Current Maturity Snapshot (Phases 0–4 ✅ Complete)
+## 1. Current Maturity Snapshot (Phases 0–4 + 5.1 ✅ Complete)
 
 | Layer | What Is Built Today | Live Metrics / Files |
 | :--- | :--- | :--- |
-| **Layer 1 — Playwright Automation** | Layered TypeScript POM, fixtures, test data, custom telemetry reporter | `30` specs (`387` tests), `19` Page Objects (`396` methods), `26` test-data modules |
-| **Layer 2 — Agents & Skills** | Autonomous [`qa-orchestrator-agent`](../.agents/agents/qa-orchestrator-agent.md) + 4 skills (`git-agent`, `plan-agent`, `script-agent`, `jira-agent`) + [`GEMINI.md`](../.agents/rules/GEMINI.md) | Live Atlassian MCP sync (`QA Testing Antigravity` sub-task + sibling audit + closure) |
-| **Layer 3 — Knowledge (v1)** | TypeScript AST Chunker + Keyword Corpus + Continuous Learning Docs + 51 probes | `848` AST chunks in [`.context/code-corpus.json`](../.context/code-corpus.json), `31` test plans, [`application_knowledge.md`](./application_knowledge.md), [`app_gotchas.md`](./app_gotchas.md) |
+| **Layer 1 — Playwright Automation** | Layered TypeScript POM, fixtures, test data, selective cleanup, custom telemetry reporter | `31` specs (`388` tests), `19` Page Objects (`408` methods), `27` test-data modules |
+| **Layer 2 — Agents & Skills** | Autonomous [`qa-orchestrator-agent`](../.agents/agents/qa-orchestrator-agent.md) + [`manual-qa-agent`](../.agents/agents/manual-qa-agent.md) + 4 skills (`git-agent`, `plan-agent`, `script-agent`, `jira-agent`) + [`GEMINI.md`](../.agents/rules/GEMINI.md) | Live Chrome manual QA + Atlassian MCP sync (`QA Testing Antigravity` sub-task + sibling audit + closure) |
+| **Layer 3 — Knowledge (v1.5 — BM25F)** | TypeScript AST Chunker + **Shared-Tokenizer BM25F Ranked Search** (`--explain` / `--compare`) + Continuous Learning Docs | `863` AST chunks in [`.context/code-corpus.json`](../.context/code-corpus.json), `2,756` terms in [`.context/bm25-code.json`](../.context/bm25-code.json), `32` test plans, [`application_knowledge.md`](./application_knowledge.md), [`app_gotchas.md`](./app_gotchas.md) |
 | **Observability** | Real-time SSE **QA-SDLC Live Dashboard** (`http://127.0.0.1:5174`) | [`scripts/dashboard/server.js`](../scripts/dashboard/server.js), [`utils/telemetryReporter.ts`](../utils/telemetryReporter.ts) |
 
 ---
@@ -104,8 +104,9 @@ flowchart LR
    - Keeps true TypeScript Compiler AST symbol chunking for `pages/`, `tests/`, `fixtures/`, `test-data/`, `utils/`.
    - Adds Markdown `h1`/`h2` chunking for `context_docs/` (`application_knowledge.md`, `app_gotchas.md`) and future exploration reports with **Evidence Tiering** (`Active = 1.0`, `Observed: = 0.75`, `Needs Verification: = 0.60`, `Refuted: = 0.05`).
    - Runs **index-time secret redaction** (`scripts/verify/redact.js`) across all 3 corpora.
-3. **Shared-Tokenizer BM25 Index (`bm25-index.js`)**:
-   - One exported `tokenize()` shared by index builder and query engine (preserving `CTMQ-1042`, route paths, field IDs) with standard BM25 (`k1 = 1.2, b = 0.75`).
+3. **✅ Shared-Tokenizer BM25F Index (`tokenizer.js`, `bm25-index.js`) — *(Phase 5.1 Complete)***:
+   - One exported `tokenize()` shared by index builder and query engine (preserving atomic Jira keys like `CTMQ-85`, route paths like `/api/temps`, hyphenated tokens, and splitting `camelCase`/`PascalCase` symbols) with per-field length-normalized Okapi BM25F (`k1 = 1.2, b = 0.75`), kind-balanced top-K selection, and `--explain` / `--compare` modes in `query-corpus.js`.
+   - Verified via `npm run corpus:verify`; auto-rebuilt on every `npm run build:corpus` into `.context/bm25-code.json`.
 4. **Local Embeddings + Zero-Server `int8` Binary Vector Store (`embeddings.js`, `vector-store.js`)**:
    - Local ONNX model (`Xenova/bge-small-en-v1.5`, 384d, `queryTimeNetworkCall: false`) with BGE query-prefix separation (`embedQuery` vs `embedBatch`) and offline hashed-vector fallback.
    - Quantized symmetric `int8` binary store (`.i8` + `.json` sidecar per corpus: `jira.i8`, `docs.i8`, `code.i8`) — **22× smaller** than JSON floats, zero external Vector DB required.
