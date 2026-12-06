@@ -372,6 +372,8 @@ function buildLiveTicketSummary(tId, evts) {
     (stepMap['testcase-design']?.durationSec || 0) +
     (stepMap['subtask-sync']?.durationSec || 0);
   const branchSec = stepMap['branch-create']?.durationSec || 0;
+  const manualSec =
+    (stepMap['manual-exec']?.durationSec || 0) + (stepMap['findings-sync']?.durationSec || 0);
   const corpusSec =
     (stepMap['corpus-query']?.durationSec || 0) + (stepMap['gotchas-check']?.durationSec || 0);
   const authoringSec = stepMap['code-author']?.durationSec || 0;
@@ -396,19 +398,21 @@ function buildLiveTicketSummary(tId, evts) {
     (stepMap['jira-close']?.durationSec || 0);
 
   const stageMinutes = {
-    plan: Math.max(0.2, Number(secToMin(planSec).toFixed(1))),
-    branch: Math.max(0.1, Number(secToMin(branchSec).toFixed(1))),
-    corpus: Math.max(0.1, Number(secToMin(corpusSec).toFixed(1))),
-    authoring: Math.max(0.2, Number(secToMin(authoringSec).toFixed(1))),
-    playwright: Math.max(0.1, Number(secToMin(playwrightSec).toFixed(1))),
+    plan: planSec > 0 ? Math.max(0.1, Number(secToMin(planSec).toFixed(1))) : 0,
+    branch: branchSec > 0 ? Math.max(0.1, Number(secToMin(branchSec).toFixed(1))) : 0,
+    manual: manualSec > 0 ? Math.max(0.1, Number(secToMin(manualSec).toFixed(1))) : 0,
+    corpus: corpusSec > 0 ? Math.max(0.1, Number(secToMin(corpusSec).toFixed(1))) : 0,
+    authoring: authoringSec > 0 ? Math.max(0.1, Number(secToMin(authoringSec).toFixed(1))) : 0,
+    playwright: playwrightSec > 0 ? Math.max(0.1, Number(secToMin(playwrightSec).toFixed(1))) : 0,
     rca: Number(secToMin(rcaSec).toFixed(1)),
-    ship: Math.max(0.1, Number(secToMin(shipSec).toFixed(1)))
+    ship: shipSec > 0 ? Math.max(0.1, Number(secToMin(shipSec).toFixed(1))) : 0
   };
 
   const totalAgentMin = Number(
     (
       stageMinutes.plan +
       stageMinutes.branch +
+      stageMinutes.manual +
       stageMinutes.corpus +
       stageMinutes.authoring +
       stageMinutes.playwright +
@@ -588,6 +592,7 @@ function computeAgentEvaluationMetrics(tickets) {
   const stageLabels = {
     plan: 'Test Planning (plan-agent)',
     branch: 'Branch Setup (git-agent)',
+    manual: 'Live Manual QA (manual-qa-agent)',
     corpus: 'Corpus Query (script-agent)',
     authoring: 'Spec & PO Authoring (script-agent)',
     playwright: 'Playwright Execution',

@@ -31,6 +31,8 @@ const STEP_LABELS = {
   'testcase-design': 'QA Test Case Design (EP/BVA)',
   'subtask-sync': 'Sync "QA Testing Antigravity"',
   'branch-create': 'Safe Branch Creation (CB)',
+  'manual-exec': 'Live Manual QA Verification (Browser)',
+  'findings-sync': 'Save Live Ground-Truth Report',
   'corpus-query': 'Code Corpus Query & Deduplication',
   'gotchas-check': 'Gotchas Memory Check',
   'code-author': 'Page Object & Spec Authoring',
