@@ -100,6 +100,18 @@
 
     document.getElementById('branchBadge').textContent = t.branch || state.gitInfo.branch;
 
+    const envBadge = document.getElementById('envTargetBadge');
+    if (envBadge && state.ctmqAppUrl) {
+      let hostLabel = state.ctmqAppUrl;
+      try {
+        hostLabel = new URL(state.ctmqAppUrl).host;
+      } catch {
+        // keep raw label
+      }
+      envBadge.textContent = `🌐 Staging: ${hostLabel} • Dashboard: 127.0.0.1:${state.serverPort || 5174}`;
+      envBadge.title = `CTMQ Staging Target: ${state.ctmqAppUrl} | QA-SDLC Dashboard: http://127.0.0.1:${state.serverPort || 5174}`;
+    }
+
     const sm = t.stageMinutes || {};
     document.getElementById('hdrPlanTime').textContent = formatMinToClock(
       (sm.plan || 0) + (sm.branch || 0)

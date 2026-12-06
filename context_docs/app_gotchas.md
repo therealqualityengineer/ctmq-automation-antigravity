@@ -112,7 +112,20 @@ This living register records practical DOM quirks, timing workarounds, locator p
 
 ---
 
-## 10. How to Add New Learnings Here
+## 10. Render + Neon Staging Cold Starts & Remote Latency
+- **Symptom / Quirk**:
+  1. The CTMQ staging environment runs on Render free tier (single container) backed by Neon free PostgreSQL (Singapore region). After ~10–15 minutes of inactivity, Render spins down the container (50s+ cold start) and Neon suspends compute.
+  2. Cached `.auth_cookies.json` from a different host (e.g., old `localhost` cookies) causes silent auth rejection, and tight 2s cookie-verification timeouts cause false re-logins under cloud round-trip latency.
+- **Solution**:
+  - `utils/globalSetup.ts` wakes `${origin}/login` with retries (up to 120s) and prunes mismatched-domain cookies before Playwright workers launch.
+  - `utils/envConfig.ts` normalizes `BASE_URL`/`URL` to origin and blocks `localhost`/`127.0.0.1` targets.
+  - `fixtures/customFixtures.ts` verifies cookie domains against the staging hostname and uses an 8s header/redirect check + 30s login response timeout.
+  - `utils/testCleanup.ts` uses a 15s `DELETE` timeout; `playwright.config.ts` sets `timeout: 60000`, `actionTimeout: 20000`, `navigationTimeout: 60000`.
+  - Use `utils/dbClient.ts` (`DATABASE_URL` in `.env`) for any direct Neon PostgreSQL verification steps.
+
+---
+
+## 11. How to Add New Learnings Here
 When you complete RCA on a failed test or discover an application quirk:
 1. Provide a clear **Symptom / Quirk** description.
 2. Provide the verified **Solution / Workaround** implemented in Page Objects or fixtures.

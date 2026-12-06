@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generatedAt": "2026-12-05T17:54:11.763Z",
+    "generatedAt": "2026-12-06T03:37:48.672Z",
     "generator": "AST Symbol Chunker v1.1",
     "totalFilesScanned": 76,
     "totalChunks": 853,
@@ -4132,7 +4132,7 @@
       "parent": "BasePage",
       "name": "LoginPage",
       "startLine": 4,
-      "endLine": 79,
+      "endLine": 78,
       "properties": [
         "logo",
         "usernameInput",
@@ -4160,73 +4160,73 @@
           "name": "gotoLoginPage",
           "signature": "async gotoLoginPage()",
           "startLine": 26,
-          "endLine": 29
+          "endLine": 28
         },
         {
           "name": "enterUsername",
           "signature": "async enterUsername(username: string)",
-          "startLine": 31,
-          "endLine": 33
+          "startLine": 30,
+          "endLine": 32
         },
         {
           "name": "enterPassword",
           "signature": "async enterPassword(password: string)",
-          "startLine": 35,
-          "endLine": 37
+          "startLine": 34,
+          "endLine": 36
         },
         {
           "name": "clickLoginButton",
           "signature": "async clickLoginButton()",
-          "startLine": 39,
-          "endLine": 41
+          "startLine": 38,
+          "endLine": 40
         },
         {
           "name": "login",
           "signature": "async login(username: string, password: string)",
-          "startLine": 43,
-          "endLine": 47
+          "startLine": 42,
+          "endLine": 46
         },
         {
           "name": "clearInputs",
           "signature": "async clearInputs()",
-          "startLine": 49,
-          "endLine": 52
+          "startLine": 48,
+          "endLine": 51
         },
         {
           "name": "pressEnterInPassword",
           "signature": "async pressEnterInPassword()",
-          "startLine": 54,
-          "endLine": 56
+          "startLine": 53,
+          "endLine": 55
         },
         {
           "name": "clickBackground",
           "signature": "async clickBackground()",
-          "startLine": 58,
-          "endLine": 60
+          "startLine": 57,
+          "endLine": 59
         },
         {
           "name": "clickLoginCard",
           "signature": "async clickLoginCard()",
-          "startLine": 62,
-          "endLine": 64
+          "startLine": 61,
+          "endLine": 63
         },
         {
           "name": "clickLogo",
           "signature": "async clickLogo()",
-          "startLine": 66,
-          "endLine": 68
+          "startLine": 65,
+          "endLine": 67
         },
         {
           "name": "clickUsernameLabel",
           "signature": "async clickUsernameLabel()",
-          "startLine": 70,
-          "endLine": 72
+          "startLine": 69,
+          "endLine": 71
         },
         {
           "name": "hasHorizontalScrollBar",
           "signature": "async hasHorizontalScrollBar()",
-          "startLine": 74,
-          "endLine": 78
+          "startLine": 73,
+          "endLine": 77
         }
       ],
       "signature": "class LoginPage extends BasePage",
@@ -4239,10 +4239,10 @@
       "parent": "LoginPage",
       "name": "gotoLoginPage",
       "startLine": 26,
-      "endLine": 29,
+      "endLine": 28,
       "signature": "async gotoLoginPage()",
       "locatorsUsed": [],
-      "code": "async gotoLoginPage(): Promise<void> {\n    const targetUrl = process.env.URL || '/login';\n    await this.navigate(targetUrl.startsWith('http') ? targetUrl : '/login');\n  }"
+      "code": "async gotoLoginPage(): Promise<void> {\n    await this.navigate('/login');\n  }"
     },
     {
       "id": "pages/LoginPage.ts#LoginPage.enterUsername",
@@ -4250,8 +4250,8 @@
       "kind": "method",
       "parent": "LoginPage",
       "name": "enterUsername",
-      "startLine": 31,
-      "endLine": 33,
+      "startLine": 30,
+      "endLine": 32,
       "signature": "async enterUsername(username: string)",
       "locatorsUsed": [],
       "code": "async enterUsername(username: string): Promise<void> {\n    await this.usernameInput.fill(username);\n  }"
@@ -4262,8 +4262,8 @@
       "kind": "method",
       "parent": "LoginPage",
       "name": "enterPassword",
-      "startLine": 35,
-      "endLine": 37,
+      "startLine": 34,
+      "endLine": 36,
       "signature": "async enterPassword(password: string)",
       "locatorsUsed": [],
       "code": "async enterPassword(password: string): Promise<void> {\n    await this.passwordInput.fill(password);\n  }"
@@ -4274,8 +4274,8 @@
       "kind": "method",
       "parent": "LoginPage",
       "name": "clickLoginButton",
-      "startLine": 39,
-      "endLine": 41,
+      "startLine": 38,
+      "endLine": 40,
       "signature": "async clickLoginButton()",
       "locatorsUsed": [],
       "code": "async clickLoginButton(): Promise<void> {\n    await this.loginButton.click();\n  }"
@@ -4286,8 +4286,8 @@
       "kind": "method",
       "parent": "LoginPage",
       "name": "login",
-      "startLine": 43,
-      "endLine": 47,
+      "startLine": 42,
+      "endLine": 46,
       "signature": "async login(username: string, password: string)",
       "locatorsUsed": [],
       "code": "async login(username: string, password: string): Promise<void> {\n    await this.enterUsername(username);\n    await this.enterPassword(password);\n    await this.clickLoginButton();\n  }"
@@ -4298,8 +4298,8 @@
       "kind": "method",
       "parent": "LoginPage",
       "name": "clearInputs",
-      "startLine": 49,
-      "endLine": 52,
+      "startLine": 48,
+      "endLine": 51,
       "signature": "async clearInputs()",
       "locatorsUsed": [],
       "code": "async clearInputs(): Promise<void> {\n    await this.usernameInput.clear();\n    await this.passwordInput.clear();\n  }"
@@ -4310,8 +4310,8 @@
       "kind": "method",
       "parent": "LoginPage",
       "name": "pressEnterInPassword",
-      "startLine": 54,
-      "endLine": 56,
+      "startLine": 53,
+      "endLine": 55,
       "signature": "async pressEnterInPassword()",
       "locatorsUsed": [],
       "code": "async pressEnterInPassword(): Promise<void> {\n    await this.passwordInput.press('Enter');\n  }"
@@ -4322,8 +4322,8 @@
       "kind": "method",
       "parent": "LoginPage",
       "name": "clickBackground",
-      "startLine": 58,
-      "endLine": 60,
+      "startLine": 57,
+      "endLine": 59,
       "signature": "async clickBackground()",
       "locatorsUsed": [],
       "code": "async clickBackground(): Promise<void> {\n    await this.page.mouse.click(10, 10);\n  }"
@@ -4334,8 +4334,8 @@
       "kind": "method",
       "parent": "LoginPage",
       "name": "clickLoginCard",
-      "startLine": 62,
-      "endLine": 64,
+      "startLine": 61,
+      "endLine": 63,
       "signature": "async clickLoginCard()",
       "locatorsUsed": [],
       "code": "async clickLoginCard(): Promise<void> {\n    await this.loginCard.click({ position: { x: 5, y: 5 } });\n  }"
@@ -4346,8 +4346,8 @@
       "kind": "method",
       "parent": "LoginPage",
       "name": "clickLogo",
-      "startLine": 66,
-      "endLine": 68,
+      "startLine": 65,
+      "endLine": 67,
       "signature": "async clickLogo()",
       "locatorsUsed": [],
       "code": "async clickLogo(): Promise<void> {\n    await this.logo.click();\n  }"
@@ -4358,8 +4358,8 @@
       "kind": "method",
       "parent": "LoginPage",
       "name": "clickUsernameLabel",
-      "startLine": 70,
-      "endLine": 72,
+      "startLine": 69,
+      "endLine": 71,
       "signature": "async clickUsernameLabel()",
       "locatorsUsed": [],
       "code": "async clickUsernameLabel(): Promise<void> {\n    await this.usernameLabel.click();\n  }"
@@ -4370,8 +4370,8 @@
       "kind": "method",
       "parent": "LoginPage",
       "name": "hasHorizontalScrollBar",
-      "startLine": 74,
-      "endLine": 78,
+      "startLine": 73,
+      "endLine": 77,
       "signature": "async hasHorizontalScrollBar()",
       "locatorsUsed": [],
       "code": "async hasHorizontalScrollBar(): Promise<boolean> {\n    return await this.page.evaluate(() => {\n      return document.documentElement.scrollWidth > window.innerWidth;\n    });\n  }"
@@ -10933,12 +10933,13 @@
       "parent": "CTMQ-55 - Implement Delete functionality with confirmation modal for Temp, Client, and User",
       "name": "TC-09 - Verify unauthenticated DELETE requests to /api/temps, /api/clients, /api/admin/users are rejected with 401",
       "startLine": 283,
-      "endLine": 296,
+      "endLine": 301,
       "fixtures": [
-        "playwright"
+        "playwright",
+        "baseURL"
       ],
       "locatorsUsed": [],
-      "code": "test('TC-09 - Verify unauthenticated DELETE requests to /api/temps, /api/clients, /api/admin/users are rejected with 401', async ({\n    playwright,\n  }) => {\n    const unauthenticatedContext = await playwright.request.newContext();\n\n    const tempResponse = await unauthenticatedContext.delete('http://localhost:5173/api/temps/99999');\n    expect(tempResponse.status()).toBe(401);\n\n    const clientResponse = await unauthenticatedContext.delete('http://localhost:5173/api/clients/99999');\n    expect(clientResponse.status()).toBe(401);\n\n    const userResponse = await unauthenticatedContext.delete('http://localhost:5173/api/admin/users/99999');\n    expect(userResponse.status()).toBe(401);\n  })"
+      "code": "test('TC-09 - Verify unauthenticated DELETE requests to /api/temps, /api/clients, /api/admin/users are rejected with 401', async ({\n    playwright,\n    baseURL,\n  }) => {\n    const unauthenticatedContext = await playwright.request.newContext({ baseURL });\n\n    try {\n      const tempResponse = await unauthenticatedContext.delete('/api/temps/99999');\n      expect(tempResponse.status()).toBe(401);\n\n      const clientResponse = await unauthenticatedContext.delete('/api/clients/99999');\n      expect(clientResponse.status()).toBe(401);\n\n      const userResponse = await unauthenticatedContext.delete('/api/admin/users/99999');\n      expect(userResponse.status()).toBe(401);\n    } finally {\n      await unauthenticatedContext.dispose();\n    }\n  })"
     },
     {
       "id": "tests/deleteConfirmationFeedback.spec.ts#TC-10_-_Verify_confirmation_modal_accessibility_at",
@@ -10946,8 +10947,8 @@
       "kind": "test",
       "parent": "CTMQ-55 - Implement Delete functionality with confirmation modal for Temp, Client, and User",
       "name": "TC-10 - Verify confirmation modal accessibility attributes (role=\"dialog\", aria-modal=\"true\")",
-      "startLine": 298,
-      "endLine": 319,
+      "startLine": 303,
+      "endLine": 324,
       "fixtures": [
         "authenticatedTempDetailPage"
       ],
@@ -10960,8 +10961,8 @@
       "kind": "test",
       "parent": "CTMQ-57 - Delete Confirmation Error Feedback & State Transition",
       "name": "TC-11 - Verify Temp delete failure (500) closes modal and displays prominent red error banner",
-      "startLine": 324,
-      "endLine": 358,
+      "startLine": 329,
+      "endLine": 363,
       "fixtures": [
         "authenticatedTempDetailPage",
         "page"
@@ -10975,8 +10976,8 @@
       "kind": "test",
       "parent": "CTMQ-57 - Delete Confirmation Error Feedback & State Transition",
       "name": "TC-12 - Verify Client delete failure (500) closes modal and displays prominent red error banner",
-      "startLine": 360,
-      "endLine": 394,
+      "startLine": 365,
+      "endLine": 399,
       "fixtures": [
         "authenticatedClientDetailPage",
         "page"
@@ -10990,8 +10991,8 @@
       "kind": "test",
       "parent": "CTMQ-57 - Delete Confirmation Error Feedback & State Transition",
       "name": "TC-13 - Verify User delete failure (500) closes modal and displays prominent red error banner",
-      "startLine": 396,
-      "endLine": 430,
+      "startLine": 401,
+      "endLine": 435,
       "fixtures": [
         "authenticatedUserDetailPage",
         "page"
@@ -11005,8 +11006,8 @@
       "kind": "test",
       "parent": "CTMQ-57 - Delete Confirmation Error Feedback & State Transition",
       "name": "TC-14 - Verify Temp delete 404 Not Found displays error banner",
-      "startLine": 432,
-      "endLine": 465,
+      "startLine": 437,
+      "endLine": 470,
       "fixtures": [
         "authenticatedTempDetailPage",
         "page"
@@ -11020,8 +11021,8 @@
       "kind": "test",
       "parent": "CTMQ-57 - Delete Confirmation Error Feedback & State Transition",
       "name": "TC-15 - Verify Client delete 404 Not Found displays error banner",
-      "startLine": 467,
-      "endLine": 500,
+      "startLine": 472,
+      "endLine": 505,
       "fixtures": [
         "authenticatedClientDetailPage",
         "page"

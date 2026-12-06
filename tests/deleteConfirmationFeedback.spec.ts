@@ -282,17 +282,22 @@ test.describe('CTMQ-55 - Implement Delete functionality with confirmation modal 
 
   test('TC-09 - Verify unauthenticated DELETE requests to /api/temps, /api/clients, /api/admin/users are rejected with 401', async ({
     playwright,
+    baseURL,
   }) => {
-    const unauthenticatedContext = await playwright.request.newContext();
+    const unauthenticatedContext = await playwright.request.newContext({ baseURL });
 
-    const tempResponse = await unauthenticatedContext.delete('http://localhost:5173/api/temps/99999');
-    expect(tempResponse.status()).toBe(401);
+    try {
+      const tempResponse = await unauthenticatedContext.delete('/api/temps/99999');
+      expect(tempResponse.status()).toBe(401);
 
-    const clientResponse = await unauthenticatedContext.delete('http://localhost:5173/api/clients/99999');
-    expect(clientResponse.status()).toBe(401);
+      const clientResponse = await unauthenticatedContext.delete('/api/clients/99999');
+      expect(clientResponse.status()).toBe(401);
 
-    const userResponse = await unauthenticatedContext.delete('http://localhost:5173/api/admin/users/99999');
-    expect(userResponse.status()).toBe(401);
+      const userResponse = await unauthenticatedContext.delete('/api/admin/users/99999');
+      expect(userResponse.status()).toBe(401);
+    } finally {
+      await unauthenticatedContext.dispose();
+    }
   });
 
   test('TC-10 - Verify confirmation modal accessibility attributes (role="dialog", aria-modal="true")', async ({

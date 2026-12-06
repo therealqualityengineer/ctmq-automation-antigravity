@@ -195,7 +195,7 @@ Emit milestone check-in:
      npm run telemetry:emit -- --ticket {TicketNumber} --agent script-agent --stage VERIFY --step rca-heal --status skipped --reason "Skipped: 100% first-run pass rate"
      ```
 5. **CRITICAL HALT GATE — Application Bug or Unfixable Test Failure**:
-   - If a test continues to fail because of an **application bug/defect**, missing backend behavior, broken environment (`http://localhost:5173` down), or any issue that cannot be resolved without weakening business assertions:
+   - If a test continues to fail because of an **application bug/defect**, missing backend behavior, broken staging environment (Render / Neon unreachable after warm-up), or any issue that cannot be resolved without weakening business assertions:
      1. Emit failure telemetry (which turns the QA-SDLC Live Dashboard dotted arrow and status badge crimson red `Halted • Bug / Failure`):
         ```bash
         npm run telemetry:emit -- --ticket {TicketNumber} --agent script-agent --stage VERIFY --step rca-heal --status failed --message "Halted due to application bug / unfixable test failure"

@@ -11,6 +11,7 @@
     "build:corpus": "node scripts/context-engine/ast-chunker.js",
     "corpus:query": "node scripts/context-engine/query-corpus.js",
     "dashboard": "node scripts/dashboard/server.js",
+    "staging:check": "node scripts/staging-wakeup.js",
     "telemetry:emit": "node scripts/telemetry/emit.js",
     "telemetry:seed": "node scripts/telemetry/seed-history.js"
   },
@@ -25,7 +26,9 @@
   "devDependencies": {
     "@playwright/test": "^1.49.0",
     "@types/node": "^22.0.0",
+    "@types/pg": "^8.23.1",
     "dotenv": "^16.4.7",
+    "pg": "^8.23.1",
     "typescript": "^5.6.0"
   }
 }

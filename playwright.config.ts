@@ -1,8 +1,11 @@
 import { defineConfig, devices } from '@playwright/test';
 import dotenv from 'dotenv';
 import path from 'path';
+import { getStagingOrigin } from './utils/envConfig';
 
 dotenv.config({ path: path.resolve(__dirname, '.env') });
+
+const stagingOrigin = getStagingOrigin();
 
 export default defineConfig({
   testDir: './tests',
@@ -10,19 +13,24 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   workers: 2,
+  timeout: 60000,
+  expect: {
+    timeout: 10000,
+  },
+  globalSetup: require.resolve('./utils/globalSetup'),
   reporter: [
     ['list'],
     ['html', { outputFolder: 'playwright-report', open: 'never' }],
-    ['./utils/telemetryReporter.ts']
+    ['./utils/telemetryReporter.ts'],
   ],
   use: {
     headless: false,
-    baseURL: process.env.URL || process.env.BASE_URL || 'https://demo.playwright.dev',
+    baseURL: stagingOrigin,
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
-    actionTimeout: 15000,
-    navigationTimeout: 30000,
+    actionTimeout: 20000,
+    navigationTimeout: 60000,
   },
   projects: [
     {
