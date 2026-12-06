@@ -38,26 +38,26 @@
     </div>
 
     <div class="topbar-right">
-      <div id="globalStatusChip" class="status-chip completed">
+      <div id="globalStatusChip" class="status-chip waiting">
         <span class="status-dot"></span>
-        <span id="globalStatusText">Completed</span>
+        <span id="globalStatusText">Waiting • Pending</span>
       </div>
       <div class="header-metrics">
         <div class="metric-row">
           <span class="m-label">PLAN &amp; BRANCH</span>
-          <span class="m-val" id="hdrPlanTime">02:48</span>
+          <span class="m-val" id="hdrPlanTime">00:00</span>
         </div>
         <div class="metric-row">
           <span class="m-label">SCRIPT &amp; CORPUS</span>
-          <span class="m-val" id="hdrScriptTime">04:48</span>
+          <span class="m-val" id="hdrScriptTime">00:00</span>
         </div>
         <div class="metric-row">
           <span class="m-label">PLAYWRIGHT &amp; RCA</span>
-          <span class="m-val" id="hdrVerifyTime">03:12</span>
+          <span class="m-val" id="hdrVerifyTime">00:00</span>
         </div>
         <div class="metric-row highlight">
           <span class="m-label">TOTAL AGENT TIME</span>
-          <span class="m-val" id="hdrTotalTime">11:36</span>
+          <span class="m-val" id="hdrTotalTime">00:00</span>
         </div>
       </div>
     </div>
@@ -69,7 +69,7 @@
   <main id="tab-live-flow" class="tab-panel active">
     <div class="subbar">
       <div class="subbar-left">
-        <span id="recordedStateLabel" class="recorded-state-text">RECORDED STATE • COMPLETED</span>
+        <span id="recordedStateLabel" class="recorded-state-text">WAITING FOR AGENT START • ALL STAGES PENDING</span>
         <span id="envTargetBadge" class="port-guard-badge" title="CTMQ Staging Environment | QA-SDLC Dashboard runs on :5174">
           🌐 Staging: Render • Dashboard: 127.0.0.1:5174
         </span>
@@ -111,7 +111,7 @@
                     <span id="orchName" class="orch-name">QA Orchestrator Agent</span>
                     <code id="orchCodeId" class="orch-code-id">qa-orchestrator-agent</code>
                     <span id="orchTag" class="orch-tag">AGENT / SUB-AGENT</span>
-                    <span id="orchStateBadge" class="orch-state-badge">Completed</span>
+                    <span id="orchStateBadge" class="orch-state-badge">○ Waiting</span>
                   </div>
                   <div id="orchSubtext" class="orch-subtext">
                     ↓ Autonomous E2E workflow coordinating git-agent ⇢ plan-agent ⇢ script-agent ⇢ jira-agent

@@ -251,6 +251,12 @@ body {
   border: 1px solid var(--red-border);
 }
 
+.status-chip.waiting {
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+}
+
 .status-dot {
   width: 8px;
   height: 8px;
@@ -464,6 +470,15 @@ body {
 
 .orchestrator-box.orch-running {
   box-shadow: 0 0 0 4px rgba(123, 77, 255, 0.22), 0 8px 22px rgba(94, 44, 237, 0.34);
+}
+
+.orchestrator-box.orch-waiting {
+  background: linear-gradient(135deg, #475569, #64748b);
+  box-shadow: 0 4px 14px rgba(71, 85, 105, 0.22);
+}
+
+.orchestrator-box.orch-waiting .orch-state-badge {
+  color: #475569;
 }
 
 .orchestrator-box.orch-failed {
@@ -846,6 +861,11 @@ body {
 .stage-pill.waiting {
   background: #f1f5f9;
   color: #64748b;
+}
+
+.stage-pill.partial {
+  background: #eef2ff;
+  color: #4338ca;
 }
 
 .step-name-wrap {

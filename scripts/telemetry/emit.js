@@ -79,6 +79,70 @@ function inferTicketFromBranch(branch) {
   return match ? match[1].toUpperCase() : 'CTMQ-LIVE';
 }
 
+const EARLY_STAGE_ORDER = {
+  BRANCH: 1,
+  DEFINE: 2,
+  MANUAL_QA: 3,
+  BUILD: 4,
+  VERIFY: 5,
+  SHIP: 6
+};
+
+/**
+ * Slices a ticket's append-only ledger down to ONLY the active/latest run so that
+ * re-running an agent or orchestrator on an existing ticket resets all unexecuted
+ * stages to "Waiting" instead of showing stale "Passed" badges from previous runs.
+ */
+function sliceLatestRun(rawEvents) {
+  if (!Array.isArray(rawEvents) || rawEvents.length === 0) return [];
+
+  // 1. Always start from the most recent explicit run-start / orchestrator-start / reset marker.
+  let startIdx = 0;
+  for (let i = rawEvents.length - 1; i >= 0; i--) {
+    const e = rawEvents[i];
+    if (e.step === 'orchestrator-start' || e.step === 'run-start' || e.runReset === true) {
+      startIdx = i;
+      break;
+    }
+  }
+
+  let sliced = rawEvents.slice(startIdx);
+
+  // 2. If a previous run finished (orchestrator-complete or jira-close passed) and
+  //    new events were appended afterward without orchestrator-start (e.g. standalone re-run),
+  //    start the active run right after that completed closure event.
+  for (let i = sliced.length - 1; i >= 0; i--) {
+    const e = sliced[i];
+    if (
+      (e.step === 'orchestrator-complete' || e.step === 'jira-close') &&
+      e.status === 'passed' &&
+      i < sliced.length - 1
+    ) {
+      sliced = sliced.slice(i + 1);
+      break;
+    }
+  }
+
+  // 3. If a previous run reached SHIP:raise-pr (passed) and after >= 30 minutes a new
+  //    earlier-stage event (BRANCH/DEFINE/MANUAL_QA/BUILD) arrives without orchestrator-start,
+  //    treat that event as the start of a fresh run.
+  for (let i = sliced.length - 1; i >= 0; i--) {
+    const e = sliced[i];
+    if (e.step === 'raise-pr' && e.status === 'passed' && i < sliced.length - 1) {
+      const nextEvt = sliced[i + 1];
+      const prevMs = new Date(e.timestamp || 0).getTime();
+      const nextMs = new Date(nextEvt.timestamp || 0).getTime();
+      const stageRank = EARLY_STAGE_ORDER[(nextEvt.stage || '').toUpperCase()] || 99;
+      if (stageRank <= 4 && nextMs - prevMs >= 30 * 60 * 1000) {
+        sliced = sliced.slice(i + 1);
+        break;
+      }
+    }
+  }
+
+  return sliced;
+}
+
 function readExistingEvents(ledgerFile) {
   if (!fs.existsSync(ledgerFile)) return [];
   return fs
@@ -96,20 +160,21 @@ function readExistingEvents(ledgerFile) {
 }
 
 function computeElapsedSeconds(existingEvents, step, nowIso) {
+  const activeRunEvents = sliceLatestRun(existingEvents);
   const nowMs = new Date(nowIso).getTime();
-  if (Number.isNaN(nowMs) || existingEvents.length === 0) return 15;
+  if (Number.isNaN(nowMs) || activeRunEvents.length === 0) return 15;
 
-  // Prefer matching in_progress event for the same step
-  for (let i = existingEvents.length - 1; i >= 0; i--) {
-    const prev = existingEvents[i];
+  // Prefer matching in_progress event for the same step within the current run
+  for (let i = activeRunEvents.length - 1; i >= 0; i--) {
+    const prev = activeRunEvents[i];
     if (prev.step === step && prev.status === 'in_progress' && prev.timestamp) {
       const diffSec = Math.round((nowMs - new Date(prev.timestamp).getTime()) / 1000);
       if (diffSec > 0 && diffSec < 1800) return diffSec;
     }
   }
 
-  // Otherwise use elapsed time since the most recent completed event
-  const lastEvt = existingEvents[existingEvents.length - 1];
+  // Otherwise use elapsed time since the most recent event in the current run
+  const lastEvt = activeRunEvents[activeRunEvents.length - 1];
   if (lastEvt && lastEvt.timestamp) {
     const diffSec = Math.round((nowMs - new Date(lastEvt.timestamp).getTime()) / 1000);
     if (diffSec > 0 && diffSec < 1800) return diffSec;
@@ -197,4 +262,4 @@ if (require.main === module) {
   );
 }
 
-module.exports = { emitEvent, TELEMETRY_DIR, STEP_LABELS };
+module.exports = { emitEvent, sliceLatestRun, TELEMETRY_DIR, STEP_LABELS };
