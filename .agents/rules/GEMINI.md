@@ -115,13 +115,21 @@ To give clear visibility into ongoing work without forcing the user to expand co
   - **Corpus Reusability**: Which existing methods or locators were reused
   - **Test Results**: Total tests run, pass count, duration
   - **Knowledge Sync**: Status of `code-corpus.json` and gotchas updates
+  - **Live Dashboard Verification**: Direct link to `http://127.0.0.1:5174/?ticket=<Ticket>`
   - **Next Step**: Immediate next trigger (e.g., `Raise PR`).
 
 ## 9. Staging Environment (Render + Neon) & QA-SDLC Live Dashboard (`http://127.0.0.1:5174`)
 - **Staging-Only Target (No Localhost Testing)**: All manual, exploratory, probe, and Playwright automation tests run **exclusively** against the deployed **Render + Neon staging environment** configured via `URL` / `BASE_URL` in `.env` (single-container deployment serving both UI and `/api/*`). Never target `localhost` or `127.0.0.1` for application testing (`utils/envConfig.ts` enforces this guardrail).
 - **Render Cold-Start Warm-Up**: Render free tier spins down after ~15 minutes of inactivity (50s+ cold start) and Neon scales compute to zero when idle. `utils/globalSetup.ts` automatically runs before every Playwright test execution to check UI (`/login`) + API (`/api/temps`) readiness, spin up Render on idle, optionally trigger `RENDER_DEPLOY_HOOK_URL` if still down, and wake Neon PostgreSQL. You can also run `npm run staging:check` anytime before manual probes.
 - **Neon PostgreSQL DB Verification**: Direct database assertions use `utils/dbClient.ts` (`queryDb`, `queryOne`, `verifyDbConnection`, `closeDbPool`) backed by `DATABASE_URL` in gitignored `.env`. Never commit database credentials.
-- **QA-SDLC Live Dashboard**: The local observability dashboard runs on `http://127.0.0.1:5174` (`npm run dashboard`) or inside VS Code Simple Browser.
+- **QA-SDLC Live Dashboard — Mandatory Startup Check & Link Announcement**:
+  - The local observability dashboard runs on `http://127.0.0.1:5174` (`npm run dashboard`) or inside VS Code Simple Browser.
+  - **Whenever ANY QA agent or skill starts** (`qa-orchestrator-agent`, `git-agent`, `plan-agent`, `script-agent`, `jira-agent`):
+    1. Check whether the dashboard server is already running via `npm run dashboard:status -- --ticket <Ticket>`.
+    2. If `STOPPED`, start `npm run dashboard` in the background (`IsDaemon: true`) before proceeding.
+    3. **Immediately announce in chat** that the live dashboard is running and provide the clickable direct verification URL so the user can watch execution in real time:
+       > 📊 **QA-SDLC Live Dashboard is running**: http://127.0.0.1:5174/?ticket=<Ticket> *(open to watch live execution & verify)*
+    4. Also include the verification link in the final summary upon completion (or halt).
 - **Live Telemetry Emission**:
   - Each agent (`plan-agent`, `git-agent`, `script-agent`, `jira-agent`) must emit structured telemetry events to `.context/telemetry/<JiraTicket>.jsonl` via `npm run telemetry:emit -- --ticket <Ticket> --agent <agent> --stage <DEFINE|BRANCH|BUILD|VERIFY|SHIP> --step <step> --status <in_progress|passed|skipped|failed|repaired> --message "<detail>"` at major workflow transitions (including when a step is skipped or when RCA repairs a failure).
   - Playwright test runs automatically stream test-level telemetry via `utils/telemetryReporter.ts` registered in `playwright.config.ts`.

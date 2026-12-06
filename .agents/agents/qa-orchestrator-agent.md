@@ -44,7 +44,7 @@ Implement Test {TicketNumber}
      - **STOP THE WORKFLOW IMMEDIATELY.**
      - **Never** weaken assertions to force a failing test to pass.
      - **Never** raise a Pull Request or close a Jira ticket if any automated test is failing.
-     - Emit failure telemetry (`--status failed`) for the active step and present a detailed **Blocker / Defect Diagnostic Report** to the user so they can decide how to proceed.
+     - Emit failure telemetry (`--status failed`) for the active step AND emit orchestrator halt telemetry (`npm run telemetry:emit -- --ticket {TicketNumber} --agent qa-orchestrator-agent --stage ORCHESTRATOR --step orchestrator-halt --status failed --message "<blocker summary>"`), then present a detailed **Blocker / Defect Diagnostic Report** to the user so they can decide how to proceed.
 
 ---
 
@@ -72,13 +72,27 @@ flowchart TD
 
 ---
 
+### Phase 0: Ensure QA-SDLC Live Dashboard Is Running & Announce Link
+
+Before running Phase 1:
+1. Check if the local QA-SDLC Live Dashboard (`http://127.0.0.1:5174`) is already running:
+   ```bash
+   npm run dashboard:status -- --ticket {TicketNumber}
+   ```
+2. If `STOPPED`, start `npm run dashboard` as a background daemon (`IsDaemon: true`) and confirm it is reachable.
+3. **Immediately announce the live dashboard link in chat** so the user can watch the orchestrated E2E run in real time:
+   > 📊 **QA-SDLC Live Dashboard is running**: http://127.0.0.1:5174/?ticket={TicketNumber} *(open to watch live execution & verify)*
+
+---
+
 ### Phase 1: Branch Verification & Safe Branch Creation (`git-agent`)
 
 Emit milestone check-in:
 > 🌿 *Phase 1: Verifying Git branch state and ensuring dedicated ticket branch for `{TicketNumber}` (`git-agent`)*
 
-0. Emit `in_progress` telemetry so the **QA-SDLC Live Dashboard** (`http://127.0.0.1:5174`) activates the dotted arrow from `qa-orchestrator-agent` to `BRANCH:branch-create`:
+0. Emit `orchestrator-start` and `BRANCH:branch-create` `in_progress` telemetry so the **QA-SDLC Live Dashboard** (`http://127.0.0.1:5174`) enters **Orchestrated E2E** mode and activates the dotted arrow from `qa-orchestrator-agent` to `BRANCH:branch-create`:
    ```bash
+   npm run telemetry:emit -- --ticket {TicketNumber} --agent qa-orchestrator-agent --stage ORCHESTRATOR --step orchestrator-start --status in_progress --message "Started autonomous E2E workflow for {TicketNumber}"
    npm run telemetry:emit -- --ticket {TicketNumber} --agent git-agent --stage BRANCH --step branch-create --status in_progress --message "Checking active Git branch and ensuring dedicated branch for {TicketNumber}"
    ```
 1. Read and follow **Workflow 1 (`CB {TicketNumber}`)** in [`.agents/skills/git-agent/SKILL.md`](../skills/git-agent/SKILL.md).
@@ -283,6 +297,7 @@ Emit milestone check-in:
      - Emit telemetry:
        ```bash
        npm run telemetry:emit -- --ticket {TicketNumber} --agent jira-agent --stage SHIP --step jira-close --status passed --message "Completed QA Testing Antigravity sub-task, verified siblings, and closed {TicketNumber}"
+       npm run telemetry:emit -- --ticket {TicketNumber} --agent qa-orchestrator-agent --stage ORCHESTRATOR --step orchestrator-complete --status passed --message "Completed autonomous E2E workflow for {TicketNumber}"
        ```
 
 ---
@@ -316,4 +331,7 @@ Conclude every `Implement Test {TicketNumber}` execution with a comprehensive en
 - **Sub-task (`QA Testing Antigravity`)**: Completed
 - **Sibling Sub-tasks Audit**: {All Completed / Blocked by Open Siblings}
 - **Parent Ticket (`{TicketNumber}`)**: {Completed / Open}
+
+### 5. Live Dashboard & Audit Trail
+- **QA-SDLC Live Dashboard**: http://127.0.0.1:5174/?ticket={TicketNumber}
 ```
