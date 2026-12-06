@@ -3,7 +3,10 @@ import { BasePage } from './BasePage';
 
 export class NavigationPage extends BasePage {
   readonly navContainer: Locator;
+  readonly appShellRoot: Locator;
   readonly homeLink: Locator;
+  readonly ordersLink: Locator;
+  readonly longTermLink: Locator;
   readonly tempLink: Locator;
   readonly clientLink: Locator;
   readonly adminLink: Locator;
@@ -16,7 +19,10 @@ export class NavigationPage extends BasePage {
   constructor(page: Page) {
     super(page);
     this.navContainer = page.locator('div.flex.gap-2.px-4, nav').first();
+    this.appShellRoot = page.locator('div.min-h-screen').first();
     this.homeLink = page.getByRole('link', { name: 'Home', exact: true });
+    this.ordersLink = page.getByRole('link', { name: 'Orders', exact: true });
+    this.longTermLink = page.getByRole('link', { name: 'Long Term', exact: true });
     this.tempLink = page.getByRole('link', { name: 'Temp', exact: true });
     this.clientLink = page.getByRole('link', { name: 'Client', exact: true });
     this.adminLink = page.getByRole('link', { name: 'Admin', exact: true });
@@ -29,6 +35,14 @@ export class NavigationPage extends BasePage {
 
   async gotoHome(): Promise<void> {
     await this.navigate('/');
+  }
+
+  async gotoOrders(): Promise<void> {
+    await this.navigate('/orders');
+  }
+
+  async gotoLongTerm(): Promise<void> {
+    await this.navigate('/long-term');
   }
 
   async gotoTemp(): Promise<void> {
@@ -49,6 +63,22 @@ export class NavigationPage extends BasePage {
 
   async clickHome(): Promise<void> {
     await this.homeLink.click();
+  }
+
+  async clickOrders(): Promise<void> {
+    await this.ordersLink.click();
+  }
+
+  async clickLongTerm(): Promise<void> {
+    await this.longTermLink.click();
+  }
+
+  getPrimaryTabLink(name: string): Locator {
+    return this.page.getByRole('link', { name, exact: true });
+  }
+
+  async clickPrimaryTab(name: string): Promise<void> {
+    await this.getPrimaryTabLink(name).click();
   }
 
   async clickTemp(): Promise<void> {
@@ -82,6 +112,10 @@ export class NavigationPage extends BasePage {
     const ariaCurrent = await tabLocator.getAttribute('aria-current');
     const className = await tabLocator.getAttribute('class');
     return ariaCurrent === 'page' || (className ? className.includes('border-blue-900') : false);
+  }
+
+  async reloadPage(): Promise<void> {
+    await this.page.reload({ waitUntil: 'domcontentloaded' });
   }
 
   async goBack(): Promise<void> {
