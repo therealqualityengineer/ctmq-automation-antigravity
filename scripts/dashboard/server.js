@@ -292,6 +292,68 @@ function readTicketTitleFromTestPlan(ticketId) {
   return `Live Agent Execution (${ticketId})`;
 }
 
+function detectExecutionContext(evts) {
+  const list = Array.isArray(evts) ? evts : [];
+  const stepMap = {};
+  for (const e of list) {
+    if (e.step) stepMap[e.step] = e;
+  }
+
+  const hasOrchestratorEvent = list.some(
+    (e) =>
+      e.agent === 'qa-orchestrator-agent' ||
+      e.stage === 'ORCHESTRATOR' ||
+      (e.step && e.step.startsWith('orchestrator-'))
+  );
+
+  const activeAgents = [];
+  const activeStages = [];
+  for (const e of list) {
+    if (e.agent && e.agent !== 'qa-orchestrator-agent' && !activeAgents.includes(e.agent)) {
+      activeAgents.push(e.agent);
+    }
+    if (
+      e.stage &&
+      e.stage !== 'ORCHESTRATOR' &&
+      !activeStages.includes(e.stage)
+    ) {
+      activeStages.push(e.stage);
+    }
+  }
+
+  let mode = 'orchestrated';
+  let primaryAgent = 'qa-orchestrator-agent';
+
+  if (hasOrchestratorEvent) {
+    mode = 'orchestrated';
+    primaryAgent = 'qa-orchestrator-agent';
+  } else if (activeAgents.length === 1) {
+    mode = 'standalone';
+    primaryAgent = activeAgents[0];
+  } else if (activeAgents.length >= 2) {
+    mode = 'manual-chain';
+    primaryAgent = activeAgents[activeAgents.length - 1];
+  } else {
+    mode = 'orchestrated';
+    primaryAgent = 'qa-orchestrator-agent';
+  }
+
+  const isPlaywrightOnly =
+    mode === 'standalone' &&
+    primaryAgent === 'script-agent' &&
+    Object.keys(stepMap).length > 0 &&
+    Object.keys(stepMap).every((s) => s === 'playwright-run');
+
+  return {
+    mode, // 'orchestrated' | 'standalone' | 'manual-chain'
+    hasOrchestratorEvent,
+    primaryAgent,
+    activeAgents,
+    activeStages,
+    isPlaywrightOnly
+  };
+}
+
 function buildLiveTicketSummary(tId, evts) {
   const title = readTicketTitleFromTestPlan(tId);
   const lastEvt = evts[evts.length - 1] || {};
@@ -412,22 +474,38 @@ function buildLiveTicketSummary(tId, evts) {
     }
   }
 
-  // Determine workflow state: failed | in_progress | pr_raised | completed
+  // Determine workflow state: failed | in_progress | pr_raised | completed | skill_completed | awaiting_next
+  const execCtx = detectExecutionContext(evts);
   const anyStepFailed =
     lastEvt.status === 'failed' ||
     Object.values(stepMap).some((e) => e.status === 'failed');
-  const anyStepInProgress = Object.values(stepMap).some((e) => e.status === 'in_progress');
-  const isClosed = stepMap['jira-close']?.status === 'passed';
+  const isOrchComplete = stepMap['orchestrator-complete']?.status === 'passed';
+  const isOrchHalted = stepMap['orchestrator-halt']?.status === 'failed';
+  const anyStepInProgress = Object.entries(stepMap).some(([step, e]) => {
+    if (step === 'orchestrator-start' && (isOrchComplete || isOrchHalted || stepMap['jira-close']?.status === 'passed')) {
+      return false;
+    }
+    return e.status === 'in_progress';
+  });
+  const isClosed = stepMap['jira-close']?.status === 'passed' || isOrchComplete;
   const isPrRaised = stepMap['raise-pr']?.status === 'passed';
-  const workflowState = anyStepFailed
-    ? 'failed'
-    : anyStepInProgress
-    ? 'in_progress'
-    : isClosed
-    ? 'completed'
-    : isPrRaised
-    ? 'pr_raised'
-    : 'in_progress';
+
+  let workflowState;
+  if (anyStepFailed) {
+    workflowState = 'failed';
+  } else if (anyStepInProgress) {
+    workflowState = 'in_progress';
+  } else if (isClosed) {
+    workflowState = 'completed';
+  } else if (isPrRaised) {
+    workflowState = 'pr_raised';
+  } else if (execCtx.mode === 'standalone' && evts.length > 0) {
+    workflowState = 'skill_completed';
+  } else if (execCtx.mode === 'manual-chain' && evts.length > 0) {
+    workflowState = 'awaiting_next';
+  } else {
+    workflowState = 'in_progress';
+  }
 
   return {
     ticket: tId,
@@ -435,6 +513,7 @@ function buildLiveTicketSummary(tId, evts) {
     branch,
     prNumber,
     workflowState,
+    executionContext: execCtx,
     completedAt: lastEvt.timestamp || new Date().toISOString(),
     era: 'Live Agent Telemetry',
     manualEstimateMin: 240,
@@ -597,6 +676,7 @@ function buildFullDashboardState(requestedTicket) {
     summary.tickets[summary.tickets.length - 1];
 
   const events = readLedgerEvents(selectedTicket.ticket);
+  const executionContext = detectExecutionContext(events);
   const evaluation = computeAgentEvaluationMetrics(summary.tickets);
   const architecture = inspectArchitectureGates();
   const gitInfo = getGitInfo();
@@ -607,6 +687,7 @@ function buildFullDashboardState(requestedTicket) {
     gitInfo,
     activeState,
     selectedTicket,
+    executionContext,
     tickets: summary.tickets,
     events,
     evaluation,

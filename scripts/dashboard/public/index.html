@@ -89,7 +89,12 @@
         <section class="card delivery-flow-card">
           <div class="card-header-row">
             <h2 class="card-title">Delivery flow</h2>
-            <span id="ticketSubtitle" class="ticket-subtitle"></span>
+            <div class="flow-header-actions">
+              <button id="focusModeToggleBtn" class="focus-toggle-btn hidden" type="button" title="Toggle between active skill stages and all 5 stages">
+                Show all 5 stages
+              </button>
+              <span id="ticketSubtitle" class="ticket-subtitle"></span>
+            </div>
           </div>
 
           <!-- FLOW DIAGRAM VIEW -->
@@ -97,15 +102,15 @@
             <div class="orchestrator-row">
               <div class="trigger-entry-group">
                 <div id="humanTriggerPill" class="human-trigger-pill">→ Implement Test CTMQ-75</div>
-                <span class="trigger-dotted-arrow" title="Triggers QA Orchestrator Agent">┄┄┄▸</span>
+                <span id="triggerDottedArrow" class="trigger-dotted-arrow" title="Triggers active agent or skill">┄┄┄▸</span>
               </div>
               <div id="orchestratorNode" class="orchestrator-box">
-                <div class="orch-icon">⚡</div>
+                <div id="orchIcon" class="orch-icon">⚡</div>
                 <div class="orch-body">
                   <div class="orch-title-row">
-                    <span class="orch-name">QA Orchestrator Agent</span>
-                    <code class="orch-code-id">qa-orchestrator-agent</code>
-                    <span class="orch-tag">AGENT / SUB-AGENT</span>
+                    <span id="orchName" class="orch-name">QA Orchestrator Agent</span>
+                    <code id="orchCodeId" class="orch-code-id">qa-orchestrator-agent</code>
+                    <span id="orchTag" class="orch-tag">AGENT / SUB-AGENT</span>
                     <span id="orchStateBadge" class="orch-state-badge">Completed</span>
                   </div>
                   <div id="orchSubtext" class="orch-subtext">

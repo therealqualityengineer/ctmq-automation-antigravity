@@ -34,6 +34,18 @@ Raise PR
 
 ## Workflows
 
+### Pre-flight (All Workflows): Ensure QA-SDLC Live Dashboard Is Running & Announce Link
+Before starting either `CB` or `Raise PR`:
+1. Check if the local dashboard is already running:
+   ```bash
+   npm run dashboard:status -- --ticket {JiraTicket}
+   ```
+2. If `STOPPED`, start `npm run dashboard` as a background daemon (`IsDaemon: true`).
+3. Immediately inform the user in chat that the live dashboard is running with the direct verification link:
+   > 📊 **QA-SDLC Live Dashboard is running**: http://127.0.0.1:5174/?ticket={JiraTicket} *(open to watch `git-agent` live & verify)*
+
+---
+
 ### Workflow 1: Create Branch from Latest Main (`CB`)
 
 Triggered by `CB {Branch Name/Ticket number}`. Ensures `main` is completely up-to-date with remote, creates a new working branch off `main` with proper naming conventions, and switches to it.

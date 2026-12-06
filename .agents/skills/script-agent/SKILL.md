@@ -24,6 +24,15 @@ Write test {JiraTicket}
 
 ## End-to-End Workflow
 
+### Step 0: Ensure QA-SDLC Live Dashboard Is Running & Announce Link
+1. Check if the local dashboard is already running:
+   ```bash
+   npm run dashboard:status -- --ticket {JiraTicket}
+   ```
+2. If `STOPPED`, start `npm run dashboard` as a background daemon (`IsDaemon: true`).
+3. Immediately inform the user in chat that the live dashboard is running with the direct verification link:
+   > 📊 **QA-SDLC Live Dashboard is running**: http://127.0.0.1:5174/?ticket={JiraTicket} *(open to watch `script-agent` live & verify)*
+
 ### Step 1: Fetch Ticket & Filter Sub-Task
 1. Call `getAccessibleAtlassianResources` (use cached `cloudId`).
 2. Fetch `{JiraTicket}` and its issue links/sub-tasks via `getJiraIssue`.

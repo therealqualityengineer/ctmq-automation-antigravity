@@ -50,6 +50,15 @@ flowchart TD
     J --> K["Output Final Lifecycle Summary"]
 ```
 
+### Step 0: Ensure QA-SDLC Live Dashboard Is Running & Announce Link
+1. Check if the local dashboard is already running:
+   ```bash
+   npm run dashboard:status -- --ticket {JiraTicket}
+   ```
+2. If `STOPPED`, start `npm run dashboard` as a background daemon (`IsDaemon: true`).
+3. Immediately inform the user in chat that the live dashboard is running with the direct verification link:
+   > 📊 **QA-SDLC Live Dashboard is running**: http://127.0.0.1:5174/?ticket={JiraTicket} *(open to watch `jira-agent` live & verify)*
+
 ### Step 1: Discover Active User & Site Context
 1. Call `getAccessibleAtlassianResources` to retrieve and cache the `cloudId`.
 2. Call `atlassianUserInfo` to get the current user's `accountId` ("myself").

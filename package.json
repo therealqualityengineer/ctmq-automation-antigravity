@@ -11,6 +11,7 @@
     "build:corpus": "node scripts/context-engine/ast-chunker.js",
     "corpus:query": "node scripts/context-engine/query-corpus.js",
     "dashboard": "node scripts/dashboard/server.js",
+    "dashboard:status": "node scripts/dashboard/check.js",
     "staging:check": "node scripts/staging-wakeup.js",
     "telemetry:emit": "node scripts/telemetry/emit.js",
     "telemetry:seed": "node scripts/telemetry/seed-history.js"

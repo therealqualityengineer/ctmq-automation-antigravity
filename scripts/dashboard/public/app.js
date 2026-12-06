@@ -2,6 +2,94 @@
 (function () {
   let currentState = null;
   let selectedTicketId = null;
+  let showAllStagesOverride = false;
+
+  const SKILL_META = {
+    'plan-agent': {
+      name: 'Plan Agent (Test Design)',
+      shortName: 'plan-agent',
+      icon: '📋',
+      trigger: (ticket) => `→ Add Testcase ${ticket}`
+    },
+    'script-agent': {
+      name: 'Script Agent (Playwright Build & Verify)',
+      shortName: 'script-agent',
+      icon: '🛠',
+      trigger: (ticket, ctx) =>
+        ctx && ctx.isPlaywrightOnly ? `→ npx playwright test` : `→ Write test ${ticket}`
+    },
+    'git-agent': {
+      name: 'Git Agent (Branch & PR)',
+      shortName: 'git-agent',
+      icon: '🌿',
+      trigger: (ticket, _ctx, stepMap) =>
+        stepMap && stepMap['raise-pr'] ? `→ Raise PR ${ticket}` : `→ CB ${ticket}`
+    },
+    'jira-agent': {
+      name: 'Jira Agent (Lifecycle & Closure)',
+      shortName: 'jira-agent',
+      icon: '✅',
+      trigger: (ticket) => `→ CL ${ticket}`
+    }
+  };
+
+  function getSkillMeta(agentId) {
+    return (
+      SKILL_META[agentId] || {
+        name: `${agentId || 'Standalone Skill'}`,
+        shortName: agentId || 'skill',
+        icon: '⚙',
+        trigger: (ticket) => `→ ${agentId || 'Run'} ${ticket}`
+      }
+    );
+  }
+
+  function resolveExecutionContext(state, stepMap) {
+    if (state.executionContext) return state.executionContext;
+    const events = state.events || [];
+    const hasOrchestratorEvent = events.some(
+      (e) =>
+        e.agent === 'qa-orchestrator-agent' ||
+        e.stage === 'ORCHESTRATOR' ||
+        (e.step && e.step.startsWith('orchestrator-'))
+    );
+    const activeAgents = [];
+    const activeStages = [];
+    for (const e of events) {
+      if (e.agent && e.agent !== 'qa-orchestrator-agent' && !activeAgents.includes(e.agent)) {
+        activeAgents.push(e.agent);
+      }
+      if (e.stage && e.stage !== 'ORCHESTRATOR' && !activeStages.includes(e.stage)) {
+        activeStages.push(e.stage);
+      }
+    }
+    const mode = hasOrchestratorEvent
+      ? 'orchestrated'
+      : activeAgents.length === 1
+      ? 'standalone'
+      : activeAgents.length >= 2
+      ? 'manual-chain'
+      : 'orchestrated';
+    const primaryAgent =
+      mode === 'orchestrated'
+        ? 'qa-orchestrator-agent'
+        : mode === 'standalone'
+        ? activeAgents[0]
+        : activeAgents[activeAgents.length - 1];
+    const isPlaywrightOnly =
+      mode === 'standalone' &&
+      primaryAgent === 'script-agent' &&
+      Object.keys(stepMap || {}).length > 0 &&
+      Object.keys(stepMap || {}).every((s) => s === 'playwright-run');
+    return {
+      mode,
+      hasOrchestratorEvent,
+      primaryAgent,
+      activeAgents,
+      activeStages,
+      isPlaywrightOnly
+    };
+  }
 
   const SWIMLANE_SCHEMA = [
     {
@@ -127,17 +215,42 @@
     const chip = document.getElementById('globalStatusChip');
     const statusText = document.getElementById('globalStatusText');
     const wfState = t.workflowState || 'completed';
+    const execCtx = resolveExecutionContext(state);
 
     if (wfState === 'failed') {
       chip.className = 'status-chip failed';
-      statusText.textContent = 'Halted • Bug / Failure';
+      statusText.textContent =
+        execCtx.mode === 'standalone'
+          ? `Failed • ${execCtx.primaryAgent}`
+          : 'Halted • Bug / Failure';
       document.getElementById('modeBadge').textContent = '● live stream';
-      document.getElementById('recordedStateLabel').textContent = `WORKFLOW HALTED • BUG OR BLOCKER DETECTED ON ${t.ticket}`;
+      document.getElementById('recordedStateLabel').textContent =
+        execCtx.mode === 'standalone'
+          ? `STANDALONE SKILL FAILED • ${execCtx.primaryAgent.toUpperCase()} ON ${t.ticket}`
+          : `WORKFLOW HALTED • BUG OR BLOCKER DETECTED ON ${t.ticket}`;
     } else if (wfState === 'in_progress') {
       chip.className = 'status-chip running';
-      statusText.textContent = 'Live Running';
+      statusText.textContent =
+        execCtx.mode === 'standalone'
+          ? `Running • ${execCtx.primaryAgent}`
+          : 'Live Running';
       document.getElementById('modeBadge').textContent = '● live stream';
-      document.getElementById('recordedStateLabel').textContent = 'LIVE TELEMETRY STREAM • ACTIVE';
+      document.getElementById('recordedStateLabel').textContent =
+        execCtx.mode === 'standalone'
+          ? `LIVE STANDALONE SKILL • ${execCtx.primaryAgent.toUpperCase()} ACTIVE`
+          : execCtx.mode === 'manual-chain'
+          ? `LIVE MANUAL SKILL PIPELINE • ${execCtx.primaryAgent.toUpperCase()} ACTIVE`
+          : 'LIVE ORCHESTRATED E2E STREAM • ACTIVE';
+    } else if (wfState === 'skill_completed') {
+      chip.className = 'status-chip completed';
+      statusText.textContent = `✓ ${execCtx.primaryAgent} Done`;
+      document.getElementById('modeBadge').textContent = '◉ standalone skill';
+      document.getElementById('recordedStateLabel').textContent = `STANDALONE SKILL COMPLETED • ${execCtx.primaryAgent.toUpperCase()} (${t.ticket})`;
+    } else if (wfState === 'awaiting_next') {
+      chip.className = 'status-chip paused';
+      statusText.textContent = `Paused • ${execCtx.activeAgents.length} Skills Done`;
+      document.getElementById('modeBadge').textContent = '⑂ manual chain';
+      document.getElementById('recordedStateLabel').textContent = `STEP-BY-STEP SKILLS • AWAITING NEXT SKILL FOR ${t.ticket}`;
     } else if (wfState === 'pr_raised') {
       chip.className = 'status-chip running';
       statusText.textContent = `PR Raised (${t.prNumber || 'PR'}) • Awaiting Close`;
@@ -146,8 +259,12 @@
     } else {
       chip.className = 'status-chip completed';
       statusText.textContent = `Completed (${t.prNumber || 'PR'})`;
-      document.getElementById('modeBadge').textContent = '⑂ snapshot';
-      document.getElementById('recordedStateLabel').textContent = `RECORDED STATE • COMPLETED (${(t.era || '').toUpperCase()})`;
+      document.getElementById('modeBadge').textContent =
+        execCtx.mode === 'orchestrated' ? '⚡ orchestrated e2e' : '⑂ snapshot';
+      document.getElementById('recordedStateLabel').textContent =
+        execCtx.mode === 'orchestrated'
+          ? `ORCHESTRATED E2E • COMPLETED (${(t.era || 'LIVE').toUpperCase()})`
+          : `RECORDED STATE • COMPLETED (${(t.era || '').toUpperCase()})`;
     }
   }
 
@@ -156,10 +273,6 @@
     const events = state.events || [];
 
     document.getElementById('ticketSubtitle').textContent = `${t.ticket}: ${t.title}`;
-    const triggerPill = document.getElementById('humanTriggerPill');
-    if (triggerPill) {
-      triggerPill.textContent = `→ Implement Test ${t.ticket}`;
-    }
 
     // Map latest event per step and track chronological step order
     const stepMap = {};
@@ -174,66 +287,225 @@
       stepMap[evt.step] = evt;
     }
 
-    // Orchestrator state
+    const execCtx = resolveExecutionContext(state, stepMap);
+    const isStandalone = execCtx.mode === 'standalone';
+    const isManualChain = execCtx.mode === 'manual-chain';
+    const isOrchestrated = execCtx.mode === 'orchestrated';
+    const skillMeta = getSkillMeta(execCtx.primaryAgent);
+
+    // Determine which stages belong to the active run
+    const activeStageSet = new Set(execCtx.activeStages || []);
+    if (isStandalone) {
+      if (execCtx.primaryAgent === 'plan-agent') activeStageSet.add('DEFINE');
+      else if (execCtx.primaryAgent === 'script-agent') {
+        if (execCtx.isPlaywrightOnly) {
+          activeStageSet.add('VERIFY');
+        } else {
+          activeStageSet.add('BUILD');
+          activeStageSet.add('VERIFY');
+        }
+      } else if (execCtx.primaryAgent === 'jira-agent') activeStageSet.add('SHIP');
+      else if (execCtx.primaryAgent === 'git-agent' && activeStageSet.size === 0) activeStageSet.add('BRANCH');
+    } else if (isOrchestrated) {
+      SWIMLANE_SCHEMA.forEach((l) => activeStageSet.add(l.stage));
+    }
+
+    const canFocusFilter =
+      (isStandalone || (isManualChain && activeStageSet.size > 0 && activeStageSet.size < SWIMLANE_SCHEMA.length));
+    const isFocusedView = canFocusFilter && !showAllStagesOverride;
+
+    const focusBtn = document.getElementById('focusModeToggleBtn');
+    if (focusBtn) {
+      if (canFocusFilter) {
+        focusBtn.classList.remove('hidden');
+        focusBtn.textContent = isFocusedView
+          ? `Show all 5 stages (${activeStageSet.size} active)`
+          : `Focus active stages (${activeStageSet.size})`;
+      } else {
+        focusBtn.classList.add('hidden');
+      }
+    }
+
+    // Trigger Pill reflects the actual command/trigger invoked
+    const triggerPill = document.getElementById('humanTriggerPill');
+    const triggerArrow = document.getElementById('triggerDottedArrow');
+    if (triggerPill) {
+      if (isOrchestrated) {
+        triggerPill.textContent = `→ Implement Test ${t.ticket}`;
+        triggerPill.className = 'human-trigger-pill';
+      } else if (isStandalone) {
+        triggerPill.textContent = skillMeta.trigger(t.ticket, execCtx, stepMap);
+        triggerPill.className = 'human-trigger-pill mode-standalone';
+      } else {
+        triggerPill.textContent = `${skillMeta.trigger(t.ticket, execCtx, stepMap)} • (${execCtx.activeAgents.length} skills)`;
+        triggerPill.className = 'human-trigger-pill mode-manual';
+      }
+    }
+    if (triggerArrow) {
+      triggerArrow.className = isStandalone
+        ? 'trigger-dotted-arrow mode-standalone'
+        : isManualChain
+        ? 'trigger-dotted-arrow mode-manual'
+        : 'trigger-dotted-arrow';
+    }
+
+    // Top Runner Card (QA Orchestrator Agent vs Standalone Skill vs Manual Skill Pipeline)
     const lastEvt = events[events.length - 1];
     const orchNode = document.getElementById('orchestratorNode');
+    const orchIcon = document.getElementById('orchIcon');
+    const orchName = document.getElementById('orchName');
+    const orchCodeId = document.getElementById('orchCodeId');
+    const orchTag = document.getElementById('orchTag');
     const orchBadge = document.getElementById('orchStateBadge');
     const orchSub = document.getElementById('orchSubtext');
     const wfState = t.workflowState || 'completed';
 
+    const modeClass = isStandalone
+      ? 'mode-standalone'
+      : isManualChain
+      ? 'mode-manual'
+      : 'mode-orchestrated';
+
+    if (isStandalone) {
+      if (orchIcon) orchIcon.textContent = execCtx.isPlaywrightOnly ? '🎭' : skillMeta.icon;
+      if (orchName) orchName.textContent = execCtx.isPlaywrightOnly ? 'Playwright Test Runner' : skillMeta.name;
+      if (orchCodeId) orchCodeId.textContent = execCtx.primaryAgent;
+      if (orchTag) orchTag.textContent = execCtx.isPlaywrightOnly ? 'STANDALONE RUN' : 'STANDALONE SKILL';
+    } else if (isManualChain) {
+      if (orchIcon) orchIcon.textContent = '🔗';
+      if (orchName) orchName.textContent = 'Step-by-Step Skill Pipeline';
+      if (orchCodeId) orchCodeId.textContent = execCtx.activeAgents.join(' ⇢ ');
+      if (orchTag) orchTag.textContent = `${execCtx.activeAgents.length} SKILLS • MANUAL`;
+    } else {
+      if (orchIcon) orchIcon.textContent = '⚡';
+      if (orchName) orchName.textContent = 'QA Orchestrator Agent';
+      if (orchCodeId) orchCodeId.textContent = 'qa-orchestrator-agent';
+      if (orchTag) orchTag.textContent = 'ORCHESTRATED E2E';
+    }
+
+    const stateClass =
+      wfState === 'failed'
+        ? 'orch-failed'
+        : wfState === 'in_progress' || wfState === 'pr_raised'
+        ? 'orch-running'
+        : wfState === 'awaiting_next'
+        ? 'orch-paused'
+        : 'orch-completed';
+
+    if (orchNode) orchNode.className = `orchestrator-box ${modeClass} ${stateClass}`;
+
     if (wfState === 'failed') {
-      if (orchNode) orchNode.className = 'orchestrator-box orch-failed';
-      orchBadge.textContent = `✗ Halted (${lastEvt ? lastEvt.step : 'Blocker'})`;
-      orchSub.textContent = `⚠ Workflow stopped by qa-orchestrator-agent — ${lastEvt ? lastEvt.message : 'Bug or test failure detected'}`;
+      orchBadge.textContent = `✗ Failed (${lastEvt ? lastEvt.step : 'Blocker'})`;
+      orchSub.textContent = isStandalone
+        ? `⚠ Standalone ${execCtx.primaryAgent} halted — ${lastEvt ? lastEvt.message : 'Failure detected'} (qa-orchestrator-agent not active)`
+        : isManualChain
+        ? `⚠ Skill ${lastEvt ? lastEvt.agent : execCtx.primaryAgent} halted — ${lastEvt ? lastEvt.message : 'Failure detected'}`
+        : `⚠ Workflow stopped by qa-orchestrator-agent — ${lastEvt ? lastEvt.message : 'Bug or test failure detected'}`;
     } else if (lastEvt && wfState === 'in_progress') {
-      if (orchNode) orchNode.className = 'orchestrator-box orch-running';
-      orchBadge.textContent = `⚡ Active → ${lastEvt.agent}`;
-      orchSub.textContent = `⇢ Delegating ${lastEvt.stage}:${lastEvt.step} — ${lastEvt.message}`;
+      orchBadge.textContent = isStandalone
+        ? `⟳ Running ${lastEvt.step}`
+        : `⚡ Active → ${lastEvt.agent}`;
+      orchSub.textContent = isStandalone
+        ? `⇢ Direct standalone execution of ${execCtx.primaryAgent} (${lastEvt.stage}:${lastEvt.step}) — ${lastEvt.message}`
+        : isManualChain
+        ? `⇢ Step-by-step skill run (${lastEvt.agent} • ${lastEvt.stage}:${lastEvt.step}) — ${lastEvt.message}`
+        : `⇢ Delegating ${lastEvt.stage}:${lastEvt.step} — ${lastEvt.message}`;
+    } else if (wfState === 'skill_completed') {
+      const doneSteps = Object.values(stepMap).filter(
+        (e) => e.status === 'passed' || e.status === 'repaired' || e.status === 'skipped'
+      ).length;
+      orchBadge.textContent = `✓ Skill Completed`;
+      orchSub.textContent = `⇢ Standalone ${execCtx.primaryAgent} completed ${doneSteps} step${doneSteps === 1 ? '' : 's'} in ${t.totalAgentMin} min • qa-orchestrator-agent was not invoked`;
+    } else if (wfState === 'awaiting_next') {
+      orchBadge.textContent = `⏸ ${execCtx.activeAgents.length} Skills Done`;
+      orchSub.textContent = `⇢ Completed ${execCtx.activeAgents.join(' → ')} (${t.totalAgentMin} min) • Waiting for next manual skill trigger`;
     } else if (wfState === 'pr_raised') {
-      if (orchNode) orchNode.className = 'orchestrator-box orch-running';
       orchBadge.textContent = `PR Raised (${t.prNumber})`;
       orchSub.textContent = `⇢ ${t.testsAutomated}/${t.testsTotal} automated tests passed in ${t.totalAgentMin} min (${t.dryReusePct}% corpus reuse) • Next: jira-agent (CL ${t.ticket})`;
     } else {
-      if (orchNode) orchNode.className = 'orchestrator-box orch-completed';
-      orchBadge.textContent = '✓ Completed E2E';
-      orchSub.textContent = `⇢ qa-orchestrator-agent completed all 5 stages (${t.testsAutomated}/${t.testsTotal} tests passed in ${t.totalAgentMin} min • ${t.dryReusePct}% corpus reuse)`;
+      orchBadge.textContent = isOrchestrated ? '✓ Completed E2E' : '✓ Pipeline Completed';
+      orchSub.textContent = isOrchestrated
+        ? `⇢ qa-orchestrator-agent completed all 5 stages (${t.testsAutomated}/${t.testsTotal} tests passed in ${t.totalAgentMin} min • ${t.dryReusePct}% corpus reuse)`
+        : `⇢ All ${execCtx.activeAgents.length || 4} skills completed step-by-step (${t.testsAutomated}/${t.testsTotal} tests passed in ${t.totalAgentMin} min • ${t.dryReusePct}% corpus reuse)`;
     }
 
-    // Compute per-swimlane status so both the orchestrator delegation chain and dotted SVG connector tree reflect live stage state
+    // Compute per-swimlane status
     const laneStates = SWIMLANE_SCHEMA.map((lane, idx) => {
       const laneEvents = lane.steps.map((s) => stepMap[s.step]).filter(Boolean);
       const anyFailed = laneEvents.some((e) => e.status === 'failed');
       const anyInProgress = laneEvents.some((e) => e.status === 'in_progress');
       const allDone = laneEvents.length === lane.steps.length && !anyInProgress && !anyFailed;
       const someDone = laneEvents.length > 0 && !anyInProgress && !anyFailed && !allDone;
+      // In standalone mode, if a lane belongs to the skill and all emitted steps finished (e.g. git-agent raise-pr in SHIP without jira-close), mark stage passed
+      const standalonePartialPass =
+        isStandalone &&
+        someDone &&
+        lane.steps.some((s) => s.agent === execCtx.primaryAgent && stepMap[s.step]);
       const stageStatus = anyFailed
         ? 'failed'
-        : anyInProgress || someDone
+        : anyInProgress
         ? 'in_progress'
-        : allDone
+        : allDone || standalonePartialPass
         ? 'passed'
+        : someDone
+        ? 'in_progress'
         : 'waiting';
+      const isInScope = activeStageSet.has(lane.stage);
       return {
         index: idx,
+        lane,
         stage: lane.stage,
         title: lane.title,
         status: stageStatus,
         anyFailed,
         anyInProgress,
-        allDone
+        allDone: allDone || standalonePartialPass,
+        isInScope
       };
     });
 
-    // Render Skill Delegation Chain inside QA Orchestrator Agent
+    // Render Progress Chain inside the Top Banner
     const delegationEl = document.getElementById('orchDelegationChain');
     if (delegationEl) {
-      const chainNodes = [
-        { label: 'git-agent (CB)', stage: 'BRANCH', status: laneStates[1].status },
-        { label: 'plan-agent (Test Plan)', stage: 'DEFINE', status: laneStates[0].status },
-        { label: 'script-agent (Build)', stage: 'BUILD', status: laneStates[2].status },
-        { label: 'script-agent (Verify/RCA)', stage: 'VERIFY', status: laneStates[3].status },
-        { label: 'git & jira-agent (PR & Close)', stage: 'SHIP', status: laneStates[4].status }
-      ];
+      let chainNodes = [];
+      if (isStandalone) {
+        // Show ONLY the steps relevant to this standalone skill
+        const relevantSteps = [];
+        for (const lane of SWIMLANE_SCHEMA) {
+          if (!activeStageSet.has(lane.stage)) continue;
+          for (const sDef of lane.steps) {
+            if (execCtx.isPlaywrightOnly && sDef.step !== 'playwright-run') continue;
+            if (sDef.agent === execCtx.primaryAgent || stepMap[sDef.step]) {
+              const ev = stepMap[sDef.step];
+              const st = ev ? ev.status : 'waiting';
+              relevantSteps.push({
+                label: sDef.label,
+                status: st === 'repaired' || st === 'skipped' ? 'passed' : st
+              });
+            }
+          }
+        }
+        chainNodes = relevantSteps;
+      } else if (isManualChain && activeStageSet.size < SWIMLANE_SCHEMA.length) {
+        // Show only the stages actually run in the manual chain
+        const allNodes = [
+          { label: 'git-agent (CB)', stage: 'BRANCH', status: laneStates[1].status },
+          { label: 'plan-agent (Test Plan)', stage: 'DEFINE', status: laneStates[0].status },
+          { label: 'script-agent (Build)', stage: 'BUILD', status: laneStates[2].status },
+          { label: 'script-agent (Verify/RCA)', stage: 'VERIFY', status: laneStates[3].status },
+          { label: 'git & jira-agent (PR & Close)', stage: 'SHIP', status: laneStates[4].status }
+        ];
+        chainNodes = allNodes.filter((n) => activeStageSet.has(n.stage));
+      } else {
+        chainNodes = [
+          { label: 'git-agent (CB)', stage: 'BRANCH', status: laneStates[1].status },
+          { label: 'plan-agent (Test Plan)', stage: 'DEFINE', status: laneStates[0].status },
+          { label: 'script-agent (Build)', stage: 'BUILD', status: laneStates[2].status },
+          { label: 'script-agent (Verify/RCA)', stage: 'VERIFY', status: laneStates[3].status },
+          { label: 'git & jira-agent (PR & Close)', stage: 'SHIP', status: laneStates[4].status }
+        ];
+      }
+
       delegationEl.innerHTML = chainNodes
         .map((node, i) => {
           const icon =
@@ -258,20 +530,34 @@
         .join('');
     }
 
-    // Render SVG Dotted Arrow Routing Tree from QA Orchestrator Agent to the 5 Swimlanes
+    // Determine visible swimlanes (Focused active stages vs All 5 stages)
+    const visibleLaneStates = isFocusedView
+      ? laneStates.filter((ls) => ls.isInScope)
+      : laneStates;
+    const effectiveLanes = visibleLaneStates.length > 0 ? visibleLaneStates : laneStates;
+
+    // Render SVG Dotted Arrow Routing Tree dynamically aligned to visible swimlane columns
     const treeEl = document.getElementById('orchestratorConnectorTree');
     if (treeEl) {
-      const xPositions = [100, 300, 500, 700, 900];
-      const strokeForStatus = (st) =>
-        st === 'passed'
+      const colCount = effectiveLanes.length;
+      const xPositions = effectiveLanes.map((_, idx) =>
+        Math.round(((idx + 0.5) / colCount) * 1000)
+      );
+      const activeColor = isStandalone ? '#0d9488' : isManualChain ? '#0284c7' : '#6336f5';
+      const strokeForStatus = (st, inactive) =>
+        inactive
+          ? '#cbd5e1'
+          : st === 'passed'
           ? '#109868'
           : st === 'in_progress'
-          ? '#6336f5'
+          ? activeColor
           : st === 'failed'
           ? '#dc2626'
           : '#94a3b8';
-      const markerForStatus = (st) =>
-        st === 'passed'
+      const markerForStatus = (st, inactive) =>
+        inactive
+          ? 'url(#arrow-waiting)'
+          : st === 'passed'
           ? 'url(#arrow-passed)'
           : st === 'in_progress'
           ? 'url(#arrow-active)'
@@ -286,46 +572,50 @@
           ? 'in_progress'
           : 'passed';
 
-      const branchesSvg = laneStates
+      const branchesSvg = effectiveLanes
         .map((ls, idx) => {
           const x = xPositions[idx];
-          const color = strokeForStatus(ls.status);
-          const marker = markerForStatus(ls.status);
-          const animClass = ls.status === 'in_progress' ? 'dotted-path-active' : '';
-          const badgeLabel =
-            ls.status === 'passed'
-              ? `✓ ${ls.stage}`
-              : ls.status === 'in_progress'
-              ? `⚡ ${ls.stage}`
-              : ls.status === 'failed'
-              ? `✗ ${ls.stage}`
-              : `${ls.stage}`;
+          const inactive = !ls.isInScope && !isOrchestrated;
+          const color = strokeForStatus(ls.status, inactive);
+          const marker = markerForStatus(ls.status, inactive);
+          const animClass = !inactive && ls.status === 'in_progress' ? 'dotted-path-active' : '';
+          const badgeLabel = inactive
+            ? `${ls.stage}`
+            : ls.status === 'passed'
+            ? `✓ ${ls.stage}`
+            : ls.status === 'in_progress'
+            ? `⚡ ${ls.stage}`
+            : ls.status === 'failed'
+            ? `✗ ${ls.stage}`
+            : `${ls.stage}`;
+          const opacityAttr = inactive ? 'opacity="0.45"' : '';
           return `
-            <!-- Dotted branch from center trunk (500,20) to column (${x},20) and down to (${x},60) -->
-            <path d="M 500 20 L ${x} 20 L ${x} 58"
-                  fill="none"
-                  stroke="${color}"
-                  stroke-width="${ls.status === 'in_progress' ? '2.6' : '2'}"
-                  stroke-dasharray="5,4"
-                  class="${animClass}"
-                  marker-end="${marker}" />
-            <circle cx="${x}" cy="20" r="3.5" fill="${color}" />
-            <g transform="translate(${x}, 37)">
-              <rect x="-42" y="-9" width="84" height="17" rx="8" fill="#ffffff" stroke="${color}" stroke-width="1.3" />
-              <text x="0" y="3" text-anchor="middle" font-size="9.5" font-weight="700" fill="${color}">${badgeLabel}</text>
+            <g ${opacityAttr}>
+              <path d="M 500 20 L ${x} 20 L ${x} 58"
+                    fill="none"
+                    stroke="${color}"
+                    stroke-width="${!inactive && ls.status === 'in_progress' ? '2.6' : '2'}"
+                    stroke-dasharray="5,4"
+                    class="${animClass}"
+                    marker-end="${marker}" />
+              <circle cx="${x}" cy="20" r="3.5" fill="${color}" />
+              <g transform="translate(${x}, 37)">
+                <rect x="-42" y="-9" width="84" height="17" rx="8" fill="#ffffff" stroke="${color}" stroke-width="1.3" />
+                <text x="0" y="3" text-anchor="middle" font-size="9.5" font-weight="700" fill="${color}">${badgeLabel}</text>
+              </g>
             </g>
           `;
         })
         .join('');
 
       treeEl.innerHTML = `
-        <svg class="orch-tree-svg" viewBox="0 0 1000 66" preserveAspectRatio="none" aria-label="QA Orchestrator Agent Dotted Workflow Tree">
+        <svg class="orch-tree-svg" viewBox="0 0 1000 66" preserveAspectRatio="none" aria-label="Workflow Dotted Routing Tree">
           <defs>
             <marker id="arrow-passed" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
               <path d="M 0 1 L 10 5 L 0 9 z" fill="#109868" />
             </marker>
             <marker id="arrow-active" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#6336f5" />
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="${activeColor}" />
             </marker>
             <marker id="arrow-failed" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
               <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
@@ -334,32 +624,34 @@
               <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8" />
             </marker>
           </defs>
-          <!-- Center trunk descending from QA Orchestrator Agent -->
           <path d="M 500 0 L 500 20"
                 fill="none"
-                stroke="${strokeForStatus(trunkStatus)}"
+                stroke="${strokeForStatus(trunkStatus, false)}"
                 stroke-width="2.5"
                 stroke-dasharray="4,3"
                 class="${trunkStatus === 'in_progress' ? 'dotted-path-active' : ''}" />
-          <circle cx="500" cy="4" r="4" fill="${strokeForStatus(trunkStatus)}" />
+          <circle cx="500" cy="4" r="4" fill="${strokeForStatus(trunkStatus, false)}" />
           ${branchesSvg}
         </svg>
       `;
     }
 
-    // Render 5 Swimlanes with One-by-One Step Dotted Arrow Connectors
+    // Render Visible Swimlanes with One-by-One Step Dotted Arrow Connectors
     const swimlanesEl = document.getElementById('swimlanesContainer');
-    swimlanesEl.innerHTML = SWIMLANE_SCHEMA.map((lane, laneIdx) => {
-      const ls = laneStates[laneIdx];
+    swimlanesEl.className = `swimlanes-grid cols-${effectiveLanes.length}`;
+    swimlanesEl.innerHTML = effectiveLanes.map((ls) => {
+      const lane = ls.lane;
+      const inactive = !ls.isInScope && !isOrchestrated;
       const stageStatus = ls.status;
-      const stageLabel =
-        stageStatus === 'passed'
-          ? '✓ Passed'
-          : stageStatus === 'in_progress'
-          ? '⟳ Active'
-          : stageStatus === 'failed'
-          ? '✗ Halted'
-          : 'Waiting';
+      const stageLabel = inactive
+        ? 'Not invoked'
+        : stageStatus === 'passed'
+        ? '✓ Passed'
+        : stageStatus === 'in_progress'
+        ? '⟳ Active'
+        : stageStatus === 'failed'
+        ? '✗ Halted'
+        : 'Waiting';
 
       const cardsHtml = lane.steps
         .map((sDef, stepIdx) => {
@@ -464,11 +756,19 @@
 
       return `
         <div class="swimlane ${
-          ls.allDone ? 'stage-passed' : ls.anyFailed ? 'stage-failed' : ls.anyInProgress ? 'stage-active' : ''
+          inactive
+            ? 'stage-inactive'
+            : ls.allDone
+            ? 'stage-passed'
+            : ls.anyFailed
+            ? 'stage-failed'
+            : ls.anyInProgress
+            ? 'stage-active'
+            : ''
         }">
           <div class="swimlane-header">
             <span class="swimlane-title">${lane.title}</span>
-            <span class="stage-pill ${stageStatus}">${stageLabel}</span>
+            <span class="stage-pill ${inactive ? 'waiting' : stageStatus}">${stageLabel}</span>
           </div>
           ${cardsHtml}
         </div>
@@ -529,6 +829,17 @@
       { label: 'git/jira-agent • PR & close', min: sm.ship, color: AGENT_COLORS['jira-agent'] }
     ].filter((s) => s.min > 0);
 
+    const handoffMetaEl = document.getElementById('handoffSummaryRight');
+    if (handoffMetaEl) {
+      if (isStandalone) {
+        handoffMetaEl.textContent = `Standalone skill (${execCtx.primaryAgent})`;
+      } else if (isManualChain) {
+        handoffMetaEl.textContent = `Manual pipeline (${execCtx.activeAgents.length} skills)`;
+      } else {
+        handoffMetaEl.textContent = `By agent (${Math.max(execCtx.activeAgents.length, 4)} agents)`;
+      }
+    }
+
     const totalSegMin = segments.reduce((a, b) => a + b.min, 0) || 1;
     document.getElementById('handoffTimelineBar').innerHTML = segments
       .map(
@@ -552,6 +863,7 @@
 
     // RCA Trace Rows (R1, R2...)
     const rcaTraceEl = document.getElementById('rcaTraceList');
+    const hasPlaywrightStep = Boolean(stepMap['playwright-run']) || (t.testsPassedFinal || 0) > 0;
     if (t.rcaDetails && t.rcaDetails.length > 0) {
       rcaTraceEl.innerHTML = t.rcaDetails
         .map(
@@ -563,6 +875,15 @@
         `
         )
         .join('');
+    } else if (!hasPlaywrightStep && (isStandalone || isManualChain)) {
+      rcaTraceEl.innerHTML = `
+        <div class="rca-row">
+          <span class="rca-tag neutral">INFO • NO TEST RUN</span>
+          <span>Playwright execution &amp; RCA are not part of this ${
+            isStandalone ? `standalone ${execCtx.primaryAgent}` : 'partial manual'
+          } run yet.</span>
+        </div>
+      `;
     } else {
       rcaTraceEl.innerHTML = `
         <div class="rca-row">
@@ -1043,8 +1364,24 @@
 
   document.getElementById('ticketSelector').addEventListener('change', (e) => {
     selectedTicketId = e.target.value;
+    showAllStagesOverride = false;
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set('ticket', selectedTicketId);
+      window.history.replaceState(null, '', url.toString());
+    } catch {
+      // ignore
+    }
     fetchDashboardState(selectedTicketId);
   });
+
+  const focusToggleBtn = document.getElementById('focusModeToggleBtn');
+  if (focusToggleBtn) {
+    focusToggleBtn.addEventListener('click', () => {
+      showAllStagesOverride = !showAllStagesOverride;
+      if (currentState) renderLiveFlow(currentState);
+    });
+  }
 
   document.getElementById('refreshBtn').addEventListener('click', () => {
     fetchDashboardState(selectedTicketId);
@@ -1074,6 +1411,14 @@
     fetchDashboardState(selectedTicketId);
   });
 
-  // Initial Load
-  fetchDashboardState();
+  // Initial Load (supports direct deep link /?ticket=CTMQ-XX)
+  try {
+    const initialTicket = new URLSearchParams(window.location.search).get('ticket');
+    if (initialTicket) {
+      selectedTicketId = initialTicket.trim().toUpperCase();
+    }
+  } catch {
+    // ignore
+  }
+  fetchDashboardState(selectedTicketId);
 })();
