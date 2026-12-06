@@ -41,6 +41,24 @@ Write test {JiraTicket}
    > Strictly consider **only** the `"QA Testing Antigravity"` sub-task. Ignore any other QA sub-tasks or manual testing tasks. All test cases to be implemented reside in the **`description`** of this sub-task.
 4. If local knowledge exists at `test-plans/{JiraTicket}.md`, cross-reference it for pre-designed test scenarios.
 
+### Step 1.5: First-Round Live Manual Verification (`manual-qa-agent` Sub-agent)
+Before querying code or authoring Playwright tests, `script-agent` automatically delegates first-round live verification to its **`manual-qa-agent`** sub-agent (`.agents/agents/manual-qa-agent.md` / `.agents/skills/manual-qa-agent/SKILL.md`):
+
+1. **Check for Existing Report / Explicit Skip**:
+   - If the user explicitly requested `--skip-manual`, skip this step and proceed directly to Step 2 (`script-agent` remains 100% capable of operating independently).
+   - If `test-plans/{JiraTicket}-manual-report.md` **already exists** with `Overall Verdict: PASS`, reuse that report directly instead of running a duplicate browser session (unless the user asked for a fresh run).
+2. **Invoke `manual-qa-agent` Sub-agent**:
+   - Call `invoke_subagent` with `TypeName: "manual-qa-agent"`, `Role: "Manual QA Verifier"`, passing `{JiraTicket}`, the acceptance criteria, and the complete `"QA Testing Antigravity"` test scenarios table.
+   - `manual-qa-agent` runs live human-like verification of **all** test cases (plus impacted existing flows) against Render staging, cleans up its temporary `ManualQA_*` data, and saves live UI/behavioral ground truth to `test-plans/{JiraTicket}-manual-report.md`.
+3. **Fail-Fast Bug Gate (Mandatory)**:
+   - If `manual-qa-agent` returns `Verdict: BUG_FOUND` (real application defect on staging) or `Verdict: BLOCKED` (environment outage):
+     - **HALT IMMEDIATELY.** Do **NOT** author Playwright specs against broken application behavior.
+     - Present `manual-qa-agent`'s Bug Evidence Report (repro steps, expected vs. actual, screenshots) to the user and stop.
+4. **Consume Live Ground Truth (When `PASS`)**:
+   - Read `test-plans/{JiraTicket}-manual-report.md` and carry its live findings directly into **Step 2.5 (Triage & Segregation)** and **Step 4 (Authoring)**:
+     - Use the exact verified routes, visible labels, accessible control names, toast/validation error strings, and timing quirks to avoid selector guesswork and eliminate RCA retries.
+     - Use the manual verification results to safely classify already-verified visual/layout/copy/one-time scenarios into **Bucket 4 (`Manual / One-Time Check — Already Verified Live`)** so the Playwright suite stays lean.
+
 ### Step 2: Query Code Corpus & Deduplication Check (The Agent's Retrieval Step)
 Before inspecting raw files, run the Code Corpus Query tool with the ticket's primary keywords:
 ```bash
@@ -50,13 +68,9 @@ npm run corpus:query -- "<feature keywords>"
 
 Evaluate the returned AST chunks:
 1. **Existing Test Scenarios (Strict Deduplication & Pruning Check)**:
-   - Review the listed test scenarios and fixtures returned by `corpus:query`.
-   - If a scenario (e.g., duplicate email checks, required field validations, unauthenticated redirect, responsive layout, page reload, modal cancel/close) is already automated by previous tickets, **do not write a duplicate test**. Skip it, note it as already covered in the summary, or augment an existing test only if genuinely new assertions are required.
-   - **Lean Consolidation & Loop-Driven Authoring (Anti-Bloat Rule)**:
-     - Do **not** blindly generate one Playwright `test(...)` block per Jira test case or per individual UI field.
-     - Combine related field presence, label, asterisk, default-state, and display verifications into **one consolidated test**.
-     - Use **data-driven loops** (`for (const field of ...)` over arrays in `test-data/`) for repetitive mandatory-field validations, invalid-format checks, or multi-entity assertions rather than writing a separate `test(...)` for each field.
-     - Automate **only** scenarios strictly required by the ticket's acceptance criteria and business logic so the suite stays lean and maintainable as the project scales.
+   - Review every existing test scenario and fixture returned by `corpus:query`.
+   - Compare each Jira test case from `plan-agent` against the existing suite.
+   - If a scenario (e.g., duplicate email checks, required field validations, unauthenticated redirect, responsive layout, page reload, modal cancel/close, or an existing CRUD happy path) is already automated by previous tickets, **do NOT write a duplicate test**. Either mark it **`Skip — Already Automated`** (citing the exact existing spec & test title) or augment an existing test only if genuinely new assertions are required.
 2. **Page Objects & Reusable Methods**:
    - Inspect which Page Object classes already exist and what properties and methods/signatures (`[Lstart-end]`) are returned by `corpus:query`.
    - Identify which existing methods can be called directly in the new spec vs. what truly needs to be created new.
@@ -64,9 +78,30 @@ Evaluate the returned AST chunks:
      - **Never** call `read_file` without `StartLine` and `EndLine` (`#L1-end`) on Page Objects, Specs, `customFixtures.ts`, or `test-data/` files that are already returned by `corpus:query`.
      - Use the complete property list, method signatures, and `[Lstart-end]` line ranges emitted by `corpus:query` directly.
      - When you need to inspect a specific method or read the bottom of a Page Object / Test Data file to prepare an `edit_file` target, **always pass a narrow `StartLine` and `EndLine` window** (e.g., 15–25 lines such as `StartLine: 275, EndLine: 293`).
-3. **Automatable vs. Non-Automatable (Manual)**:
-   - UI interactions, form validations, API responses, state changes $\rightarrow$ Automatable.
-   - Hardware interaction, third-party SMS/authenticator apps, CAPTCHA $\rightarrow$ Manual.
+
+### Step 2.5: Mandatory Automation Triage, Segregation & Consolidation Plan (BEFORE Writing Any Code)
+
+> [!IMPORTANT]
+> **`plan-agent` designs comprehensive QA coverage — `script-agent` decides what is worth automating.**
+> `plan-agent` intentionally includes manual checks, visual/UI checks, repeated checks, and regression checks for QA completeness. `script-agent` must **NEVER** blindly automate every test case listed by `plan-agent` 1-to-1.
+
+Before writing a single line of Page Object or Spec code, `script-agent` **must segregate every Jira test case** into one of 4 buckets and formulate a lean **Automation Scope Decision**:
+
+| Bucket | Decision Rule | Action |
+| :--- | :--- | :--- |
+| **1. Automate (Standalone Test)** | Net-new, high-risk E2E / functional / API / business-rule flow directly required by the ticket's acceptance criteria and NOT covered anywhere else. | Author a clean, focused `test(...)` block. |
+| **2. Bundle or Parameterize (Loop)** | • **UI / Label / Visibility Checks**: Multiple label, heading, button, column, placeholder, asterisk, or default-state visibility checks.<br>• **Same-Flow Parameter Variations**: Multiple negative, required-field, boundary, filter, status, or role test cases that execute the **same user flow with different input parameters**. | **NEVER** write a separate `test(...)` for each label, visibility check, or parameter variant.<br>• Bundle all related UI/label/visibility assertions into **one single UI/layout verification test** (or embed them directly into the main functional flow where the page is already loaded).<br>• Consolidate same-flow variations into **one data-driven `for (const scenario of ...)` loop** backed by a typed array in `test-data/`. |
+| **3. Skip — Already Automated (Duplicate)** | Scenario is already covered by an existing spec returned by `corpus:query`. | **Do NOT duplicate.** Record the existing spec file & test name in the triage summary. Augment the existing test only if the ticket adds a genuinely new assertion. |
+| **4. Skip — Manual / One-Time Check** | Low-ROI or non-automatable checks: visual/aesthetic polish, one-off responsiveness/viewport sanity, static copy nuances, hardware/SMS/OTP/CAPTCHA, or exploratory edge checks that do not justify permanent CI maintenance. | **Do NOT automate in Playwright.** Mark as `Manual / One-Time Verification` in the triage table and `test-plans/{JiraTicket}.md`. |
+
+#### Mandatory Pre-Coding Decision Check:
+1. **Emit a concise Triage Summary in chat** (before Step 4) showing:
+   - Total `plan-agent` test cases reviewed (e.g., `14 TCs`)
+   - Segregated counts: `X` Standalone + `Y` Bundled/Loop (combining `Z` TCs) + `D` Skipped (Duplicate) + `M` Manual/One-Time
+   - **Final Automation Conclusion**: Explicitly state the lean automated test count (e.g., *"4 consolidated Playwright tests are sufficient to cover all new business risk for {JiraTicket}"*) and which TCs are bundled into loops.
+2. **Hard Anti-Bloat Guardrails**:
+   - **Zero Single-Visibility Tests**: Never author a standalone `test(...)` whose sole purpose is checking that one label, one button, or one field is visible. Always bundle related visibility/label checks together.
+   - **Zero Copy-Paste Parameter Tests**: Whenever 2+ test cases share the same action sequence and differ only by input data or expected message/status, they **must** be planned as a single parameterized loop (`for (const item of featureData.cases)`) rather than separate `test(...)` blocks.
 
 ### Step 3: Analyze Repository Patterns, Gotchas & Plan Reusability
 Before writing any code:
@@ -154,14 +189,18 @@ Once the test spec, page objects, fixtures, and test data are written:
 ### Step 6: Knowledge Store Synchronization & Continuous Learning
 Only after tests pass successfully (or after explicit user resolution):
 1. **Update Local Knowledge (`test-plans/{JiraTicket}.md`)**:
-   - Update each scenario status: `Automated` (with link to `tests/{feature}.spec.ts`) or `Manual`.
+   - Update every scenario with its exact triage disposition:
+     - `Automated (Standalone)` — with link to `tests/{feature}.spec.ts`
+     - `Automated (Bundled / Loop)` — noting which consolidated test block covers it
+     - `Skipped (Already Automated)` — citing the existing spec & test name that already covers it
+     - `Manual / One-Time Check` — explaining why it was excluded from permanent regression automation
    - List newly added/updated Page Objects and fixtures.
 2. **Update Gotchas & Timing Memory (`context_docs/app_gotchas.md`)**:
    - If this ticket's test authoring or RCA uncovered a new UI quirk, tricky locator, modal animation workaround, or auth handling pattern, append it to `context_docs/app_gotchas.md`.
    - Reference any diagnostic probe script created in `scratch/`.
 3. **Update Jira Sub-task ("QA Testing Antigravity")**:
-   - Add a comment or update description with automation summary:
-     - Automated test cases count vs. manual count.
+   - Add a comment or update description with the **Automation Triage & Execution Summary**:
+     - Total Jira TCs reviewed vs. lean Playwright tests authored (with breakdown of Bundled/Loop, Skipped Duplicates, and Manual/One-Time).
      - Spec file path, test execution pass status, and PR/branch reference.
 4. **Auto-Update Code Corpus (`.context/code-corpus.json`)**:
    - Execute `npm run build:corpus` to immediately sync all newly created or updated Page Objects, methods, and test scenarios into the repository's AST code corpus.

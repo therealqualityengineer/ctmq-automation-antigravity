@@ -11,8 +11,9 @@ These rules govern how AI agents generate test plans and automation code in this
 - **Deduplication & DRY Principles**:
   - **Specs**: Scan existing `tests/*.spec.ts` (via `npm run corpus:query`) before creating new test files. Never duplicate test scenarios that are already covered by existing specs. Augment existing tests or skip redundant scenarios instead of creating duplicate tests.
   - **Lean, High-Signal Test Suite (Anti-Bloat Standard)**:
+    - **Mandatory Triage & Segregation Gate (`script-agent`)**: `plan-agent` designs full QA coverage (including manual, visual, and regression-overlap checks). `script-agent` must **never** blindly automate every `plan-agent` test case 1-to-1. Before writing code, `script-agent` must classify every Jira TC into **Automate (Standalone)**, **Bundle / Parameterized Loop**, **Skip (Already Automated)**, or **Skip (Manual / One-Time Check)** and conclude on the minimum sufficient automated test set.
     - Automate **only** what is required by the ticket's acceptance criteria and real business risk — never pad tickets with repetitive boilerplate (e.g., repeated unauthenticated redirect checks, responsive viewport checks, page reload stability, or modal Cancel/X checks) unless the ticket specifically introduces or changes that behavior.
-    - **Combine Related Verifications & Use Loops**: Never create a separate `test(...)` block for each individual field, label, column, or display check. Consolidate field/UI display checks into one test and use loops (`for (const item of ...)`) over `test-data/` matrices for repetitive mandatory/negative/boundary validations so test counts stay lean and scalable.
+    - **Bundle Visibility/Label Checks & Use Loops**: Never create a separate `test(...)` block for an individual label, visibility, field, or column check. Bundle related UI/visibility checks into one consolidated test (or embed them into the functional flow) and use parameterized loops (`for (const item of ...)`) over `test-data/` matrices whenever multiple scenarios share the same flow and vary only by parameters.
   - **Page Objects**: Never duplicate locators or action methods across multiple Page Objects. Global layout elements (header, nav links, logout) and generic browser interactions (`setViewport`, `pressTab`, validity checks) belong in `BasePage` or shared components. Shared forms (e.g. create vs edit) must inherit from a common base form class.
   - **Test Data**: Check `test-data/` to reuse existing interfaces, URLs, and data generators rather than duplicating data models.
 - **Selective Per-Test Data Cleanup (`cleanup` Fixture)**:
@@ -39,9 +40,10 @@ These rules govern how AI agents generate test plans and automation code in this
 
 | Agent / Skill | Type | Trigger Prompt | Example | Primary Responsibility |
 | :--- | :--- | :--- | :--- | :--- |
-| **`qa-orchestrator-agent`** | **Agent / Sub-agent** (`.agents/agents/qa-orchestrator-agent.md`) | `Implement Test {TicketNumber}` | `Implement Test CTMQ-10` | Autonomous end-to-end orchestration: Branch (`git-agent`) $\rightarrow$ Plan (`plan-agent`) $\rightarrow$ Write & Verify (`script-agent`) $\rightarrow$ Raise PR (`git-agent`) $\rightarrow$ Close Ticket (`jira-agent`) |
+| **`qa-orchestrator-agent`** | **Agent / Sub-agent** (`.agents/agents/qa-orchestrator-agent.md`) | `Implement Test {TicketNumber}` | `Implement Test CTMQ-10` | Autonomous end-to-end orchestration: Branch (`git-agent`) $\rightarrow$ Plan (`plan-agent`) $\rightarrow$ Live Manual QA + Write & Verify (`script-agent` + `manual-qa-agent`) $\rightarrow$ Raise PR (`git-agent`) $\rightarrow$ Close Ticket (`jira-agent`) |
 | **`plan-agent`** | Skill (`.agents/skills/plan-agent/`) | `Add Testcase {JiraTicket}` | `Add Testcase CTMQ-10` | Design QA test cases & update `"QA Testing Antigravity"` sub-task |
-| **`script-agent`** | Skill (`.agents/skills/script-agent/`) | `Write test {JiraTicket}` | `Write test CTMQ-10` | Generate & run Playwright tests, execute RCA / auto-fix |
+| **`manual-qa-agent`** | **Agent / Sub-agent & Skill** (`.agents/agents/manual-qa-agent.md`, `.agents/skills/manual-qa-agent/`) | `Manual Test {JiraTicket}`<br>`Manual Test {scenarios}` | `Manual Test CTMQ-10`<br>`Manual Test login & add temp regression` | Human-like live browser testing against Render staging (invoked automatically as `script-agent`'s sub-agent AND callable standalone for ad-hoc/regression sweeps; never writes spec code) |
+| **`script-agent`** | Skill (`.agents/skills/script-agent/`) | `Write test {JiraTicket}` | `Write test CTMQ-10` | Invokes `manual-qa-agent` first, triages/segregates TCs, generates & runs lean Playwright tests, executes RCA / auto-fix |
 | **`git-agent`** | Skill (`.agents/skills/git-agent/`) | `CB {Branch Name/Ticket number}`<br>`Raise PR` | `CB CTMQ-10`<br>`Raise PR` | Safe branch creation from updated main & PR creation |
 | **`jira-agent`** | Skill (`.agents/skills/jira-agent/`) | `CL {JiraTicket}` | `CL CTMQ-10` | Self-assignment, complete QA sub-task, audit & close parent ticket |
 
@@ -51,7 +53,7 @@ These rules govern how AI agents generate test plans and automation code in this
   - Executes the complete QA lifecycle autonomously without requesting user input between phases:
     1. **Branch Setup (`git-agent`)**: Checks if the current branch is `main`/`master` or if the ticket branch is missing; creates and switches to a dedicated ticket branch off updated `main`.
     2. **Test Case Planning (`plan-agent`)**: Generates QA test scenarios and updates the `"QA Testing Antigravity"` Jira sub-task and `test-plans/{TicketNumber}.md`.
-    3. **Test Writing & Execution (`script-agent`)**: Queries the code corpus, authors Playwright specs/Page Objects, executes tests, and performs RCA auto-fixes.
+    3. **Live Manual Verification + Test Writing & Execution (`script-agent` + `manual-qa-agent`)**: `script-agent` first delegates live browser verification to `manual-qa-agent` (halting immediately on real bugs), then uses live findings + `corpus:query` to triage/segregate, author lean Playwright specs/Page Objects, execute tests, and perform RCA auto-fixes.
     4. **Pull Request Creation (`git-agent`)**: Commits changes with Conventional Commits, pushes the branch, and raises a Pull Request.
     5. **Jira Closure (`jira-agent`)**: Self-assigns, completes the `"QA Testing Antigravity"` sub-task, audits sibling sub-tasks, and closes the parent ticket.
   - **Strict Halt-on-Failure Guardrail**: If any test fails due to an application bug, unfixable defect, environment blocker, or open sibling sub-task, `qa-orchestrator-agent` immediately stops the workflow (before raising a PR or closing Jira) and reports the detailed failure/blocker analysis to the user.
@@ -60,10 +62,15 @@ These rules govern how AI agents generate test plans and automation code in this
   - Focuses solely on business logic, requirement interpretation, test scenario design, and QA testing methodologies.
   - Must **never** inspect repository test files or dictate automation implementation (e.g., file paths, target page objects, code structure).
   - Must **never** control or guide `script-agent`.
+- **`manual-qa-agent` (Live Human-Like Exploratory & Manual Verification Master)**:
+  - **Definition**: `.agents/agents/manual-qa-agent.md` & `.agents/skills/manual-qa-agent/SKILL.md`
+  - **Trigger Prompts**: `Manual Test {JiraTicket}` (standalone ticket check) or `Manual Test {scenarios}` (ad-hoc / regression testing); also invoked automatically as a sub-agent by `script-agent`.
+  - Runs interactive browser verification against Render staging via the built-in `browser` subagent (`Model: "flash"`), verifies **all** scenarios (including one-time/visual checks and impacted existing flows), cleans up `ManualQA_*` test records, saves live UI/API ground-truth intelligence to `test-plans/{JiraTicket}-manual-report.md`, and **never** writes Playwright spec files.
+  - Halts immediately with a Bug Evidence Report if a real application defect is found.
 - **`script-agent` (Master of Test Write & Execution)**:
-  - **Trigger Prompt**: `Write test {JiraTicket}` (e.g., `Write test CTMQ-10`)
-  - Has full ownership over automation architecture.
-  - Independently decides what to automate vs. manual and analyzes the codebase to identify reusable components vs. what must be created new.
+  - **Trigger Prompt**: `Write test {JiraTicket}` (e.g., `Write test CTMQ-10`; optional `--skip-manual` for code-only runs)
+  - Automatically invokes `manual-qa-agent` first (reusing an existing passing `test-plans/{JiraTicket}-manual-report.md` if present), halting immediately if a real application bug is found, while remaining 100% capable of operating independently when `--skip-manual` is passed.
+  - Has full ownership over automation architecture, triage/segregation, deduplication, and loop-driven consolidation.
   - Actively audits `tests/` and `pages/` to prevent duplicate test scenarios, duplicate locators, and redundant helper methods.
   - Responsible for writing clean, layered Playwright TypeScript tests.
 - **`git-agent` (Master of Git Workflow & Branch Safety)**:
@@ -124,14 +131,14 @@ To give clear visibility into ongoing work without forcing the user to expand co
 - **Neon PostgreSQL DB Verification**: Direct database assertions use `utils/dbClient.ts` (`queryDb`, `queryOne`, `verifyDbConnection`, `closeDbPool`) backed by `DATABASE_URL` in gitignored `.env`. Never commit database credentials.
 - **QA-SDLC Live Dashboard — Mandatory Startup Check & Link Announcement**:
   - The local observability dashboard runs on `http://127.0.0.1:5174` (`npm run dashboard`) or inside VS Code Simple Browser.
-  - **Whenever ANY QA agent or skill starts** (`qa-orchestrator-agent`, `git-agent`, `plan-agent`, `script-agent`, `jira-agent`):
+  - **Whenever ANY QA agent or skill starts** (`qa-orchestrator-agent`, `git-agent`, `plan-agent`, `manual-qa-agent`, `script-agent`, `jira-agent`):
     1. Check whether the dashboard server is already running via `npm run dashboard:status -- --ticket <Ticket>`.
     2. If `STOPPED`, start `npm run dashboard` in the background (`IsDaemon: true`) before proceeding.
     3. **Immediately announce in chat** that the live dashboard is running and provide the clickable direct verification URL so the user can watch execution in real time:
        > 📊 **QA-SDLC Live Dashboard is running**: http://127.0.0.1:5174/?ticket=<Ticket> *(open to watch live execution & verify)*
     4. Also include the verification link in the final summary upon completion (or halt).
 - **Live Telemetry Emission**:
-  - Each agent (`plan-agent`, `git-agent`, `script-agent`, `jira-agent`) must emit structured telemetry events to `.context/telemetry/<JiraTicket>.jsonl` via `npm run telemetry:emit -- --ticket <Ticket> --agent <agent> --stage <DEFINE|BRANCH|BUILD|VERIFY|SHIP> --step <step> --status <in_progress|passed|skipped|failed|repaired> --message "<detail>"` at major workflow transitions (including when a step is skipped or when RCA repairs a failure).
+  - Each agent (`plan-agent`, `git-agent`, `manual-qa-agent`, `script-agent`, `jira-agent`) must emit structured telemetry events to `.context/telemetry/<JiraTicket>.jsonl` via `npm run telemetry:emit -- --ticket <Ticket> --agent <agent> --stage <DEFINE|BRANCH|MANUAL_QA|BUILD|VERIFY|SHIP> --step <step> --status <in_progress|passed|skipped|failed|repaired> --message "<detail>"` at major workflow transitions (including when a step is skipped or when RCA repairs a failure).
   - Playwright test runs automatically stream test-level telemetry via `utils/telemetryReporter.ts` registered in `playwright.config.ts`.
 
 

@@ -6,6 +6,7 @@ subagent: true
 skills:
   - git-agent
   - plan-agent
+  - manual-qa-agent
   - script-agent
   - jira-agent
 ---
@@ -159,13 +160,18 @@ Emit milestone check-in:
 
 ---
 
-### Phase 3: Playwright Test Authoring, Execution & RCA (`script-agent`)
+### Phase 3: Live Manual Verification (`manual-qa-agent`) + Playwright Automation & RCA (`script-agent`)
 
 Emit milestone check-in:
-> 🛠️ *Phase 3: Querying Code Corpus, authoring Playwright tests, and verifying 100% pass rate (`script-agent`)*
+> 🧪 *Phase 3a: Running first-round live manual verification on Render staging (`manual-qa-agent` via `script-agent`)*
 
 1. Read and follow [`.agents/skills/script-agent/SKILL.md`](../skills/script-agent/SKILL.md) (`Write test {TicketNumber}`).
-2. **Code Corpus & Gotchas Retrieval (`corpus-query` & `gotchas-check`)**:
+2. **First-Round Live Manual Verification (`manual-qa-agent` Sub-agent)**:
+   - Unless `test-plans/{TicketNumber}-manual-report.md` already exists with `Overall Verdict: PASS` (or `--skip-manual` was requested), invoke **`manual-qa-agent`** via `invoke_subagent` (`TypeName: "manual-qa-agent"`) to verify all `"QA Testing Antigravity"` scenarios live on Render staging using the `browser` subagent, clean up `ManualQA_*` records, and save live UI/API ground-truth intelligence to `test-plans/{TicketNumber}-manual-report.md`.
+   - **Strict Fail-Fast Halt Condition**: If `manual-qa-agent` reports `BUG_FOUND` or `BLOCKED`, emit `orchestrator-halt` (`--status failed`), **STOP IMMEDIATELY** before authoring any Playwright code, and present the Bug Evidence Report to the user.
+   - Emit milestone check-in before moving to automation:
+     > 🛠️ *Phase 3b: Querying Code Corpus, triaging with live manual findings, authoring lean Playwright tests, and verifying 100% pass rate (`script-agent`)*
+3. **Code Corpus, Live Ground-Truth & Triage (`corpus-query` & `gotchas-check`)**:
    - Emit `in_progress` for `corpus-query`:
      ```bash
      npm run telemetry:emit -- --ticket {TicketNumber} --agent script-agent --stage BUILD --step corpus-query --status in_progress --message "Querying AST code corpus for reusable Page Objects & scenarios"
@@ -175,6 +181,7 @@ Emit milestone check-in:
      npm run corpus:query -- "<feature keywords>"
      ```
    - Deduplicate scenarios against existing `tests/*.spec.ts` and reuse existing Page Objects, fixtures, and `test-data/` exports.
+   - Consume `test-plans/{TicketNumber}-manual-report.md` (if present) and execute `script-agent`'s **Mandatory Triage, Segregation & Consolidation Plan (Step 2.5)**: classify every `plan-agent` TC into *Automate (Standalone)*, *Bundle / Parameterized Loop*, *Skip (Already Automated)*, or *Skip (Manual / One-Time Check)* — never blindly automating all Jira TCs 1-to-1 or creating single-visibility tests.
    - Follow the **No Full-File Reads (`#L1-end`)** rule on files returned by `corpus:query` (always use targeted `StartLine`/`EndLine` ranges).
    - Consult `context_docs/app_gotchas.md` for known timing, modal, or selector traps.
    - Emit `passed` for `corpus-query` and `gotchas-check`, and `in_progress` for `code-author`:
@@ -183,13 +190,13 @@ Emit milestone check-in:
      npm run telemetry:emit -- --ticket {TicketNumber} --agent script-agent --stage BUILD --step gotchas-check --status passed --artifact "context_docs/app_gotchas.md" --message "Verified UI timing and selector guardrails in app_gotchas.md"
      npm run telemetry:emit -- --ticket {TicketNumber} --agent script-agent --stage BUILD --step code-author --status in_progress --message "Authoring Page Objects, test data, and Playwright spec"
      ```
-3. **Layered Automation Implementation (`code-author`)**:
+4. **Layered Automation Implementation (`code-author`)**:
    - Extend or create Page Objects under `pages/` (extending `BasePage`), register fixtures in `fixtures/customFixtures.ts`, place test data in `test-data/`, and author clean Playwright specs in `tests/*.spec.ts`.
    - Emit `passed` for `code-author`:
      ```bash
      npm run telemetry:emit -- --ticket {TicketNumber} --agent script-agent --stage BUILD --step code-author --status passed --artifact "tests/<feature>.spec.ts" --message "Authored Page Objects and Playwright spec"
      ```
-4. **Mandatory Test Execution & RCA Auto-Fix Loop (`playwright-run` & `rca-heal`)**:
+5. **Mandatory Test Execution & RCA Auto-Fix Loop (`playwright-run` & `rca-heal`)**:
    - Run the Playwright spec (`utils/telemetryReporter.ts` automatically streams `VERIFY:playwright-run` telemetry in real time):
      ```bash
      npx playwright test tests/<feature>.spec.ts
@@ -208,7 +215,7 @@ Emit milestone check-in:
      ```bash
      npm run telemetry:emit -- --ticket {TicketNumber} --agent script-agent --stage VERIFY --step rca-heal --status skipped --reason "Skipped: 100% first-run pass rate"
      ```
-5. **CRITICAL HALT GATE — Application Bug or Unfixable Test Failure**:
+6. **CRITICAL HALT GATE — Application Bug or Unfixable Test Failure**:
    - If a test continues to fail because of an **application bug/defect**, missing backend behavior, broken staging environment (Render / Neon unreachable after warm-up), or any issue that cannot be resolved without weakening business assertions:
      1. Emit failure telemetry (which turns the QA-SDLC Live Dashboard dotted arrow and status badge crimson red `Halted • Bug / Failure`):
         ```bash
@@ -222,7 +229,7 @@ Emit milestone check-in:
         - **Expected vs. Actual Behavior**: Business expectation from Jira vs. observed application behavior
         - **Root Cause Analysis & Evidence**: Error output, DOM state, or API failure details
         - **Next Options**: Ask the user how they would like to proceed (e.g., log a defect, skip the blocked scenario, or re-run after an app fix).
-6. **Post-Pass Knowledge Sync (`corpus-sync`)** (Only when 100% of tests pass):
+7. **Post-Pass Knowledge Sync (`corpus-sync`)** (Only when 100% of tests pass):
    - Update `test-plans/{TicketNumber}.md` and `context_docs/app_gotchas.md`.
    - Rebuild the AST Code Corpus:
      ```bash

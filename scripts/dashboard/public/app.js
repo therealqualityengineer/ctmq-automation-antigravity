@@ -11,6 +11,12 @@
       icon: '📋',
       trigger: (ticket) => `→ Add Testcase ${ticket}`
     },
+    'manual-qa-agent': {
+      name: 'Manual QA Agent (Live Browser)',
+      shortName: 'manual-qa-agent',
+      icon: '🧪',
+      trigger: (ticket) => `→ Manual Test ${ticket}`
+    },
     'script-agent': {
       name: 'Script Agent (Playwright Build & Verify)',
       shortName: 'script-agent',
@@ -110,6 +116,14 @@
       ]
     },
     {
+      stage: 'MANUAL_QA',
+      title: 'MANUAL QA (manual-qa-agent)',
+      steps: [
+        { step: 'manual-exec', label: 'Live Browser Test', agent: 'manual-qa-agent' },
+        { step: 'findings-sync', label: 'Ground-Truth Report', agent: 'manual-qa-agent' }
+      ]
+    },
+    {
       stage: 'BUILD',
       title: 'BUILD (script-agent)',
       steps: [
@@ -140,6 +154,7 @@
   const AGENT_COLORS = {
     'plan-agent': '#7c3aed',
     'git-agent': '#0284c7',
+    'manual-qa-agent': '#f97316',
     'script-agent': '#10b981',
     'playwright-run': '#2563eb',
     'rca-heal': '#f59e0b',
@@ -205,7 +220,7 @@
       (sm.plan || 0) + (sm.branch || 0)
     );
     document.getElementById('hdrScriptTime').textContent = formatMinToClock(
-      (sm.corpus || 0) + (sm.authoring || 0)
+      (sm.manual || 0) + (sm.corpus || 0) + (sm.authoring || 0)
     );
     document.getElementById('hdrVerifyTime').textContent = formatMinToClock(
       (sm.playwright || 0) + (sm.rca || 0) + (sm.ship || 0)
@@ -294,9 +309,18 @@
     const skillMeta = getSkillMeta(execCtx.primaryAgent);
 
     // Determine which stages belong to the active run
+    const hasManualStageEvents = events.some(
+      (e) => e.stage === 'MANUAL_QA' || e.agent === 'manual-qa-agent'
+    );
+    const includeManualLane = hasManualStageEvents || execCtx.hasOrchestratorEvent;
+    const baseSchema = includeManualLane
+      ? SWIMLANE_SCHEMA
+      : SWIMLANE_SCHEMA.filter((l) => l.stage !== 'MANUAL_QA');
+
     const activeStageSet = new Set(execCtx.activeStages || []);
     if (isStandalone) {
       if (execCtx.primaryAgent === 'plan-agent') activeStageSet.add('DEFINE');
+      else if (execCtx.primaryAgent === 'manual-qa-agent') activeStageSet.add('MANUAL_QA');
       else if (execCtx.primaryAgent === 'script-agent') {
         if (execCtx.isPlaywrightOnly) {
           activeStageSet.add('VERIFY');
@@ -307,11 +331,11 @@
       } else if (execCtx.primaryAgent === 'jira-agent') activeStageSet.add('SHIP');
       else if (execCtx.primaryAgent === 'git-agent' && activeStageSet.size === 0) activeStageSet.add('BRANCH');
     } else if (isOrchestrated) {
-      SWIMLANE_SCHEMA.forEach((l) => activeStageSet.add(l.stage));
+      baseSchema.forEach((l) => activeStageSet.add(l.stage));
     }
 
     const canFocusFilter =
-      (isStandalone || (isManualChain && activeStageSet.size > 0 && activeStageSet.size < SWIMLANE_SCHEMA.length));
+      (isStandalone || (isManualChain && activeStageSet.size > 0 && activeStageSet.size < baseSchema.length));
     const isFocusedView = canFocusFilter && !showAllStagesOverride;
 
     const focusBtn = document.getElementById('focusModeToggleBtn');
@@ -319,7 +343,7 @@
       if (canFocusFilter) {
         focusBtn.classList.remove('hidden');
         focusBtn.textContent = isFocusedView
-          ? `Show all 5 stages (${activeStageSet.size} active)`
+          ? `Show all ${baseSchema.length} stages (${activeStageSet.size} active)`
           : `Focus active stages (${activeStageSet.size})`;
       } else {
         focusBtn.classList.add('hidden');
@@ -430,7 +454,7 @@
     }
 
     // Compute per-swimlane status
-    const laneStates = SWIMLANE_SCHEMA.map((lane, idx) => {
+    const laneStates = baseSchema.map((lane, idx) => {
       const laneEvents = lane.steps.map((s) => stepMap[s.step]).filter(Boolean);
       const anyFailed = laneEvents.some((e) => e.status === 'failed');
       const anyInProgress = laneEvents.some((e) => e.status === 'in_progress');
@@ -464,6 +488,8 @@
       };
     });
 
+    const laneByStage = Object.fromEntries(laneStates.map((ls) => [ls.stage, ls]));
+
     // Render Progress Chain inside the Top Banner
     const delegationEl = document.getElementById('orchDelegationChain');
     if (delegationEl) {
@@ -471,7 +497,7 @@
       if (isStandalone) {
         // Show ONLY the steps relevant to this standalone skill
         const relevantSteps = [];
-        for (const lane of SWIMLANE_SCHEMA) {
+        for (const lane of baseSchema) {
           if (!activeStageSet.has(lane.stage)) continue;
           for (const sDef of lane.steps) {
             if (execCtx.isPlaywrightOnly && sDef.step !== 'playwright-run') continue;
@@ -486,24 +512,21 @@
           }
         }
         chainNodes = relevantSteps;
-      } else if (isManualChain && activeStageSet.size < SWIMLANE_SCHEMA.length) {
-        // Show only the stages actually run in the manual chain
-        const allNodes = [
-          { label: 'git-agent (CB)', stage: 'BRANCH', status: laneStates[1].status },
-          { label: 'plan-agent (Test Plan)', stage: 'DEFINE', status: laneStates[0].status },
-          { label: 'script-agent (Build)', stage: 'BUILD', status: laneStates[2].status },
-          { label: 'script-agent (Verify/RCA)', stage: 'VERIFY', status: laneStates[3].status },
-          { label: 'git & jira-agent (PR & Close)', stage: 'SHIP', status: laneStates[4].status }
-        ];
-        chainNodes = allNodes.filter((n) => activeStageSet.has(n.stage));
       } else {
-        chainNodes = [
-          { label: 'git-agent (CB)', stage: 'BRANCH', status: laneStates[1].status },
-          { label: 'plan-agent (Test Plan)', stage: 'DEFINE', status: laneStates[0].status },
-          { label: 'script-agent (Build)', stage: 'BUILD', status: laneStates[2].status },
-          { label: 'script-agent (Verify/RCA)', stage: 'VERIFY', status: laneStates[3].status },
-          { label: 'git & jira-agent (PR & Close)', stage: 'SHIP', status: laneStates[4].status }
+        const allNodes = [
+          { label: 'git-agent (CB)', stage: 'BRANCH', status: laneByStage.BRANCH?.status || 'waiting' },
+          { label: 'plan-agent (Test Plan)', stage: 'DEFINE', status: laneByStage.DEFINE?.status || 'waiting' },
+          ...(includeManualLane
+            ? [{ label: 'manual-qa-agent (Live QA)', stage: 'MANUAL_QA', status: laneByStage.MANUAL_QA?.status || 'waiting' }]
+            : []),
+          { label: 'script-agent (Build)', stage: 'BUILD', status: laneByStage.BUILD?.status || 'waiting' },
+          { label: 'script-agent (Verify/RCA)', stage: 'VERIFY', status: laneByStage.VERIFY?.status || 'waiting' },
+          { label: 'git & jira-agent (PR & Close)', stage: 'SHIP', status: laneByStage.SHIP?.status || 'waiting' }
         ];
+        chainNodes =
+          isManualChain && activeStageSet.size < baseSchema.length
+            ? allNodes.filter((n) => activeStageSet.has(n.stage))
+            : allNodes;
       }
 
       delegationEl.innerHTML = chainNodes
@@ -822,6 +845,7 @@
     const segments = [
       { label: 'plan-agent • design', min: sm.plan, color: AGENT_COLORS['plan-agent'] },
       { label: 'git-agent • branch', min: sm.branch, color: AGENT_COLORS['git-agent'] },
+      { label: 'manual-qa-agent • live browser', min: sm.manual || 0, color: AGENT_COLORS['manual-qa-agent'] },
       { label: 'script-agent • corpus:query', min: sm.corpus, color: '#14b8a6' },
       { label: 'script-agent • code-author', min: sm.authoring, color: AGENT_COLORS['script-agent'] },
       { label: 'playwright • test-runner', min: sm.playwright, color: AGENT_COLORS['playwright-run'] },
