@@ -121,7 +121,7 @@ This living register records practical DOM quirks, timing workarounds, locator p
   - `utils/envConfig.ts` normalizes `BASE_URL`/`URL` to origin and blocks `localhost`/`127.0.0.1` targets.
   - `fixtures/customFixtures.ts` verifies cookie domains against the staging hostname and uses an 8s header/redirect check + 30s login response timeout.
   - `utils/testCleanup.ts` uses a 15s `DELETE` timeout; `playwright.config.ts` sets `timeout: 60000`, `actionTimeout: 20000`, `navigationTimeout: 60000`.
-  - Use `utils/dbClient.ts` (`DATABASE_URL` in `.env`) for any direct Neon PostgreSQL verification steps.
+  - Use `utils/dbClient.ts` (`DATABASE_URL` in `.env`) strictly for **READ-ONLY** Neon PostgreSQL `SELECT` verification steps (enforced by `assertReadOnlySql` + `BEGIN TRANSACTION READ ONLY`). Never execute DB writes or deletes.
 
 ---
 
@@ -148,7 +148,7 @@ This living register records practical DOM quirks, timing workarounds, locator p
   - In `OrdersPage.ts`, wrap `browseClients`, `searchClient`, `browseTemps`, and `searchTemp` with `Promise.all([page.waitForResponse(...), click/press])` and wait on the exact panel heading (`Active Clients` vs `Matching Active Clients`).
   - Scope the modal close button strictly to `dialog.locator('button[aria-label="Close"]')`.
   - Filter out worker-prefixed transient records (`Lkp_`, `Dyn_`, `Done_`, `Rapid_`, `Api_`, `OrdQA_`, `ManualQA_`) when discovering permanent baseline master records in `OrdersPage.seedTestMasterDataViaApi()`.
-  - `utils/testCleanup.ts` supports `cleanup.trackOrder(id)` / `cleanup.trackCreated('order')` and automatically falls back to `DELETE FROM orders WHERE id = $1` via `utils/dbClient.ts` whenever `DELETE /api/orders/:id` returns `404`/`405`, preserving LIFO teardown before deleting parent Clients/Temps/OrderTypes.
+  - `utils/testCleanup.ts` supports `cleanup.trackOrder(id)` / `cleanup.trackCreated('order')` strictly via official REST `DELETE /api/orders/:id`. Because database access is **permanently read-only**, whenever `DELETE /api/orders/:id` is not yet implemented (`405`), `TestCleanup` skips it cleanly instead of touching PostgreSQL directly.
 - **Reference Probe**: [scratch/probe-ctmq86-manual.mjs](file:///Users/arunramalingam/Documents/GitHub/ctmq-automation-antigravity/scratch/probe-ctmq86-manual.mjs)
 
 ---
@@ -162,7 +162,7 @@ This living register records practical DOM quirks, timing workarounds, locator p
   - Scope `OrdersPage.modalDialog` to `[role="dialog"][aria-labelledby="order-form-modal-title"]` so one shared Page Object handles New Order, Edit Order, and New Long Term Order cleanly, and assert `count === 1` for each toolbar action.
   - Use `OrdersPage.openEditOrderModalById(orderId)` targeting the Order ID `<button>` inside `tbody tr`.
   - Format PostgreSQL `DATE` columns directly in SQL (`to_char(job_date, 'YYYY-MM-DD') AS job_date`) inside `OrdersPage.getOrderFromDb()` so DB date assertions are 100% timezone-independent.
-  - Use `cleanup.trackLongTermOrder(id)` / `cleanup.trackCreated('longTermOrder')` in `utils/testCleanup.ts` for automatic LIFO teardown (with `DELETE FROM long_term_orders WHERE id = $1` fallback).
+  - Use `cleanup.trackLongTermOrder(id)` / `cleanup.trackCreated('longTermOrder')` in `utils/testCleanup.ts` for API-only LIFO teardown (skips gracefully with a warning if `DELETE /api/long-term-orders/:id` returns `405`; **never** delete directly in PostgreSQL).
 - **Reference Probe**: [scratch/probe-ctmq97-manual.mjs](file:///Users/arunramalingam/Documents/GitHub/ctmq-automation-antigravity/scratch/probe-ctmq97-manual.mjs)
 
 ---
@@ -194,7 +194,15 @@ This living register records practical DOM quirks, timing workarounds, locator p
 
 ---
 
-## 16. How to Add New Learnings Here
+## 16. Strictly Read-Only Database Policy & UI/API-Only Cleanup (Permanent Rule)
+- **Rule / Guardrail**:
+  1. All database access from the automation framework, agents (`manual-qa-agent`, `script-agent`, `qa-orchestrator-agent`), and `scratch/` probe scripts is **permanently and strictly READ-ONLY**.
+  2. `utils/dbClient.ts` enforces dual-layer protection: `assertReadOnlySql()` rejects any mutating/DDL/DCL/locking/multi-statement SQL before hitting PostgreSQL, and every query runs inside `BEGIN TRANSACTION READ ONLY`.
+  3. Data creation, modification, and deletion/cleanup MUST happen **exclusively through the application UI or available official backend REST APIs**. Never add DB `DELETE` fallbacks or open raw writable `pg` pools in `utils/testCleanup.ts`, Page Objects, or `scratch/` scripts. If a `DELETE` API endpoint returns `405` (not yet implemented), skip cleanup gracefully and log it.
+
+---
+
+## 17. How to Add New Learnings Here
 When you complete RCA on a failed test or discover an application quirk:
 1. Provide a clear **Symptom / Quirk** description.
 2. Provide the verified **Solution / Workaround** implemented in Page Objects or fixtures.

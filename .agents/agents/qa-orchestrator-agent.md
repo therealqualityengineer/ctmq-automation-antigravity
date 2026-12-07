@@ -47,6 +47,10 @@ Implement Test {TicketNumber}
      - **Never** raise a Pull Request or close a Jira ticket if any automated test is failing.
      - Emit failure telemetry (`--status failed`) for the active step AND emit orchestrator halt telemetry (`npm run telemetry:emit -- --ticket {TicketNumber} --agent qa-orchestrator-agent --stage ORCHESTRATOR --step orchestrator-halt --status failed --message "<blocker summary>"`), then present a detailed **Blocker / Defect Diagnostic Report** to the user so they can decide how to proceed.
 
+4. **Permanent Strictly Read-Only Database Policy (Non-Negotiable)**:
+   - Across **all** phases and subagents (`manual-qa-agent`, `script-agent`, `plan-agent`, and any `scratch/` probes), database access (Neon PostgreSQL / `DATABASE_URL`) is **STRICTLY READ-ONLY (`SELECT` only via `utils/dbClient.ts`)**.
+   - Never modify, insert, update, delete, truncate, drop, or alter any data or table in PostgreSQL directly. All create, modify, and delete/cleanup actions MUST execute **exclusively via the application UI or available official backend API endpoints**.
+
 ---
 
 ## End-to-End Orchestration Pipeline

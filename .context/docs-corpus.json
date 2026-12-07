@@ -1,10 +1,10 @@
 {
   "metadata": {
     "corpusName": "docs",
-    "generatedAt": "2026-12-07T13:01:20.295Z",
+    "generatedAt": "2026-12-07T13:28:00.977Z",
     "generator": "Domain & Evidence Doc Chunker v1.0 (Phase 5.2)",
     "totalFilesScanned": 2,
-    "totalChunks": 26,
+    "totalChunks": 27,
     "redactions": 1,
     "redactionByRule": {
       "inline_slash_credentials": 1
@@ -18,10 +18,10 @@
     "stats": {
       "filesProcessed": 2,
       "domainDocs": 10,
-      "gotchas": 16,
+      "gotchas": 17,
       "explorations": 0,
       "byEvidenceTier": {
-        "Active": 26
+        "Active": 27
       }
     }
   },
@@ -213,8 +213,8 @@
       "startLine": 116,
       "endLine": 123,
       "signature": "[Active] Application Knowledge Base & Domain Blueprint > 4. Test Environment, Data & State Dependencies",
-      "text": "## 4. Test Environment, Data & State Dependencies\n- **Target Environment (Staging Only)**: All QA testing runs against the deployed **Render (single-container SPA + ASP.NET Core API)** + **Neon PostgreSQL (`ctmq-qa` / `neondb`)** staging environment configured in `.env` (`URL` / `BASE_URL` and `DATABASE_URL`). Localhost is reserved for development and is blocked by `utils/envConfig.ts`.\n- **Render & Neon Cold Start**: Both Render free tier and Neon free compute spin down after ~10–15 minutes of inactivity. `utils/globalSetup.ts` wakes the staging URL prior to test execution.\n- **Database Verification**: Direct SQL table checks against Neon staging use `utils/dbClient.ts` (`DATABASE_URL` in gitignored `.env`).\n- **Authentication**: All authenticated tests use `.auth_cookies.json` seeded via custom fixtures (validated against the staging hostname) to bypass repetitive manual UI login.\n- **Shared Form Components**: Temp Creation (`AddTempPage`) and Temp Details (`TempDetailPage`) share core form controls inherited from `BaseTempFormPage`.\n- **Dynamic Entities**: Generated test entities (temps, clients, custom statuses) must use unique timestamped or random suffixes (`utils/`) to prevent conflict during parallel or consecutive test execution.",
-      "contentHash": "9de5605ed32c3ba6"
+      "text": "## 4. Test Environment, Data & State Dependencies\n- **Target Environment (Staging Only)**: All QA testing runs against the deployed **Render (single-container SPA + ASP.NET Core API)** + **Neon PostgreSQL (`ctmq-qa` / `neondb`)** staging environment configured in `.env` (`URL` / `BASE_URL` and `DATABASE_URL`). Localhost is reserved for development and is blocked by `utils/envConfig.ts`.\n- **Render & Neon Cold Start**: Both Render free tier and Neon free compute spin down after ~10–15 minutes of inactivity. `utils/globalSetup.ts` wakes the staging URL prior to test execution.\n- **Database Verification (STRICTLY READ-ONLY — Permanent Policy)**: Direct SQL table checks against Neon staging use `utils/dbClient.ts` (`DATABASE_URL` in gitignored `.env`) strictly for **read-only `SELECT` verification** (`assertReadOnlySql` + `BEGIN TRANSACTION READ ONLY`). The automation framework and agents are permanently forbidden from executing `INSERT`, `UPDATE`, `DELETE`, `TRUNCATE`, `DROP`, `ALTER`, or any other DB mutation/DDL. All create, modify, and delete/cleanup operations MUST happen exclusively through the application UI or available official backend API endpoints.\n- **Authentication**: All authenticated tests use `.auth_cookies.json` seeded via custom fixtures (validated against the staging hostname) to bypass repetitive manual UI login.\n- **Shared Form Components**: Temp Creation (`AddTempPage`) and Temp Details (`TempDetailPage`) share core form controls inherited from `BaseTempFormPage`.\n- **Dynamic Entities**: Generated test entities (temps, clients, custom statuses) must use unique timestamped or random suffixes (`utils/`) to prevent conflict during parallel or consecutive test execution.",
+      "contentHash": "704097b750c54d51"
     },
     {
       "id": "context_docs/app_gotchas.md#1_authentication_session_persistence",
@@ -403,8 +403,8 @@
       "startLine": 115,
       "endLine": 127,
       "signature": "[Active] Application Quirks, Timing & RCA Gotchas Memory Bank > 10. Render + Neon Staging Cold Starts & Remote Latency",
-      "text": "## 10. Render + Neon Staging Cold Starts & Remote Latency\n- **Symptom / Quirk**:\n  1. The CTMQ staging environment runs on Render free tier (single container) backed by Neon free PostgreSQL (Singapore region). After ~10–15 minutes of inactivity, Render spins down the container (50s+ cold start) and Neon suspends compute.\n  2. Cached `.auth_cookies.json` from a different host (e.g., old `localhost` cookies) causes silent auth rejection, and tight 2s cookie-verification timeouts cause false re-logins under cloud round-trip latency.\n- **Solution**:\n  - `utils/globalSetup.ts` wakes `${origin}/login` with retries (up to 120s) and prunes mismatched-domain cookies before Playwright workers launch.\n  - `utils/envConfig.ts` normalizes `BASE_URL`/`URL` to origin and blocks `localhost`/`127.0.0.1` targets.\n  - `fixtures/customFixtures.ts` verifies cookie domains against the staging hostname and uses an 8s header/redirect check + 30s login response timeout.\n  - `utils/testCleanup.ts` uses a 15s `DELETE` timeout; `playwright.config.ts` sets `timeout: 60000`, `actionTimeout: 20000`, `navigationTimeout: 60000`.\n  - Use `utils/dbClient.ts` (`DATABASE_URL` in `.env`) for any direct Neon PostgreSQL verification steps.\n\n---",
-      "contentHash": "2c0e5cb828a42906"
+      "text": "## 10. Render + Neon Staging Cold Starts & Remote Latency\n- **Symptom / Quirk**:\n  1. The CTMQ staging environment runs on Render free tier (single container) backed by Neon free PostgreSQL (Singapore region). After ~10–15 minutes of inactivity, Render spins down the container (50s+ cold start) and Neon suspends compute.\n  2. Cached `.auth_cookies.json` from a different host (e.g., old `localhost` cookies) causes silent auth rejection, and tight 2s cookie-verification timeouts cause false re-logins under cloud round-trip latency.\n- **Solution**:\n  - `utils/globalSetup.ts` wakes `${origin}/login` with retries (up to 120s) and prunes mismatched-domain cookies before Playwright workers launch.\n  - `utils/envConfig.ts` normalizes `BASE_URL`/`URL` to origin and blocks `localhost`/`127.0.0.1` targets.\n  - `fixtures/customFixtures.ts` verifies cookie domains against the staging hostname and uses an 8s header/redirect check + 30s login response timeout.\n  - `utils/testCleanup.ts` uses a 15s `DELETE` timeout; `playwright.config.ts` sets `timeout: 60000`, `actionTimeout: 20000`, `navigationTimeout: 60000`.\n  - Use `utils/dbClient.ts` (`DATABASE_URL` in `.env`) strictly for **READ-ONLY** Neon PostgreSQL `SELECT` verification steps (enforced by `assertReadOnlySql` + `BEGIN TRANSACTION READ ONLY`). Never execute DB writes or deletes.\n\n---",
+      "contentHash": "5b998533d4e45c17"
     },
     {
       "id": "context_docs/app_gotchas.md#11_primary_navigation_evolution_adminsubnav_dom_structure_ct",
@@ -441,8 +441,8 @@
       "startLine": 139,
       "endLine": 155,
       "signature": "[Active] Application Quirks, Timing & RCA Gotchas Memory Bank > 12. Orders New Order Modal Lookups, Searchable Listboxes & Order Cleanup (`CTMQ-86`)",
-      "text": "## 12. Orders New Order Modal Lookups, Searchable Listboxes & Order Cleanup (`CTMQ-86`)\n- **Symptom / Quirk**:\n  1. In the **New Order** modal (`[role=\"dialog\"][aria-labelledby=\"order-form-modal-title\"]`), clicking **Browse** opens a panel headed `\"Active Clients\"` / `\"Active Temps\"`, whereas clicking **Search** (or pressing `Enter`) opens a panel headed `\"Matching Active Clients\"` / `\"Matching Active Temps\"` with an async loading state (`\"Searching active clients...\"`) before rendering results or `\"No matches found.\"`.\n  2. Open lookup panels render their own `\"Close\"` button inside `[role=\"dialog\"]`, colliding with a generic `getByRole('button', { name: 'Close' })`.\n  3. `#order-certification` and `#order-specialty` are custom searchable `<button aria-haspopup=\"listbox\">` triggers whose options render inside `<ul role=\"listbox\"><li>...</li></ul>` (not native `<select>` or `<button>` items).\n  4. `GET /api/clients?status=Active` and `GET /api/temps?status=Active` return paginated objects `{ items, page, pageSize, totalCount }`, not top-level arrays.\n  5. When parallel Playwright workers seed temporary Active Certifications/Specialties, sorting can place a worker's transient cert alphabetically ahead of permanent `RN`, causing a sibling worker to attach its test Temp to the transient cert and trigger `409` cleanup skips.\n  6. `DELETE /api/orders/:id` is intentionally excluded from `CTMQ-86`.\n- **Solution**:\n  - In `OrdersPage.ts`, wrap `browseClients`, `searchClient`, `browseTemps`, and `searchTemp` with `Promise.all([page.waitForResponse(...), click/press])` and wait on the exact panel heading (`Active Clients` vs `Matching Active Clients`).\n  - Scope the modal close button strictly to `dialog.locator('button[aria-label=\"Close\"]')`.\n  - Filter out worker-prefixed transient records (`Lkp_`, `Dyn_`, `Done_`, `Rapid_`, `Api_`, `OrdQA_`, `ManualQA_`) when discovering permanent baseline master records in `OrdersPage.seedTestMasterDataViaApi()`.\n  - `utils/testCleanup.ts` supports `cleanup.trackOrder(id)` / `cleanup.trackCreated('order')` and automatically falls back to `DELETE FROM orders WHERE id = $1` via `utils/dbClient.ts` whenever `DELETE /api/orders/:id` returns `404`/`405`, preserving LIFO teardown before deleting parent Clients/Temps/OrderTypes.\n- **Reference Probe**: [scratch/probe-ctmq86-manual.mjs](file:///Users/arunramalingam/Documents/GitHub/ctmq-automation-antigravity/scratch/probe-ctmq86-manual.mjs)\n\n---",
-      "contentHash": "47ed213ed8fbb9d0"
+      "text": "## 12. Orders New Order Modal Lookups, Searchable Listboxes & Order Cleanup (`CTMQ-86`)\n- **Symptom / Quirk**:\n  1. In the **New Order** modal (`[role=\"dialog\"][aria-labelledby=\"order-form-modal-title\"]`), clicking **Browse** opens a panel headed `\"Active Clients\"` / `\"Active Temps\"`, whereas clicking **Search** (or pressing `Enter`) opens a panel headed `\"Matching Active Clients\"` / `\"Matching Active Temps\"` with an async loading state (`\"Searching active clients...\"`) before rendering results or `\"No matches found.\"`.\n  2. Open lookup panels render their own `\"Close\"` button inside `[role=\"dialog\"]`, colliding with a generic `getByRole('button', { name: 'Close' })`.\n  3. `#order-certification` and `#order-specialty` are custom searchable `<button aria-haspopup=\"listbox\">` triggers whose options render inside `<ul role=\"listbox\"><li>...</li></ul>` (not native `<select>` or `<button>` items).\n  4. `GET /api/clients?status=Active` and `GET /api/temps?status=Active` return paginated objects `{ items, page, pageSize, totalCount }`, not top-level arrays.\n  5. When parallel Playwright workers seed temporary Active Certifications/Specialties, sorting can place a worker's transient cert alphabetically ahead of permanent `RN`, causing a sibling worker to attach its test Temp to the transient cert and trigger `409` cleanup skips.\n  6. `DELETE /api/orders/:id` is intentionally excluded from `CTMQ-86`.\n- **Solution**:\n  - In `OrdersPage.ts`, wrap `browseClients`, `searchClient`, `browseTemps`, and `searchTemp` with `Promise.all([page.waitForResponse(...), click/press])` and wait on the exact panel heading (`Active Clients` vs `Matching Active Clients`).\n  - Scope the modal close button strictly to `dialog.locator('button[aria-label=\"Close\"]')`.\n  - Filter out worker-prefixed transient records (`Lkp_`, `Dyn_`, `Done_`, `Rapid_`, `Api_`, `OrdQA_`, `ManualQA_`) when discovering permanent baseline master records in `OrdersPage.seedTestMasterDataViaApi()`.\n  - `utils/testCleanup.ts` supports `cleanup.trackOrder(id)` / `cleanup.trackCreated('order')` strictly via official REST `DELETE /api/orders/:id`. Because database access is **permanently read-only**, whenever `DELETE /api/orders/:id` is not yet implemented (`405`), `TestCleanup` skips it cleanly instead of touching PostgreSQL directly.\n- **Reference Probe**: [scratch/probe-ctmq86-manual.mjs](file:///Users/arunramalingam/Documents/GitHub/ctmq-automation-antigravity/scratch/probe-ctmq86-manual.mjs)\n\n---",
+      "contentHash": "52318348982aa656"
     },
     {
       "id": "context_docs/app_gotchas.md#13_shared_orderformmodal_single_top_action_bar_edit_order_tr",
@@ -460,8 +460,8 @@
       "startLine": 156,
       "endLine": 169,
       "signature": "[Active] Application Quirks, Timing & RCA Gotchas Memory Bank > 13. Shared `OrderFormModal` Single Top Action Bar, Edit Order Trigger & `pg` `DATE` Timezone Trap (`CTMQ-97`)",
-      "text": "## 13. Shared `OrderFormModal` Single Top Action Bar, Edit Order Trigger & `pg` `DATE` Timezone Trap (`CTMQ-97`)\n- **Symptom / Quirk**:\n  1. Per `CTMQ-97`, the shared `OrderFormModal` (`[role=\"dialog\"][aria-labelledby=\"order-form-modal-title\"]`) across **New Order** (`/orders`), **Edit Order #N** (`/orders`), and **New Long Term Order** (`/long-term`) renders **only** the single top action bar beneath the modal header (`card.children.length === 3`: Header, Top Action Bar, `overflow-y-auto` Form Body with `nextElementSibling === null`). Any legacy locator or test expecting `count === 2` or clicking `.nth(1)` (`'bottom'`) will fail.\n  2. On `/orders`, opening an existing order in **Edit Order** mode is triggered by clicking the **Order ID `<button>`** in the first cell of `tbody tr` (not by clicking the row background or a separate \"Edit\" button).\n  3. In `node-postgres` (`pg`), PostgreSQL `DATE` columns (e.g., `orders.job_date`) are deserialized as JavaScript `Date` objects at **local midnight** (`00:00:00` in machine timezone). Calling `.toISOString().slice(0, 10)` on machines east of UTC (e.g., `+05:30`) shifts the date back by 1 day (`2026-12-26` $\\rightarrow$ `2026-12-25`).\n- **Solution**:\n  - Scope `OrdersPage.modalDialog` to `[role=\"dialog\"][aria-labelledby=\"order-form-modal-title\"]` so one shared Page Object handles New Order, Edit Order, and New Long Term Order cleanly, and assert `count === 1` for each toolbar action.\n  - Use `OrdersPage.openEditOrderModalById(orderId)` targeting the Order ID `<button>` inside `tbody tr`.\n  - Format PostgreSQL `DATE` columns directly in SQL (`to_char(job_date, 'YYYY-MM-DD') AS job_date`) inside `OrdersPage.getOrderFromDb()` so DB date assertions are 100% timezone-independent.\n  - Use `cleanup.trackLongTermOrder(id)` / `cleanup.trackCreated('longTermOrder')` in `utils/testCleanup.ts` for automatic LIFO teardown (with `DELETE FROM long_term_orders WHERE id = $1` fallback).\n- **Reference Probe**: [scratch/probe-ctmq97-manual.mjs](file:///Users/arunramalingam/Documents/GitHub/ctmq-automation-antigravity/scratch/probe-ctmq97-manual.mjs)\n\n---",
-      "contentHash": "7edbb2ebc3f40a4d"
+      "text": "## 13. Shared `OrderFormModal` Single Top Action Bar, Edit Order Trigger & `pg` `DATE` Timezone Trap (`CTMQ-97`)\n- **Symptom / Quirk**:\n  1. Per `CTMQ-97`, the shared `OrderFormModal` (`[role=\"dialog\"][aria-labelledby=\"order-form-modal-title\"]`) across **New Order** (`/orders`), **Edit Order #N** (`/orders`), and **New Long Term Order** (`/long-term`) renders **only** the single top action bar beneath the modal header (`card.children.length === 3`: Header, Top Action Bar, `overflow-y-auto` Form Body with `nextElementSibling === null`). Any legacy locator or test expecting `count === 2` or clicking `.nth(1)` (`'bottom'`) will fail.\n  2. On `/orders`, opening an existing order in **Edit Order** mode is triggered by clicking the **Order ID `<button>`** in the first cell of `tbody tr` (not by clicking the row background or a separate \"Edit\" button).\n  3. In `node-postgres` (`pg`), PostgreSQL `DATE` columns (e.g., `orders.job_date`) are deserialized as JavaScript `Date` objects at **local midnight** (`00:00:00` in machine timezone). Calling `.toISOString().slice(0, 10)` on machines east of UTC (e.g., `+05:30`) shifts the date back by 1 day (`2026-12-26` $\\rightarrow$ `2026-12-25`).\n- **Solution**:\n  - Scope `OrdersPage.modalDialog` to `[role=\"dialog\"][aria-labelledby=\"order-form-modal-title\"]` so one shared Page Object handles New Order, Edit Order, and New Long Term Order cleanly, and assert `count === 1` for each toolbar action.\n  - Use `OrdersPage.openEditOrderModalById(orderId)` targeting the Order ID `<button>` inside `tbody tr`.\n  - Format PostgreSQL `DATE` columns directly in SQL (`to_char(job_date, 'YYYY-MM-DD') AS job_date`) inside `OrdersPage.getOrderFromDb()` so DB date assertions are 100% timezone-independent.\n  - Use `cleanup.trackLongTermOrder(id)` / `cleanup.trackCreated('longTermOrder')` in `utils/testCleanup.ts` for API-only LIFO teardown (skips gracefully with a warning if `DELETE /api/long-term-orders/:id` returns `405`; **never** delete directly in PostgreSQL).\n- **Reference Probe**: [scratch/probe-ctmq97-manual.mjs](file:///Users/arunramalingam/Documents/GitHub/ctmq-automation-antigravity/scratch/probe-ctmq97-manual.mjs)\n\n---",
+      "contentHash": "7baaf18ee0eca62a"
     },
     {
       "id": "context_docs/app_gotchas.md#14_orders_list_table_loading_row_edit_modal_async_hydration_",
@@ -502,23 +502,42 @@
       "contentHash": "0249c51b04047136"
     },
     {
-      "id": "context_docs/app_gotchas.md#16_how_to_add_new_learnings_here",
+      "id": "context_docs/app_gotchas.md#16_strictly_read_only_database_policy_ui_api_only_cleanup_pe",
       "corpus": "docs",
       "file": "context_docs/app_gotchas.md",
       "kind": "gotcha",
       "docType": "gotcha",
       "parent": "Application Quirks, Timing & RCA Gotchas Memory Bank",
-      "name": "16. How to Add New Learnings Here",
-      "heading": "16. How to Add New Learnings Here",
-      "sectionPath": "Application Quirks, Timing & RCA Gotchas Memory Bank > 16. How to Add New Learnings Here",
+      "name": "16. Strictly Read-Only Database Policy & UI/API-Only Cleanup (Permanent Rule)",
+      "heading": "16. Strictly Read-Only Database Policy & UI/API-Only Cleanup (Permanent Rule)",
+      "sectionPath": "Application Quirks, Timing & RCA Gotchas Memory Bank > 16. Strictly Read-Only Database Policy & UI/API-Only Cleanup (Permanent Rule)",
       "module": "general",
       "evidenceTier": "Active",
       "evidenceWeight": 1,
       "startLine": 197,
-      "endLine": 202,
-      "signature": "[Active] Application Quirks, Timing & RCA Gotchas Memory Bank > 16. How to Add New Learnings Here",
-      "text": "## 16. How to Add New Learnings Here\nWhen you complete RCA on a failed test or discover an application quirk:\n1. Provide a clear **Symptom / Quirk** description.\n2. Provide the verified **Solution / Workaround** implemented in Page Objects or fixtures.\n3. Link the diagnostic script in `scratch/` (e.g. `[scratch/probe-<feature>.ts](file:///...)`).",
-      "contentHash": "273af24761199399"
+      "endLine": 204,
+      "signature": "[Active] Application Quirks, Timing & RCA Gotchas Memory Bank > 16. Strictly Read-Only Database Policy & UI/API-Only Cleanup (Permanent Rule)",
+      "text": "## 16. Strictly Read-Only Database Policy & UI/API-Only Cleanup (Permanent Rule)\n- **Rule / Guardrail**:\n  1. All database access from the automation framework, agents (`manual-qa-agent`, `script-agent`, `qa-orchestrator-agent`), and `scratch/` probe scripts is **permanently and strictly READ-ONLY**.\n  2. `utils/dbClient.ts` enforces dual-layer protection: `assertReadOnlySql()` rejects any mutating/DDL/DCL/locking/multi-statement SQL before hitting PostgreSQL, and every query runs inside `BEGIN TRANSACTION READ ONLY`.\n  3. Data creation, modification, and deletion/cleanup MUST happen **exclusively through the application UI or available official backend REST APIs**. Never add DB `DELETE` fallbacks or open raw writable `pg` pools in `utils/testCleanup.ts`, Page Objects, or `scratch/` scripts. If a `DELETE` API endpoint returns `405` (not yet implemented), skip cleanup gracefully and log it.\n\n---",
+      "contentHash": "2a795250aec3315e"
+    },
+    {
+      "id": "context_docs/app_gotchas.md#17_how_to_add_new_learnings_here",
+      "corpus": "docs",
+      "file": "context_docs/app_gotchas.md",
+      "kind": "gotcha",
+      "docType": "gotcha",
+      "parent": "Application Quirks, Timing & RCA Gotchas Memory Bank",
+      "name": "17. How to Add New Learnings Here",
+      "heading": "17. How to Add New Learnings Here",
+      "sectionPath": "Application Quirks, Timing & RCA Gotchas Memory Bank > 17. How to Add New Learnings Here",
+      "module": "general",
+      "evidenceTier": "Active",
+      "evidenceWeight": 1,
+      "startLine": 205,
+      "endLine": 210,
+      "signature": "[Active] Application Quirks, Timing & RCA Gotchas Memory Bank > 17. How to Add New Learnings Here",
+      "text": "## 17. How to Add New Learnings Here\nWhen you complete RCA on a failed test or discover an application quirk:\n1. Provide a clear **Symptom / Quirk** description.\n2. Provide the verified **Solution / Workaround** implemented in Page Objects or fixtures.\n3. Link the diagnostic script in `scratch/` (e.g. `[scratch/probe-<feature>.ts](file:///...)`).",
+      "contentHash": "d70c24d98a0c6d8e"
     }
   ]
 }

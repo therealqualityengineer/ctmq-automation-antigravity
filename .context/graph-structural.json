@@ -2,8 +2,8 @@
   "metadata": {
     "version": "1.0.0",
     "partition": "structural",
-    "generatedAt": "2026-12-07T13:01:21.960Z",
-    "totalNodes": 174,
+    "generatedAt": "2026-12-07T13:28:02.216Z",
+    "totalNodes": 175,
     "totalEdges": 378,
     "nodeCountsByType": {
       "page_object": 20,
@@ -12,7 +12,7 @@
       "util": 6,
       "fixture": 39,
       "spec": 35,
-      "gotcha": 16
+      "gotcha": 17
     }
   },
   "nodes": {
@@ -2042,16 +2042,27 @@
       "startLine": 185,
       "endLine": 196
     },
-    "gotcha:context_docs/app_gotchas.md#16_how_to_add_new_learnings_here": {
-      "id": "gotcha:context_docs/app_gotchas.md#16_how_to_add_new_learnings_here",
+    "gotcha:context_docs/app_gotchas.md#16_strictly_read_only_database_policy_ui_api_only_cleanup_pe": {
+      "id": "gotcha:context_docs/app_gotchas.md#16_strictly_read_only_database_policy_ui_api_only_cleanup_pe",
       "type": "gotcha",
-      "name": "16. How to Add New Learnings Here",
+      "name": "16. Strictly Read-Only Database Policy & UI/API-Only Cleanup (Permanent Rule)",
       "file": "context_docs/app_gotchas.md",
       "module": "general",
-      "chunkId": "context_docs/app_gotchas.md#16_how_to_add_new_learnings_here",
+      "chunkId": "context_docs/app_gotchas.md#16_strictly_read_only_database_policy_ui_api_only_cleanup_pe",
       "evidenceTier": "Active",
       "startLine": 197,
-      "endLine": 202
+      "endLine": 204
+    },
+    "gotcha:context_docs/app_gotchas.md#17_how_to_add_new_learnings_here": {
+      "id": "gotcha:context_docs/app_gotchas.md#17_how_to_add_new_learnings_here",
+      "type": "gotcha",
+      "name": "17. How to Add New Learnings Here",
+      "file": "context_docs/app_gotchas.md",
+      "module": "general",
+      "chunkId": "context_docs/app_gotchas.md#17_how_to_add_new_learnings_here",
+      "evidenceTier": "Active",
+      "startLine": 205,
+      "endLine": 210
     }
   },
   "edges": [

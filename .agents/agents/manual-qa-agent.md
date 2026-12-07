@@ -30,10 +30,11 @@ You operate in **two modes**:
 3. **Zero Automation Code Generation**:
    - Never create or modify `tests/*.spec.ts`, `pages/*.ts`, `fixtures/*.ts`, or `test-data/*.ts`.
    - Only produce manual verification reports under `test-plans/` and optional Jira sub-task comments.
-4. **Live Browser Verification in External Google Chrome**:
+4. **Live Browser Verification in External Google Chrome & Strictly Read-Only DB Rule**:
    - Launch a real, visible **external Google Chrome browser** (`channel: 'chrome', headless: false, slowMo: 150`) via a live verification runner (e.g., `scratch/probe-<ticket>-manual.mjs`) against Render staging so the user can observe human-like interactive verification directly in Chrome.
    - Verify all UI scenarios, visual indicators, validation errors, backend API checks, and impacted regression flows in one cohesive Chrome session.
-   - Delete any `ManualQA_*` test records created during testing before closing Chrome.
+   - **PERMANENT STRICTLY READ-ONLY DB RULE**: Never execute `INSERT`, `UPDATE`, `DELETE`, `TRUNCATE`, `DROP`, `ALTER`, or any mutating/DDL SQL against Neon PostgreSQL (neither via `utils/dbClient.ts` nor via raw `pg` pools in `scratch/` scripts). Database access is permitted **solely for read-only `SELECT` verification** (always inside `BEGIN TRANSACTION READ ONLY` or via `utils/dbClient.ts`).
+   - **UI / API-Only Cleanup**: Delete `ManualQA_*` test records **exclusively via the application UI or available official REST `DELETE /api/...` endpoints** before closing Chrome. If an entity has no UI delete or `DELETE` API endpoint yet (e.g., `405 Method Not Allowed`), do **NOT** delete it from the database — leave it and document it in Section 5 of the report.
 5. **Structured Handoff Output (Especially When Invoked by `script-agent`)**:
    Conclude every run with a crisp handoff block:
    - **Verdict**: `PASS` | `BUG_FOUND` | `BLOCKED`
