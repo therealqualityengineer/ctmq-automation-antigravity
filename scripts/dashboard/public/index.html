@@ -33,7 +33,7 @@
         <div id="branchBadge" class="pill-badge branch-pill" title="Active Git Branch">CTMQ-75-Testing</div>
         <button id="refreshBtn" class="icon-btn" title="Refresh Telemetry Snapshot">↻</button>
         <div id="modeBadge" class="pill-badge snapshot-pill">⑂ snapshot</div>
-        <div class="pill-badge approach-pill">Auto • AST-CORPUS</div>
+        <div class="pill-badge approach-pill">Auto • HYBRID RAG</div>
       </div>
     </div>
 
@@ -48,7 +48,7 @@
           <span class="m-val" id="hdrPlanTime">00:00</span>
         </div>
         <div class="metric-row">
-          <span class="m-label">SCRIPT &amp; CORPUS</span>
+          <span class="m-label">SCRIPT &amp; RAG</span>
           <span class="m-val" id="hdrScriptTime">00:00</span>
         </div>
         <div class="metric-row">
@@ -199,10 +199,10 @@
       <section class="card eval-card">
         <div class="card-header-row">
           <div>
-            <h3 class="card-title">Ticket-by-Ticket Total Agent Completion Time</h3>
-            <p class="card-subtitle">Minutes per ticket broken down by agent stage • Click any ticket bar to inspect its Live Flow</p>
+            <h3 class="card-title">Last 10 Runs — Agent Completion Time</h3>
+            <p class="card-subtitle">Rolling window of the 10 most recent ticket runs (including current) • Click any bar to inspect its Live Flow</p>
           </div>
-          <span id="velocityDeltaBadge" class="speedup-badge">⚡ 59% Faster vs CTMQ-46</span>
+          <span id="velocityDeltaBadge" class="speedup-badge">⚡ Rolling 10-Run Audit</span>
         </div>
         <div id="ticketVelocityChart" class="ticket-velocity-chart"></div>
       </section>
@@ -210,8 +210,8 @@
       <section class="card eval-card">
         <div class="card-header-row">
           <div>
-            <h3 class="card-title">Agent Improvement vs. Lag Diagnostic Matrix</h3>
-            <p class="card-subtitle">Normalized min/test, First-Pass Zero-RCA accuracy, and AST Corpus DRY reuse rate across tickets</p>
+            <h3 class="card-title">Agent Improvement vs. Lag Diagnostic Matrix (Last 10 Runs)</h3>
+            <p class="card-subtitle">Normalized min/test, First-Pass Zero-RCA accuracy, and Hybrid RAG DRY reuse rate across recent runs</p>
           </div>
         </div>
         <div id="learningDiagnosticTable" class="diagnostic-table-wrap"></div>
@@ -288,25 +288,26 @@
   </main>
 
   <!-- ======================================================================= -->
-  <!-- TAB 3: READINESS (Compound Knowledge, AST Code Corpus & Gotchas Bank)   -->
+  <!-- TAB 3: READINESS (Hybrid RAG, 3-Corpus Inventory & Gotchas Bank)        -->
   <!-- ======================================================================= -->
   <main id="tab-readiness" class="tab-panel">
     <div class="section-heading-row">
       <span class="section-num">1</span>
       <div>
-        <h2 class="section-title">Compound Intelligence &amp; AST Code Corpus Readiness</h2>
-        <p class="section-desc">Live inventory of .context/code-corpus.json, context_docs/application_knowledge.md, and context_docs/app_gotchas.md</p>
+        <h2 class="section-title">Hybrid RAG &amp; 3-Corpus Intelligence Readiness</h2>
+        <p class="section-desc">Live inventory of 3 corpora (Jira, Docs, Code AST), local ONNX int8 vectors, Knowledge Graphs &amp; DOM Gotchas</p>
       </div>
     </div>
 
     <div id="readinessSummaryCards" class="kpi-strip-grid"></div>
+    <div id="ragReadinessCards" class="kpi-strip-grid" style="margin-top:12px;"></div>
 
     <div class="eval-two-col">
       <section class="card eval-card">
         <div class="card-header-row">
           <div>
-            <h3 class="card-title">Indexed Page Objects in AST Code Corpus</h3>
-            <p class="card-subtitle">Reusable classes, locators, and action methods available via <code>npm run corpus:query</code></p>
+            <h3 class="card-title">Indexed Page Objects in Code AST Corpus</h3>
+            <p class="card-subtitle">Reusable classes, locators, and action methods queried by <code>npm run rag:query -- --scope automation</code></p>
           </div>
         </div>
         <div id="corpusPageObjectsTable" class="diagnostic-table-wrap"></div>

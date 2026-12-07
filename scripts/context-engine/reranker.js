@@ -129,11 +129,20 @@ function candidateToPassage(chunk) {
   if (chunk.signature && chunk.signature !== chunk.name) parts.push(chunk.signature);
   if (chunk.sectionPath) parts.push(chunk.sectionPath);
   if (Array.isArray(chunk.properties) && chunk.properties.length > 0) {
-    parts.push(`Properties: ${chunk.properties.slice(0, 15).join(', ')}`);
+    parts.push(`Properties: ${chunk.properties.slice(0, 40).join(', ')}`);
+  }
+  if (Array.isArray(chunk.methodsSummary) && chunk.methodsSummary.length > 0) {
+    const methodNames = chunk.methodsSummary
+      .slice(0, 45)
+      .map(m => m.name || m.signature)
+      .filter(Boolean);
+    if (methodNames.length > 0) {
+      parts.push(`Methods: ${methodNames.join(', ')}`);
+    }
   }
   const body = (chunk.text || chunk.code || '').replace(/\s+/g, ' ').trim();
   if (body) parts.push(body.slice(0, 500));
-  return parts.join(' | ').slice(0, 750);
+  return parts.join(' | ').slice(0, 1000);
 }
 
 /**

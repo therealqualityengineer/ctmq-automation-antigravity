@@ -108,15 +108,21 @@ Structure test cases into three primary categories:
 1. Save the identical test plan locally under `test-plans/{JiraTicket}.md`.
 2. This establishes local repository knowledge so `script-agent` can author automation specs offline without re-querying Jira, ensuring Git traceability alongside code changes.
 
-### Step 5: Update Application Knowledge Blueprint, Sync 3-Corpus Index & Emit Live Telemetry
+### Step 5: Update Application Knowledge Blueprint, Upsert Raw Jira Ticket, Sync 3-Corpus Index & Emit Live Telemetry
 1. If the ticket introduces new business rules, entity lifecycles, permissions, or routes, append/update them into `context_docs/application_knowledge.md`.
-2. Run incremental 3-Corpus + Vector + Knowledge Graph sync (~0.8s offline) so the new test plan and updated domain rules are immediately indexed for subsequent tickets:
+2. **Upsert the MCP-fetched Jira Ticket & QA Sub-task into `.context/jira-raw-cache.json`**:
+   - Write a compact JSON array containing the parent `{JiraTicket}` and its `"QA Testing Antigravity"` sub-task (keys, summary, description, issueType, status, parentKey, linkedIssues, labels, updatedAt) to a temp file (e.g., `/tmp/jira-upsert-{JiraTicket}.json`) and run:
+     ```bash
+     npm run index:jira -- --upsert-file /tmp/jira-upsert-{JiraTicket}.json --no-fetch
+     ```
+   - This guarantees raw `jira_ticket` and `jira_subtask` chunks stay automatically synchronized in Corpus 1 even without Jira Cloud REST API tokens in `.env`.
+3. Run incremental 3-Corpus + Vector + Knowledge Graph sync (~0.8s offline) so the raw Jira ticket, new test plan, and updated domain rules are immediately indexed for subsequent tickets:
    ```bash
    npm run index:sync
    ```
-3. Emit `DEFINE` stage telemetry so the **QA-SDLC Live Dashboard** (`http://127.0.0.1:5174`) reflects test design completion:
+4. Emit `DEFINE` stage telemetry so the **QA-SDLC Live Dashboard** (`http://127.0.0.1:5174`) reflects test design completion:
    ```bash
-   npm run telemetry:emit -- --ticket {JiraTicket} --agent plan-agent --stage DEFINE --step subtask-sync --status passed --message "Updated QA Testing Antigravity sub-task, saved test-plans/{JiraTicket}.md & synced RAG index"
+   npm run telemetry:emit -- --ticket {JiraTicket} --agent plan-agent --stage DEFINE --step subtask-sync --status passed --message "Upserted {JiraTicket} to Jira cache, updated QA Testing Antigravity sub-task, saved test-plans/{JiraTicket}.md & synced RAG index"
    ```
 4. This ensures subsequent tickets benefit from cumulative domain learning and real-time velocity tracking.
 

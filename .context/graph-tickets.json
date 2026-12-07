@@ -2,14 +2,14 @@
   "metadata": {
     "version": "1.0.0",
     "partition": "tickets",
-    "generatedAt": "2026-12-07T07:59:44.408Z",
-    "totalNodes": 222,
-    "totalEdges": 684,
+    "generatedAt": "2026-12-07T12:12:29.362Z",
+    "totalNodes": 225,
+    "totalEdges": 687,
     "nodeCountsByType": {
       "spec": 34,
       "ticket": 88,
       "module": 9,
-      "subtask": 41,
+      "subtask": 44,
       "test_plan": 35,
       "manual_report": 5,
       "domain_doc": 10
@@ -491,7 +491,10 @@
       "type": "ticket",
       "ticketKey": "CTMQ-96",
       "name": "CTMQ-96",
-      "module": "orders"
+      "status": "Completed",
+      "issueType": "Story",
+      "module": "orders",
+      "chunkId": "jira#CTMQ-96"
     },
     "spec:tests/ordersLongTermNavigation.spec.ts": {
       "id": "spec:tests/ordersLongTermNavigation.spec.ts",
@@ -524,7 +527,10 @@
       "type": "ticket",
       "ticketKey": "CTMQ-97",
       "name": "CTMQ-97",
-      "module": "long-term"
+      "status": "Completed",
+      "issueType": "Story",
+      "module": "long-term",
+      "chunkId": "jira#CTMQ-97"
     },
     "spec:tests/ordersNewModal.spec.ts": {
       "id": "spec:tests/ordersNewModal.spec.ts",
@@ -539,7 +545,7 @@
       "type": "ticket",
       "ticketKey": "CTMQ-86",
       "name": "CTMQ-86",
-      "status": "QA Testing",
+      "status": "Completed",
       "issueType": "Story",
       "module": "orders",
       "chunkId": "jira#CTMQ-86"
@@ -1443,6 +1449,33 @@
       "status": "Completed",
       "parentTicket": "CTMQ-88",
       "chunkId": "jira#CTMQ-94"
+    },
+    "subtask:CTMQ-95": {
+      "id": "subtask:CTMQ-95",
+      "type": "subtask",
+      "ticketKey": "CTMQ-95",
+      "name": "CTMQ-95: QA Testing Antigravity",
+      "status": "Completed",
+      "parentTicket": "CTMQ-86",
+      "chunkId": "jira#CTMQ-95"
+    },
+    "subtask:CTMQ-98": {
+      "id": "subtask:CTMQ-98",
+      "type": "subtask",
+      "ticketKey": "CTMQ-98",
+      "name": "CTMQ-98: QA Testing Antigravity",
+      "status": "Completed",
+      "parentTicket": "CTMQ-97",
+      "chunkId": "jira#CTMQ-98"
+    },
+    "subtask:CTMQ-99": {
+      "id": "subtask:CTMQ-99",
+      "type": "subtask",
+      "ticketKey": "CTMQ-99",
+      "name": "CTMQ-99: QA Testing Antigravity",
+      "status": "Completed",
+      "parentTicket": "CTMQ-96",
+      "chunkId": "jira#CTMQ-99"
     },
     "plan:test-plans/CTMQ-10.md": {
       "id": "plan:test-plans/CTMQ-10.md",
@@ -3188,6 +3221,11 @@
     },
     {
       "from": "ticket:CTMQ-86",
+      "relation": "has_subtask",
+      "to": "subtask:CTMQ-95"
+    },
+    {
+      "from": "ticket:CTMQ-86",
       "relation": "has_test_plan",
       "to": "plan:test-plans/CTMQ-86.md"
     },
@@ -3318,6 +3356,11 @@
     },
     {
       "from": "ticket:CTMQ-96",
+      "relation": "has_subtask",
+      "to": "subtask:CTMQ-99"
+    },
+    {
+      "from": "ticket:CTMQ-96",
       "relation": "has_test_plan",
       "to": "plan:test-plans/CTMQ-96.md"
     },
@@ -3345,6 +3388,11 @@
       "from": "ticket:CTMQ-97",
       "relation": "has_manual_report",
       "to": "manual_report:test-plans/CTMQ-97-manual-report.md"
+    },
+    {
+      "from": "ticket:CTMQ-97",
+      "relation": "has_subtask",
+      "to": "subtask:CTMQ-98"
     },
     {
       "from": "ticket:CTMQ-97",
@@ -6551,6 +6599,10 @@
         "to": "manual_report:test-plans/CTMQ-86-manual-report.md"
       },
       {
+        "relation": "has_subtask",
+        "to": "subtask:CTMQ-95"
+      },
+      {
         "relation": "has_test_plan",
         "to": "plan:test-plans/CTMQ-86.md"
       },
@@ -6671,6 +6723,10 @@
         "to": "manual_report:test-plans/CTMQ-96-manual-report.md"
       },
       {
+        "relation": "has_subtask",
+        "to": "subtask:CTMQ-99"
+      },
+      {
         "relation": "has_test_plan",
         "to": "plan:test-plans/CTMQ-96.md"
       },
@@ -6695,6 +6751,10 @@
       {
         "relation": "has_manual_report",
         "to": "manual_report:test-plans/CTMQ-97-manual-report.md"
+      },
+      {
+        "relation": "has_subtask",
+        "to": "subtask:CTMQ-98"
       },
       {
         "relation": "has_test_plan",
@@ -11353,6 +11413,12 @@
         "from": "ticket:CTMQ-86"
       }
     ],
+    "subtask:CTMQ-95": [
+      {
+        "relation": "has_subtask",
+        "from": "ticket:CTMQ-86"
+      }
+    ],
     "plan:test-plans/CTMQ-86.md": [
       {
         "relation": "has_test_plan",
@@ -11437,6 +11503,12 @@
         "from": "ticket:CTMQ-96"
       }
     ],
+    "subtask:CTMQ-99": [
+      {
+        "relation": "has_subtask",
+        "from": "ticket:CTMQ-96"
+      }
+    ],
     "plan:test-plans/CTMQ-96.md": [
       {
         "relation": "has_test_plan",
@@ -11446,6 +11518,12 @@
     "manual_report:test-plans/CTMQ-97-manual-report.md": [
       {
         "relation": "has_manual_report",
+        "from": "ticket:CTMQ-97"
+      }
+    ],
+    "subtask:CTMQ-98": [
+      {
+        "relation": "has_subtask",
         "from": "ticket:CTMQ-97"
       }
     ],

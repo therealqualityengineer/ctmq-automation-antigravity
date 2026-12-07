@@ -171,14 +171,23 @@ function chunkToEmbeddingText(chunk) {
   if (chunk.signature && chunk.signature !== chunk.name) parts.push(`Signature: ${chunk.signature}`);
   if (chunk.sectionPath) parts.push(`Section: ${chunk.sectionPath}`);
   if (Array.isArray(chunk.properties) && chunk.properties.length > 0) {
-    parts.push(`Properties: ${chunk.properties.slice(0, 20).join(', ')}`);
+    parts.push(`Properties: ${chunk.properties.slice(0, 45).join(', ')}`);
+  }
+  if (Array.isArray(chunk.methodsSummary) && chunk.methodsSummary.length > 0) {
+    const methodNames = chunk.methodsSummary
+      .slice(0, 60)
+      .map(m => m.name || m.signature)
+      .filter(Boolean);
+    if (methodNames.length > 0) {
+      parts.push(`Methods: ${methodNames.join(', ')}`);
+    }
   }
   if (Array.isArray(chunk.locatorsUsed) && chunk.locatorsUsed.length > 0) {
-    parts.push(`Locators: ${chunk.locatorsUsed.slice(0, 10).join('; ')}`);
+    parts.push(`Locators: ${chunk.locatorsUsed.slice(0, 12).join('; ')}`);
   }
   const body = (chunk.text || chunk.code || '').replace(/\s+/g, ' ').trim();
   if (body) parts.push(body.slice(0, 950));
-  return parts.join('\n').slice(0, 1300);
+  return parts.join('\n').slice(0, 1600);
 }
 
 /**
