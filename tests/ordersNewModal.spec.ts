@@ -2,7 +2,7 @@ import { test, expect } from '../fixtures/customFixtures';
 import { ordersData } from '../test-data/ordersData';
 
 test.describe('CTMQ-86 - Orders New Order Popup Modal & Create Order Functionality', () => {
-  test('TC-01/TC-08/TC-09 - Verify modal shell, top/bottom toolbars, mandatory asterisks, exclusions, validation recovery & Reset Form', async ({
+  test('TC-01/TC-08/TC-09 - Verify modal shell, single top action bar, mandatory asterisks, exclusions, validation recovery & Reset Form', async ({
     authenticatedOrdersPage,
   }) => {
     await expect(authenticatedOrdersPage.heading).toHaveText(ordersData.headings.page);
@@ -12,13 +12,10 @@ test.describe('CTMQ-86 - Orders New Order Popup Modal & Create Order Functionali
     await expect(authenticatedOrdersPage.modalTitle).toHaveText(ordersData.headings.modal);
     await expect(authenticatedOrdersPage.modalCloseButton).toBeVisible();
 
-    // Verify all 4 action buttons exist at BOTH top and bottom of modal
+    // Verify all 4 action buttons exist once in the single top action bar (CTMQ-97 removed bottom bar)
     for (const label of ordersData.buttons.toolbarActions) {
       const layout = await authenticatedOrdersPage.getToolbarActionLayout(label);
-      expect(layout.count, `${label} should appear twice (top and bottom)`).toBe(2);
-      expect(layout.ys[1], `${label} bottom toolbar should sit below top toolbar`).toBeGreaterThan(
-        layout.ys[0] + 200
-      );
+      expect(layout.count, `${label} should appear once in the top action bar`).toBe(1);
     }
 
     // Verify 8 mandatory labels carry red asterisk (*) and Temp Name does not
@@ -40,7 +37,7 @@ test.describe('CTMQ-86 - Orders New Order Popup Modal & Create Order Functionali
     expect(excludedFound).toEqual([]);
 
     // Trigger empty submit -> verify FeedbackBanner + inline errors + buttons never stuck
-    await authenticatedOrdersPage.clickSaveAction('Save & Done', 'top');
+    await authenticatedOrdersPage.clickSaveAction('Save & Done');
     await expect(authenticatedOrdersPage.modalFeedbackBanner).toContainText(
       ordersData.messages.emptySubmitAlert
     );
@@ -54,7 +51,7 @@ test.describe('CTMQ-86 - Orders New Order Popup Modal & Create Order Functionali
     await authenticatedOrdersPage.fillJobDate(ordersData.sampleDates.dynamicCheck);
     const defaultTypeBefore = await authenticatedOrdersPage.getSelectedOrderTypeText();
     const postCount = await authenticatedOrdersPage.countOrderPostsDuring(async () => {
-      await authenticatedOrdersPage.clickResetForm('top');
+      await authenticatedOrdersPage.clickResetForm();
     });
     expect(postCount).toBe(0);
     await expect(authenticatedOrdersPage.modalDialog).toBeVisible();
@@ -175,7 +172,7 @@ test.describe('CTMQ-86 - Orders New Order Popup Modal & Create Order Functionali
     expect(altSpecOptions).not.toContain(seed.baseSpecName);
   });
 
-  test('TC-05/TC-11 - Verify Save & Done (filled & open/unfilled), bottom toolbar Start/End override, Close dismissal & Neon DB persistence', async ({
+  test('TC-05/TC-11 - Verify Save & Done (filled & open/unfilled), Start/End override, Close dismissal & Neon DB persistence', async ({
     authenticatedOrdersPage,
     cleanup,
   }) => {
@@ -198,7 +195,7 @@ test.describe('CTMQ-86 - Orders New Order Popup Modal & Create Order Functionali
       certification: seed.baseCertName,
       specialty: seed.baseSpecName,
     });
-    const filledResult = await authenticatedOrdersPage.submitAndCaptureOrderResponse('Save & Done', 'top');
+    const filledResult = await authenticatedOrdersPage.submitAndCaptureOrderResponse('Save & Done');
     expect(filledResult.status).toBe(201);
     cleanup.trackOrder(filledResult.body?.id);
     await expect(authenticatedOrdersPage.modalDialog).toBeHidden();
@@ -213,7 +210,7 @@ test.describe('CTMQ-86 - Orders New Order Popup Modal & Create Order Functionali
     expect(filledRow!.certification).toBe(seed.baseCertName);
     expect(filledRow!.specialty).toBe(seed.baseSpecName);
 
-    // 2. Open/unfilled order (no Temp) + editable Start/End override via BOTTOM Save & Done
+    // 2. Open/unfilled order (no Temp) + editable Start/End override via top Save & Done
     await authenticatedOrdersPage.openNewOrderModal();
     await authenticatedOrdersPage.fillOrderForm({
       clientSearchTerm: seed.activeClientName,
@@ -225,7 +222,7 @@ test.describe('CTMQ-86 - Orders New Order Popup Modal & Create Order Functionali
       certification: seed.baseCertName,
       specialty: seed.baseSpecName,
     });
-    const openResult = await authenticatedOrdersPage.submitAndCaptureOrderResponse('Save & Done', 'bottom');
+    const openResult = await authenticatedOrdersPage.submitAndCaptureOrderResponse('Save & Done');
     expect(openResult.status).toBe(201);
     cleanup.trackOrder(openResult.body?.id);
     await expect(authenticatedOrdersPage.modalDialog).toBeHidden();
@@ -276,7 +273,7 @@ test.describe('CTMQ-86 - Orders New Order Popup Modal & Create Order Functionali
       certification: seed.baseCertName,
       specialty: seed.baseSpecName,
     });
-    const saveNewResult = await authenticatedOrdersPage.submitAndCaptureOrderResponse('Save & New', 'top');
+    const saveNewResult = await authenticatedOrdersPage.submitAndCaptureOrderResponse('Save & New');
     expect(saveNewResult.status).toBe(201);
     cleanup.trackOrder(saveNewResult.body?.id);
 
@@ -303,7 +300,7 @@ test.describe('CTMQ-86 - Orders New Order Popup Modal & Create Order Functionali
       certification: seed.baseCertName,
       specialty: seed.baseSpecName,
     });
-    const clone1Result = await authenticatedOrdersPage.submitAndCaptureOrderResponse('Save & Clone', 'top');
+    const clone1Result = await authenticatedOrdersPage.submitAndCaptureOrderResponse('Save & Clone');
     expect(clone1Result.status).toBe(201);
     cleanup.trackOrder(clone1Result.body?.id);
 
@@ -324,7 +321,7 @@ test.describe('CTMQ-86 - Orders New Order Popup Modal & Create Order Functionali
 
     // Adjust Job Date and save 2nd distinct cloned order
     await authenticatedOrdersPage.fillJobDate(ordersData.sampleDates.saveAndCloneModified);
-    const clone2Result = await authenticatedOrdersPage.submitAndCaptureOrderResponse('Save & Done', 'top');
+    const clone2Result = await authenticatedOrdersPage.submitAndCaptureOrderResponse('Save & Done');
     expect(clone2Result.status).toBe(201);
     cleanup.trackOrder(clone2Result.body?.id);
     expect(clone2Result.body.id).not.toBe(clone1Result.body.id);

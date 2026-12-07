@@ -89,7 +89,7 @@ CTMQ is a healthcare staffing and facility management platform managing temps (h
   - Duplicate `userName` or `email` returns `409 Conflict`; self-deactivation and self-deletion guards remain enforced.
 
 ### E. Orders Lifecycle & Creation (`/orders`, `POST /api/orders`)
-- **Trigger & Modal Shell**: `/orders` displays a **New** button that opens the **New Order** popup modal with 4 action buttons (`Save & Done`, `Save & New`, `Save & Clone`, `Reset Form`) duplicated at both top and bottom toolbars plus a Close control.
+- **Trigger & Modal Shell**: `/orders` displays a **New** button that opens the **New Order** popup modal (and clicking an existing order opens **Edit Order**), and `/long-term` opens the **New Long Term Order** popup modal via the shared `OrderFormModal` shell. Per **CTMQ-97**, the modal renders a **single top action bar** directly beneath the modal header containing the 4 action buttons (`Save & Done`, `Save & New`, `Save & Clone`, `Reset Form`) plus a Close control, with **no duplicate bottom action bar** or footer container below the `overflow-y-auto` form body inside `max-h-[90vh]`.
 - **Required Fields (8 Mandatory Fields with red `*`)**: `Client`, `Job Date`, `Shift`, `Start`, `End`, `Certification`, `Specialty`, and `Type` (`Order Type`). `Temp Name` is optional (no asterisk) to support open/unfilled orders (`temp_id = NULL`).
 - **Active-Only Lookups**: Client and Temp lookup controls support typing + `Enter` / `Search`, `Browse` (all Active), and `Clear`, backed by active-only filtering on `GET /api/clients?status=Active` and `GET /api/temps?status=Active`. Inactive clients/temps never appear and are rejected with `400 Bad Request` by `POST /api/orders`.
 - **Dynamic Master Integrations**:

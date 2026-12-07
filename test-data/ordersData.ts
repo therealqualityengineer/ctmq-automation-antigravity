@@ -42,9 +42,17 @@ export interface OrderSeedContext {
 
 export const ordersData = {
   route: '/orders',
+  longTermRoute: '/long-term',
   headings: {
     page: 'Orders',
     modal: 'New Order',
+    editOrderModalPrefix: 'Edit Order #',
+    longTermPage: 'Long Term',
+    longTermModal: 'New Long Term Order',
+  },
+  constrainedViewport: {
+    width: 1280,
+    height: 550,
   },
   buttons: {
     newOrder: 'New',
@@ -90,6 +98,9 @@ export const ordersData = {
     createdOnPage: 'Order created successfully.',
     createdSaveNew: 'Order created successfully. Ready for next order.',
     createdSaveClone: 'Order created successfully. Form values retained for cloning.',
+    longTermCreatedOnPage: 'Long term order created successfully.',
+    orderUpdatedOnPage: (orderId: number | string) => `Order #${orderId} updated successfully.`,
+    savingIndicator: 'Saving...',
     noMatches: 'No matches found.',
     emptySubmitAlert: 'Client is required.',
     expectedInlineRequiredErrors: [
@@ -115,6 +126,9 @@ export const ordersData = {
     timeOverride: '2026-12-21',
     dismissCheck: '2026-12-22',
     apiValidation: '2026-12-25',
+    editOrderUpdated: '2026-12-26',
+    longTermStart: '2026-12-27',
+    longTermEnd: '2026-12-31',
   },
   customTimes: {
     overrideStart: '08:30',
