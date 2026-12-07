@@ -6,7 +6,6 @@ import { getStagingOrigin } from '../utils/envConfig';
 import { OrderSeedContext, ordersData } from '../test-data/ordersData';
 
 export type OrderSaveAction = 'Save & Done' | 'Save & New' | 'Save & Clone';
-export type ToolbarPosition = 'top' | 'bottom';
 
 export interface FillOrderInput {
   clientSearchTerm: string;
@@ -20,6 +19,43 @@ export interface FillOrderInput {
   overrideEndTime?: string;
   certification: string;
   specialty: string;
+}
+
+export interface FillLongTermOrderInput extends Omit<FillOrderInput, 'jobDate'> {
+  startDate: string;
+  endDate: string;
+}
+
+export interface ModalCardLayoutSnapshot {
+  directChildCount: number;
+  headerBottom: number;
+  actionBarTop: number;
+  actionBarBottom: number;
+  bodyTop: number;
+  bodyOverflowY: string;
+  bodyPaddingBottomPx: number;
+  bodyBorderBottomWidthPx: number;
+  hasTrailingSiblingAfterBody: boolean;
+  topActionBarButtons: string[];
+  buttonCounts: Record<string, number>;
+}
+
+export interface PinnedScrollSnapshot {
+  cardHeight: number;
+  maxAllowedHeight: number;
+  fitsMaxH90vh: boolean;
+  headerPinned: boolean;
+  actionBarPinned: boolean;
+  scrolled: boolean;
+  bodyPaddingBottomPx: number;
+  hasTrailingSiblingAfterBody: boolean;
+}
+
+export interface SavingStateSubmitResult {
+  status: number;
+  body: any;
+  savingTextSeen: boolean;
+  allButtonsDisabledWhileSaving: boolean;
 }
 
 export interface OrderDbRow {
@@ -75,6 +111,8 @@ export class OrdersPage extends BasePage {
   readonly tempClearButton: Locator;
 
   readonly jobDateInput: Locator;
+  readonly startDateInput: Locator;
+  readonly endDateInput: Locator;
   readonly orderTypeSelect: Locator;
   readonly shiftSelect: Locator;
   readonly startTimeInput: Locator;
@@ -88,7 +126,7 @@ export class OrdersPage extends BasePage {
     this.newButton = page.getByRole('button', { name: ordersData.buttons.newOrder, exact: true });
     this.pageFeedbackBanner = page.locator('main [role="status"], main [role="alert"]').first();
 
-    this.modalDialog = page.getByRole('dialog', { name: ordersData.headings.modal });
+    this.modalDialog = page.locator('[role="dialog"][aria-labelledby="order-form-modal-title"]');
     this.modalTitle = this.modalDialog.locator('#order-form-modal-title');
     this.modalCloseButton = this.modalDialog.locator('button[aria-label="Close"]');
     this.modalFeedbackBanner = this.modalDialog.locator('[role="status"], [role="alert"]').first();
@@ -104,6 +142,8 @@ export class OrdersPage extends BasePage {
     this.tempClearButton = this.modalDialog.getByRole('button', { name: ordersData.buttons.clear, exact: true }).nth(1);
 
     this.jobDateInput = this.modalDialog.locator('#order-job-date');
+    this.startDateInput = this.modalDialog.locator('#order-start-date');
+    this.endDateInput = this.modalDialog.locator('#order-end-date');
     this.orderTypeSelect = this.modalDialog.locator('#order-type');
     this.shiftSelect = this.modalDialog.locator('#order-shift');
     this.startTimeInput = this.modalDialog.locator('#order-start-time');
@@ -117,10 +157,32 @@ export class OrdersPage extends BasePage {
     await this.heading.waitFor({ state: 'visible' });
   }
 
+  async gotoLongTerm(): Promise<void> {
+    await this.navigate(ordersData.longTermRoute);
+    await this.heading.waitFor({ state: 'visible' });
+  }
+
   async openNewOrderModal(): Promise<void> {
     await this.newButton.click();
     await this.modalDialog.waitFor({ state: 'visible' });
     // Wait until dynamic Order Type & Shift options finish initial mount
+    await this.orderTypeSelect.locator('option').nth(1).waitFor({ state: 'attached', timeout: 10000 });
+  }
+
+  async openNewLongTermOrderModal(): Promise<void> {
+    await this.newButton.click();
+    await this.modalDialog.waitFor({ state: 'visible' });
+    await this.orderTypeSelect.locator('option').nth(1).waitFor({ state: 'attached', timeout: 10000 });
+  }
+
+  async openEditOrderModalById(orderId: number | string): Promise<void> {
+    const orderIdButton = this.page
+      .locator('tbody tr')
+      .getByRole('button', { name: String(orderId), exact: true })
+      .first();
+    await orderIdButton.waitFor({ state: 'visible', timeout: 10000 });
+    await orderIdButton.click();
+    await this.modalDialog.waitFor({ state: 'visible' });
     await this.orderTypeSelect.locator('option').nth(1).waitFor({ state: 'attached', timeout: 10000 });
   }
 
@@ -129,9 +191,8 @@ export class OrdersPage extends BasePage {
     await this.modalDialog.waitFor({ state: 'hidden' });
   }
 
-  getToolbarButton(label: string, position: ToolbarPosition = 'top'): Locator {
-    const buttons = this.modalDialog.getByRole('button', { name: label, exact: true });
-    return position === 'top' ? buttons.first() : buttons.nth(1);
+  getToolbarButton(label: string): Locator {
+    return this.modalDialog.getByRole('button', { name: label, exact: true }).first();
   }
 
   async getToolbarActionLayout(label: string): Promise<{ count: number; ys: number[] }> {
@@ -144,6 +205,87 @@ export class OrdersPage extends BasePage {
         ys: matches.map((b) => Math.round(b.getBoundingClientRect().y)),
       };
     }, label);
+  }
+
+  async getModalCardLayout(actionLabels: readonly string[]): Promise<ModalCardLayoutSnapshot> {
+    return this.modalDialog.evaluate((el, labels) => {
+      const card = el.firstElementChild || el;
+      const children = Array.from(card.children);
+      const header = children[0];
+      const actionBar = children[1];
+      const body = children[2];
+
+      const headerRect = header.getBoundingClientRect();
+      const actionBarRect = actionBar.getBoundingClientRect();
+      const bodyRect = body.getBoundingClientRect();
+      const bodyStyle = window.getComputedStyle(body);
+
+      const topActionBarButtons = Array.from(actionBar.querySelectorAll('button')).map((b) =>
+        (b.textContent || '').trim()
+      );
+      const buttonCounts: Record<string, number> = {};
+      const allButtons = Array.from(el.querySelectorAll('button'));
+      for (const label of labels) {
+        buttonCounts[label] = allButtons.filter((b) => (b.textContent || '').trim() === label).length;
+      }
+
+      return {
+        directChildCount: children.length,
+        headerBottom: Math.round(headerRect.bottom),
+        actionBarTop: Math.round(actionBarRect.top),
+        actionBarBottom: Math.round(actionBarRect.bottom),
+        bodyTop: Math.round(bodyRect.top),
+        bodyOverflowY: bodyStyle.overflowY,
+        bodyPaddingBottomPx: parseFloat(bodyStyle.paddingBottom) || 0,
+        bodyBorderBottomWidthPx: parseFloat(bodyStyle.borderBottomWidth) || 0,
+        hasTrailingSiblingAfterBody: body.nextElementSibling !== null,
+        topActionBarButtons,
+        buttonCounts,
+      };
+    }, [...actionLabels]);
+  }
+
+  async verifyPinnedHeaderAndActionBarOnScroll(): Promise<PinnedScrollSnapshot> {
+    return this.modalDialog.evaluate((el) => {
+      const card = el.firstElementChild || el;
+      const cardRect = card.getBoundingClientRect();
+      const maxAllowedHeight = Math.round(window.innerHeight * 0.9) + 2;
+      const heading = card.querySelector('h1, h2, h3');
+      const saveDoneBtn = Array.from(card.querySelectorAll('button')).find(
+        (b) => (b.textContent || '').trim() === 'Save & Done'
+      );
+      const scrollEl = Array.from(card.children).find((node) => {
+        const st = window.getComputedStyle(node);
+        return st.overflowY === 'auto' || st.overflowY === 'scroll';
+      });
+
+      const beforeHeaderTop = heading ? Math.round(heading.getBoundingClientRect().top) : -1;
+      const beforeBarTop = saveDoneBtn ? Math.round(saveDoneBtn.getBoundingClientRect().top) : -1;
+
+      let scrolled = false;
+      let bodyPaddingBottomPx = 0;
+      let hasTrailingSiblingAfterBody = true;
+      if (scrollEl) {
+        scrollEl.scrollTop = scrollEl.scrollHeight;
+        scrolled = scrollEl.scrollTop > 0;
+        bodyPaddingBottomPx = parseFloat(window.getComputedStyle(scrollEl).paddingBottom) || 0;
+        hasTrailingSiblingAfterBody = scrollEl.nextElementSibling !== null;
+      }
+
+      const afterHeaderTop = heading ? Math.round(heading.getBoundingClientRect().top) : -2;
+      const afterBarTop = saveDoneBtn ? Math.round(saveDoneBtn.getBoundingClientRect().top) : -2;
+
+      return {
+        cardHeight: Math.round(cardRect.height),
+        maxAllowedHeight,
+        fitsMaxH90vh: Math.round(cardRect.height) <= maxAllowedHeight,
+        headerPinned: beforeHeaderTop >= 0 && beforeHeaderTop === afterHeaderTop,
+        actionBarPinned: beforeBarTop >= 0 && beforeBarTop === afterBarTop,
+        scrolled,
+        bodyPaddingBottomPx,
+        hasTrailingSiblingAfterBody,
+      };
+    });
   }
 
   async getFieldLabelAsteriskState(htmlFor: string): Promise<{ text: string; hasRedAsterisk: boolean }> {
@@ -317,12 +459,36 @@ export class OrdersPage extends BasePage {
     await this.selectSpecialty(input.specialty);
   }
 
-  async clickResetForm(position: ToolbarPosition = 'top'): Promise<void> {
-    await this.getToolbarButton('Reset Form', position).click();
+  async fillLongTermOrderForm(input: FillLongTermOrderInput): Promise<void> {
+    await this.searchClient(input.clientSearchTerm, false);
+    await this.selectClientMatch(input.clientFullName);
+
+    if (input.tempSearchTerm && input.tempFullName) {
+      await this.searchTemp(input.tempSearchTerm, false);
+      await this.selectTempMatch(input.tempFullName);
+    } else {
+      await this.clearTemp();
+    }
+
+    await this.startDateInput.fill(input.startDate);
+    await this.endDateInput.fill(input.endDate);
+    if (input.orderTypeLabel) {
+      await this.selectOrderTypeByLabel(input.orderTypeLabel);
+    }
+    await this.selectShiftByLabel(input.shiftLabel);
+    if (input.overrideStartTime && input.overrideEndTime) {
+      await this.fillStartAndEndTime(input.overrideStartTime, input.overrideEndTime);
+    }
+    await this.selectCertification(input.certification);
+    await this.selectSpecialty(input.specialty);
   }
 
-  async clickSaveAction(action: OrderSaveAction, position: ToolbarPosition = 'top'): Promise<void> {
-    await this.getToolbarButton(action, position).click();
+  async clickResetForm(): Promise<void> {
+    await this.getToolbarButton('Reset Form').click();
+  }
+
+  async clickSaveAction(action: OrderSaveAction): Promise<void> {
+    await this.getToolbarButton(action).click();
   }
 
   async countOrderPostsDuring(action: () => Promise<void>): Promise<number> {
@@ -342,14 +508,94 @@ export class OrdersPage extends BasePage {
   }
 
   async submitAndCaptureOrderResponse(
-    action: OrderSaveAction,
-    position: ToolbarPosition = 'top'
+    action: OrderSaveAction
   ): Promise<{ status: number; body: any }> {
     const [response] = await Promise.all([
       this.page.waitForResponse(
         (res) => res.url().includes('/api/orders') && res.request().method() === 'POST'
       ),
-      this.getToolbarButton(action, position).click(),
+      this.getToolbarButton(action).click(),
+    ]);
+    let body: any = null;
+    try {
+      body = await response.json();
+    } catch {
+      body = await response.text();
+    }
+    return { status: response.status(), body };
+  }
+
+  async submitNewOrderAndObserveSavingState(): Promise<SavingStateSubmitResult> {
+    const routePattern = '**/api/orders';
+    const delayHandler = async (route: any) => {
+      if (route.request().method() === 'POST') {
+        await new Promise((r) => setTimeout(r, 450));
+      }
+      await route.continue();
+    };
+    await this.page.route(routePattern, delayHandler);
+
+    try {
+      const responsePromise = this.page.waitForResponse(
+        (res) => res.url().includes('/api/orders') && res.request().method() === 'POST'
+      );
+      await this.getToolbarButton('Save & Done').click();
+      await this.modalDialog
+        .getByRole('button', { name: ordersData.messages.savingIndicator, exact: true })
+        .waitFor({ state: 'visible', timeout: 5000 });
+
+      const inFlightButtons = await this.modalDialog.evaluate((el) =>
+        Array.from(el.querySelectorAll('button'))
+          .map((b) => ({ text: (b.textContent || '').trim(), disabled: (b as HTMLButtonElement).disabled }))
+          .filter((b) => /save|saving|reset/i.test(b.text))
+      );
+
+      const response = await responsePromise;
+      let body: any = null;
+      try {
+        body = await response.json();
+      } catch {
+        body = await response.text();
+      }
+
+      return {
+        status: response.status(),
+        body,
+        savingTextSeen: inFlightButtons.some((b) => b.text === ordersData.messages.savingIndicator),
+        allButtonsDisabledWhileSaving:
+          inFlightButtons.length === 4 && inFlightButtons.every((b) => b.disabled),
+      };
+    } finally {
+      await this.page.unroute(routePattern, delayHandler);
+    }
+  }
+
+  async submitEditOrderAndCaptureResponse(): Promise<{ status: number; body: any }> {
+    const [response] = await Promise.all([
+      this.page.waitForResponse(
+        (res) =>
+          /\/api\/orders\/\d+/.test(res.url()) &&
+          (res.request().method() === 'PUT' || res.request().method() === 'PATCH')
+      ),
+      this.getToolbarButton('Save & Done').click(),
+    ]);
+    let body: any = null;
+    try {
+      body = await response.json();
+    } catch {
+      body = await response.text();
+    }
+    return { status: response.status(), body };
+  }
+
+  async submitLongTermOrderAndCaptureResponse(
+    action: OrderSaveAction
+  ): Promise<{ status: number; body: any }> {
+    const [response] = await Promise.all([
+      this.page.waitForResponse(
+        (res) => res.url().includes('/api/long-term-orders') && res.request().method() === 'POST'
+      ),
+      this.getToolbarButton(action).click(),
     ]);
     let body: any = null;
     try {
@@ -370,9 +616,9 @@ export class OrdersPage extends BasePage {
 
   async areSaveButtonsEnabled(): Promise<boolean> {
     for (const label of ['Save & Done', 'Save & New', 'Save & Clone']) {
-      const topDisabled = await this.getToolbarButton(label, 'top').isDisabled();
-      const bottomDisabled = await this.getToolbarButton(label, 'bottom').isDisabled();
-      if (topDisabled || bottomDisabled) return false;
+      const btn = this.modalDialog.getByRole('button', { name: label, exact: true });
+      if ((await btn.count()) !== 1) return false;
+      if (await btn.first().isDisabled()) return false;
     }
     return true;
   }
@@ -628,7 +874,13 @@ export class OrdersPage extends BasePage {
   }
 
   async getOrderFromDb(id: number | string): Promise<OrderDbRow | null> {
-    return queryOne<OrderDbRow>('SELECT * FROM orders WHERE id = $1', [id]);
+    return queryOne<OrderDbRow>(
+      `SELECT id, client_id, temp_id, to_char(job_date, 'YYYY-MM-DD') AS job_date,
+              shift_option_id, start_time, end_time, certification, specialty, order_type_id
+       FROM orders
+       WHERE id = $1`,
+      [id]
+    );
   }
 
   async getCoreTableCountsFromDb(): Promise<Record<string, number>> {

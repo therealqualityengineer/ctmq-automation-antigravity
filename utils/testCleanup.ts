@@ -3,6 +3,7 @@ import { queryDb } from './dbClient';
 
 export type CleanupEntity =
   | 'order'
+  | 'longTermOrder'
   | 'temp'
   | 'client'
   | 'user'
@@ -14,6 +15,7 @@ export type CleanupEntity =
 
 const ENTITY_ENDPOINTS: Record<CleanupEntity, string> = {
   order: '/api/orders',
+  longTermOrder: '/api/long-term-orders',
   temp: '/api/temps',
   client: '/api/clients',
   user: '/api/admin/users',
@@ -93,6 +95,10 @@ export class TestCleanup {
 
   trackOrder(id: number | string | null | undefined): void {
     this.track('order', id);
+  }
+
+  trackLongTermOrder(id: number | string | null | undefined): void {
+    this.track('longTermOrder', id);
   }
 
   trackTemp(id: number | string | null | undefined): void {
@@ -229,6 +235,10 @@ export class TestCleanup {
           } else if (record.entity === 'order' && (status === 404 || status === 405)) {
             // Order DELETE API is deferred past CTMQ-86; clean up test orders directly in Neon DB
             await queryDb('DELETE FROM orders WHERE id = $1', [record.id]);
+            deletedInPass++;
+          } else if (record.entity === 'longTermOrder' && (status === 404 || status === 405)) {
+            // Long Term Order DELETE API fallback via Neon DB
+            await queryDb('DELETE FROM long_term_orders WHERE id = $1', [record.id]);
             deletedInPass++;
           } else if (status === 404) {
             // Already deleted by the test itself

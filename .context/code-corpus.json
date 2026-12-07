@@ -1,19 +1,19 @@
 {
   "metadata": {
     "corpusName": "code",
-    "generatedAt": "2026-12-07T05:23:04.105Z",
+    "generatedAt": "2026-12-07T07:00:17.679Z",
     "generator": "AST Symbol Chunker v2.0 (Phase 5.2)",
-    "totalFilesScanned": 87,
-    "totalChunks": 998,
+    "totalFilesScanned": 88,
+    "totalChunks": 1010,
     "redactions": 2,
     "stats": {
       "pageObjects": 20,
-      "methods": 471,
-      "tests": 394,
+      "methods": 481,
+      "tests": 396,
       "testData": 54,
       "fixtures": 39,
       "utils": 20,
-      "filesProcessed": 87
+      "filesProcessed": 88
     }
   },
   "chunks": [
@@ -6023,8 +6023,8 @@
       "kind": "class",
       "parent": "BasePage",
       "name": "OrdersPage",
-      "startLine": 57,
-      "endLine": 647,
+      "startLine": 93,
+      "endLine": 899,
       "properties": [
         "heading",
         "newButton",
@@ -6042,6 +6042,8 @@
         "tempBrowseButton",
         "tempClearButton",
         "jobDateInput",
+        "startDateInput",
+        "endDateInput",
         "orderTypeSelect",
         "shiftSelect",
         "startTimeInput",
@@ -6055,7 +6057,7 @@
         "page.getByRole('button', { name: ordersData.buttons.newOrder, exact: true })",
         "page.locator('main [role=\"status\"], main [role=\"alert\"]').first()",
         "page.locator('main [role=\"status\"], main [role=\"alert\"]')",
-        "page.getByRole('dialog', { name: ordersData.headings.modal })",
+        "page.locator('[role=\"dialog\"][aria-labelledby=\"order-form-modal-title\"]')",
         "this.modalDialog.locator('#order-form-modal-title')",
         "this.modalDialog.locator('button[aria-label=\"Close\"]')",
         "this.modalDialog.locator('[role=\"status\"], [role=\"alert\"]').first()",
@@ -6072,6 +6074,8 @@
         "this.modalDialog.getByRole('button', { name: ordersData.buttons.browse, exact: true }).nth(1)",
         "this.modalDialog.getByRole('button', { name: ordersData.buttons.clear, exact: true }).nth(1)",
         "this.modalDialog.locator('#order-job-date')",
+        "this.modalDialog.locator('#order-start-date')",
+        "this.modalDialog.locator('#order-end-date')",
         "this.modalDialog.locator('#order-type')",
         "this.modalDialog.locator('#order-shift')",
         "this.modalDialog.locator('#order-start-time')",
@@ -6083,266 +6087,320 @@
         {
           "name": "gotoOrders",
           "signature": "async gotoOrders()",
-          "startLine": 115,
-          "endLine": 118
+          "startLine": 155,
+          "endLine": 158
+        },
+        {
+          "name": "gotoLongTerm",
+          "signature": "async gotoLongTerm()",
+          "startLine": 160,
+          "endLine": 163
         },
         {
           "name": "openNewOrderModal",
           "signature": "async openNewOrderModal()",
-          "startLine": 120,
-          "endLine": 125
+          "startLine": 165,
+          "endLine": 170
+        },
+        {
+          "name": "openNewLongTermOrderModal",
+          "signature": "async openNewLongTermOrderModal()",
+          "startLine": 172,
+          "endLine": 176
+        },
+        {
+          "name": "openEditOrderModalById",
+          "signature": "async openEditOrderModalById(orderId: number | string)",
+          "startLine": 178,
+          "endLine": 187
         },
         {
           "name": "closeModal",
           "signature": "async closeModal()",
-          "startLine": 127,
-          "endLine": 130
-        },
-        {
-          "name": "getToolbarButton",
-          "signature": "getToolbarButton(label: string, position: ToolbarPosition = 'top')",
-          "startLine": 132,
-          "endLine": 135
-        },
-        {
-          "name": "getToolbarActionLayout",
-          "signature": "async getToolbarActionLayout(label: string)",
-          "startLine": 137,
-          "endLine": 147
-        },
-        {
-          "name": "getFieldLabelAsteriskState",
-          "signature": "async getFieldLabelAsteriskState(htmlFor: string)",
-          "startLine": 149,
-          "endLine": 159
-        },
-        {
-          "name": "findExcludedLegacyTerms",
-          "signature": "async findExcludedLegacyTerms(terms: string[])",
-          "startLine": 161,
-          "endLine": 166
-        },
-        {
-          "name": "browseClients",
-          "signature": "async browseClients()",
-          "startLine": 169,
-          "endLine": 175
-        },
-        {
-          "name": "searchClient",
-          "signature": "async searchClient(query: string, viaEnter: boolean = false)",
-          "startLine": 177,
-          "endLine": 184
-        },
-        {
-          "name": "getClientMatchOption",
-          "signature": "getClientMatchOption(clientName: string)",
-          "startLine": 186,
-          "endLine": 188
-        },
-        {
-          "name": "selectClientMatch",
-          "signature": "async selectClientMatch(clientName: string)",
-          "startLine": 190,
+          "startLine": 189,
           "endLine": 192
         },
         {
-          "name": "clearClient",
-          "signature": "async clearClient()",
+          "name": "getToolbarButton",
+          "signature": "getToolbarButton(label: string)",
           "startLine": 194,
           "endLine": 196
         },
         {
+          "name": "getToolbarActionLayout",
+          "signature": "async getToolbarActionLayout(label: string)",
+          "startLine": 198,
+          "endLine": 208
+        },
+        {
+          "name": "getModalCardLayout",
+          "signature": "async getModalCardLayout(actionLabels: readonly string[])",
+          "startLine": 210,
+          "endLine": 246
+        },
+        {
+          "name": "verifyPinnedHeaderAndActionBarOnScroll",
+          "signature": "async verifyPinnedHeaderAndActionBarOnScroll()",
+          "startLine": 248,
+          "endLine": 289
+        },
+        {
+          "name": "getFieldLabelAsteriskState",
+          "signature": "async getFieldLabelAsteriskState(htmlFor: string)",
+          "startLine": 291,
+          "endLine": 301
+        },
+        {
+          "name": "findExcludedLegacyTerms",
+          "signature": "async findExcludedLegacyTerms(terms: string[])",
+          "startLine": 303,
+          "endLine": 308
+        },
+        {
+          "name": "browseClients",
+          "signature": "async browseClients()",
+          "startLine": 311,
+          "endLine": 317
+        },
+        {
+          "name": "searchClient",
+          "signature": "async searchClient(query: string, viaEnter: boolean = false)",
+          "startLine": 319,
+          "endLine": 326
+        },
+        {
+          "name": "getClientMatchOption",
+          "signature": "getClientMatchOption(clientName: string)",
+          "startLine": 328,
+          "endLine": 330
+        },
+        {
+          "name": "selectClientMatch",
+          "signature": "async selectClientMatch(clientName: string)",
+          "startLine": 332,
+          "endLine": 334
+        },
+        {
+          "name": "clearClient",
+          "signature": "async clearClient()",
+          "startLine": 336,
+          "endLine": 338
+        },
+        {
           "name": "getModalText",
           "signature": "async getModalText()",
-          "startLine": 198,
-          "endLine": 200
+          "startLine": 340,
+          "endLine": 342
         },
         {
           "name": "browseTemps",
           "signature": "async browseTemps()",
-          "startLine": 203,
-          "endLine": 209
+          "startLine": 345,
+          "endLine": 351
         },
         {
           "name": "searchTemp",
           "signature": "async searchTemp(query: string, viaEnter: boolean = false)",
-          "startLine": 211,
-          "endLine": 218
+          "startLine": 353,
+          "endLine": 360
         },
         {
           "name": "getTempMatchOption",
           "signature": "getTempMatchOption(tempName: string)",
-          "startLine": 220,
-          "endLine": 222
+          "startLine": 362,
+          "endLine": 364
         },
         {
           "name": "selectTempMatch",
           "signature": "async selectTempMatch(tempName: string)",
-          "startLine": 224,
-          "endLine": 226
+          "startLine": 366,
+          "endLine": 368
         },
         {
           "name": "clearTemp",
           "signature": "async clearTemp()",
-          "startLine": 228,
-          "endLine": 230
+          "startLine": 370,
+          "endLine": 372
         },
         {
           "name": "fillJobDate",
           "signature": "async fillJobDate(dateIso: string)",
-          "startLine": 233,
-          "endLine": 235
+          "startLine": 375,
+          "endLine": 377
         },
         {
           "name": "selectOrderTypeByLabel",
           "signature": "async selectOrderTypeByLabel(label: string)",
-          "startLine": 237,
-          "endLine": 239
+          "startLine": 379,
+          "endLine": 381
         },
         {
           "name": "getSelectedOrderTypeText",
           "signature": "async getSelectedOrderTypeText()",
-          "startLine": 241,
-          "endLine": 245
+          "startLine": 383,
+          "endLine": 387
         },
         {
           "name": "getOrderTypeOptionTexts",
           "signature": "async getOrderTypeOptionTexts()",
-          "startLine": 247,
-          "endLine": 249
+          "startLine": 389,
+          "endLine": 391
         },
         {
           "name": "selectShiftByLabel",
           "signature": "async selectShiftByLabel(label: string)",
-          "startLine": 251,
-          "endLine": 253
+          "startLine": 393,
+          "endLine": 395
         },
         {
           "name": "fillStartAndEndTime",
           "signature": "async fillStartAndEndTime(startTime: string, endTime: string)",
-          "startLine": 255,
-          "endLine": 258
+          "startLine": 397,
+          "endLine": 400
         },
         {
           "name": "openSearchableListbox",
           "signature": "async openSearchableListbox(triggerId: 'order-certification' | 'order-specialty')",
-          "startLine": 260,
-          "endLine": 268
+          "startLine": 402,
+          "endLine": 410
         },
         {
           "name": "getCertificationDropdownOptions",
           "signature": "async getCertificationDropdownOptions()",
-          "startLine": 270,
-          "endLine": 276
+          "startLine": 412,
+          "endLine": 418
         },
         {
           "name": "selectCertification",
           "signature": "async selectCertification(certName: string)",
-          "startLine": 278,
-          "endLine": 282
+          "startLine": 420,
+          "endLine": 424
         },
         {
           "name": "getSpecialtyDropdownOptions",
           "signature": "async getSpecialtyDropdownOptions()",
-          "startLine": 284,
-          "endLine": 289
+          "startLine": 426,
+          "endLine": 431
         },
         {
           "name": "selectSpecialty",
           "signature": "async selectSpecialty(specName: string)",
-          "startLine": 291,
-          "endLine": 295
+          "startLine": 433,
+          "endLine": 437
         },
         {
           "name": "fillOrderForm",
           "signature": "async fillOrderForm(input: FillOrderInput)",
-          "startLine": 297,
-          "endLine": 318
+          "startLine": 439,
+          "endLine": 460
+        },
+        {
+          "name": "fillLongTermOrderForm",
+          "signature": "async fillLongTermOrderForm(input: FillLongTermOrderInput)",
+          "startLine": 462,
+          "endLine": 484
         },
         {
           "name": "clickResetForm",
-          "signature": "async clickResetForm(position: ToolbarPosition = 'top')",
-          "startLine": 320,
-          "endLine": 322
+          "signature": "async clickResetForm()",
+          "startLine": 486,
+          "endLine": 488
         },
         {
           "name": "clickSaveAction",
-          "signature": "async clickSaveAction(action: OrderSaveAction, position: ToolbarPosition = 'top')",
-          "startLine": 324,
-          "endLine": 326
+          "signature": "async clickSaveAction(action: OrderSaveAction)",
+          "startLine": 490,
+          "endLine": 492
         },
         {
           "name": "countOrderPostsDuring",
           "signature": "async countOrderPostsDuring(action: () => Promise<void>)",
-          "startLine": 328,
-          "endLine": 342
+          "startLine": 494,
+          "endLine": 508
         },
         {
           "name": "submitAndCaptureOrderResponse",
-          "signature": "async submitAndCaptureOrderResponse(action: OrderSaveAction, position: ToolbarPosition = 'top')",
-          "startLine": 344,
-          "endLine": 361
+          "signature": "async submitAndCaptureOrderResponse(action: OrderSaveAction)",
+          "startLine": 510,
+          "endLine": 526
+        },
+        {
+          "name": "submitNewOrderAndObserveSavingState",
+          "signature": "async submitNewOrderAndObserveSavingState()",
+          "startLine": 528,
+          "endLine": 571
+        },
+        {
+          "name": "submitEditOrderAndCaptureResponse",
+          "signature": "async submitEditOrderAndCaptureResponse()",
+          "startLine": 573,
+          "endLine": 589
+        },
+        {
+          "name": "submitLongTermOrderAndCaptureResponse",
+          "signature": "async submitLongTermOrderAndCaptureResponse(action: OrderSaveAction)",
+          "startLine": 591,
+          "endLine": 607
         },
         {
           "name": "getInlineValidationErrors",
           "signature": "async getInlineValidationErrors()",
-          "startLine": 363,
-          "endLine": 369
+          "startLine": 609,
+          "endLine": 615
         },
         {
           "name": "areSaveButtonsEnabled",
           "signature": "async areSaveButtonsEnabled()",
-          "startLine": 371,
-          "endLine": 378
+          "startLine": 617,
+          "endLine": 624
         },
         {
           "name": "apiJson",
           "signature": "async apiJson(method: string, path: string, body?: unknown)",
-          "startLine": 381,
-          "endLine": 400
+          "startLine": 627,
+          "endLine": 646
         },
         {
           "name": "seedTestMasterDataViaApi",
           "signature": "async seedTestMasterDataViaApi(tag: string, cleanup: TestCleanup)",
-          "startLine": 402,
-          "endLine": 605
+          "startLine": 648,
+          "endLine": 851
         },
         {
           "name": "createOrderViaApi",
           "signature": "async createOrderViaApi(payload: Record<string, unknown>)",
-          "startLine": 607,
-          "endLine": 609
+          "startLine": 853,
+          "endLine": 855
         },
         {
           "name": "createOrderUnauthenticatedViaApi",
           "signature": "async createOrderUnauthenticatedViaApi(payload: Record<string, unknown>)",
-          "startLine": 611,
-          "endLine": 618
+          "startLine": 857,
+          "endLine": 864
         },
         {
           "name": "getActiveClientsViaApi",
           "signature": "async getActiveClientsViaApi()",
-          "startLine": 620,
-          "endLine": 623
+          "startLine": 866,
+          "endLine": 869
         },
         {
           "name": "getActiveTempsViaApi",
           "signature": "async getActiveTempsViaApi()",
-          "startLine": 625,
-          "endLine": 628
+          "startLine": 871,
+          "endLine": 874
         },
         {
           "name": "getOrderFromDb",
           "signature": "async getOrderFromDb(id: number | string)",
-          "startLine": 630,
-          "endLine": 632
+          "startLine": 876,
+          "endLine": 884
         },
         {
           "name": "getCoreTableCountsFromDb",
           "signature": "async getCoreTableCountsFromDb()",
-          "startLine": 634,
-          "endLine": 646
+          "startLine": 886,
+          "endLine": 898
         }
       ],
       "signature": "class OrdersPage extends BasePage",
@@ -6356,8 +6414,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "gotoOrders",
-      "startLine": 115,
-      "endLine": 118,
+      "startLine": 155,
+      "endLine": 158,
       "signature": "async gotoOrders()",
       "locatorsUsed": [],
       "code": "async gotoOrders(): Promise<void> {\n    await this.navigate(ordersData.route);\n    await this.heading.waitFor({ state: 'visible' });\n  }",
@@ -6365,13 +6423,27 @@
       "contentHash": "4caedda0da07edf3"
     },
     {
+      "id": "pages/OrdersPage.ts#OrdersPage.gotoLongTerm",
+      "file": "pages/OrdersPage.ts",
+      "kind": "method",
+      "parent": "OrdersPage",
+      "name": "gotoLongTerm",
+      "startLine": 160,
+      "endLine": 163,
+      "signature": "async gotoLongTerm()",
+      "locatorsUsed": [],
+      "code": "async gotoLongTerm(): Promise<void> {\n    await this.navigate(ordersData.longTermRoute);\n    await this.heading.waitFor({ state: 'visible' });\n  }",
+      "corpus": "code",
+      "contentHash": "15b218291d274876"
+    },
+    {
       "id": "pages/OrdersPage.ts#OrdersPage.openNewOrderModal",
       "file": "pages/OrdersPage.ts",
       "kind": "method",
       "parent": "OrdersPage",
       "name": "openNewOrderModal",
-      "startLine": 120,
-      "endLine": 125,
+      "startLine": 165,
+      "endLine": 170,
       "signature": "async openNewOrderModal()",
       "locatorsUsed": [
         "this.orderTypeSelect.locator('option').nth(1).waitFor({ state: 'attached', timeout: 10000 })",
@@ -6383,13 +6455,52 @@
       "contentHash": "495915282722c1d0"
     },
     {
+      "id": "pages/OrdersPage.ts#OrdersPage.openNewLongTermOrderModal",
+      "file": "pages/OrdersPage.ts",
+      "kind": "method",
+      "parent": "OrdersPage",
+      "name": "openNewLongTermOrderModal",
+      "startLine": 172,
+      "endLine": 176,
+      "signature": "async openNewLongTermOrderModal()",
+      "locatorsUsed": [
+        "this.orderTypeSelect.locator('option').nth(1).waitFor({ state: 'attached', timeout: 10000 })",
+        "this.orderTypeSelect.locator('option').nth(1)",
+        "this.orderTypeSelect.locator('option')"
+      ],
+      "code": "async openNewLongTermOrderModal(): Promise<void> {\n    await this.newButton.click();\n    await this.modalDialog.waitFor({ state: 'visible' });\n    await this.orderTypeSelect.locator('option').nth(1).waitFor({ state: 'attached', timeout: 10000 });\n  }",
+      "corpus": "code",
+      "contentHash": "ce09f765664eb58c"
+    },
+    {
+      "id": "pages/OrdersPage.ts#OrdersPage.openEditOrderModalById",
+      "file": "pages/OrdersPage.ts",
+      "kind": "method",
+      "parent": "OrdersPage",
+      "name": "openEditOrderModalById",
+      "startLine": 178,
+      "endLine": 187,
+      "signature": "async openEditOrderModalById(orderId: number | string)",
+      "locatorsUsed": [
+        "this.page\n      .locator('tbody tr')\n      .getByRole('button', { name: String(orderId), exact: true })\n      .first()",
+        "this.page\n      .locator('tbody tr')\n      .getByRole('button', { name: String(orderId), exact: true })",
+        "this.page\n      .locator('tbody tr')",
+        "this.orderTypeSelect.locator('option').nth(1).waitFor({ state: 'attached', timeout: 10000 })",
+        "this.orderTypeSelect.locator('option').nth(1)",
+        "this.orderTypeSelect.locator('option')"
+      ],
+      "code": "async openEditOrderModalById(orderId: number | string): Promise<void> {\n    const orderIdButton = this.page\n      .locator('tbody tr')\n      .getByRole('button', { name: String(orderId), exact: true })\n      .first();\n    await orderIdButton.waitFor({ state: 'visible', timeout: 10000 });\n    await orderIdButton.click();\n    await this.modalDialog.waitFor({ state: 'visible' });\n    await this.orderTypeSelect.locator('option').nth(1).waitFor({ state: 'attached', timeout: 10000 });\n  }",
+      "corpus": "code",
+      "contentHash": "ac8a79771685d6ce"
+    },
+    {
       "id": "pages/OrdersPage.ts#OrdersPage.closeModal",
       "file": "pages/OrdersPage.ts",
       "kind": "method",
       "parent": "OrdersPage",
       "name": "closeModal",
-      "startLine": 127,
-      "endLine": 130,
+      "startLine": 189,
+      "endLine": 192,
       "signature": "async closeModal()",
       "locatorsUsed": [],
       "code": "async closeModal(): Promise<void> {\n    await this.modalCloseButton.click();\n    await this.modalDialog.waitFor({ state: 'hidden' });\n  }",
@@ -6402,15 +6513,16 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "getToolbarButton",
-      "startLine": 132,
-      "endLine": 135,
-      "signature": "getToolbarButton(label: string, position: ToolbarPosition = 'top')",
+      "startLine": 194,
+      "endLine": 196,
+      "signature": "getToolbarButton(label: string)",
       "locatorsUsed": [
+        "this.modalDialog.getByRole('button', { name: label, exact: true }).first()",
         "this.modalDialog.getByRole('button', { name: label, exact: true })"
       ],
-      "code": "getToolbarButton(label: string, position: ToolbarPosition = 'top'): Locator {\n    const buttons = this.modalDialog.getByRole('button', { name: label, exact: true });\n    return position === 'top' ? buttons.first() : buttons.nth(1);\n  }",
+      "code": "getToolbarButton(label: string): Locator {\n    return this.modalDialog.getByRole('button', { name: label, exact: true }).first();\n  }",
       "corpus": "code",
-      "contentHash": "877c617db8d7db42"
+      "contentHash": "c482953d11b1171c"
     },
     {
       "id": "pages/OrdersPage.ts#OrdersPage.getToolbarActionLayout",
@@ -6418,8 +6530,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "getToolbarActionLayout",
-      "startLine": 137,
-      "endLine": 147,
+      "startLine": 198,
+      "endLine": 208,
       "signature": "async getToolbarActionLayout(label: string)",
       "locatorsUsed": [],
       "code": "async getToolbarActionLayout(label: string): Promise<{ count: number; ys: number[] }> {\n    return this.modalDialog.evaluate((el, btnLabel) => {\n      const matches = Array.from(el.querySelectorAll('button')).filter(\n        (b) => b.textContent?.trim() === btnLabel\n      );\n      return {\n        count: matches.length,\n        ys: matches.map((b) => Math.round(b.getBoundingClientRect().y)),\n      };\n    }, label);\n  }",
@@ -6427,13 +6539,41 @@
       "contentHash": "b4ed1b8a67039a2b"
     },
     {
+      "id": "pages/OrdersPage.ts#OrdersPage.getModalCardLayout",
+      "file": "pages/OrdersPage.ts",
+      "kind": "method",
+      "parent": "OrdersPage",
+      "name": "getModalCardLayout",
+      "startLine": 210,
+      "endLine": 246,
+      "signature": "async getModalCardLayout(actionLabels: readonly string[])",
+      "locatorsUsed": [],
+      "code": "async getModalCardLayout(actionLabels: readonly string[]): Promise<ModalCardLayoutSnapshot> {\n    return this.modalDialog.evaluate((el, labels) => {\n      const card = el.firstElementChild || el;\n      const children = Array.from(card.children);\n      const header = children[0];\n      const actionBar = children[1];\n      const body = children[2];\n\n      const headerRect = header.getBoundingClientRect();\n      const actionBarRect = actionBar.getBoundingClientRect();\n      const bodyRect = body.getBoundingClientRect();\n      const bodyStyle = window.getComputedStyle(body);\n\n      const topActionBarButtons = Array.from(actionBar.querySelectorAll('button')).map((b) =>\n        (b.textContent || '').trim()\n      );\n      const buttonCounts: Record<string, number> = {};\n      const allButtons = Array.from(el.querySelectorAll('button'));\n      for (const label of labels) {\n        buttonCounts[label] = allButtons.filter((b) => (b.textContent || '').trim() === label).length;\n      }\n\n      return {\n        directChildCount: children.length,\n        headerBottom: Math.round(headerRect.bottom),\n        actionBarTop: Math.round(actionBarRect.top),\n        actionBarBottom: Math.round(actionBarRect.bottom),\n        bodyTop: Math.round(bodyRect.top),\n        bodyOverflowY: bodyStyle.overflowY,\n        bodyPaddingBottomPx: parseFloat(bodyStyle.paddingBottom) || 0,\n        bodyBorderBottomWidthPx: parseFloat(bodyStyle.borderBottomWidth) || 0,\n        hasTrailingSiblingAfterBody: body.nextElementSibling !== null,\n        topActionBarButtons,\n        buttonCounts,\n      };\n    }, [...actionLabels]);\n  }",
+      "corpus": "code",
+      "contentHash": "dc24281f9b24699b"
+    },
+    {
+      "id": "pages/OrdersPage.ts#OrdersPage.verifyPinnedHeaderAndActionBarOnScroll",
+      "file": "pages/OrdersPage.ts",
+      "kind": "method",
+      "parent": "OrdersPage",
+      "name": "verifyPinnedHeaderAndActionBarOnScroll",
+      "startLine": 248,
+      "endLine": 289,
+      "signature": "async verifyPinnedHeaderAndActionBarOnScroll()",
+      "locatorsUsed": [],
+      "code": "async verifyPinnedHeaderAndActionBarOnScroll(): Promise<PinnedScrollSnapshot> {\n    return this.modalDialog.evaluate((el) => {\n      const card = el.firstElementChild || el;\n      const cardRect = card.getBoundingClientRect();\n      const maxAllowedHeight = Math.round(window.innerHeight * 0.9) + 2;\n      const heading = card.querySelector('h1, h2, h3');\n      const saveDoneBtn = Array.from(card.querySelectorAll('button')).find(\n        (b) => (b.textContent || '').trim() === 'Save & Done'\n      );\n      const scrollEl = Array.from(card.children).find((node) => {\n        const st = window.getComputedStyle(node);\n        return st.overflowY === 'auto' || st.overflowY === 'scroll';\n      });\n\n      const beforeHeaderTop = heading ? Math.round(heading.getBoundingClientRect().top) : -1;\n      const beforeBarTop = saveDoneBtn ? Math.round(saveDoneBtn.getBoundingClientRect().top) : -1;\n\n      let scrolled = false;\n      let bodyPaddingBottomPx = 0;\n      let hasTrailingSiblingAfterBody = true;\n      if (scrollEl) {\n        scrollEl.scrollTop = scrollEl.scrollHeight;\n        scrolled = scrollEl.scrollTop > 0;\n        bodyPaddingBottomPx = parseFloat(window.getComputedStyle(scrollEl).paddingBottom) || 0;\n        hasTrailingSiblingAfterBody = scrollEl.nextElementSibling !== null;\n      }\n\n      const afterHeaderTop = heading ? Math.round(heading.getBoundingClientRect().top) : -2;\n      const afterBarTop = saveDoneBtn ? Math.round(saveDoneBtn.getBoundingClientRect().top) : -2;\n\n      return {\n        cardHeight: Math.round(cardRect.height),\n        maxAllowedHeight,\n        fitsMaxH90vh: Math.round(cardRect.height) <= maxAllowedHeight,\n        headerPinned: beforeHeaderTop >= 0 && beforeHeaderTop === afterHeaderTop,\n        actionBarPinned: beforeBarTop >= 0 && beforeBarTop === afterBarTop,\n        scrolled,\n        bodyPaddingBottomPx,\n        hasTrailingSiblingAfterBody,\n      };\n    });\n  }",
+      "corpus": "code",
+      "contentHash": "f8ccccc8e8b12d99"
+    },
+    {
       "id": "pages/OrdersPage.ts#OrdersPage.getFieldLabelAsteriskState",
       "file": "pages/OrdersPage.ts",
       "kind": "method",
       "parent": "OrdersPage",
       "name": "getFieldLabelAsteriskState",
-      "startLine": 149,
-      "endLine": 159,
+      "startLine": 291,
+      "endLine": 301,
       "signature": "async getFieldLabelAsteriskState(htmlFor: string)",
       "locatorsUsed": [],
       "code": "async getFieldLabelAsteriskState(htmlFor: string): Promise<{ text: string; hasRedAsterisk: boolean }> {\n    return this.modalDialog.evaluate((el, targetFor) => {\n      const label = el.querySelector(`label[for=\"${targetFor}\"]`);\n      if (!label) return { text: '', hasRedAsterisk: false };\n      const star = label.querySelector('.text-red-500, .text-red-600');\n      return {\n        text: label.textContent?.trim() || '',\n        hasRedAsterisk: Boolean(star && star.textContent?.includes('*')),\n      };\n    }, htmlFor);\n  }",
@@ -6446,8 +6586,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "findExcludedLegacyTerms",
-      "startLine": 161,
-      "endLine": 166,
+      "startLine": 303,
+      "endLine": 308,
       "signature": "async findExcludedLegacyTerms(terms: string[])",
       "locatorsUsed": [],
       "code": "async findExcludedLegacyTerms(terms: string[]): Promise<string[]> {\n    return this.modalDialog.evaluate((el, forbidden) => {\n      const text = (el.textContent || '').toLowerCase();\n      return forbidden.filter((term) => text.includes(term.toLowerCase()));\n    }, terms);\n  }",
@@ -6460,8 +6600,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "browseClients",
-      "startLine": 169,
-      "endLine": 175,
+      "startLine": 311,
+      "endLine": 317,
       "signature": "async browseClients()",
       "locatorsUsed": [
         "this.modalDialog.getByText('Active Clients', { exact: true }).waitFor({ state: 'visible' })",
@@ -6477,8 +6617,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "searchClient",
-      "startLine": 177,
-      "endLine": 184,
+      "startLine": 319,
+      "endLine": 326,
       "signature": "async searchClient(query: string, viaEnter: boolean = false)",
       "locatorsUsed": [
         "this.modalDialog.getByText('Matching Active Clients', { exact: true }).waitFor({ state: 'visible' })",
@@ -6494,8 +6634,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "getClientMatchOption",
-      "startLine": 186,
-      "endLine": 188,
+      "startLine": 328,
+      "endLine": 330,
       "signature": "getClientMatchOption(clientName: string)",
       "locatorsUsed": [
         "this.modalDialog.getByRole('button', { name: new RegExp(escapeRegExp(clientName)) }).first()",
@@ -6511,8 +6651,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "selectClientMatch",
-      "startLine": 190,
-      "endLine": 192,
+      "startLine": 332,
+      "endLine": 334,
       "signature": "async selectClientMatch(clientName: string)",
       "locatorsUsed": [],
       "code": "async selectClientMatch(clientName: string): Promise<void> {\n    await this.getClientMatchOption(clientName).click();\n  }",
@@ -6525,8 +6665,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "clearClient",
-      "startLine": 194,
-      "endLine": 196,
+      "startLine": 336,
+      "endLine": 338,
       "signature": "async clearClient()",
       "locatorsUsed": [],
       "code": "async clearClient(): Promise<void> {\n    await this.clientClearButton.click();\n  }",
@@ -6539,8 +6679,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "getModalText",
-      "startLine": 198,
-      "endLine": 200,
+      "startLine": 340,
+      "endLine": 342,
       "signature": "async getModalText()",
       "locatorsUsed": [],
       "code": "async getModalText(): Promise<string> {\n    return (await this.modalDialog.innerText()) || '';\n  }",
@@ -6553,8 +6693,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "browseTemps",
-      "startLine": 203,
-      "endLine": 209,
+      "startLine": 345,
+      "endLine": 351,
       "signature": "async browseTemps()",
       "locatorsUsed": [
         "this.modalDialog.getByText('Active Temps', { exact: true }).waitFor({ state: 'visible' })",
@@ -6570,8 +6710,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "searchTemp",
-      "startLine": 211,
-      "endLine": 218,
+      "startLine": 353,
+      "endLine": 360,
       "signature": "async searchTemp(query: string, viaEnter: boolean = false)",
       "locatorsUsed": [
         "this.modalDialog.getByText('Matching Active Temps', { exact: true }).waitFor({ state: 'visible' })",
@@ -6587,8 +6727,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "getTempMatchOption",
-      "startLine": 220,
-      "endLine": 222,
+      "startLine": 362,
+      "endLine": 364,
       "signature": "getTempMatchOption(tempName: string)",
       "locatorsUsed": [
         "this.modalDialog.getByRole('button', { name: new RegExp(escapeRegExp(tempName)) }).first()",
@@ -6604,8 +6744,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "selectTempMatch",
-      "startLine": 224,
-      "endLine": 226,
+      "startLine": 366,
+      "endLine": 368,
       "signature": "async selectTempMatch(tempName: string)",
       "locatorsUsed": [],
       "code": "async selectTempMatch(tempName: string): Promise<void> {\n    await this.getTempMatchOption(tempName).click();\n  }",
@@ -6618,8 +6758,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "clearTemp",
-      "startLine": 228,
-      "endLine": 230,
+      "startLine": 370,
+      "endLine": 372,
       "signature": "async clearTemp()",
       "locatorsUsed": [],
       "code": "async clearTemp(): Promise<void> {\n    await this.tempClearButton.click();\n  }",
@@ -6632,8 +6772,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "fillJobDate",
-      "startLine": 233,
-      "endLine": 235,
+      "startLine": 375,
+      "endLine": 377,
       "signature": "async fillJobDate(dateIso: string)",
       "locatorsUsed": [],
       "code": "async fillJobDate(dateIso: string): Promise<void> {\n    await this.jobDateInput.fill(dateIso);\n  }",
@@ -6646,8 +6786,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "selectOrderTypeByLabel",
-      "startLine": 237,
-      "endLine": 239,
+      "startLine": 379,
+      "endLine": 381,
       "signature": "async selectOrderTypeByLabel(label: string)",
       "locatorsUsed": [],
       "code": "async selectOrderTypeByLabel(label: string): Promise<void> {\n    await this.orderTypeSelect.selectOption({ label });\n  }",
@@ -6660,8 +6800,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "getSelectedOrderTypeText",
-      "startLine": 241,
-      "endLine": 245,
+      "startLine": 383,
+      "endLine": 387,
       "signature": "async getSelectedOrderTypeText()",
       "locatorsUsed": [],
       "code": "async getSelectedOrderTypeText(): Promise<string> {\n    return this.orderTypeSelect.evaluate(\n      (s: HTMLSelectElement) => s.options[s.selectedIndex]?.textContent?.trim() || ''\n    );\n  }",
@@ -6674,8 +6814,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "getOrderTypeOptionTexts",
-      "startLine": 247,
-      "endLine": 249,
+      "startLine": 389,
+      "endLine": 391,
       "signature": "async getOrderTypeOptionTexts()",
       "locatorsUsed": [],
       "code": "async getOrderTypeOptionTexts(): Promise<string[]> {\n    return this.getSelectOptionTexts(this.orderTypeSelect);\n  }",
@@ -6688,8 +6828,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "selectShiftByLabel",
-      "startLine": 251,
-      "endLine": 253,
+      "startLine": 393,
+      "endLine": 395,
       "signature": "async selectShiftByLabel(label: string)",
       "locatorsUsed": [],
       "code": "async selectShiftByLabel(label: string): Promise<void> {\n    await this.shiftSelect.selectOption({ label });\n  }",
@@ -6702,8 +6842,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "fillStartAndEndTime",
-      "startLine": 255,
-      "endLine": 258,
+      "startLine": 397,
+      "endLine": 400,
       "signature": "async fillStartAndEndTime(startTime: string, endTime: string)",
       "locatorsUsed": [],
       "code": "async fillStartAndEndTime(startTime: string, endTime: string): Promise<void> {\n    await this.startTimeInput.fill(startTime);\n    await this.endTimeInput.fill(endTime);\n  }",
@@ -6716,8 +6856,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "openSearchableListbox",
-      "startLine": 260,
-      "endLine": 268,
+      "startLine": 402,
+      "endLine": 410,
       "signature": "async openSearchableListbox(triggerId: 'order-certification' | 'order-specialty')",
       "locatorsUsed": [
         "this.modalDialog.locator(`#${triggerId}`).locator('xpath=..')",
@@ -6735,8 +6875,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "getCertificationDropdownOptions",
-      "startLine": 270,
-      "endLine": 276,
+      "startLine": 412,
+      "endLine": 418,
       "signature": "async getCertificationDropdownOptions()",
       "locatorsUsed": [
         "container.locator('[role=\"listbox\"] li').allInnerTexts()",
@@ -6752,8 +6892,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "selectCertification",
-      "startLine": 278,
-      "endLine": 282,
+      "startLine": 420,
+      "endLine": 424,
       "signature": "async selectCertification(certName: string)",
       "locatorsUsed": [
         "container.locator('[role=\"listbox\"] li').filter({ hasText: exactRegex }).first().click()",
@@ -6771,8 +6911,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "getSpecialtyDropdownOptions",
-      "startLine": 284,
-      "endLine": 289,
+      "startLine": 426,
+      "endLine": 431,
       "signature": "async getSpecialtyDropdownOptions()",
       "locatorsUsed": [
         "container.locator('[role=\"listbox\"] li').allInnerTexts()",
@@ -6788,8 +6928,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "selectSpecialty",
-      "startLine": 291,
-      "endLine": 295,
+      "startLine": 433,
+      "endLine": 437,
       "signature": "async selectSpecialty(specName: string)",
       "locatorsUsed": [
         "container.locator('[role=\"listbox\"] li').filter({ hasText: exactRegex }).first().click()",
@@ -6807,8 +6947,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "fillOrderForm",
-      "startLine": 297,
-      "endLine": 318,
+      "startLine": 439,
+      "endLine": 460,
       "signature": "async fillOrderForm(input: FillOrderInput)",
       "locatorsUsed": [],
       "code": "async fillOrderForm(input: FillOrderInput): Promise<void> {\n    await this.searchClient(input.clientSearchTerm, false);\n    await this.selectClientMatch(input.clientFullName);\n\n    if (input.tempSearchTerm && input.tempFullName) {\n      await this.searchTemp(input.tempSearchTerm, false);\n      await this.selectTempMatch(input.tempFullName);\n    } else {\n      await this.clearTemp();\n    }\n\n    await this.fillJobDate(input.jobDate);\n    if (input.orderTypeLabel) {\n      await this.selectOrderTypeByLabel(input.orderTypeLabel);\n    }\n    await this.selectShiftByLabel(input.shiftLabel);\n    if (input.overrideStartTime && input.overrideEndTime) {\n      await this.fillStartAndEndTime(input.overrideStartTime, input.overrideEndTime);\n    }\n    await this.selectCertification(input.certification);\n    await this.selectSpecialty(input.specialty);\n  }",
@@ -6816,18 +6956,32 @@
       "contentHash": "5fdadf68d979571b"
     },
     {
+      "id": "pages/OrdersPage.ts#OrdersPage.fillLongTermOrderForm",
+      "file": "pages/OrdersPage.ts",
+      "kind": "method",
+      "parent": "OrdersPage",
+      "name": "fillLongTermOrderForm",
+      "startLine": 462,
+      "endLine": 484,
+      "signature": "async fillLongTermOrderForm(input: FillLongTermOrderInput)",
+      "locatorsUsed": [],
+      "code": "async fillLongTermOrderForm(input: FillLongTermOrderInput): Promise<void> {\n    await this.searchClient(input.clientSearchTerm, false);\n    await this.selectClientMatch(input.clientFullName);\n\n    if (input.tempSearchTerm && input.tempFullName) {\n      await this.searchTemp(input.tempSearchTerm, false);\n      await this.selectTempMatch(input.tempFullName);\n    } else {\n      await this.clearTemp();\n    }\n\n    await this.startDateInput.fill(input.startDate);\n    await this.endDateInput.fill(input.endDate);\n    if (input.orderTypeLabel) {\n      await this.selectOrderTypeByLabel(input.orderTypeLabel);\n    }\n    await this.selectShiftByLabel(input.shiftLabel);\n    if (input.overrideStartTime && input.overrideEndTime) {\n      await this.fillStartAndEndTime(input.overrideStartTime, input.overrideEndTime);\n    }\n    await this.selectCertification(input.certification);\n    await this.selectSpecialty(input.specialty);\n  }",
+      "corpus": "code",
+      "contentHash": "cec4f053c928232b"
+    },
+    {
       "id": "pages/OrdersPage.ts#OrdersPage.clickResetForm",
       "file": "pages/OrdersPage.ts",
       "kind": "method",
       "parent": "OrdersPage",
       "name": "clickResetForm",
-      "startLine": 320,
-      "endLine": 322,
-      "signature": "async clickResetForm(position: ToolbarPosition = 'top')",
+      "startLine": 486,
+      "endLine": 488,
+      "signature": "async clickResetForm()",
       "locatorsUsed": [],
-      "code": "async clickResetForm(position: ToolbarPosition = 'top'): Promise<void> {\n    await this.getToolbarButton('Reset Form', position).click();\n  }",
+      "code": "async clickResetForm(): Promise<void> {\n    await this.getToolbarButton('Reset Form').click();\n  }",
       "corpus": "code",
-      "contentHash": "ec368882beaf3c8d"
+      "contentHash": "8a81102244306ea6"
     },
     {
       "id": "pages/OrdersPage.ts#OrdersPage.clickSaveAction",
@@ -6835,13 +6989,13 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "clickSaveAction",
-      "startLine": 324,
-      "endLine": 326,
-      "signature": "async clickSaveAction(action: OrderSaveAction, position: ToolbarPosition = 'top')",
+      "startLine": 490,
+      "endLine": 492,
+      "signature": "async clickSaveAction(action: OrderSaveAction)",
       "locatorsUsed": [],
-      "code": "async clickSaveAction(action: OrderSaveAction, position: ToolbarPosition = 'top'): Promise<void> {\n    await this.getToolbarButton(action, position).click();\n  }",
+      "code": "async clickSaveAction(action: OrderSaveAction): Promise<void> {\n    await this.getToolbarButton(action).click();\n  }",
       "corpus": "code",
-      "contentHash": "b6777d025ac49297"
+      "contentHash": "e1692a8a9b7b9a92"
     },
     {
       "id": "pages/OrdersPage.ts#OrdersPage.countOrderPostsDuring",
@@ -6849,8 +7003,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "countOrderPostsDuring",
-      "startLine": 328,
-      "endLine": 342,
+      "startLine": 494,
+      "endLine": 508,
       "signature": "async countOrderPostsDuring(action: () => Promise<void>)",
       "locatorsUsed": [],
       "code": "async countOrderPostsDuring(action: () => Promise<void>): Promise<number> {\n    let postCount = 0;\n    const listener = (req: { method: () => string; url: () => string }) => {\n      if (req.method() === 'POST' && req.url().includes('/api/orders')) {\n        postCount++;\n      }\n    };\n    this.page.on('request', listener);\n    try {\n      await action();\n    } finally {\n      this.page.off('request', listener);\n    }\n    return postCount;\n  }",
@@ -6863,13 +7017,58 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "submitAndCaptureOrderResponse",
-      "startLine": 344,
-      "endLine": 361,
-      "signature": "async submitAndCaptureOrderResponse(action: OrderSaveAction, position: ToolbarPosition = 'top')",
+      "startLine": 510,
+      "endLine": 526,
+      "signature": "async submitAndCaptureOrderResponse(action: OrderSaveAction)",
       "locatorsUsed": [],
-      "code": "async submitAndCaptureOrderResponse(\n    action: OrderSaveAction,\n    position: ToolbarPosition = 'top'\n  ): Promise<{ status: number; body: any }> {\n    const [response] = await Promise.all([\n      this.page.waitForResponse(\n        (res) => res.url().includes('/api/orders') && res.request().method() === 'POST'\n      ),\n      this.getToolbarButton(action, position).click(),\n    ]);\n    let body: any = null;\n    try {\n      body = await response.json();\n    } catch {\n      body = await response.text();\n    }\n    return { status: response.status(), body };\n  }",
+      "code": "async submitAndCaptureOrderResponse(\n    action: OrderSaveAction\n  ): Promise<{ status: number; body: any }> {\n    const [response] = await Promise.all([\n      this.page.waitForResponse(\n        (res) => res.url().includes('/api/orders') && res.request().method() === 'POST'\n      ),\n      this.getToolbarButton(action).click(),\n    ]);\n    let body: any = null;\n    try {\n      body = await response.json();\n    } catch {\n      body = await response.text();\n    }\n    return { status: response.status(), body };\n  }",
       "corpus": "code",
-      "contentHash": "8302b74853babfe9"
+      "contentHash": "89c7916ead4c493f"
+    },
+    {
+      "id": "pages/OrdersPage.ts#OrdersPage.submitNewOrderAndObserveSavingState",
+      "file": "pages/OrdersPage.ts",
+      "kind": "method",
+      "parent": "OrdersPage",
+      "name": "submitNewOrderAndObserveSavingState",
+      "startLine": 528,
+      "endLine": 571,
+      "signature": "async submitNewOrderAndObserveSavingState()",
+      "locatorsUsed": [
+        "this.modalDialog\n        .getByRole('button', { name: ordersData.messages.savingIndicator, exact: true })\n        .waitFor({ state: 'visible', timeout: 5000 })",
+        "this.modalDialog\n        .getByRole('button', { name: ordersData.messages.savingIndicator, exact: true })"
+      ],
+      "code": "async submitNewOrderAndObserveSavingState(): Promise<SavingStateSubmitResult> {\n    const routePattern = '**/api/orders';\n    const delayHandler = async (route: any) => {\n      if (route.request().method() === 'POST') {\n        await new Promise((r) => setTimeout(r, 450));\n      }\n      await route.continue();\n    };\n    await this.page.route(routePattern, delayHandler);\n\n    try {\n      const responsePromise = this.page.waitForResponse(\n        (res) => res.url().includes('/api/orders') && res.request().method() === 'POST'\n      );\n      await this.getToolbarButton('Save & Done').click();\n      await this.modalDialog\n        .getByRole('button', { name: ordersData.messages.savingIndicator, exact: true })\n        .waitFor({ state: 'visible', timeout: 5000 });\n\n      const inFlightButtons = await this.modalDialog.evaluate((el) =>\n        Array.from(el.querySelectorAll('button'))\n          .map((b) => ({ text: (b.textContent || '').trim(), disabled: (b as HTMLButtonElement).disabled }))\n          .filter((b) => /save|saving|reset/i.test(b.text))\n      );\n\n      const response = await responsePromise;\n      let body: any = null;\n      try {\n        body = await response.json();\n      } catch {\n        body = await response.text();\n      }\n\n      return {\n        status: response.status(),\n        body,\n        savingTextSeen: inFlightButtons.some((b) => b.text === ordersData.messages.savingIndicator),\n        allButtonsDisabledWhileSaving:\n          inFlightButtons.length === 4 && inFlightButtons.every((b) => b.disabled),\n      };\n    } finally {\n      await this.page.unroute(routePattern, delayHandler);\n    }\n  }",
+      "corpus": "code",
+      "contentHash": "03a21c48fbe29aa0"
+    },
+    {
+      "id": "pages/OrdersPage.ts#OrdersPage.submitEditOrderAndCaptureResponse",
+      "file": "pages/OrdersPage.ts",
+      "kind": "method",
+      "parent": "OrdersPage",
+      "name": "submitEditOrderAndCaptureResponse",
+      "startLine": 573,
+      "endLine": 589,
+      "signature": "async submitEditOrderAndCaptureResponse()",
+      "locatorsUsed": [],
+      "code": "async submitEditOrderAndCaptureResponse(): Promise<{ status: number; body: any }> {\n    const [response] = await Promise.all([\n      this.page.waitForResponse(\n        (res) =>\n          /\\/api\\/orders\\/\\d+/.test(res.url()) &&\n          (res.request().method() === 'PUT' || res.request().method() === 'PATCH')\n      ),\n      this.getToolbarButton('Save & Done').click(),\n    ]);\n    let body: any = null;\n    try {\n      body = await response.json();\n    } catch {\n      body = await response.text();\n    }\n    return { status: response.status(), body };\n  }",
+      "corpus": "code",
+      "contentHash": "723929b3b7f146c7"
+    },
+    {
+      "id": "pages/OrdersPage.ts#OrdersPage.submitLongTermOrderAndCaptureResponse",
+      "file": "pages/OrdersPage.ts",
+      "kind": "method",
+      "parent": "OrdersPage",
+      "name": "submitLongTermOrderAndCaptureResponse",
+      "startLine": 591,
+      "endLine": 607,
+      "signature": "async submitLongTermOrderAndCaptureResponse(action: OrderSaveAction)",
+      "locatorsUsed": [],
+      "code": "async submitLongTermOrderAndCaptureResponse(\n    action: OrderSaveAction\n  ): Promise<{ status: number; body: any }> {\n    const [response] = await Promise.all([\n      this.page.waitForResponse(\n        (res) => res.url().includes('/api/long-term-orders') && res.request().method() === 'POST'\n      ),\n      this.getToolbarButton(action).click(),\n    ]);\n    let body: any = null;\n    try {\n      body = await response.json();\n    } catch {\n      body = await response.text();\n    }\n    return { status: response.status(), body };\n  }",
+      "corpus": "code",
+      "contentHash": "a862bc6882dbe3ea"
     },
     {
       "id": "pages/OrdersPage.ts#OrdersPage.getInlineValidationErrors",
@@ -6877,8 +7076,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "getInlineValidationErrors",
-      "startLine": 363,
-      "endLine": 369,
+      "startLine": 609,
+      "endLine": 615,
       "signature": "async getInlineValidationErrors()",
       "locatorsUsed": [],
       "code": "async getInlineValidationErrors(): Promise<string[]> {\n    return this.modalDialog.evaluate((el) =>\n      Array.from(el.querySelectorAll('p.text-red-600, p.text-red-500'))\n        .map((n) => n.textContent?.trim() || '')\n        .filter((t) => Boolean(t) && t !== '*')\n    );\n  }",
@@ -6891,13 +7090,15 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "areSaveButtonsEnabled",
-      "startLine": 371,
-      "endLine": 378,
+      "startLine": 617,
+      "endLine": 624,
       "signature": "async areSaveButtonsEnabled()",
-      "locatorsUsed": [],
-      "code": "async areSaveButtonsEnabled(): Promise<boolean> {\n    for (const label of ['Save & Done', 'Save & New', 'Save & Clone']) {\n      const topDisabled = await this.getToolbarButton(label, 'top').isDisabled();\n      const bottomDisabled = await this.getToolbarButton(label, 'bottom').isDisabled();\n      if (topDisabled || bottomDisabled) return false;\n    }\n    return true;\n  }",
+      "locatorsUsed": [
+        "this.modalDialog.getByRole('button', { name: label, exact: true })"
+      ],
+      "code": "async areSaveButtonsEnabled(): Promise<boolean> {\n    for (const label of ['Save & Done', 'Save & New', 'Save & Clone']) {\n      const btn = this.modalDialog.getByRole('button', { name: label, exact: true });\n      if ((await btn.count()) !== 1) return false;\n      if (await btn.first().isDisabled()) return false;\n    }\n    return true;\n  }",
       "corpus": "code",
-      "contentHash": "f675162aa1786af5"
+      "contentHash": "5deb54851fce3ad1"
     },
     {
       "id": "pages/OrdersPage.ts#OrdersPage.apiJson",
@@ -6905,8 +7106,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "apiJson",
-      "startLine": 381,
-      "endLine": 400,
+      "startLine": 627,
+      "endLine": 646,
       "signature": "async apiJson(method: string, path: string, body?: unknown)",
       "locatorsUsed": [],
       "code": "private async apiJson(method: string, path: string, body?: unknown): Promise<{ status: number; data: any }> {\n    return this.page.evaluate(\n      async ({ method, path, body }) => {\n        const res = await fetch(path, {\n          method,\n          headers: body !== undefined ? { 'Content-Type': 'application/json' } : undefined,\n          body: body !== undefined ? JSON.stringify(body) : undefined,\n        });\n        const text = await res.text();\n        let data: any = null;\n        try {\n          data = JSON.parse(text);\n        } catch {\n          data = text;\n        }\n        return { status: res.status, data };\n      },\n      { method, path, body }\n    );\n  }",
@@ -6919,8 +7120,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "seedTestMasterDataViaApi",
-      "startLine": 402,
-      "endLine": 605,
+      "startLine": 648,
+      "endLine": 851,
       "signature": "async seedTestMasterDataViaApi(tag: string, cleanup: TestCleanup)",
       "locatorsUsed": [],
       "code": "async seedTestMasterDataViaApi(tag: string, cleanup: TestCleanup): Promise<OrderSeedContext> {\n    const extractItems = (payload: any): any[] =>\n      Array.isArray(payload) ? payload : payload?.items || payload?.data || [];\n\n    const isPermanentRecord = (name: string): boolean =>\n      !/^(Lkp|Dyn|Done|Rapid|Api|OrdQA|ManualQA)_/i.test(String(name || '').trim());\n\n    // 1. Discover existing permanent baseline Shift, Active Cert+Mapped Specialty, and Default PerDiem Order Type\n    const shifts = extractItems((await this.apiJson('GET', '/api/admin/shifts')).data);\n    const activeShift = shifts.find((s: any) => s.isDefault && isPermanentRecord(s.name)) || shifts[0];\n    if (!activeShift) throw new Error('[OrdersPage] No Shift configured in Admin General Settings.');\n\n    const activeCerts = extractItems((await this.apiJson('GET', '/api/admin/certifications?status=Active')).data);\n    const baseCert =\n      activeCerts.find(\n        (c: any) => isPermanentRecord(c.name) && String(c.mappedSpecialties || '').trim().length > 0\n      ) || activeCerts.find((c: any) => String(c.mappedSpecialties || '').trim().length > 0);\n    if (!baseCert) throw new Error('[OrdersPage] No Active Certification with mapped specialty found.');\n    const baseSpecName = String(baseCert.mappedSpecialties).split(',')[0].trim();\n\n    const perDiemTypes = extractItems((await this.apiJson('GET', '/api/admin/order-types?category=PerDiem')).data);\n    const defaultOT =\n      perDiemTypes.find((ot: any) => ot.status === 'Active' && ot.isDefault && isPermanentRecord(ot.name)) ||\n      perDiemTypes.find((ot: any) => ot.status === 'Active' && isPermanentRecord(ot.name)) ||\n      perDiemTypes[0];\n    if (!defaultOT) throw new Error('[OrdersPage] No Active PerDiem Order Type found.');\n\n    // 2. Clone existing permanent Client/Temp DTO shape for schema-safe seeding\n    const existingClients = extractItems((await this.apiJson('GET', '/api/clients')).data);\n    const permanentClient = existingClients.find((c: any) => isPermanentRecord(c.fullName)) || existingClients[0];\n    const sampleClient = permanentClient\n      ? (await this.apiJson('GET', `/api/clients/${permanentClient.id}`)).data\n      : { address: '100 Main St', city: 'Austin', state: 'TX', zip: '78701' };\n\n    const existingTemps = extractItems((await this.apiJson('GET', '/api/temps')).data);\n    const permanentTemp = existingTemps.find((t: any) => isPermanentRecord(t.firstName)) || existingTemps[0];\n    const sampleTemp = permanentTemp\n      ? (await this.apiJson('GET', `/api/temps/${permanentTemp.id}`)).data\n      : {\n          cellPhone: '555-234-5678',\n          address: '101 Oak St',\n          city: 'Austin',\n          state: 'TX',\n          zip: '78701',\n          certification: baseCert.name,\n          specialty: baseSpecName,\n        };\n\n    // 3. Seed Active & Inactive Clients\n    const activeClientName = `${tag}_ActClient`;\n    const inactiveClientName = `${tag}_InactClient`;\n    const actClientRes = await this.apiJson('POST', '/api/clients', {\n      ...sampleClient,\n      id: undefined,\n      createdAt: undefined,\n      updatedAt: undefined,\n      fullName: activeClientName,\n      email: `${tag.toLowerCase()}_actclient@example.com`,\n      status: 'Active',\n    });\n    if (actClientRes.status !== 201) {\n      throw new Error(`Failed to seed Active Client: ${actClientRes.status} ${JSON.stringify(actClientRes.data)}`);\n    }\n    cleanup.trackClient(actClientRes.data.id);\n\n    const inactClientRes = await this.apiJson('POST', '/api/clients', {\n      ...sampleClient,\n      id: undefined,\n      createdAt: undefined,\n      updatedAt: undefined,\n      fullName: inactiveClientName,\n      email: `${tag.toLowerCase()}_inactclient@example.com`,\n      status: 'Inactive',\n    });\n    if (inactClientRes.status !== 201) {\n      throw new Error(`Failed to seed Inactive Client: ${inactClientRes.status} ${JSON.stringify(inactClientRes.data)}`);\n    }\n    cleanup.trackClient(inactClientRes.data.id);\n\n    // 4. Seed Active & Inactive Temps\n    const activeTempFirstName = `${tag}Act`;\n    const inactiveTempFirstName = `${tag}Inact`;\n    const actTempRes = await this.apiJson('POST', '/api/temps', {\n      ...sampleTemp,\n      id: undefined,\n      createdAt: undefined,\n      updatedAt: undefined,\n      firstName: activeTempFirstName,\n      lastName: 'Worker',\n      email: `${tag.toLowerCase()}_acttemp@example.com`,\n      certification: baseCert.name,\n      specialty: baseSpecName,\n      status: 'Active',\n    });\n    if (actTempRes.status !== 201) {\n      throw new Error(`Failed to seed Active Temp: ${actTempRes.status} ${JSON.stringify(actTempRes.data)}`);\n    }\n    cleanup.trackTemp(actTempRes.data.id);\n\n    const inactTempRes = await this.apiJson('POST', '/api/temps', {\n      ...sampleTemp,\n      id: undefined,\n      createdAt: undefined,\n      updatedAt: undefined,\n      firstName: inactiveTempFirstName,\n      lastName: 'Worker',\n      email: `${tag.toLowerCase()}_inacttemp@example.com`,\n      certification: baseCert.name,\n      specialty: baseSpecName,\n      status: 'Inactive',\n    });\n    if (inactTempRes.status !== 201) {\n      throw new Error(`Failed to seed Inactive Temp: ${inactTempRes.status} ${JSON.stringify(inactTempRes.data)}`);\n    }\n    cleanup.trackTemp(inactTempRes.data.id);\n\n    // 5. Seed Secondary Active Cert + Mapped Active Specialty + Inactive Cert\n    const altCertName = `${tag}_CertB`;\n    const altSpecName = `${tag}_SpecB`;\n    const inactiveCertName = `${tag}_InactCert`;\n\n    const altCertRes = await this.apiJson('POST', '/api/admin/certifications', {\n      name: altCertName,\n      status: 'Active',\n    });\n    if (altCertRes.status !== 201) throw new Error(`Failed to seed altCert: ${altCertRes.status}`);\n    cleanup.trackCertification(altCertRes.data.id);\n\n    const altSpecRes = await this.apiJson('POST', '/api/admin/specialties', {\n      name: altSpecName,\n      certificationMapping: altCertName,\n      status: 'Active',\n    });\n    if (altSpecRes.status !== 201) throw new Error(`Failed to seed altSpec: ${altSpecRes.status}`);\n    cleanup.trackSpecialty(altSpecRes.data.id);\n\n    const inactCertRes = await this.apiJson('POST', '/api/admin/certifications', {\n      name: inactiveCertName,\n      status: 'Inactive',\n    });\n    if (inactCertRes.status !== 201) throw new Error(`Failed to seed inactiveCert: ${inactCertRes.status}`);\n    cleanup.trackCertification(inactCertRes.data.id);\n\n    // 6. Seed Secondary Active PerDiem (non-default), Hidden PerDiem, and LongTerm Order Types\n    const altOrderTypeName = `${tag}_AltPerDiem`;\n    const hiddenOrderTypeName = `${tag}_HiddenOT`;\n    const longTermOrderTypeName = `${tag}_LongTermOT`;\n\n    const altOTRes = await this.apiJson('POST', '/api/admin/order-types', {\n      category: 'PerDiem',\n      name: altOrderTypeName,\n      status: 'Active',\n      isDefault: false,\n    });\n    if (altOTRes.status !== 201) throw new Error(`Failed to seed altOrderType: ${altOTRes.status}`);\n    cleanup.trackOrderType(altOTRes.data.id);\n\n    const hiddenOTRes = await this.apiJson('POST', '/api/admin/order-types', {\n      category: 'PerDiem',\n      name: hiddenOrderTypeName,\n      status: 'Hidden',\n      isDefault: false,\n    });\n    if (hiddenOTRes.status !== 201) throw new Error(`Failed to seed hiddenOrderType: ${hiddenOTRes.status}`);\n    cleanup.trackOrderType(hiddenOTRes.data.id);\n\n    const ltOTRes = await this.apiJson('POST', '/api/admin/order-types', {\n      category: 'LongTerm',\n      name: longTermOrderTypeName,\n      status: 'Active',\n      isDefault: false,\n    });\n    if (ltOTRes.status !== 201) throw new Error(`Failed to seed longTermOrderType: ${ltOTRes.status}`);\n    cleanup.trackOrderType(ltOTRes.data.id);\n\n    return {\n      activeClientId: actClientRes.data.id,\n      activeClientName,\n      inactiveClientId: inactClientRes.data.id,\n      inactiveClientName,\n      activeTempId: actTempRes.data.id,\n      activeTempFirstName,\n      activeTempFullName: `${activeTempFirstName} Worker`,\n      inactiveTempId: inactTempRes.data.id,\n      inactiveTempFirstName,\n      shiftId: activeShift.id,\n      shiftName: activeShift.name,\n      shiftStart24h: to24HourTime(activeShift.startTime),\n      shiftEnd24h: to24HourTime(activeShift.endTime),\n      baseCertName: baseCert.name,\n      baseSpecName,\n      altCertName,\n      altSpecName,\n      inactiveCertName,\n      defaultOrderTypeId: defaultOT.id,\n      defaultOrderTypeName: defaultOT.name,\n      altOrderTypeId: altOTRes.data.id,\n      altOrderTypeName,\n      hiddenOrderTypeId: hiddenOTRes.data.id,\n      hiddenOrderTypeName,\n      longTermOrderTypeId: ltOTRes.data.id,\n      longTermOrderTypeName,\n    };\n  }",
@@ -6933,8 +7134,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "createOrderViaApi",
-      "startLine": 607,
-      "endLine": 609,
+      "startLine": 853,
+      "endLine": 855,
       "signature": "async createOrderViaApi(payload: Record<string, unknown>)",
       "locatorsUsed": [],
       "code": "async createOrderViaApi(payload: Record<string, unknown>): Promise<{ status: number; data: any }> {\n    return this.apiJson('POST', '/api/orders', payload);\n  }",
@@ -6947,8 +7148,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "createOrderUnauthenticatedViaApi",
-      "startLine": 611,
-      "endLine": 618,
+      "startLine": 857,
+      "endLine": 864,
       "signature": "async createOrderUnauthenticatedViaApi(payload: Record<string, unknown>)",
       "locatorsUsed": [],
       "code": "async createOrderUnauthenticatedViaApi(payload: Record<string, unknown>): Promise<number> {\n    const res = await fetch(`${getStagingOrigin()}/api/orders`, {\n      method: 'POST',\n      headers: { 'Content-Type': 'application/json' },\n      body: JSON.stringify(payload),\n    });\n    return res.status;\n  }",
@@ -6961,8 +7162,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "getActiveClientsViaApi",
-      "startLine": 620,
-      "endLine": 623,
+      "startLine": 866,
+      "endLine": 869,
       "signature": "async getActiveClientsViaApi()",
       "locatorsUsed": [],
       "code": "async getActiveClientsViaApi(): Promise<Array<{ id: number; fullName: string; status: string }>> {\n    const res = await this.apiJson('GET', '/api/clients?status=Active&pageSize=500');\n    return Array.isArray(res.data) ? res.data : res.data?.items || [];\n  }",
@@ -6975,8 +7176,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "getActiveTempsViaApi",
-      "startLine": 625,
-      "endLine": 628,
+      "startLine": 871,
+      "endLine": 874,
       "signature": "async getActiveTempsViaApi()",
       "locatorsUsed": [],
       "code": "async getActiveTempsViaApi(): Promise<Array<{ id: number; firstName: string; lastName: string; status: string }>> {\n    const res = await this.apiJson('GET', '/api/temps?status=Active&pageSize=500');\n    return Array.isArray(res.data) ? res.data : res.data?.items || [];\n  }",
@@ -6989,13 +7190,13 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "getOrderFromDb",
-      "startLine": 630,
-      "endLine": 632,
+      "startLine": 876,
+      "endLine": 884,
       "signature": "async getOrderFromDb(id: number | string)",
       "locatorsUsed": [],
-      "code": "async getOrderFromDb(id: number | string): Promise<OrderDbRow | null> {\n    return queryOne<OrderDbRow>('SELECT * FROM orders WHERE id = $1', [id]);\n  }",
+      "code": "async getOrderFromDb(id: number | string): Promise<OrderDbRow | null> {\n    return queryOne<OrderDbRow>(\n      `SELECT id, client_id, temp_id, to_char(job_date, 'YYYY-MM-DD') AS job_date,\n              shift_option_id, start_time, end_time, certification, specialty, order_type_id\n       FROM orders\n       WHERE id = $1`,\n      [id]\n    );\n  }",
       "corpus": "code",
-      "contentHash": "52044bdf17abee8c"
+      "contentHash": "b3d4dec7020dd893"
     },
     {
       "id": "pages/OrdersPage.ts#OrdersPage.getCoreTableCountsFromDb",
@@ -7003,8 +7204,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "getCoreTableCountsFromDb",
-      "startLine": 634,
-      "endLine": 646,
+      "startLine": 886,
+      "endLine": 898,
       "signature": "async getCoreTableCountsFromDb()",
       "locatorsUsed": [],
       "code": "async getCoreTableCountsFromDb(): Promise<Record<string, number>> {\n    const rows = await queryDb<{ tbl: string; cnt: number }>(`\n      SELECT 'users' AS tbl, COUNT(*)::int AS cnt FROM users\n      UNION ALL SELECT 'temps', COUNT(*)::int FROM temps\n      UNION ALL SELECT 'clients', COUNT(*)::int FROM clients\n      UNION ALL SELECT 'certifications', COUNT(*)::int FROM certifications\n      UNION ALL SELECT 'specialties', COUNT(*)::int FROM specialties\n      UNION ALL SELECT 'status_options', COUNT(*)::int FROM status_options\n      UNION ALL SELECT 'shift_options', COUNT(*)::int FROM shift_options\n      UNION ALL SELECT 'order_types', COUNT(*)::int FROM order_types\n    `);\n    return Object.fromEntries(rows.map((r) => [r.tbl, Number(r.cnt)]));\n  }",
@@ -14442,20 +14643,54 @@
       "contentHash": "1b435790da0f4765"
     },
     {
-      "id": "tests/ordersNewModal.spec.ts#TC-01_TC-08_TC-09_-_Verify_modal_shell__top_bottom",
+      "id": "tests/ordersModalActionBar.spec.ts#TC-01_TC-05_-_Verify_single_top_action_bar__zero_b",
+      "file": "tests/ordersModalActionBar.spec.ts",
+      "kind": "test",
+      "parent": "CTMQ-97 - Remove Duplicate Bottom Action Buttons from Order Popup Modal",
+      "name": "TC-01/TC-05 - Verify single top action bar, zero bottom footer/divider & pinned max-h-[90vh] scroll across New Order, Edit Order & New Long Term Order modals",
+      "startLine": 5,
+      "endLine": 122,
+      "fixtures": [
+        "authenticatedOrdersPage",
+        "cleanup"
+      ],
+      "locatorsUsed": [],
+      "code": "test('TC-01/TC-05 - Verify single top action bar, zero bottom footer/divider & pinned max-h-[90vh] scroll across New Order, Edit Order & New Long Term Order modals', async ({\n    authenticatedOrdersPage,\n    cleanup,\n  }) => {\n    const seed = await authenticatedOrdersPage.seedTestMasterDataViaApi(\n      ordersData.generateRunTag('BarLayout'),\n      cleanup\n    );\n\n    // Seed an existing order via API so Edit Order mode is deterministically testable\n    const seededOrder = await authenticatedOrdersPage.createOrderViaApi({\n      clientId: seed.activeClientId,\n      tempId: null,\n      jobDate: ordersData.sampleDates.openOrder,\n      shiftOptionId: seed.shiftId,\n      startTime: seed.shiftStart24h,\n      endTime: seed.shiftEnd24h,\n      certification: seed.baseCertName,\n      specialty: seed.baseSpecName,\n      orderTypeId: seed.defaultOrderTypeId,\n    });\n    expect(seededOrder.status).toBe(201);\n    const seededOrderId = seededOrder.data?.id;\n    cleanup.trackOrder(seededOrderId);\n\n    // Reload /orders so the seeded order appears in the Orders table\n    await authenticatedOrdersPage.gotoOrders();\n\n    // 1. New Order modal (/orders) — layout + pinned header/action bar on scroll\n    await authenticatedOrdersPage.openNewOrderModal();\n    await expect(authenticatedOrdersPage.modalTitle).toHaveText(ordersData.headings.modal);\n\n    const newOrderLayout = await authenticatedOrdersPage.getModalCardLayout(\n      ordersData.buttons.toolbarActions\n    );\n    expect(newOrderLayout.directChildCount).toBe(3);\n    expect(newOrderLayout.actionBarTop).toBeGreaterThanOrEqual(newOrderLayout.headerBottom - 2);\n    expect(newOrderLayout.bodyTop).toBeGreaterThanOrEqual(newOrderLayout.actionBarBottom - 2);\n    expect(newOrderLayout.topActionBarButtons).toEqual([...ordersData.buttons.toolbarActions]);\n    for (const label of ordersData.buttons.toolbarActions) {\n      expect(newOrderLayout.buttonCounts[label], `New Order: ${label} count should be 1`).toBe(1);\n    }\n    expect(newOrderLayout.bodyOverflowY).toBe('auto');\n    expect(newOrderLayout.bodyPaddingBottomPx).toBeGreaterThan(0);\n    expect(newOrderLayout.bodyBorderBottomWidthPx).toBe(0);\n    expect(newOrderLayout.hasTrailingSiblingAfterBody).toBe(false);\n\n    await authenticatedOrdersPage.setViewport(\n      ordersData.constrainedViewport.width,\n      ordersData.constrainedViewport.height\n    );\n    const newOrderScroll = await authenticatedOrdersPage.verifyPinnedHeaderAndActionBarOnScroll();\n    expect(newOrderScroll.fitsMaxH90vh).toBe(true);\n    expect(newOrderScroll.headerPinned).toBe(true);\n    expect(newOrderScroll.actionBarPinned).toBe(true);\n    expect(newOrderScroll.scrolled).toBe(true);\n    expect(newOrderScroll.bodyPaddingBottomPx).toBeGreaterThan(0);\n    expect(newOrderScroll.hasTrailingSiblingAfterBody).toBe(false);\n\n    await authenticatedOrdersPage.closeModal();\n    await authenticatedOrdersPage.setViewport(1440, 900);\n\n    // 2. Edit Order modal (/orders) — single top action bar, zero bottom bar/footer\n    await authenticatedOrdersPage.openEditOrderModalById(seededOrderId);\n    await expect(authenticatedOrdersPage.modalTitle).toHaveText(\n      `${ordersData.headings.editOrderModalPrefix}${seededOrderId}`\n    );\n\n    const editOrderLayout = await authenticatedOrdersPage.getModalCardLayout(\n      ordersData.buttons.toolbarActions\n    );\n    expect(editOrderLayout.directChildCount).toBe(3);\n    expect(editOrderLayout.actionBarTop).toBeGreaterThanOrEqual(editOrderLayout.headerBottom - 2);\n    expect(editOrderLayout.bodyTop).toBeGreaterThanOrEqual(editOrderLayout.actionBarBottom - 2);\n    expect(editOrderLayout.topActionBarButtons).toEqual([...ordersData.buttons.toolbarActions]);\n    for (const label of ordersData.buttons.toolbarActions) {\n      expect(editOrderLayout.buttonCounts[label], `Edit Order: ${label} count should be 1`).toBe(1);\n    }\n    expect(editOrderLayout.bodyOverflowY).toBe('auto');\n    expect(editOrderLayout.bodyBorderBottomWidthPx).toBe(0);\n    expect(editOrderLayout.hasTrailingSiblingAfterBody).toBe(false);\n    await authenticatedOrdersPage.closeModal();\n\n    // 3. New Long Term Order modal (/long-term) — layout + pinned header/action bar on scroll\n    await authenticatedOrdersPage.gotoLongTerm();\n    await expect(authenticatedOrdersPage.heading).toHaveText(ordersData.headings.longTermPage);\n    await authenticatedOrdersPage.openNewLongTermOrderModal();\n    await expect(authenticatedOrdersPage.modalTitle).toHaveText(ordersData.headings.longTermModal);\n\n    const longTermLayout = await authenticatedOrdersPage.getModalCardLayout(\n      ordersData.buttons.toolbarActions\n    );\n    expect(longTermLayout.directChildCount).toBe(3);\n    expect(longTermLayout.actionBarTop).toBeGreaterThanOrEqual(longTermLayout.headerBottom - 2);\n    expect(longTermLayout.bodyTop).toBeGreaterThanOrEqual(longTermLayout.actionBarBottom - 2);\n    expect(longTermLayout.topActionBarButtons).toEqual([...ordersData.buttons.toolbarActions]);\n    for (const label of ordersData.buttons.toolbarActions) {\n      expect(longTermLayout.buttonCounts[label], `Long Term: ${label} count should be 1`).toBe(1);\n    }\n    expect(longTermLayout.bodyOverflowY).toBe('auto');\n    expect(longTermLayout.bodyPaddingBottomPx).toBeGreaterThan(0);\n    expect(longTermLayout.bodyBorderBottomWidthPx).toBe(0);\n    expect(longTermLayout.hasTrailingSiblingAfterBody).toBe(false);\n\n    await authenticatedOrdersPage.setViewport(\n      ordersData.constrainedViewport.width,\n      ordersData.constrainedViewport.height\n    );\n    const longTermScroll = await authenticatedOrdersPage.verifyPinnedHeaderAndActionBarOnScroll();\n    expect(longTermScroll.fitsMaxH90vh).toBe(true);\n    expect(longTermScroll.headerPinned).toBe(true);\n    expect(longTermScroll.actionBarPinned).toBe(true);\n    expect(longTermScroll.scrolled).toBe(true);\n    expect(longTermScroll.bodyPaddingBottomPx).toBeGreaterThan(0);\n    expect(longTermScroll.hasTrailingSiblingAfterBody).toBe(false);\n\n    await authenticatedOrdersPage.closeModal();\n  })",
+      "corpus": "code",
+      "contentHash": "88fe04d38efdad1e"
+    },
+    {
+      "id": "tests/ordersModalActionBar.spec.ts#TC-02_TC-03_-_Verify_top_action_bar_Saving____disa",
+      "file": "tests/ordersModalActionBar.spec.ts",
+      "kind": "test",
+      "parent": "CTMQ-97 - Remove Duplicate Bottom Action Buttons from Order Popup Modal",
+      "name": "TC-02/TC-03 - Verify top action bar Saving... disabled state, Edit Order Save & Done & Long Term Order Reset Form and Save & Done",
+      "startLine": 124,
+      "endLine": 210,
+      "fixtures": [
+        "authenticatedOrdersPage",
+        "cleanup"
+      ],
+      "locatorsUsed": [],
+      "code": "test('TC-02/TC-03 - Verify top action bar Saving... disabled state, Edit Order Save & Done & Long Term Order Reset Form and Save & Done', async ({\n    authenticatedOrdersPage,\n    cleanup,\n  }) => {\n    cleanup.trackCreated('order', 'longTermOrder');\n    const seed = await authenticatedOrdersPage.seedTestMasterDataViaApi(\n      ordersData.generateRunTag('BarBehavior'),\n      cleanup\n    );\n\n    // 1. New Order top Save & Done: observe in-flight Saving... & disabled states across all 4 buttons\n    await authenticatedOrdersPage.openNewOrderModal();\n    await authenticatedOrdersPage.fillOrderForm({\n      clientSearchTerm: seed.activeClientName,\n      clientFullName: seed.activeClientName,\n      jobDate: ordersData.sampleDates.filledOrder,\n      shiftLabel: seed.shiftName,\n      certification: seed.baseCertName,\n      specialty: seed.baseSpecName,\n    });\n\n    const saveResult = await authenticatedOrdersPage.submitNewOrderAndObserveSavingState();\n    expect(saveResult.status).toBe(201);\n    expect(saveResult.savingTextSeen).toBe(true);\n    expect(saveResult.allButtonsDisabledWhileSaving).toBe(true);\n    const createdOrderId = saveResult.body?.id;\n    cleanup.trackOrder(createdOrderId);\n\n    await expect(authenticatedOrdersPage.modalDialog).toBeHidden();\n    await expect(authenticatedOrdersPage.pageFeedbackBanner).toContainText(\n      ordersData.messages.createdOnPage\n    );\n\n    // 2. Edit Order top Save & Done: update Job Date and persist\n    await authenticatedOrdersPage.openEditOrderModalById(createdOrderId);\n    await expect(authenticatedOrdersPage.modalTitle).toHaveText(\n      `${ordersData.headings.editOrderModalPrefix}${createdOrderId}`\n    );\n    await authenticatedOrdersPage.fillJobDate(ordersData.sampleDates.editOrderUpdated);\n\n    const editResult = await authenticatedOrdersPage.submitEditOrderAndCaptureResponse();\n    expect(editResult.status).toBe(200);\n    await expect(authenticatedOrdersPage.modalDialog).toBeHidden();\n    await expect(authenticatedOrdersPage.pageFeedbackBanner).toContainText(\n      ordersData.messages.orderUpdatedOnPage(createdOrderId)\n    );\n\n    const updatedRow = await authenticatedOrdersPage.getOrderFromDb(createdOrderId);\n    expect(updatedRow).not.toBeNull();\n    expect(updatedRow!.job_date).toBe(ordersData.sampleDates.editOrderUpdated);\n\n    // 3. New Long Term Order (/long-term): top Reset Form + top Save & Done\n    await authenticatedOrdersPage.gotoLongTerm();\n    await authenticatedOrdersPage.openNewLongTermOrderModal();\n    await authenticatedOrdersPage.fillLongTermOrderForm({\n      clientSearchTerm: seed.activeClientName,\n      clientFullName: seed.activeClientName,\n      startDate: ordersData.sampleDates.longTermStart,\n      endDate: ordersData.sampleDates.longTermEnd,\n      shiftLabel: seed.shiftName,\n      certification: seed.baseCertName,\n      specialty: seed.baseSpecName,\n    });\n\n    await authenticatedOrdersPage.clickResetForm();\n    await expect(authenticatedOrdersPage.modalDialog).toBeVisible();\n    await expect(authenticatedOrdersPage.startDateInput).toHaveValue('');\n    await expect(authenticatedOrdersPage.endDateInput).toHaveValue('');\n\n    await authenticatedOrdersPage.fillLongTermOrderForm({\n      clientSearchTerm: seed.activeClientName,\n      clientFullName: seed.activeClientName,\n      startDate: ordersData.sampleDates.longTermStart,\n      endDate: ordersData.sampleDates.longTermEnd,\n      shiftLabel: seed.shiftName,\n      certification: seed.baseCertName,\n      specialty: seed.baseSpecName,\n    });\n\n    const ltResult = await authenticatedOrdersPage.submitLongTermOrderAndCaptureResponse('Save & Done');\n    expect(ltResult.status).toBe(201);\n    cleanup.trackLongTermOrder(ltResult.body?.id);\n    await expect(authenticatedOrdersPage.modalDialog).toBeHidden();\n    await expect(authenticatedOrdersPage.pageFeedbackBanner).toContainText(\n      ordersData.messages.longTermCreatedOnPage\n    );\n  })",
+      "corpus": "code",
+      "contentHash": "fa7751f1be064b36"
+    },
+    {
+      "id": "tests/ordersNewModal.spec.ts#TC-01_TC-08_TC-09_-_Verify_modal_shell__single_top",
       "file": "tests/ordersNewModal.spec.ts",
       "kind": "test",
       "parent": "CTMQ-86 - Orders New Order Popup Modal & Create Order Functionality",
-      "name": "TC-01/TC-08/TC-09 - Verify modal shell, top/bottom toolbars, mandatory asterisks, exclusions, validation recovery & Reset Form",
+      "name": "TC-01/TC-08/TC-09 - Verify modal shell, single top action bar, mandatory asterisks, exclusions, validation recovery & Reset Form",
       "startLine": 5,
-      "endLine": 70,
+      "endLine": 67,
       "fixtures": [
         "authenticatedOrdersPage"
       ],
       "locatorsUsed": [],
-      "code": "test('TC-01/TC-08/TC-09 - Verify modal shell, top/bottom toolbars, mandatory asterisks, exclusions, validation recovery & Reset Form', async ({\n    authenticatedOrdersPage,\n  }) => {\n    await expect(authenticatedOrdersPage.heading).toHaveText(ordersData.headings.page);\n    await expect(authenticatedOrdersPage.newButton).toBeVisible();\n\n    await authenticatedOrdersPage.openNewOrderModal();\n    await expect(authenticatedOrdersPage.modalTitle).toHaveText(ordersData.headings.modal);\n    await expect(authenticatedOrdersPage.modalCloseButton).toBeVisible();\n\n    // Verify all 4 action buttons exist at BOTH top and bottom of modal\n    for (const label of ordersData.buttons.toolbarActions) {\n      const layout = await authenticatedOrdersPage.getToolbarActionLayout(label);\n      expect(layout.count, `${label} should appear twice (top and bottom)`).toBe(2);\n      expect(layout.ys[1], `${label} bottom toolbar should sit below top toolbar`).toBeGreaterThan(\n        layout.ys[0] + 200\n      );\n    }\n\n    // Verify 8 mandatory labels carry red asterisk (*) and Temp Name does not\n    for (const field of ordersData.fieldIndicators) {\n      const state = await authenticatedOrdersPage.getFieldLabelAsteriskState(field.htmlFor);\n      expect(state.text, `Label for ${field.htmlFor} should contain ${field.labelText}`).toContain(\n        field.labelText\n      );\n      expect(\n        state.hasRedAsterisk,\n        `Mandatory asterisk mismatch for ${field.labelText}`\n      ).toBe(field.required);\n    }\n\n    // Verify none of the excluded legacy fields are rendered\n    const excludedFound = await authenticatedOrdersPage.findExcludedLegacyTerms(\n      ordersData.excludedLegacyTerms\n    );\n    expect(excludedFound).toEqual([]);\n\n    // Trigger empty submit -> verify FeedbackBanner + inline errors + buttons never stuck\n    await authenticatedOrdersPage.clickSaveAction('Save & Done', 'top');\n    await expect(authenticatedOrdersPage.modalFeedbackBanner).toContainText(\n      ordersData.messages.emptySubmitAlert\n    );\n    const inlineErrors = await authenticatedOrdersPage.getInlineValidationErrors();\n    for (const expectedError of ordersData.messages.expectedInlineRequiredErrors) {\n      expect(inlineErrors).toContain(expectedError);\n    }\n    expect(await authenticatedOrdersPage.areSaveButtonsEnabled()).toBe(true);\n\n    // Dirty fields + click Reset Form -> zero POST requests, modal stays open, fields & errors cleared\n    await authenticatedOrdersPage.fillJobDate(ordersData.sampleDates.dynamicCheck);\n    const defaultTypeBefore = await authenticatedOrdersPage.getSelectedOrderTypeText();\n    const postCount = await authenticatedOrdersPage.countOrderPostsDuring(async () => {\n      await authenticatedOrdersPage.clickResetForm('top');\n    });\n    expect(postCount).toBe(0);\n    await expect(authenticatedOrdersPage.modalDialog).toBeVisible();\n    await expect(authenticatedOrdersPage.modalFeedbackBanner).toBeHidden();\n    await expect(authenticatedOrdersPage.clientInput).toHaveValue('');\n    await expect(authenticatedOrdersPage.tempInput).toHaveValue('');\n    await expect(authenticatedOrdersPage.jobDateInput).toHaveValue('');\n    await expect(authenticatedOrdersPage.shiftSelect).toHaveValue('');\n    await expect(authenticatedOrdersPage.startTimeInput).toHaveValue('');\n    await expect(authenticatedOrdersPage.endTimeInput).toHaveValue('');\n    await expect(authenticatedOrdersPage.specialtyTrigger).toBeDisabled();\n    expect(await authenticatedOrdersPage.getSelectedOrderTypeText()).toBe(defaultTypeBefore);\n  })",
+      "code": "test('TC-01/TC-08/TC-09 - Verify modal shell, single top action bar, mandatory asterisks, exclusions, validation recovery & Reset Form', async ({\n    authenticatedOrdersPage,\n  }) => {\n    await expect(authenticatedOrdersPage.heading).toHaveText(ordersData.headings.page);\n    await expect(authenticatedOrdersPage.newButton).toBeVisible();\n\n    await authenticatedOrdersPage.openNewOrderModal();\n    await expect(authenticatedOrdersPage.modalTitle).toHaveText(ordersData.headings.modal);\n    await expect(authenticatedOrdersPage.modalCloseButton).toBeVisible();\n\n    // Verify all 4 action buttons exist once in the single top action bar (CTMQ-97 removed bottom bar)\n    for (const label of ordersData.buttons.toolbarActions) {\n      const layout = await authenticatedOrdersPage.getToolbarActionLayout(label);\n      expect(layout.count, `${label} should appear once in the top action bar`).toBe(1);\n    }\n\n    // Verify 8 mandatory labels carry red asterisk (*) and Temp Name does not\n    for (const field of ordersData.fieldIndicators) {\n      const state = await authenticatedOrdersPage.getFieldLabelAsteriskState(field.htmlFor);\n      expect(state.text, `Label for ${field.htmlFor} should contain ${field.labelText}`).toContain(\n        field.labelText\n      );\n      expect(\n        state.hasRedAsterisk,\n        `Mandatory asterisk mismatch for ${field.labelText}`\n      ).toBe(field.required);\n    }\n\n    // Verify none of the excluded legacy fields are rendered\n    const excludedFound = await authenticatedOrdersPage.findExcludedLegacyTerms(\n      ordersData.excludedLegacyTerms\n    );\n    expect(excludedFound).toEqual([]);\n\n    // Trigger empty submit -> verify FeedbackBanner + inline errors + buttons never stuck\n    await authenticatedOrdersPage.clickSaveAction('Save & Done');\n    await expect(authenticatedOrdersPage.modalFeedbackBanner).toContainText(\n      ordersData.messages.emptySubmitAlert\n    );\n    const inlineErrors = await authenticatedOrdersPage.getInlineValidationErrors();\n    for (const expectedError of ordersData.messages.expectedInlineRequiredErrors) {\n      expect(inlineErrors).toContain(expectedError);\n    }\n    expect(await authenticatedOrdersPage.areSaveButtonsEnabled()).toBe(true);\n\n    // Dirty fields + click Reset Form -> zero POST requests, modal stays open, fields & errors cleared\n    await authenticatedOrdersPage.fillJobDate(ordersData.sampleDates.dynamicCheck);\n    const defaultTypeBefore = await authenticatedOrdersPage.getSelectedOrderTypeText();\n    const postCount = await authenticatedOrdersPage.countOrderPostsDuring(async () => {\n      await authenticatedOrdersPage.clickResetForm();\n    });\n    expect(postCount).toBe(0);\n    await expect(authenticatedOrdersPage.modalDialog).toBeVisible();\n    await expect(authenticatedOrdersPage.modalFeedbackBanner).toBeHidden();\n    await expect(authenticatedOrdersPage.clientInput).toHaveValue('');\n    await expect(authenticatedOrdersPage.tempInput).toHaveValue('');\n    await expect(authenticatedOrdersPage.jobDateInput).toHaveValue('');\n    await expect(authenticatedOrdersPage.shiftSelect).toHaveValue('');\n    await expect(authenticatedOrdersPage.startTimeInput).toHaveValue('');\n    await expect(authenticatedOrdersPage.endTimeInput).toHaveValue('');\n    await expect(authenticatedOrdersPage.specialtyTrigger).toBeDisabled();\n    expect(await authenticatedOrdersPage.getSelectedOrderTypeText()).toBe(defaultTypeBefore);\n  })",
       "corpus": "code",
-      "contentHash": "bde9310048f0aa40"
+      "contentHash": "c7d883f93c361a62"
     },
     {
       "id": "tests/ordersNewModal.spec.ts#TC-02_TC-03_-_Verify_Active-only_Client___Temp_loo",
@@ -14463,8 +14698,8 @@
       "kind": "test",
       "parent": "CTMQ-86 - Orders New Order Popup Modal & Create Order Functionality",
       "name": "TC-02/TC-03 - Verify Active-only Client & Temp lookups (Browse, Search, Enter, Select, Clear & No matches)",
-      "startLine": 72,
-      "endLine": 123,
+      "startLine": 69,
+      "endLine": 120,
       "fixtures": [
         "authenticatedOrdersPage",
         "cleanup"
@@ -14480,8 +14715,8 @@
       "kind": "test",
       "parent": "CTMQ-86 - Orders New Order Popup Modal & Create Order Functionality",
       "name": "TC-04 - Verify dynamic master integrations (PerDiem default & filter, Shift time auto-fill, Cert -> Specialty cascade)",
-      "startLine": 125,
-      "endLine": 176,
+      "startLine": 122,
+      "endLine": 173,
       "fixtures": [
         "authenticatedOrdersPage",
         "cleanup"
@@ -14496,17 +14731,17 @@
       "file": "tests/ordersNewModal.spec.ts",
       "kind": "test",
       "parent": "CTMQ-86 - Orders New Order Popup Modal & Create Order Functionality",
-      "name": "TC-05/TC-11 - Verify Save & Done (filled & open/unfilled), bottom toolbar Start/End override, Close dismissal & Neon DB persistence",
-      "startLine": 178,
-      "endLine": 254,
+      "name": "TC-05/TC-11 - Verify Save & Done (filled & open/unfilled), Start/End override, Close dismissal & Neon DB persistence",
+      "startLine": 175,
+      "endLine": 251,
       "fixtures": [
         "authenticatedOrdersPage",
         "cleanup"
       ],
       "locatorsUsed": [],
-      "code": "test('TC-05/TC-11 - Verify Save & Done (filled & open/unfilled), bottom toolbar Start/End override, Close dismissal & Neon DB persistence', async ({\n    authenticatedOrdersPage,\n    cleanup,\n  }) => {\n    cleanup.trackCreated('order');\n    const seed = await authenticatedOrdersPage.seedTestMasterDataViaApi(\n      ordersData.generateRunTag('Done'),\n      cleanup\n    );\n    const baselineCounts = await authenticatedOrdersPage.getCoreTableCountsFromDb();\n\n    // 1. Filled order (with Active Temp) via top Save & Done\n    await authenticatedOrdersPage.openNewOrderModal();\n    await authenticatedOrdersPage.fillOrderForm({\n      clientSearchTerm: seed.activeClientName,\n      clientFullName: seed.activeClientName,\n      tempSearchTerm: seed.activeTempFirstName,\n      tempFullName: seed.activeTempFirstName,\n      jobDate: ordersData.sampleDates.filledOrder,\n      shiftLabel: seed.shiftName,\n      certification: seed.baseCertName,\n      specialty: seed.baseSpecName,\n    });\n    const filledResult = await authenticatedOrdersPage.submitAndCaptureOrderResponse('Save & Done', 'top');\n    expect(filledResult.status).toBe(201);\n    cleanup.trackOrder(filledResult.body?.id);\n    await expect(authenticatedOrdersPage.modalDialog).toBeHidden();\n    await expect(authenticatedOrdersPage.pageFeedbackBanner).toContainText(\n      ordersData.messages.createdOnPage\n    );\n\n    const filledRow = await authenticatedOrdersPage.getOrderFromDb(filledResult.body.id);\n    expect(filledRow).not.toBeNull();\n    expect(Number(filledRow!.client_id)).toBe(seed.activeClientId);\n    expect(Number(filledRow!.temp_id)).toBe(seed.activeTempId);\n    expect(filledRow!.certification).toBe(seed.baseCertName);\n    expect(filledRow!.specialty).toBe(seed.baseSpecName);\n\n    // 2. Open/unfilled order (no Temp) + editable Start/End override via BOTTOM Save & Done\n    await authenticatedOrdersPage.openNewOrderModal();\n    await authenticatedOrdersPage.fillOrderForm({\n      clientSearchTerm: seed.activeClientName,\n      clientFullName: seed.activeClientName,\n      jobDate: ordersData.sampleDates.timeOverride,\n      shiftLabel: seed.shiftName,\n      overrideStartTime: ordersData.customTimes.overrideStart,\n      overrideEndTime: ordersData.customTimes.overrideEnd,\n      certification: seed.baseCertName,\n      specialty: seed.baseSpecName,\n    });\n    const openResult = await authenticatedOrdersPage.submitAndCaptureOrderResponse('Save & Done', 'bottom');\n    expect(openResult.status).toBe(201);\n    cleanup.trackOrder(openResult.body?.id);\n    await expect(authenticatedOrdersPage.modalDialog).toBeHidden();\n\n    const openRow = await authenticatedOrdersPage.getOrderFromDb(openResult.body.id);\n    expect(openRow).not.toBeNull();\n    expect(openRow!.temp_id).toBeNull();\n    expect(String(openRow!.start_time)).toContain(ordersData.customTimes.overrideStart);\n    expect(String(openRow!.end_time)).toContain(ordersData.customTimes.overrideEnd);\n\n    // 3. Close control dismisses modal without saving\n    await authenticatedOrdersPage.openNewOrderModal();\n    await authenticatedOrdersPage.fillJobDate(ordersData.sampleDates.dismissCheck);\n    const closePosts = await authenticatedOrdersPage.countOrderPostsDuring(async () => {\n      await authenticatedOrdersPage.closeModal();\n    });\n    expect(closePosts).toBe(0);\n\n    // 4. Core tables intact (zero data loss)\n    const postCounts = await authenticatedOrdersPage.getCoreTableCountsFromDb();\n    for (const [tableName, minCount] of Object.entries(baselineCounts)) {\n      expect(postCounts[tableName], `Core table ${tableName} must preserve records`).toBeGreaterThanOrEqual(\n        minCount\n      );\n    }\n  })",
+      "code": "test('TC-05/TC-11 - Verify Save & Done (filled & open/unfilled), Start/End override, Close dismissal & Neon DB persistence', async ({\n    authenticatedOrdersPage,\n    cleanup,\n  }) => {\n    cleanup.trackCreated('order');\n    const seed = await authenticatedOrdersPage.seedTestMasterDataViaApi(\n      ordersData.generateRunTag('Done'),\n      cleanup\n    );\n    const baselineCounts = await authenticatedOrdersPage.getCoreTableCountsFromDb();\n\n    // 1. Filled order (with Active Temp) via top Save & Done\n    await authenticatedOrdersPage.openNewOrderModal();\n    await authenticatedOrdersPage.fillOrderForm({\n      clientSearchTerm: seed.activeClientName,\n      clientFullName: seed.activeClientName,\n      tempSearchTerm: seed.activeTempFirstName,\n      tempFullName: seed.activeTempFirstName,\n      jobDate: ordersData.sampleDates.filledOrder,\n      shiftLabel: seed.shiftName,\n      certification: seed.baseCertName,\n      specialty: seed.baseSpecName,\n    });\n    const filledResult = await authenticatedOrdersPage.submitAndCaptureOrderResponse('Save & Done');\n    expect(filledResult.status).toBe(201);\n    cleanup.trackOrder(filledResult.body?.id);\n    await expect(authenticatedOrdersPage.modalDialog).toBeHidden();\n    await expect(authenticatedOrdersPage.pageFeedbackBanner).toContainText(\n      ordersData.messages.createdOnPage\n    );\n\n    const filledRow = await authenticatedOrdersPage.getOrderFromDb(filledResult.body.id);\n    expect(filledRow).not.toBeNull();\n    expect(Number(filledRow!.client_id)).toBe(seed.activeClientId);\n    expect(Number(filledRow!.temp_id)).toBe(seed.activeTempId);\n    expect(filledRow!.certification).toBe(seed.baseCertName);\n    expect(filledRow!.specialty).toBe(seed.baseSpecName);\n\n    // 2. Open/unfilled order (no Temp) + editable Start/End override via top Save & Done\n    await authenticatedOrdersPage.openNewOrderModal();\n    await authenticatedOrdersPage.fillOrderForm({\n      clientSearchTerm: seed.activeClientName,\n      clientFullName: seed.activeClientName,\n      jobDate: ordersData.sampleDates.timeOverride,\n      shiftLabel: seed.shiftName,\n      overrideStartTime: ordersData.customTimes.overrideStart,\n      overrideEndTime: ordersData.customTimes.overrideEnd,\n      certification: seed.baseCertName,\n      specialty: seed.baseSpecName,\n    });\n    const openResult = await authenticatedOrdersPage.submitAndCaptureOrderResponse('Save & Done');\n    expect(openResult.status).toBe(201);\n    cleanup.trackOrder(openResult.body?.id);\n    await expect(authenticatedOrdersPage.modalDialog).toBeHidden();\n\n    const openRow = await authenticatedOrdersPage.getOrderFromDb(openResult.body.id);\n    expect(openRow).not.toBeNull();\n    expect(openRow!.temp_id).toBeNull();\n    expect(String(openRow!.start_time)).toContain(ordersData.customTimes.overrideStart);\n    expect(String(openRow!.end_time)).toContain(ordersData.customTimes.overrideEnd);\n\n    // 3. Close control dismisses modal without saving\n    await authenticatedOrdersPage.openNewOrderModal();\n    await authenticatedOrdersPage.fillJobDate(ordersData.sampleDates.dismissCheck);\n    const closePosts = await authenticatedOrdersPage.countOrderPostsDuring(async () => {\n      await authenticatedOrdersPage.closeModal();\n    });\n    expect(closePosts).toBe(0);\n\n    // 4. Core tables intact (zero data loss)\n    const postCounts = await authenticatedOrdersPage.getCoreTableCountsFromDb();\n    for (const [tableName, minCount] of Object.entries(baselineCounts)) {\n      expect(postCounts[tableName], `Core table ${tableName} must preserve records`).toBeGreaterThanOrEqual(\n        minCount\n      );\n    }\n  })",
       "corpus": "code",
-      "contentHash": "21254b0b41dafa76"
+      "contentHash": "6f370165c447324b"
     },
     {
       "id": "tests/ordersNewModal.spec.ts#TC-06_TC-07_-_Verify_Save___New_resets_to_defaults",
@@ -14514,16 +14749,16 @@
       "kind": "test",
       "parent": "CTMQ-86 - Orders New Order Popup Modal & Create Order Functionality",
       "name": "TC-06/TC-07 - Verify Save & New resets to defaults and Save & Clone retains values for rapid second order",
-      "startLine": 256,
-      "endLine": 333,
+      "startLine": 253,
+      "endLine": 330,
       "fixtures": [
         "authenticatedOrdersPage",
         "cleanup"
       ],
       "locatorsUsed": [],
-      "code": "test('TC-06/TC-07 - Verify Save & New resets to defaults and Save & Clone retains values for rapid second order', async ({\n    authenticatedOrdersPage,\n    cleanup,\n  }) => {\n    cleanup.trackCreated('order');\n    const seed = await authenticatedOrdersPage.seedTestMasterDataViaApi(\n      ordersData.generateRunTag('Rapid'),\n      cleanup\n    );\n    await authenticatedOrdersPage.openNewOrderModal();\n\n    // 1. Save & New (using non-default Order Type to prove isDefault restoration)\n    await authenticatedOrdersPage.fillOrderForm({\n      clientSearchTerm: seed.activeClientName,\n      clientFullName: seed.activeClientName,\n      tempSearchTerm: seed.activeTempFirstName,\n      tempFullName: seed.activeTempFirstName,\n      jobDate: ordersData.sampleDates.saveAndNew,\n      orderTypeLabel: seed.altOrderTypeName,\n      shiftLabel: seed.shiftName,\n      certification: seed.baseCertName,\n      specialty: seed.baseSpecName,\n    });\n    const saveNewResult = await authenticatedOrdersPage.submitAndCaptureOrderResponse('Save & New', 'top');\n    expect(saveNewResult.status).toBe(201);\n    cleanup.trackOrder(saveNewResult.body?.id);\n\n    await expect(authenticatedOrdersPage.modalDialog).toBeVisible();\n    await expect(authenticatedOrdersPage.modalFeedbackBanner).toContainText(\n      ordersData.messages.createdSaveNew\n    );\n    await expect(authenticatedOrdersPage.clientInput).toHaveValue('');\n    await expect(authenticatedOrdersPage.tempInput).toHaveValue('');\n    await expect(authenticatedOrdersPage.jobDateInput).toHaveValue('');\n    await expect(authenticatedOrdersPage.shiftSelect).toHaveValue('');\n    await expect(authenticatedOrdersPage.specialtyTrigger).toBeDisabled();\n    expect(await authenticatedOrdersPage.getSelectedOrderTypeText()).toBe(seed.defaultOrderTypeName);\n\n    // 2. Save & Clone (retains all entered fields including non-default Order Type, allows editing & saving clone)\n    await authenticatedOrdersPage.fillOrderForm({\n      clientSearchTerm: seed.activeClientName,\n      clientFullName: seed.activeClientName,\n      tempSearchTerm: seed.activeTempFirstName,\n      tempFullName: seed.activeTempFirstName,\n      jobDate: ordersData.sampleDates.saveAndCloneInitial,\n      orderTypeLabel: seed.altOrderTypeName,\n      shiftLabel: seed.shiftName,\n      certification: seed.baseCertName,\n      specialty: seed.baseSpecName,\n    });\n    const clone1Result = await authenticatedOrdersPage.submitAndCaptureOrderResponse('Save & Clone', 'top');\n    expect(clone1Result.status).toBe(201);\n    cleanup.trackOrder(clone1Result.body?.id);\n\n    await expect(authenticatedOrdersPage.modalDialog).toBeVisible();\n    await expect(authenticatedOrdersPage.modalFeedbackBanner).toContainText(\n      ordersData.messages.createdSaveClone\n    );\n    await expect(authenticatedOrdersPage.clientInput).toHaveValue(seed.activeClientName);\n    await expect(authenticatedOrdersPage.tempInput).toHaveValue(seed.activeTempFullName);\n    await expect(authenticatedOrdersPage.jobDateInput).toHaveValue(\n      ordersData.sampleDates.saveAndCloneInitial\n    );\n    await expect(authenticatedOrdersPage.startTimeInput).toHaveValue(seed.shiftStart24h);\n    await expect(authenticatedOrdersPage.endTimeInput).toHaveValue(seed.shiftEnd24h);\n    await expect(authenticatedOrdersPage.certificationTrigger).toContainText(seed.baseCertName);\n    await expect(authenticatedOrdersPage.specialtyTrigger).toContainText(seed.baseSpecName);\n    expect(await authenticatedOrdersPage.getSelectedOrderTypeText()).toBe(seed.altOrderTypeName);\n\n    // Adjust Job Date and save 2nd distinct cloned order\n    await authenticatedOrdersPage.fillJobDate(ordersData.sampleDates.saveAndCloneModified);\n    const clone2Result = await authenticatedOrdersPage.submitAndCaptureOrderResponse('Save & Done', 'top');\n    expect(clone2Result.status).toBe(201);\n    cleanup.trackOrder(clone2Result.body?.id);\n    expect(clone2Result.body.id).not.toBe(clone1Result.body.id);\n    expect(clone2Result.body.jobDate).toBe(ordersData.sampleDates.saveAndCloneModified);\n    await expect(authenticatedOrdersPage.modalDialog).toBeHidden();\n  })",
+      "code": "test('TC-06/TC-07 - Verify Save & New resets to defaults and Save & Clone retains values for rapid second order', async ({\n    authenticatedOrdersPage,\n    cleanup,\n  }) => {\n    cleanup.trackCreated('order');\n    const seed = await authenticatedOrdersPage.seedTestMasterDataViaApi(\n      ordersData.generateRunTag('Rapid'),\n      cleanup\n    );\n    await authenticatedOrdersPage.openNewOrderModal();\n\n    // 1. Save & New (using non-default Order Type to prove isDefault restoration)\n    await authenticatedOrdersPage.fillOrderForm({\n      clientSearchTerm: seed.activeClientName,\n      clientFullName: seed.activeClientName,\n      tempSearchTerm: seed.activeTempFirstName,\n      tempFullName: seed.activeTempFirstName,\n      jobDate: ordersData.sampleDates.saveAndNew,\n      orderTypeLabel: seed.altOrderTypeName,\n      shiftLabel: seed.shiftName,\n      certification: seed.baseCertName,\n      specialty: seed.baseSpecName,\n    });\n    const saveNewResult = await authenticatedOrdersPage.submitAndCaptureOrderResponse('Save & New');\n    expect(saveNewResult.status).toBe(201);\n    cleanup.trackOrder(saveNewResult.body?.id);\n\n    await expect(authenticatedOrdersPage.modalDialog).toBeVisible();\n    await expect(authenticatedOrdersPage.modalFeedbackBanner).toContainText(\n      ordersData.messages.createdSaveNew\n    );\n    await expect(authenticatedOrdersPage.clientInput).toHaveValue('');\n    await expect(authenticatedOrdersPage.tempInput).toHaveValue('');\n    await expect(authenticatedOrdersPage.jobDateInput).toHaveValue('');\n    await expect(authenticatedOrdersPage.shiftSelect).toHaveValue('');\n    await expect(authenticatedOrdersPage.specialtyTrigger).toBeDisabled();\n    expect(await authenticatedOrdersPage.getSelectedOrderTypeText()).toBe(seed.defaultOrderTypeName);\n\n    // 2. Save & Clone (retains all entered fields including non-default Order Type, allows editing & saving clone)\n    await authenticatedOrdersPage.fillOrderForm({\n      clientSearchTerm: seed.activeClientName,\n      clientFullName: seed.activeClientName,\n      tempSearchTerm: seed.activeTempFirstName,\n      tempFullName: seed.activeTempFirstName,\n      jobDate: ordersData.sampleDates.saveAndCloneInitial,\n      orderTypeLabel: seed.altOrderTypeName,\n      shiftLabel: seed.shiftName,\n      certification: seed.baseCertName,\n      specialty: seed.baseSpecName,\n    });\n    const clone1Result = await authenticatedOrdersPage.submitAndCaptureOrderResponse('Save & Clone');\n    expect(clone1Result.status).toBe(201);\n    cleanup.trackOrder(clone1Result.body?.id);\n\n    await expect(authenticatedOrdersPage.modalDialog).toBeVisible();\n    await expect(authenticatedOrdersPage.modalFeedbackBanner).toContainText(\n      ordersData.messages.createdSaveClone\n    );\n    await expect(authenticatedOrdersPage.clientInput).toHaveValue(seed.activeClientName);\n    await expect(authenticatedOrdersPage.tempInput).toHaveValue(seed.activeTempFullName);\n    await expect(authenticatedOrdersPage.jobDateInput).toHaveValue(\n      ordersData.sampleDates.saveAndCloneInitial\n    );\n    await expect(authenticatedOrdersPage.startTimeInput).toHaveValue(seed.shiftStart24h);\n    await expect(authenticatedOrdersPage.endTimeInput).toHaveValue(seed.shiftEnd24h);\n    await expect(authenticatedOrdersPage.certificationTrigger).toContainText(seed.baseCertName);\n    await expect(authenticatedOrdersPage.specialtyTrigger).toContainText(seed.baseSpecName);\n    expect(await authenticatedOrdersPage.getSelectedOrderTypeText()).toBe(seed.altOrderTypeName);\n\n    // Adjust Job Date and save 2nd distinct cloned order\n    await authenticatedOrdersPage.fillJobDate(ordersData.sampleDates.saveAndCloneModified);\n    const clone2Result = await authenticatedOrdersPage.submitAndCaptureOrderResponse('Save & Done');\n    expect(clone2Result.status).toBe(201);\n    cleanup.trackOrder(clone2Result.body?.id);\n    expect(clone2Result.body.id).not.toBe(clone1Result.body.id);\n    expect(clone2Result.body.jobDate).toBe(ordersData.sampleDates.saveAndCloneModified);\n    await expect(authenticatedOrdersPage.modalDialog).toBeHidden();\n  })",
       "corpus": "code",
-      "contentHash": "23df3bc8c7cd80a0"
+      "contentHash": "044bceb7ba723ba8"
     },
     {
       "id": "tests/ordersNewModal.spec.ts#TC-10_-_Verify_POST__api_orders_401_auth_guard__40",
@@ -14531,8 +14766,8 @@
       "kind": "test",
       "parent": "CTMQ-86 - Orders New Order Popup Modal & Create Order Functionality",
       "name": "TC-10 - Verify POST /api/orders 401 auth guard, 400 validation matrix (loop-driven) & active-only API filters",
-      "startLine": 335,
-      "endLine": 379,
+      "startLine": 332,
+      "endLine": 376,
       "fixtures": [
         "authenticatedOrdersPage",
         "cleanup"
@@ -18516,10 +18751,12 @@
       "parent": "const",
       "name": "ordersData",
       "startLine": 43,
-      "endLine": 204,
+      "endLine": 218,
       "properties": [
         "route",
+        "longTermRoute",
         "headings",
+        "constrainedViewport",
         "buttons",
         "fieldIndicators",
         "excludedLegacyTerms",
@@ -18530,10 +18767,10 @@
         "generateRunTag",
         "buildNegativeApiCases"
       ],
-      "signature": "const ordersData (route, headings, buttons, fieldIndicators, excludedLegacyTerms, messages, sampleDates, customTimes, nonexistentSearchQuery, generateRunTag, buildNegativeApiCases)",
-      "code": "export const ordersData = {\n  route: '/orders',\n  headings: {\n    page: 'Orders',\n    modal: 'New Order',\n  },\n  buttons: {\n    newOrder: 'New',\n    toolbarActions: ['Save & Done', 'Save & New', 'Save & Clone', 'Reset Form'] as const,\n    close: 'Close',\n    search: 'Search',\n    browse: 'Browse',\n    clear: 'Clear',\n  },\n  fieldIndicators: [\n    { htmlFor: 'order-client', labelText: 'Client', req",
+      "signature": "const ordersData (route, longTermRoute, headings, constrainedViewport, buttons, fieldIndicators, excludedLegacyTerms, messages, sampleDates, customTimes, nonexistentSearchQuery, generateRunTag, buildNegativeApiCases)",
+      "code": "export const ordersData = {\n  route: '/orders',\n  longTermRoute: '/long-term',\n  headings: {\n    page: 'Orders',\n    modal: 'New Order',\n    editOrderModalPrefix: 'Edit Order #',\n    longTermPage: 'Long Term',\n    longTermModal: 'New Long Term Order',\n  },\n  constrainedViewport: {\n    width: 1280,\n    height: 550,\n  },\n  buttons: {\n    newOrder: 'New',\n    toolbarActions: ['Save & Done', 'Save & N",
       "corpus": "code",
-      "contentHash": "72e8093c1b351e0e"
+      "contentHash": "6f0b42e98376f9d0"
     },
     {
       "id": "test-data/ordersData.ts#unique",
@@ -18541,8 +18778,8 @@
       "kind": "data",
       "parent": "const",
       "name": "unique",
-      "startLine": 125,
-      "endLine": 125,
+      "startLine": 139,
+      "endLine": 139,
       "properties": [],
       "signature": "const unique ()",
       "code": "const unique = `${Date.now().toString().slice(-5)}${Math.floor(10 + Math.random() * 89)}`;",
@@ -18555,8 +18792,8 @@
       "kind": "data",
       "parent": "const",
       "name": "validBase",
-      "startLine": 129,
-      "endLine": 139,
+      "startLine": 143,
+      "endLine": 153,
       "properties": [
         "clientId",
         "tempId",
@@ -19326,8 +19563,8 @@
       "kind": "util",
       "parent": "testCleanup",
       "name": "TestCleanup",
-      "startLine": 53,
-      "endLine": 258,
+      "startLine": 55,
+      "endLine": 268,
       "properties": [
         "page",
         "tracked",
@@ -19340,80 +19577,86 @@
         {
           "name": "track",
           "signature": "track(entity: CleanupEntity, id: number | string | null | undefined)",
-          "startLine": 67,
-          "endLine": 79
+          "startLine": 69,
+          "endLine": 81
         },
         {
           "name": "untrack",
           "signature": "untrack(entity: CleanupEntity, id: number | string)",
-          "startLine": 84,
-          "endLine": 92
+          "startLine": 86,
+          "endLine": 94
         },
         {
           "name": "trackOrder",
           "signature": "trackOrder(id: number | string | null | undefined)",
-          "startLine": 94,
-          "endLine": 96
+          "startLine": 96,
+          "endLine": 98
+        },
+        {
+          "name": "trackLongTermOrder",
+          "signature": "trackLongTermOrder(id: number | string | null | undefined)",
+          "startLine": 100,
+          "endLine": 102
         },
         {
           "name": "trackTemp",
           "signature": "trackTemp(id: number | string | null | undefined)",
-          "startLine": 98,
-          "endLine": 100
+          "startLine": 104,
+          "endLine": 106
         },
         {
           "name": "trackClient",
           "signature": "trackClient(id: number | string | null | undefined)",
-          "startLine": 102,
-          "endLine": 104
+          "startLine": 108,
+          "endLine": 110
         },
         {
           "name": "trackUser",
           "signature": "trackUser(id: number | string | null | undefined)",
-          "startLine": 106,
-          "endLine": 108
+          "startLine": 112,
+          "endLine": 114
         },
         {
           "name": "trackCertification",
           "signature": "trackCertification(id: number | string | null | undefined)",
-          "startLine": 110,
-          "endLine": 112
+          "startLine": 116,
+          "endLine": 118
         },
         {
           "name": "trackSpecialty",
           "signature": "trackSpecialty(id: number | string | null | undefined)",
-          "startLine": 114,
-          "endLine": 116
+          "startLine": 120,
+          "endLine": 122
         },
         {
           "name": "trackShift",
           "signature": "trackShift(id: number | string | null | undefined)",
-          "startLine": 118,
-          "endLine": 120
+          "startLine": 124,
+          "endLine": 126
         },
         {
           "name": "trackOrderType",
           "signature": "trackOrderType(id: number | string | null | undefined)",
-          "startLine": 122,
-          "endLine": 124
+          "startLine": 128,
+          "endLine": 130
         },
         {
           "name": "trackStatusOption",
           "signature": "trackStatusOption(id: number | string | null | undefined)",
-          "startLine": 126,
-          "endLine": 128
+          "startLine": 132,
+          "endLine": 134
         },
         {
           "name": "trackCreated",
           "signature": "trackCreated(...entities: CleanupEntity[])",
-          "startLine": 135,
-          "endLine": 190
+          "startLine": 141,
+          "endLine": 196
         },
         {
           "name": "teardown",
           "signature": "async teardown()",
-          "startLine": 196,
-          "endLine": 257
+          "startLine": 202,
+          "endLine": 267
         }
       ],
       "signature": "class TestCleanup",
@@ -19427,8 +19670,8 @@
       "kind": "method",
       "parent": "TestCleanup",
       "name": "track",
-      "startLine": 67,
-      "endLine": 79,
+      "startLine": 69,
+      "endLine": 81,
       "signature": "track(entity: CleanupEntity, id: number | string | null | undefined)",
       "locatorsUsed": [],
       "code": "track(entity: CleanupEntity, id: number | string | null | undefined): void {\n    if (id === null || id === undefined || String(id).trim() === '') {\n      return;\n    }\n    const normalizedId = String(id).trim();\n    const existingIdx = this.tracked.findIndex(\n      (item) => item.entity === entity && item.id === normalizedId\n    );\n    if (existingIdx !== -1) {\n      this.tracked.splice(existingIdx, 1);\n    }\n    this.tracked.push({ entity, id: normalizedId });\n  }",
@@ -19441,8 +19684,8 @@
       "kind": "method",
       "parent": "TestCleanup",
       "name": "untrack",
-      "startLine": 84,
-      "endLine": 92,
+      "startLine": 86,
+      "endLine": 94,
       "signature": "untrack(entity: CleanupEntity, id: number | string)",
       "locatorsUsed": [],
       "code": "untrack(entity: CleanupEntity, id: number | string): void {\n    const normalizedId = String(id).trim();\n    const idx = this.tracked.findIndex(\n      (item) => item.entity === entity && item.id === normalizedId\n    );\n    if (idx !== -1) {\n      this.tracked.splice(idx, 1);\n    }\n  }",
@@ -19455,8 +19698,8 @@
       "kind": "method",
       "parent": "TestCleanup",
       "name": "trackOrder",
-      "startLine": 94,
-      "endLine": 96,
+      "startLine": 96,
+      "endLine": 98,
       "signature": "trackOrder(id: number | string | null | undefined)",
       "locatorsUsed": [],
       "code": "trackOrder(id: number | string | null | undefined): void {\n    this.track('order', id);\n  }",
@@ -19464,13 +19707,27 @@
       "contentHash": "e71624b655863394"
     },
     {
+      "id": "utils/testCleanup.ts#TestCleanup.trackLongTermOrder",
+      "file": "utils/testCleanup.ts",
+      "kind": "method",
+      "parent": "TestCleanup",
+      "name": "trackLongTermOrder",
+      "startLine": 100,
+      "endLine": 102,
+      "signature": "trackLongTermOrder(id: number | string | null | undefined)",
+      "locatorsUsed": [],
+      "code": "trackLongTermOrder(id: number | string | null | undefined): void {\n    this.track('longTermOrder', id);\n  }",
+      "corpus": "code",
+      "contentHash": "d1659d25470ece40"
+    },
+    {
       "id": "utils/testCleanup.ts#TestCleanup.trackTemp",
       "file": "utils/testCleanup.ts",
       "kind": "method",
       "parent": "TestCleanup",
       "name": "trackTemp",
-      "startLine": 98,
-      "endLine": 100,
+      "startLine": 104,
+      "endLine": 106,
       "signature": "trackTemp(id: number | string | null | undefined)",
       "locatorsUsed": [],
       "code": "trackTemp(id: number | string | null | undefined): void {\n    this.track('temp', id);\n  }",
@@ -19483,8 +19740,8 @@
       "kind": "method",
       "parent": "TestCleanup",
       "name": "trackClient",
-      "startLine": 102,
-      "endLine": 104,
+      "startLine": 108,
+      "endLine": 110,
       "signature": "trackClient(id: number | string | null | undefined)",
       "locatorsUsed": [],
       "code": "trackClient(id: number | string | null | undefined): void {\n    this.track('client', id);\n  }",
@@ -19497,8 +19754,8 @@
       "kind": "method",
       "parent": "TestCleanup",
       "name": "trackUser",
-      "startLine": 106,
-      "endLine": 108,
+      "startLine": 112,
+      "endLine": 114,
       "signature": "trackUser(id: number | string | null | undefined)",
       "locatorsUsed": [],
       "code": "trackUser(id: number | string | null | undefined): void {\n    this.track('user', id);\n  }",
@@ -19511,8 +19768,8 @@
       "kind": "method",
       "parent": "TestCleanup",
       "name": "trackCertification",
-      "startLine": 110,
-      "endLine": 112,
+      "startLine": 116,
+      "endLine": 118,
       "signature": "trackCertification(id: number | string | null | undefined)",
       "locatorsUsed": [],
       "code": "trackCertification(id: number | string | null | undefined): void {\n    this.track('certification', id);\n  }",
@@ -19525,8 +19782,8 @@
       "kind": "method",
       "parent": "TestCleanup",
       "name": "trackSpecialty",
-      "startLine": 114,
-      "endLine": 116,
+      "startLine": 120,
+      "endLine": 122,
       "signature": "trackSpecialty(id: number | string | null | undefined)",
       "locatorsUsed": [],
       "code": "trackSpecialty(id: number | string | null | undefined): void {\n    this.track('specialty', id);\n  }",
@@ -19539,8 +19796,8 @@
       "kind": "method",
       "parent": "TestCleanup",
       "name": "trackShift",
-      "startLine": 118,
-      "endLine": 120,
+      "startLine": 124,
+      "endLine": 126,
       "signature": "trackShift(id: number | string | null | undefined)",
       "locatorsUsed": [],
       "code": "trackShift(id: number | string | null | undefined): void {\n    this.track('shift', id);\n  }",
@@ -19553,8 +19810,8 @@
       "kind": "method",
       "parent": "TestCleanup",
       "name": "trackOrderType",
-      "startLine": 122,
-      "endLine": 124,
+      "startLine": 128,
+      "endLine": 130,
       "signature": "trackOrderType(id: number | string | null | undefined)",
       "locatorsUsed": [],
       "code": "trackOrderType(id: number | string | null | undefined): void {\n    this.track('orderType', id);\n  }",
@@ -19567,8 +19824,8 @@
       "kind": "method",
       "parent": "TestCleanup",
       "name": "trackStatusOption",
-      "startLine": 126,
-      "endLine": 128,
+      "startLine": 132,
+      "endLine": 134,
       "signature": "trackStatusOption(id: number | string | null | undefined)",
       "locatorsUsed": [],
       "code": "trackStatusOption(id: number | string | null | undefined): void {\n    this.track('statusOption', id);\n  }",
@@ -19581,8 +19838,8 @@
       "kind": "method",
       "parent": "TestCleanup",
       "name": "trackCreated",
-      "startLine": 135,
-      "endLine": 190,
+      "startLine": 141,
+      "endLine": 196,
       "signature": "trackCreated(...entities: CleanupEntity[])",
       "locatorsUsed": [],
       "code": "trackCreated(...entities: CleanupEntity[]): void {\n    for (const entity of entities) {\n      if (this.registeredEntities.has(entity)) continue;\n      this.registeredEntities.add(entity);\n\n      const endpoint = ENTITY_ENDPOINTS[entity];\n      const pattern = `**${endpoint}`;\n\n      const handler = async (route: Route): Promise<void> => {\n        if (route.request().method() !== 'POST') {\n          await route.fallback();\n          return;\n        }\n\n        let pathname: string;\n        try {\n          pathname = new URL(route.request().url()).pathname.replace(/\\/+$/, '');\n        } catch {\n          await route.fallback();\n          return;\n        }\n\n        if (pathname !== endpoint) {\n          await route.fallback();\n          return;\n        }\n\n        try {\n          const response = await route.fetch();\n          const bodyBuf = await response.body();\n\n          if (response.status() >= 200 && response.status() < 300) {\n            try {\n              const parsed = JSON.parse(bodyBuf.toString('utf-8'));\n              const id = parsed?.id ?? parsed?.data?.id;\n              if (id !== null && id !== undefined) {\n                this.track(entity, id);\n              }\n            } catch {\n              // Non-JSON body; ignore\n            }\n          }\n\n          await route.fulfill({ response, body: bodyBuf });\n        } catch {\n          // Page/context closed mid-request; abort/ignore cleanly\n          await route.abort().catch(() => {});\n        }\n      };\n\n      this.registeredRoutes.push({ pattern, handler });\n      this.routeSetupPromises.push(\n        this.page.route(pattern, handler).catch(() => {})\n      );\n    }\n  }",
@@ -19595,13 +19852,13 @@
       "kind": "method",
       "parent": "TestCleanup",
       "name": "teardown",
-      "startLine": 196,
-      "endLine": 257,
+      "startLine": 202,
+      "endLine": 267,
       "signature": "async teardown()",
       "locatorsUsed": [],
-      "code": "async teardown(): Promise<void> {\n    if (this.routeSetupPromises.length > 0) {\n      await Promise.allSettled(this.routeSetupPromises);\n      this.routeSetupPromises.length = 0;\n    }\n\n    for (const { pattern, handler } of this.registeredRoutes) {\n      await this.page.unroute(pattern, handler).catch(() => {});\n    }\n    this.registeredRoutes.length = 0;\n    this.registeredEntities.clear();\n\n    if (this.tracked.length === 0) {\n      return;\n    }\n\n    // Reverse to LIFO order (delete newest/child entities before parent entities)\n    let remaining = [...this.tracked].reverse();\n    this.tracked.length = 0;\n\n    const maxPasses = 3;\n    for (let pass = 0; pass < maxPasses && remaining.length > 0; pass++) {\n      const deferred: TrackedRecord[] = [];\n      let deletedInPass = 0;\n\n      for (const record of remaining) {\n        const endpoint = `${ENTITY_ENDPOINTS[record.entity]}/${record.id}`;\n        try {\n          const response = await this.page.request.delete(endpoint, { timeout: 15000 });\n          const status = response.status();\n\n          if (status >= 200 && status < 300) {\n            deletedInPass++;\n          } else if (record.entity === 'order' && (status === 404 || status === 405)) {\n            // Order DELETE API is deferred past CTMQ-86; clean up test orders directly in Neon DB\n            await queryDb('DELETE FROM orders WHERE id = $1', [record.id]);\n            deletedInPass++;\n          } else if (status === 404) {\n            // Already deleted by the test itself\n            deletedInPass++;\n          } else if (status === 400 || status === 409) {\n            // Possibly blocked by another record in this same test that hasn't been deleted yet\n            deferred.push(record);\n          } else {\n            console.warn(`[TestCleanup] Unexpected status ${status} deleting ${endpoint}`);\n          }\n        } catch (err) {\n          console.warn(`[TestCleanup] Failed deleting ${endpoint}: ${(err as Error).message}`);\n        }\n      }\n\n      remaining = deferred;\n      if (deletedInPass === 0) {\n        break;\n      }\n    }\n\n    if (remaining.length > 0) {\n      const summary = remaining.map((r) => `${r.entity}#${r.id}`).join(', ');\n      console.warn(`[TestCleanup] Skipped protected/linked record(s): ${summary}`);\n    }\n  }",
+      "code": "async teardown(): Promise<void> {\n    if (this.routeSetupPromises.length > 0) {\n      await Promise.allSettled(this.routeSetupPromises);\n      this.routeSetupPromises.length = 0;\n    }\n\n    for (const { pattern, handler } of this.registeredRoutes) {\n      await this.page.unroute(pattern, handler).catch(() => {});\n    }\n    this.registeredRoutes.length = 0;\n    this.registeredEntities.clear();\n\n    if (this.tracked.length === 0) {\n      return;\n    }\n\n    // Reverse to LIFO order (delete newest/child entities before parent entities)\n    let remaining = [...this.tracked].reverse();\n    this.tracked.length = 0;\n\n    const maxPasses = 3;\n    for (let pass = 0; pass < maxPasses && remaining.length > 0; pass++) {\n      const deferred: TrackedRecord[] = [];\n      let deletedInPass = 0;\n\n      for (const record of remaining) {\n        const endpoint = `${ENTITY_ENDPOINTS[record.entity]}/${record.id}`;\n        try {\n          const response = await this.page.request.delete(endpoint, { timeout: 15000 });\n          const status = response.status();\n\n          if (status >= 200 && status < 300) {\n            deletedInPass++;\n          } else if (record.entity === 'order' && (status === 404 || status === 405)) {\n            // Order DELETE API is deferred past CTMQ-86; clean up test orders directly in Neon DB\n            await queryDb('DELETE FROM orders WHERE id = $1', [record.id]);\n            deletedInPass++;\n          } else if (record.entity === 'longTermOrder' && (status === 404 || status === 405)) {\n            // Long Term Order DELETE API fallback via Neon DB\n            await queryDb('DELETE FROM long_term_orders WHERE id = $1', [record.id]);\n            deletedInPass++;\n          } else if (status === 404) {\n            // Already deleted by the test itself\n            deletedInPass++;\n          } else if (status === 400 || status === 409) {\n            // Possibly blocked by another record in this same test that hasn't been deleted yet\n            deferred.push(record);\n          } else {\n            console.warn(`[TestCleanup] Unexpected status ${status} deleting ${endpoint}`);\n          }\n        } catch (err) {\n          console.warn(`[TestCleanup] Failed deleting ${endpoint}: ${(err as Error).message}`);\n        }\n      }\n\n      remaining = deferred;\n      if (deletedInPass === 0) {\n        break;\n      }\n    }\n\n    if (remaining.length > 0) {\n      const summary = remaining.map((r) => `${r.entity}#${r.id}`).join(', ');\n      console.warn(`[TestCleanup] Skipped protected/linked record(s): ${summary}`);\n    }\n  }",
       "corpus": "code",
-      "contentHash": "9c4dfa917cad2323"
+      "contentHash": "a3e54955a56d2ead"
     },
     {
       "id": "utils/testCleanup.ts#TrackedRecord",
@@ -19609,8 +19866,8 @@
       "kind": "util",
       "parent": "testCleanup",
       "name": "TrackedRecord",
-      "startLine": 27,
-      "endLine": 30,
+      "startLine": 29,
+      "endLine": 32,
       "properties": [
         "entity",
         "id"
@@ -19626,8 +19883,8 @@
       "kind": "util",
       "parent": "testCleanup",
       "name": "RegisteredRoute",
-      "startLine": 32,
-      "endLine": 35,
+      "startLine": 34,
+      "endLine": 37,
       "properties": [
         "pattern",
         "handler"

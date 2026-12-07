@@ -2,17 +2,17 @@
   "metadata": {
     "version": "1.0.0",
     "partition": "structural",
-    "generatedAt": "2026-12-07T05:28:32.631Z",
-    "totalNodes": 166,
-    "totalEdges": 357,
+    "generatedAt": "2026-12-07T07:00:20.100Z",
+    "totalNodes": 169,
+    "totalEdges": 362,
     "nodeCountsByType": {
       "page_object": 20,
-      "route": 28,
+      "route": 29,
       "test_data": 28,
       "util": 6,
       "fixture": 39,
-      "spec": 32,
-      "gotcha": 13
+      "spec": 33,
+      "gotcha": 14
     }
   },
   "nodes": {
@@ -143,8 +143,8 @@
       "file": "pages/OrdersPage.ts",
       "module": "orders",
       "chunkId": "pages/OrdersPage.ts#OrdersPage",
-      "startLine": 57,
-      "endLine": 647
+      "startLine": 93,
+      "endLine": 899
     },
     "page:pages/ShiftsPage.ts": {
       "id": "page:pages/ShiftsPage.ts",
@@ -345,6 +345,12 @@
       "type": "route",
       "name": "/api/admin/specialties",
       "module": "specialties"
+    },
+    "route:/api/long-term-orders": {
+      "id": "route:/api/long-term-orders",
+      "type": "route",
+      "name": "/api/long-term-orders",
+      "module": "long-term-orders"
     },
     "route:/api/orders": {
       "id": "route:/api/orders",
@@ -1466,6 +1472,21 @@
         "tests/ordersLongTermNavigation.spec.ts#TC-04_-_Unauthenticated_direct_access_to__orders_a"
       ]
     },
+    "spec:tests/ordersModalActionBar.spec.ts": {
+      "id": "spec:tests/ordersModalActionBar.spec.ts",
+      "type": "spec",
+      "name": "ordersModalActionBar.spec.ts",
+      "file": "tests/ordersModalActionBar.spec.ts",
+      "module": "orders",
+      "testCount": 2,
+      "describes": [
+        "CTMQ-97 - Remove Duplicate Bottom Action Buttons from Order Popup Modal"
+      ],
+      "chunkIds": [
+        "tests/ordersModalActionBar.spec.ts#TC-01_TC-05_-_Verify_single_top_action_bar__zero_b",
+        "tests/ordersModalActionBar.spec.ts#TC-02_TC-03_-_Verify_top_action_bar_Saving____disa"
+      ]
+    },
     "spec:tests/ordersNewModal.spec.ts": {
       "id": "spec:tests/ordersNewModal.spec.ts",
       "type": "spec",
@@ -1477,7 +1498,7 @@
         "CTMQ-86 - Orders New Order Popup Modal & Create Order Functionality"
       ],
       "chunkIds": [
-        "tests/ordersNewModal.spec.ts#TC-01_TC-08_TC-09_-_Verify_modal_shell__top_bottom",
+        "tests/ordersNewModal.spec.ts#TC-01_TC-08_TC-09_-_Verify_modal_shell__single_top",
         "tests/ordersNewModal.spec.ts#TC-02_TC-03_-_Verify_Active-only_Client___Temp_loo",
         "tests/ordersNewModal.spec.ts#TC-04_-_Verify_dynamic_master_integrations__PerDie",
         "tests/ordersNewModal.spec.ts#TC-05_TC-11_-_Verify_Save___Done__filled___open_un",
@@ -1944,16 +1965,27 @@
       "startLine": 139,
       "endLine": 155
     },
-    "gotcha:context_docs/app_gotchas.md#13_how_to_add_new_learnings_here": {
-      "id": "gotcha:context_docs/app_gotchas.md#13_how_to_add_new_learnings_here",
+    "gotcha:context_docs/app_gotchas.md#13_shared_orderformmodal_single_top_action_bar_edit_order_tr": {
+      "id": "gotcha:context_docs/app_gotchas.md#13_shared_orderformmodal_single_top_action_bar_edit_order_tr",
       "type": "gotcha",
-      "name": "13. How to Add New Learnings Here",
+      "name": "13. Shared `OrderFormModal` Single Top Action Bar, Edit Order Trigger & `pg` `DATE` Timezone Trap (`CTMQ-97`)",
       "file": "context_docs/app_gotchas.md",
-      "module": "general",
-      "chunkId": "context_docs/app_gotchas.md#13_how_to_add_new_learnings_here",
+      "module": "orders",
+      "chunkId": "context_docs/app_gotchas.md#13_shared_orderformmodal_single_top_action_bar_edit_order_tr",
       "evidenceTier": "Active",
       "startLine": 156,
-      "endLine": 161
+      "endLine": 169
+    },
+    "gotcha:context_docs/app_gotchas.md#14_how_to_add_new_learnings_here": {
+      "id": "gotcha:context_docs/app_gotchas.md#14_how_to_add_new_learnings_here",
+      "type": "gotcha",
+      "name": "14. How to Add New Learnings Here",
+      "file": "context_docs/app_gotchas.md",
+      "module": "general",
+      "chunkId": "context_docs/app_gotchas.md#14_how_to_add_new_learnings_here",
+      "evidenceTier": "Active",
+      "startLine": 170,
+      "endLine": 175
     }
   },
   "edges": [
@@ -2579,6 +2611,11 @@
     },
     {
       "from": "page:pages/OrdersPage.ts",
+      "relation": "has_gotcha",
+      "to": "gotcha:context_docs/app_gotchas.md#13_shared_orderformmodal_single_top_action_bar_edit_order_tr"
+    },
+    {
+      "from": "page:pages/OrdersPage.ts",
       "relation": "imports_data",
       "to": "data:test-data/ordersData.ts"
     },
@@ -2626,6 +2663,11 @@
       "from": "page:pages/OrdersPage.ts",
       "relation": "navigates_route",
       "to": "route:/api/clients"
+    },
+    {
+      "from": "page:pages/OrdersPage.ts",
+      "relation": "navigates_route",
+      "to": "route:/api/long-term-orders"
     },
     {
       "from": "page:pages/OrdersPage.ts",
@@ -3396,6 +3438,21 @@
       "from": "spec:tests/ordersLongTermNavigation.spec.ts",
       "relation": "uses_fixture",
       "to": "fixture:navigationPage"
+    },
+    {
+      "from": "spec:tests/ordersModalActionBar.spec.ts",
+      "relation": "imports_data",
+      "to": "data:test-data/ordersData.ts"
+    },
+    {
+      "from": "spec:tests/ordersModalActionBar.spec.ts",
+      "relation": "uses_fixture",
+      "to": "fixture:authenticatedOrdersPage"
+    },
+    {
+      "from": "spec:tests/ordersModalActionBar.spec.ts",
+      "relation": "uses_fixture",
+      "to": "fixture:cleanup"
     },
     {
       "from": "spec:tests/ordersNewModal.spec.ts",
@@ -4340,6 +4397,10 @@
         "to": "gotcha:context_docs/app_gotchas.md#12_orders_new_order_modal_lookups_searchable_listboxes_order"
       },
       {
+        "relation": "has_gotcha",
+        "to": "gotcha:context_docs/app_gotchas.md#13_shared_orderformmodal_single_top_action_bar_edit_order_tr"
+      },
+      {
         "relation": "imports_data",
         "to": "data:test-data/ordersData.ts"
       },
@@ -4378,6 +4439,10 @@
       {
         "relation": "navigates_route",
         "to": "route:/api/clients"
+      },
+      {
+        "relation": "navigates_route",
+        "to": "route:/api/long-term-orders"
       },
       {
         "relation": "navigates_route",
@@ -5048,6 +5113,20 @@
       {
         "relation": "uses_fixture",
         "to": "fixture:navigationPage"
+      }
+    ],
+    "spec:tests/ordersModalActionBar.spec.ts": [
+      {
+        "relation": "imports_data",
+        "to": "data:test-data/ordersData.ts"
+      },
+      {
+        "relation": "uses_fixture",
+        "to": "fixture:authenticatedOrdersPage"
+      },
+      {
+        "relation": "uses_fixture",
+        "to": "fixture:cleanup"
       }
     ],
     "spec:tests/ordersNewModal.spec.ts": [
@@ -6198,10 +6277,20 @@
         "from": "page:pages/OrdersPage.ts"
       }
     ],
+    "gotcha:context_docs/app_gotchas.md#13_shared_orderformmodal_single_top_action_bar_edit_order_tr": [
+      {
+        "relation": "has_gotcha",
+        "from": "page:pages/OrdersPage.ts"
+      }
+    ],
     "data:test-data/ordersData.ts": [
       {
         "relation": "imports_data",
         "from": "page:pages/OrdersPage.ts"
+      },
+      {
+        "relation": "imports_data",
+        "from": "spec:tests/ordersModalActionBar.spec.ts"
       },
       {
         "relation": "imports_data",
@@ -6248,6 +6337,12 @@
       {
         "relation": "navigates_route",
         "from": "page:pages/SpecialtiesPage.ts"
+      }
+    ],
+    "route:/api/long-term-orders": [
+      {
+        "relation": "navigates_route",
+        "from": "page:pages/OrdersPage.ts"
       }
     ],
     "route:/api/orders": [
@@ -6390,6 +6485,10 @@
       {
         "relation": "uses_fixture",
         "from": "spec:tests/dynamicStatusOptions.spec.ts"
+      },
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/ordersModalActionBar.spec.ts"
       },
       {
         "relation": "uses_fixture",
@@ -6961,6 +7060,10 @@
       }
     ],
     "fixture:authenticatedOrdersPage": [
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/ordersModalActionBar.spec.ts"
+      },
       {
         "relation": "uses_fixture",
         "from": "spec:tests/ordersNewModal.spec.ts"

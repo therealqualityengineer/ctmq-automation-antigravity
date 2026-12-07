@@ -153,7 +153,21 @@ This living register records practical DOM quirks, timing workarounds, locator p
 
 ---
 
-## 13. How to Add New Learnings Here
+## 13. Shared `OrderFormModal` Single Top Action Bar, Edit Order Trigger & `pg` `DATE` Timezone Trap (`CTMQ-97`)
+- **Symptom / Quirk**:
+  1. Per `CTMQ-97`, the shared `OrderFormModal` (`[role="dialog"][aria-labelledby="order-form-modal-title"]`) across **New Order** (`/orders`), **Edit Order #N** (`/orders`), and **New Long Term Order** (`/long-term`) renders **only** the single top action bar beneath the modal header (`card.children.length === 3`: Header, Top Action Bar, `overflow-y-auto` Form Body with `nextElementSibling === null`). Any legacy locator or test expecting `count === 2` or clicking `.nth(1)` (`'bottom'`) will fail.
+  2. On `/orders`, opening an existing order in **Edit Order** mode is triggered by clicking the **Order ID `<button>`** in the first cell of `tbody tr` (not by clicking the row background or a separate "Edit" button).
+  3. In `node-postgres` (`pg`), PostgreSQL `DATE` columns (e.g., `orders.job_date`) are deserialized as JavaScript `Date` objects at **local midnight** (`00:00:00` in machine timezone). Calling `.toISOString().slice(0, 10)` on machines east of UTC (e.g., `+05:30`) shifts the date back by 1 day (`2026-12-26` $\rightarrow$ `2026-12-25`).
+- **Solution**:
+  - Scope `OrdersPage.modalDialog` to `[role="dialog"][aria-labelledby="order-form-modal-title"]` so one shared Page Object handles New Order, Edit Order, and New Long Term Order cleanly, and assert `count === 1` for each toolbar action.
+  - Use `OrdersPage.openEditOrderModalById(orderId)` targeting the Order ID `<button>` inside `tbody tr`.
+  - Format PostgreSQL `DATE` columns directly in SQL (`to_char(job_date, 'YYYY-MM-DD') AS job_date`) inside `OrdersPage.getOrderFromDb()` so DB date assertions are 100% timezone-independent.
+  - Use `cleanup.trackLongTermOrder(id)` / `cleanup.trackCreated('longTermOrder')` in `utils/testCleanup.ts` for automatic LIFO teardown (with `DELETE FROM long_term_orders WHERE id = $1` fallback).
+- **Reference Probe**: [scratch/probe-ctmq97-manual.mjs](file:///Users/arunramalingam/Documents/GitHub/ctmq-automation-antigravity/scratch/probe-ctmq97-manual.mjs)
+
+---
+
+## 14. How to Add New Learnings Here
 When you complete RCA on a failed test or discover an application quirk:
 1. Provide a clear **Symptom / Quirk** description.
 2. Provide the verified **Solution / Workaround** implemented in Page Objects or fixtures.
