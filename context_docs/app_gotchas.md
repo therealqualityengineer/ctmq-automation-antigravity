@@ -136,7 +136,24 @@ This living register records practical DOM quirks, timing workarounds, locator p
 
 ---
 
-## 12. How to Add New Learnings Here
+## 12. Orders New Order Modal Lookups, Searchable Listboxes & Order Cleanup (`CTMQ-86`)
+- **Symptom / Quirk**:
+  1. In the **New Order** modal (`[role="dialog"][aria-labelledby="order-form-modal-title"]`), clicking **Browse** opens a panel headed `"Active Clients"` / `"Active Temps"`, whereas clicking **Search** (or pressing `Enter`) opens a panel headed `"Matching Active Clients"` / `"Matching Active Temps"` with an async loading state (`"Searching active clients..."`) before rendering results or `"No matches found."`.
+  2. Open lookup panels render their own `"Close"` button inside `[role="dialog"]`, colliding with a generic `getByRole('button', { name: 'Close' })`.
+  3. `#order-certification` and `#order-specialty` are custom searchable `<button aria-haspopup="listbox">` triggers whose options render inside `<ul role="listbox"><li>...</li></ul>` (not native `<select>` or `<button>` items).
+  4. `GET /api/clients?status=Active` and `GET /api/temps?status=Active` return paginated objects `{ items, page, pageSize, totalCount }`, not top-level arrays.
+  5. When parallel Playwright workers seed temporary Active Certifications/Specialties, sorting can place a worker's transient cert alphabetically ahead of permanent `RN`, causing a sibling worker to attach its test Temp to the transient cert and trigger `409` cleanup skips.
+  6. `DELETE /api/orders/:id` is intentionally excluded from `CTMQ-86`.
+- **Solution**:
+  - In `OrdersPage.ts`, wrap `browseClients`, `searchClient`, `browseTemps`, and `searchTemp` with `Promise.all([page.waitForResponse(...), click/press])` and wait on the exact panel heading (`Active Clients` vs `Matching Active Clients`).
+  - Scope the modal close button strictly to `dialog.locator('button[aria-label="Close"]')`.
+  - Filter out worker-prefixed transient records (`Lkp_`, `Dyn_`, `Done_`, `Rapid_`, `Api_`, `OrdQA_`, `ManualQA_`) when discovering permanent baseline master records in `OrdersPage.seedTestMasterDataViaApi()`.
+  - `utils/testCleanup.ts` supports `cleanup.trackOrder(id)` / `cleanup.trackCreated('order')` and automatically falls back to `DELETE FROM orders WHERE id = $1` via `utils/dbClient.ts` whenever `DELETE /api/orders/:id` returns `404`/`405`, preserving LIFO teardown before deleting parent Clients/Temps/OrderTypes.
+- **Reference Probe**: [scratch/probe-ctmq86-manual.mjs](file:///Users/arunramalingam/Documents/GitHub/ctmq-automation-antigravity/scratch/probe-ctmq86-manual.mjs)
+
+---
+
+## 13. How to Add New Learnings Here
 When you complete RCA on a failed test or discover an application quirk:
 1. Provide a clear **Symptom / Quirk** description.
 2. Provide the verified **Solution / Workaround** implemented in Page Objects or fixtures.
