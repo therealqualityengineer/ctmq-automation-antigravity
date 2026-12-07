@@ -162,6 +162,37 @@ async function buildVectorStoreForCorpus(corpusName, corpusData, options = {}) {
   // Probe active provider upfront so incremental reuse matches the exact model/provider
   const activeEngine = await getEmbeddingEngine({ allowDownload, forceFallback });
   const existing = loadVectorStore(corpusName);
+
+  // Guardrail: never silently downgrade a real ONNX vector store to hash-fallback during offline sync
+  if (
+    existing &&
+    existing.meta?.metadata?.provider &&
+    existing.meta.metadata.provider !== 'hash-fallback' &&
+    activeEngine.provider === 'hash-fallback' &&
+    !forceFallback
+  ) {
+    const { binPath, metaPath } = getStorePaths(corpusName);
+    if (!silent) {
+      console.warn(
+        `⚠️  Preserving existing [${corpusName}] ${existing.meta.metadata.provider} vectors ` +
+        `(ONNX cache unavailable offline; run \`npm run index:build\` with network once to refresh model cache).`
+      );
+    }
+    return {
+      corpusName,
+      provider: existing.meta.metadata.provider,
+      model: existing.meta.metadata.model,
+      dims: existing.meta.metadata.dims,
+      totalVectors: existing.meta.entries.length,
+      reused: existing.meta.entries.length,
+      embedded: 0,
+      binBytes: fs.statSync(binPath).size,
+      metaBytes: fs.statSync(metaPath).size,
+      elapsedMs: Date.now() - start,
+      preservedExisting: true
+    };
+  }
+
   const canReuse =
     existing &&
     existing.meta?.metadata?.provider === activeEngine.provider &&
