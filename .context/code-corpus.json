@@ -1,19 +1,19 @@
 {
   "metadata": {
     "corpusName": "code",
-    "generatedAt": "2026-12-07T12:07:32.150Z",
+    "generatedAt": "2026-12-07T13:01:20.446Z",
     "generator": "AST Symbol Chunker v2.0 (Phase 5.2)",
-    "totalFilesScanned": 89,
-    "totalChunks": 1033,
+    "totalFilesScanned": 91,
+    "totalChunks": 1039,
     "redactions": 2,
     "stats": {
       "pageObjects": 20,
       "methods": 498,
-      "tests": 401,
-      "testData": 55,
+      "tests": 406,
+      "testData": 56,
       "fixtures": 39,
       "utils": 20,
-      "filesProcessed": 89
+      "filesProcessed": 91
     }
   },
   "chunks": [
@@ -3016,7 +3016,7 @@
       "parent": "BasePage",
       "name": "ClientDetailPage",
       "startLine": 5,
-      "endLine": 330,
+      "endLine": 332,
       "properties": [
         "pageHeading",
         "leftBox",
@@ -3046,7 +3046,8 @@
         "deleteErrorBanner",
         "feedbackErrorBanner",
         "feedbackSuccessBanner",
-        "noCountyFoundMessage"
+        "noCountyFoundMessage",
+        "duplicateEmailError"
       ],
       "locatorsDefined": [
         "page.getByRole('heading', { level: 1 })",
@@ -3081,230 +3082,231 @@
         "page.locator('[role=\"alert\"], p.text-red-600, p.text-red-700, span.text-red-600')",
         "page.locator('[role=\"alert\"]')",
         "page.locator('[role=\"status\"]')",
-        "page.getByText('No county found for this ZIP — please check the ZIP.')"
+        "page.getByText('No county found for this ZIP — please check the ZIP.')",
+        "page.getByText('That email address is already in use.')"
       ],
       "methodsSummary": [
         {
           "name": "gotoAddClient",
           "signature": "async gotoAddClient()",
-          "startLine": 89,
-          "endLine": 91
+          "startLine": 91,
+          "endLine": 93
         },
         {
           "name": "gotoClientDetail",
           "signature": "async gotoClientDetail(id: number | string)",
-          "startLine": 93,
-          "endLine": 95
+          "startLine": 95,
+          "endLine": 97
         },
         {
           "name": "fillForm",
           "signature": "async fillForm(data: Partial<ClientPayload>)",
-          "startLine": 97,
-          "endLine": 111
+          "startLine": 99,
+          "endLine": 113
         },
         {
           "name": "clickSave",
           "signature": "async clickSave()",
-          "startLine": 113,
-          "endLine": 115
+          "startLine": 115,
+          "endLine": 117
         },
         {
           "name": "clickCancel",
           "signature": "async clickCancel()",
-          "startLine": 117,
-          "endLine": 119
+          "startLine": 119,
+          "endLine": 121
         },
         {
           "name": "clickEdit",
           "signature": "async clickEdit()",
-          "startLine": 121,
-          "endLine": 123
+          "startLine": 123,
+          "endLine": 125
         },
         {
           "name": "fillZip",
           "signature": "async fillZip(zip: string)",
-          "startLine": 125,
-          "endLine": 128
+          "startLine": 127,
+          "endLine": 130
         },
         {
           "name": "clearZip",
           "signature": "async clearZip()",
-          "startLine": 130,
-          "endLine": 133
+          "startLine": 132,
+          "endLine": 135
         },
         {
           "name": "isTwoColumnLayout",
           "signature": "async isTwoColumnLayout()",
-          "startLine": 135,
-          "endLine": 140
+          "startLine": 137,
+          "endLine": 142
         },
         {
           "name": "getClientFormFields",
           "signature": "getClientFormFields()",
-          "startLine": 142,
-          "endLine": 153
+          "startLine": 144,
+          "endLine": 155
         },
         {
           "name": "areAllFieldsDisabled",
           "signature": "async areAllFieldsDisabled()",
-          "startLine": 155,
-          "endLine": 157
+          "startLine": 157,
+          "endLine": 159
         },
         {
           "name": "areAllFieldsEnabled",
           "signature": "async areAllFieldsEnabled()",
-          "startLine": 159,
-          "endLine": 161
+          "startLine": 161,
+          "endLine": 163
         },
         {
           "name": "saveAndInterceptPostResponse",
           "signature": "async saveAndInterceptPostResponse()",
-          "startLine": 163,
-          "endLine": 176
+          "startLine": 165,
+          "endLine": 178
         },
         {
           "name": "saveAndInterceptPutResponse",
           "signature": "async saveAndInterceptPutResponse()",
-          "startLine": 178,
-          "endLine": 191
+          "startLine": 180,
+          "endLine": 193
         },
         {
           "name": "getStateOptionValues",
           "signature": "async getStateOptionValues()",
-          "startLine": 193,
-          "endLine": 196
+          "startLine": 195,
+          "endLine": 198
         },
         {
           "name": "getCountyOptionTexts",
           "signature": "async getCountyOptionTexts()",
-          "startLine": 198,
-          "endLine": 200
+          "startLine": 200,
+          "endLine": 202
         },
         {
           "name": "getStatusOptionTexts",
           "signature": "async getStatusOptionTexts()",
-          "startLine": 202,
-          "endLine": 206
+          "startLine": 204,
+          "endLine": 208
         },
         {
           "name": "getSelectedStatus",
           "signature": "async getSelectedStatus()",
-          "startLine": 208,
-          "endLine": 211
+          "startLine": 210,
+          "endLine": 213
         },
         {
           "name": "selectStatus",
           "signature": "async selectStatus(status: string)",
-          "startLine": 213,
-          "endLine": 215
+          "startLine": 215,
+          "endLine": 217
         },
         {
           "name": "fillAddress",
           "signature": "async fillAddress(address: string)",
-          "startLine": 217,
-          "endLine": 219
+          "startLine": 219,
+          "endLine": 221
         },
         {
           "name": "createClientRawViaApi",
           "signature": "async createClientRawViaApi(payload: Partial<ClientPayload> & Record<string, any>)",
-          "startLine": 221,
-          "endLine": 230
+          "startLine": 223,
+          "endLine": 232
         },
         {
           "name": "updateClientRawViaApi",
           "signature": "async updateClientRawViaApi(id: number | string, payload: Partial<ClientPayload> & Record<string, any>)",
-          "startLine": 232,
-          "endLine": 244
+          "startLine": 234,
+          "endLine": 246
         },
         {
           "name": "clickDelete",
           "signature": "async clickDelete()",
-          "startLine": 246,
-          "endLine": 248
+          "startLine": 248,
+          "endLine": 250
         },
         {
           "name": "confirmDelete",
           "signature": "async confirmDelete()",
-          "startLine": 250,
-          "endLine": 252
+          "startLine": 252,
+          "endLine": 254
         },
         {
           "name": "cancelDeleteModal",
           "signature": "async cancelDeleteModal()",
-          "startLine": 254,
-          "endLine": 256
+          "startLine": 256,
+          "endLine": 258
         },
         {
           "name": "closeDeleteModal",
           "signature": "async closeDeleteModal()",
-          "startLine": 258,
-          "endLine": 260
+          "startLine": 260,
+          "endLine": 262
         },
         {
           "name": "deleteAndInterceptResponse",
           "signature": "async deleteAndInterceptResponse()",
-          "startLine": 262,
-          "endLine": 275
+          "startLine": 264,
+          "endLine": 277
         },
         {
           "name": "createClientViaApi",
           "signature": "async createClientViaApi(payload: ClientPayload)",
-          "startLine": 277,
-          "endLine": 280
+          "startLine": 279,
+          "endLine": 282
         },
         {
           "name": "deleteClientViaApi",
           "signature": "async deleteClientViaApi(id: number | string)",
-          "startLine": 282,
-          "endLine": 285
+          "startLine": 284,
+          "endLine": 287
         },
         {
           "name": "clearFullName",
           "signature": "async clearFullName()",
-          "startLine": 287,
-          "endLine": 289
+          "startLine": 289,
+          "endLine": 291
         },
         {
           "name": "clearEmail",
           "signature": "async clearEmail()",
-          "startLine": 291,
-          "endLine": 293
+          "startLine": 293,
+          "endLine": 295
         },
         {
           "name": "clearAddress",
           "signature": "async clearAddress()",
-          "startLine": 295,
-          "endLine": 297
+          "startLine": 297,
+          "endLine": 299
         },
         {
           "name": "clearCity",
           "signature": "async clearCity()",
-          "startLine": 299,
-          "endLine": 301
+          "startLine": 301,
+          "endLine": 303
         },
         {
           "name": "clearState",
           "signature": "async clearState()",
-          "startLine": 303,
-          "endLine": 305
+          "startLine": 305,
+          "endLine": 307
         },
         {
           "name": "getClientViaApi",
           "signature": "async getClientViaApi(id: number | string)",
-          "startLine": 307,
-          "endLine": 316
+          "startLine": 309,
+          "endLine": 318
         },
         {
           "name": "getClientsListViaApi",
           "signature": "async getClientsListViaApi()",
-          "startLine": 318,
-          "endLine": 329
+          "startLine": 320,
+          "endLine": 331
         }
       ],
       "signature": "class ClientDetailPage extends BasePage",
       "code": "export class ClientDetailPage extends BasePage {\n  readonly pageHeading: Locator;\n  readonly leftBox: Locator;\n  readonly rightBox: Locator;\n\n  // Left Box Form Fields\n  readonly fullNameInput: Locator;\n  readonly emailInput: Locator;\n  readonly addressInput: Locator;\n  readonly cityInput: Locator;\n  readonly stateSelect: Locator;\n  readonly zipInput: Locator;\n  readonly countySelect: Locator;\n\n  ...",
       "corpus": "code",
-      "contentHash": "f6011b1589484162"
+      "contentHash": "f10e05277bc7638d"
     },
     {
       "id": "pages/ClientDetailPage.ts#ClientDetailPage.gotoAddClient",
@@ -3312,8 +3314,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "gotoAddClient",
-      "startLine": 89,
-      "endLine": 91,
+      "startLine": 91,
+      "endLine": 93,
       "signature": "async gotoAddClient()",
       "locatorsUsed": [],
       "code": "async gotoAddClient(): Promise<void> {\n    await this.navigate('/client/new');\n  }",
@@ -3326,8 +3328,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "gotoClientDetail",
-      "startLine": 93,
-      "endLine": 95,
+      "startLine": 95,
+      "endLine": 97,
       "signature": "async gotoClientDetail(id: number | string)",
       "locatorsUsed": [],
       "code": "async gotoClientDetail(id: number | string): Promise<void> {\n    await this.navigate(`/client/${id}`);\n  }",
@@ -3340,8 +3342,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "fillForm",
-      "startLine": 97,
-      "endLine": 111,
+      "startLine": 99,
+      "endLine": 113,
       "signature": "async fillForm(data: Partial<ClientPayload>)",
       "locatorsUsed": [],
       "code": "async fillForm(data: Partial<ClientPayload>): Promise<void> {\n    if (data.fullName !== undefined) await this.fullNameInput.fill(data.fullName);\n    if (data.email !== undefined) await this.emailInput.fill(data.email);\n    if (data.address !== undefined) await this.addressInput.fill(data.address);\n    if (data.city !== undefined) await this.cityInput.fill(data.city);\n    if (data.state !== undefined) await this.stateSelect.selectOption(data.state);\n    if (data.zip !== undefined) {\n      await this.zipInput.fill(data.zip);\n      await this.page.waitForTimeout(300);\n    }\n    if (data.county !== undefined && data.county !== '') {\n      await this.countySelect.selectOption(data.county);\n    }\n    if (data.status !== undefined) await this.statusSelect.selectOption(data.status);\n  }",
@@ -3354,8 +3356,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "clickSave",
-      "startLine": 113,
-      "endLine": 115,
+      "startLine": 115,
+      "endLine": 117,
       "signature": "async clickSave()",
       "locatorsUsed": [],
       "code": "async clickSave(): Promise<void> {\n    await this.saveButton.click();\n  }",
@@ -3368,8 +3370,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "clickCancel",
-      "startLine": 117,
-      "endLine": 119,
+      "startLine": 119,
+      "endLine": 121,
       "signature": "async clickCancel()",
       "locatorsUsed": [],
       "code": "async clickCancel(): Promise<void> {\n    await this.cancelButton.click();\n  }",
@@ -3382,8 +3384,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "clickEdit",
-      "startLine": 121,
-      "endLine": 123,
+      "startLine": 123,
+      "endLine": 125,
       "signature": "async clickEdit()",
       "locatorsUsed": [],
       "code": "async clickEdit(): Promise<void> {\n    await this.editButton.click();\n  }",
@@ -3396,8 +3398,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "fillZip",
-      "startLine": 125,
-      "endLine": 128,
+      "startLine": 127,
+      "endLine": 130,
       "signature": "async fillZip(zip: string)",
       "locatorsUsed": [],
       "code": "async fillZip(zip: string): Promise<void> {\n    await this.zipInput.fill(zip);\n    await this.page.waitForTimeout(300);\n  }",
@@ -3410,8 +3412,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "clearZip",
-      "startLine": 130,
-      "endLine": 133,
+      "startLine": 132,
+      "endLine": 135,
       "signature": "async clearZip()",
       "locatorsUsed": [],
       "code": "async clearZip(): Promise<void> {\n    await this.zipInput.clear();\n    await this.page.waitForTimeout(300);\n  }",
@@ -3424,8 +3426,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "isTwoColumnLayout",
-      "startLine": 135,
-      "endLine": 140,
+      "startLine": 137,
+      "endLine": 142,
       "signature": "async isTwoColumnLayout()",
       "locatorsUsed": [],
       "code": "async isTwoColumnLayout(): Promise<boolean> {\n    const left = await this.leftBox.boundingBox();\n    const right = await this.rightBox.boundingBox();\n    if (!left || !right) return false;\n    return left.y === right.y && left.x < right.x;\n  }",
@@ -3438,8 +3440,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "getClientFormFields",
-      "startLine": 142,
-      "endLine": 153,
+      "startLine": 144,
+      "endLine": 155,
       "signature": "getClientFormFields()",
       "locatorsUsed": [],
       "code": "getClientFormFields(): Locator[] {\n    return [\n      this.fullNameInput,\n      this.emailInput,\n      this.addressInput,\n      this.cityInput,\n      this.stateSelect,\n      this.zipInput,\n      this.countySelect,\n      this.statusSelect,\n    ];\n  }",
@@ -3452,8 +3454,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "areAllFieldsDisabled",
-      "startLine": 155,
-      "endLine": 157,
+      "startLine": 157,
+      "endLine": 159,
       "signature": "async areAllFieldsDisabled()",
       "locatorsUsed": [],
       "code": "async areAllFieldsDisabled(): Promise<boolean> {\n    return await super.areAllFieldsDisabled(this.getClientFormFields());\n  }",
@@ -3466,8 +3468,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "areAllFieldsEnabled",
-      "startLine": 159,
-      "endLine": 161,
+      "startLine": 161,
+      "endLine": 163,
       "signature": "async areAllFieldsEnabled()",
       "locatorsUsed": [],
       "code": "async areAllFieldsEnabled(): Promise<boolean> {\n    return await super.areAllFieldsEnabled(this.getClientFormFields());\n  }",
@@ -3480,8 +3482,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "saveAndInterceptPostResponse",
-      "startLine": 163,
-      "endLine": 176,
+      "startLine": 165,
+      "endLine": 178,
       "signature": "async saveAndInterceptPostResponse()",
       "locatorsUsed": [],
       "code": "async saveAndInterceptPostResponse(): Promise<{ status: number; body: any }> {\n    const responsePromise = this.page.waitForResponse(\n      (resp) => resp.url().includes('/api/clients') && resp.request().method() === 'POST'\n    );\n    await this.saveButton.click();\n    const response = await responsePromise;\n    let body = {};\n    try {\n      body = await response.json();\n    } catch {\n      // response body not json\n    }\n    return { status: response.status(), body };\n  }",
@@ -3494,8 +3496,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "saveAndInterceptPutResponse",
-      "startLine": 178,
-      "endLine": 191,
+      "startLine": 180,
+      "endLine": 193,
       "signature": "async saveAndInterceptPutResponse()",
       "locatorsUsed": [],
       "code": "async saveAndInterceptPutResponse(): Promise<{ status: number; body: any }> {\n    const responsePromise = this.page.waitForResponse(\n      (resp) => resp.url().includes('/api/clients') && resp.request().method() === 'PUT'\n    );\n    await this.saveButton.click();\n    const response = await responsePromise;\n    let body = {};\n    try {\n      body = await response.json();\n    } catch {\n      // response body not json\n    }\n    return { status: response.status(), body };\n  }",
@@ -3508,8 +3510,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "getStateOptionValues",
-      "startLine": 193,
-      "endLine": 196,
+      "startLine": 195,
+      "endLine": 198,
       "signature": "async getStateOptionValues()",
       "locatorsUsed": [
         "this.stateSelect.locator('option[value=\"AL\"]').waitFor({ state: 'attached' })",
@@ -3525,8 +3527,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "getCountyOptionTexts",
-      "startLine": 198,
-      "endLine": 200,
+      "startLine": 200,
+      "endLine": 202,
       "signature": "async getCountyOptionTexts()",
       "locatorsUsed": [],
       "code": "async getCountyOptionTexts(): Promise<string[]> {\n    return await this.getSelectOptionTexts(this.countySelect);\n  }",
@@ -3539,8 +3541,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "getStatusOptionTexts",
-      "startLine": 202,
-      "endLine": 206,
+      "startLine": 204,
+      "endLine": 208,
       "signature": "async getStatusOptionTexts()",
       "locatorsUsed": [
         "this.statusSelect.locator('option').first().waitFor({ state: 'attached', timeout: 5000 }).catch(() => {})",
@@ -3558,8 +3560,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "getSelectedStatus",
-      "startLine": 208,
-      "endLine": 211,
+      "startLine": 210,
+      "endLine": 213,
       "signature": "async getSelectedStatus()",
       "locatorsUsed": [],
       "code": "async getSelectedStatus(): Promise<string> {\n    await this.page.waitForLoadState('networkidle').catch(() => {});\n    return await this.statusSelect.inputValue();\n  }",
@@ -3572,8 +3574,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "selectStatus",
-      "startLine": 213,
-      "endLine": 215,
+      "startLine": 215,
+      "endLine": 217,
       "signature": "async selectStatus(status: string)",
       "locatorsUsed": [],
       "code": "async selectStatus(status: string): Promise<void> {\n    await this.statusSelect.selectOption(status);\n  }",
@@ -3586,8 +3588,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "fillAddress",
-      "startLine": 217,
-      "endLine": 219,
+      "startLine": 219,
+      "endLine": 221,
       "signature": "async fillAddress(address: string)",
       "locatorsUsed": [],
       "code": "async fillAddress(address: string): Promise<void> {\n    await this.addressInput.fill(address);\n  }",
@@ -3600,8 +3602,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "createClientRawViaApi",
-      "startLine": 221,
-      "endLine": 230,
+      "startLine": 223,
+      "endLine": 232,
       "signature": "async createClientRawViaApi(payload: Partial<ClientPayload> & Record<string, any>)",
       "locatorsUsed": [],
       "code": "async createClientRawViaApi(payload: Partial<ClientPayload> & Record<string, any>): Promise<{ status: number; body: any }> {\n    const response = await this.page.request.post('/api/clients', { data: payload });\n    let body: any = {};\n    try {\n      body = await response.json();\n    } catch {\n      body = { rawText: await response.text() };\n    }\n    return { status: response.status(), body };\n  }",
@@ -3614,8 +3616,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "updateClientRawViaApi",
-      "startLine": 232,
-      "endLine": 244,
+      "startLine": 234,
+      "endLine": 246,
       "signature": "async updateClientRawViaApi(id: number | string, payload: Partial<ClientPayload> & Record<string, any>)",
       "locatorsUsed": [],
       "code": "async updateClientRawViaApi(\n    id: number | string,\n    payload: Partial<ClientPayload> & Record<string, any>\n  ): Promise<{ status: number; body: any }> {\n    const response = await this.page.request.put(`/api/clients/${id}`, { data: payload });\n    let body: any = {};\n    try {\n      body = await response.json();\n    } catch {\n      body = { rawText: await response.text() };\n    }\n    return { status: response.status(), body };\n  }",
@@ -3628,8 +3630,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "clickDelete",
-      "startLine": 246,
-      "endLine": 248,
+      "startLine": 248,
+      "endLine": 250,
       "signature": "async clickDelete()",
       "locatorsUsed": [],
       "code": "async clickDelete(): Promise<void> {\n    await this.deleteButton.click();\n  }",
@@ -3642,8 +3644,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "confirmDelete",
-      "startLine": 250,
-      "endLine": 252,
+      "startLine": 252,
+      "endLine": 254,
       "signature": "async confirmDelete()",
       "locatorsUsed": [],
       "code": "async confirmDelete(): Promise<void> {\n    await this.modalConfirmDeleteButton.click();\n  }",
@@ -3656,8 +3658,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "cancelDeleteModal",
-      "startLine": 254,
-      "endLine": 256,
+      "startLine": 256,
+      "endLine": 258,
       "signature": "async cancelDeleteModal()",
       "locatorsUsed": [],
       "code": "async cancelDeleteModal(): Promise<void> {\n    await this.modalCancelButton.click();\n  }",
@@ -3670,8 +3672,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "closeDeleteModal",
-      "startLine": 258,
-      "endLine": 260,
+      "startLine": 260,
+      "endLine": 262,
       "signature": "async closeDeleteModal()",
       "locatorsUsed": [],
       "code": "async closeDeleteModal(): Promise<void> {\n    await this.modalCloseButton.click();\n  }",
@@ -3684,8 +3686,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "deleteAndInterceptResponse",
-      "startLine": 262,
-      "endLine": 275,
+      "startLine": 264,
+      "endLine": 277,
       "signature": "async deleteAndInterceptResponse()",
       "locatorsUsed": [],
       "code": "async deleteAndInterceptResponse(): Promise<{ status: number; body: any }> {\n    const responsePromise = this.page.waitForResponse(\n      (resp) => resp.url().includes('/api/clients') && resp.request().method() === 'DELETE'\n    );\n    await this.confirmDelete();\n    const response = await responsePromise;\n    let body = {};\n    try {\n      body = await response.json();\n    } catch {\n      // response body not json\n    }\n    return { status: response.status(), body };\n  }",
@@ -3698,8 +3700,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "createClientViaApi",
-      "startLine": 277,
-      "endLine": 280,
+      "startLine": 279,
+      "endLine": 282,
       "signature": "async createClientViaApi(payload: ClientPayload)",
       "locatorsUsed": [],
       "code": "async createClientViaApi(payload: ClientPayload): Promise<any> {\n    const response = await this.page.request.post('/api/clients', { data: payload });\n    return await response.json();\n  }",
@@ -3712,8 +3714,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "deleteClientViaApi",
-      "startLine": 282,
-      "endLine": 285,
+      "startLine": 284,
+      "endLine": 287,
       "signature": "async deleteClientViaApi(id: number | string)",
       "locatorsUsed": [],
       "code": "async deleteClientViaApi(id: number | string): Promise<any> {\n    const response = await this.page.request.delete(`/api/clients/${id}`);\n    return response.status();\n  }",
@@ -3726,8 +3728,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "clearFullName",
-      "startLine": 287,
-      "endLine": 289,
+      "startLine": 289,
+      "endLine": 291,
       "signature": "async clearFullName()",
       "locatorsUsed": [],
       "code": "async clearFullName(): Promise<void> {\n    await this.fullNameInput.clear();\n  }",
@@ -3740,8 +3742,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "clearEmail",
-      "startLine": 291,
-      "endLine": 293,
+      "startLine": 293,
+      "endLine": 295,
       "signature": "async clearEmail()",
       "locatorsUsed": [],
       "code": "async clearEmail(): Promise<void> {\n    await this.emailInput.clear();\n  }",
@@ -3754,8 +3756,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "clearAddress",
-      "startLine": 295,
-      "endLine": 297,
+      "startLine": 297,
+      "endLine": 299,
       "signature": "async clearAddress()",
       "locatorsUsed": [],
       "code": "async clearAddress(): Promise<void> {\n    await this.addressInput.clear();\n  }",
@@ -3768,8 +3770,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "clearCity",
-      "startLine": 299,
-      "endLine": 301,
+      "startLine": 301,
+      "endLine": 303,
       "signature": "async clearCity()",
       "locatorsUsed": [],
       "code": "async clearCity(): Promise<void> {\n    await this.cityInput.clear();\n  }",
@@ -3782,8 +3784,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "clearState",
-      "startLine": 303,
-      "endLine": 305,
+      "startLine": 305,
+      "endLine": 307,
       "signature": "async clearState()",
       "locatorsUsed": [],
       "code": "async clearState(): Promise<void> {\n    await this.clearSelect(this.stateSelect);\n  }",
@@ -3796,8 +3798,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "getClientViaApi",
-      "startLine": 307,
-      "endLine": 316,
+      "startLine": 309,
+      "endLine": 318,
       "signature": "async getClientViaApi(id: number | string)",
       "locatorsUsed": [],
       "code": "async getClientViaApi(id: number | string): Promise<{ status: number; body: any }> {\n    const response = await this.page.request.get(`/api/clients/${id}`);\n    let body: any = {};\n    try {\n      body = await response.json();\n    } catch {\n      body = { rawText: await response.text() };\n    }\n    return { status: response.status(), body };\n  }",
@@ -3810,8 +3812,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "getClientsListViaApi",
-      "startLine": 318,
-      "endLine": 329,
+      "startLine": 320,
+      "endLine": 331,
       "signature": "async getClientsListViaApi()",
       "locatorsUsed": [],
       "code": "async getClientsListViaApi(): Promise<{ status: number; body: any; items: any[]; totalCount: number }> {\n    const response = await this.page.request.get('/api/clients?pageSize=200');\n    let body: any = {};\n    try {\n      body = await response.json();\n    } catch {\n      body = { rawText: await response.text() };\n    }\n    const items: any[] = Array.isArray(body) ? body : body.items ?? body.data ?? [];\n    const totalCount = typeof body.totalCount === 'number' ? body.totalCount : items.length;\n    return { status: response.status(), body, items, totalCount };\n  }",
@@ -9728,7 +9730,7 @@
       "parent": "BaseTempFormPage",
       "name": "TempDetailPage",
       "startLine": 5,
-      "endLine": 168,
+      "endLine": 172,
       "properties": [
         "pageHeading",
         "notFoundMessage",
@@ -9742,7 +9744,9 @@
         "modalCancelButton",
         "modalConfirmDeleteButton",
         "deleteSuccessBanner",
-        "deleteErrorBanner"
+        "deleteErrorBanner",
+        "createSuccessBanner",
+        "saveSuccessBanner"
       ],
       "locatorsDefined": [
         "page.getByRole('heading', { level: 1 })",
@@ -9758,128 +9762,131 @@
         "this.deleteModal.getByRole('button', { name: 'Cancel', exact: true })",
         "this.deleteModal.getByRole('button', { name: 'Delete', exact: true })",
         "page.getByText('Temp deleted successfully.')",
-        "page.locator('[role=\"alert\"], p.text-red-600, p.text-red-700, span.text-red-600')"
+        "page.locator('[role=\"alert\"], p.text-red-600, p.text-red-700, span.text-red-600')",
+        "page.locator('p[role=\"status\"]').filter({ hasText: 'Temp created successfully.' })",
+        "page.locator('p[role=\"status\"]')",
+        "page.locator('p[role=\"status\"]').filter({ hasText: 'Temp saved successfully.' })"
       ],
       "methodsSummary": [
         {
           "name": "gotoTempDetail",
           "signature": "async gotoTempDetail(id: number | string)",
-          "startLine": 41,
-          "endLine": 43
-        },
-        {
-          "name": "gotoAddTemp",
-          "signature": "async gotoAddTemp()",
           "startLine": 45,
           "endLine": 47
         },
         {
-          "name": "clickEdit",
-          "signature": "async clickEdit()",
+          "name": "gotoAddTemp",
+          "signature": "async gotoAddTemp()",
           "startLine": 49,
           "endLine": 51
         },
         {
-          "name": "clearFirstName",
-          "signature": "async clearFirstName()",
+          "name": "clickEdit",
+          "signature": "async clickEdit()",
           "startLine": 53,
           "endLine": 55
         },
         {
-          "name": "clearEmail",
-          "signature": "async clearEmail()",
+          "name": "clearFirstName",
+          "signature": "async clearFirstName()",
           "startLine": 57,
           "endLine": 59
         },
         {
+          "name": "clearEmail",
+          "signature": "async clearEmail()",
+          "startLine": 61,
+          "endLine": 63
+        },
+        {
           "name": "saveAndInterceptPutResponse",
           "signature": "async saveAndInterceptPutResponse()",
-          "startLine": 61,
-          "endLine": 74
+          "startLine": 65,
+          "endLine": 78
         },
         {
           "name": "saveAndInterceptPostResponse",
           "signature": "async saveAndInterceptPostResponse()",
-          "startLine": 76,
-          "endLine": 89
+          "startLine": 80,
+          "endLine": 93
         },
         {
           "name": "areAllFieldsDisabled",
           "signature": "async areAllFieldsDisabled()",
-          "startLine": 91,
-          "endLine": 93
-        },
-        {
-          "name": "areAllFieldsEnabled",
-          "signature": "async areAllFieldsEnabled()",
           "startLine": 95,
           "endLine": 97
         },
         {
-          "name": "pressEnterKey",
-          "signature": "async pressEnterKey()",
+          "name": "areAllFieldsEnabled",
+          "signature": "async areAllFieldsEnabled()",
           "startLine": 99,
           "endLine": 101
         },
         {
+          "name": "pressEnterKey",
+          "signature": "async pressEnterKey()",
+          "startLine": 103,
+          "endLine": 105
+        },
+        {
           "name": "createTempViaApi",
           "signature": "async createTempViaApi(payload: TempPayload)",
-          "startLine": 103,
-          "endLine": 106
+          "startLine": 107,
+          "endLine": 110
         },
         {
           "name": "createTempRawViaApi",
           "signature": "async createTempRawViaApi(payload: Partial<TempPayload> & Record<string, any>)",
-          "startLine": 108,
-          "endLine": 117
+          "startLine": 112,
+          "endLine": 121
         },
         {
           "name": "updateTempRawViaApi",
           "signature": "async updateTempRawViaApi(id: number | string, payload: Partial<TempPayload> & Record<string, any>)",
-          "startLine": 119,
-          "endLine": 131
+          "startLine": 123,
+          "endLine": 135
         },
         {
           "name": "clickDelete",
           "signature": "async clickDelete()",
-          "startLine": 133,
-          "endLine": 135
-        },
-        {
-          "name": "confirmDelete",
-          "signature": "async confirmDelete()",
           "startLine": 137,
           "endLine": 139
         },
         {
-          "name": "cancelDeleteModal",
-          "signature": "async cancelDeleteModal()",
+          "name": "confirmDelete",
+          "signature": "async confirmDelete()",
           "startLine": 141,
           "endLine": 143
         },
         {
-          "name": "closeDeleteModal",
-          "signature": "async closeDeleteModal()",
+          "name": "cancelDeleteModal",
+          "signature": "async cancelDeleteModal()",
           "startLine": 145,
           "endLine": 147
         },
         {
+          "name": "closeDeleteModal",
+          "signature": "async closeDeleteModal()",
+          "startLine": 149,
+          "endLine": 151
+        },
+        {
           "name": "deleteAndInterceptResponse",
           "signature": "async deleteAndInterceptResponse()",
-          "startLine": 149,
-          "endLine": 162
+          "startLine": 153,
+          "endLine": 166
         },
         {
           "name": "deleteTempViaApi",
           "signature": "async deleteTempViaApi(id: number | string)",
-          "startLine": 164,
-          "endLine": 167
+          "startLine": 168,
+          "endLine": 171
         }
       ],
       "signature": "class TempDetailPage extends BaseTempFormPage",
       "code": "export class TempDetailPage extends BaseTempFormPage {\n  readonly pageHeading: Locator;\n  readonly notFoundMessage: Locator;\n  readonly editButton: Locator;\n  readonly duplicateEmailError: Locator;\n\n  // Delete Action & Modal\n  readonly deleteButton: Locator;\n  readonly deleteModal: Locator;\n  readonly modalTitle: Locator;\n  readonly modalPrompt: Locator;\n  readonly modalCloseButton: Locator;\n  re...",
       "corpus": "code",
-      "contentHash": "45fd9ed84af5f67f"
+      "contentHash": "161f5def8e24599b"
     },
     {
       "id": "pages/TempDetailPage.ts#TempDetailPage.gotoTempDetail",
@@ -9887,8 +9894,8 @@
       "kind": "method",
       "parent": "TempDetailPage",
       "name": "gotoTempDetail",
-      "startLine": 41,
-      "endLine": 43,
+      "startLine": 45,
+      "endLine": 47,
       "signature": "async gotoTempDetail(id: number | string)",
       "locatorsUsed": [],
       "code": "async gotoTempDetail(id: number | string): Promise<void> {\n    await this.navigate(`/temp/${id}`);\n  }",
@@ -9901,8 +9908,8 @@
       "kind": "method",
       "parent": "TempDetailPage",
       "name": "gotoAddTemp",
-      "startLine": 45,
-      "endLine": 47,
+      "startLine": 49,
+      "endLine": 51,
       "signature": "async gotoAddTemp()",
       "locatorsUsed": [],
       "code": "async gotoAddTemp(): Promise<void> {\n    await this.navigate('/temp/new');\n  }",
@@ -9915,8 +9922,8 @@
       "kind": "method",
       "parent": "TempDetailPage",
       "name": "clickEdit",
-      "startLine": 49,
-      "endLine": 51,
+      "startLine": 53,
+      "endLine": 55,
       "signature": "async clickEdit()",
       "locatorsUsed": [],
       "code": "async clickEdit(): Promise<void> {\n    await this.editButton.click();\n  }",
@@ -9929,8 +9936,8 @@
       "kind": "method",
       "parent": "TempDetailPage",
       "name": "clearFirstName",
-      "startLine": 53,
-      "endLine": 55,
+      "startLine": 57,
+      "endLine": 59,
       "signature": "async clearFirstName()",
       "locatorsUsed": [],
       "code": "async clearFirstName(): Promise<void> {\n    await this.firstNameInput.clear();\n  }",
@@ -9943,8 +9950,8 @@
       "kind": "method",
       "parent": "TempDetailPage",
       "name": "clearEmail",
-      "startLine": 57,
-      "endLine": 59,
+      "startLine": 61,
+      "endLine": 63,
       "signature": "async clearEmail()",
       "locatorsUsed": [],
       "code": "async clearEmail(): Promise<void> {\n    await this.emailInput.clear();\n  }",
@@ -9957,8 +9964,8 @@
       "kind": "method",
       "parent": "TempDetailPage",
       "name": "saveAndInterceptPutResponse",
-      "startLine": 61,
-      "endLine": 74,
+      "startLine": 65,
+      "endLine": 78,
       "signature": "async saveAndInterceptPutResponse()",
       "locatorsUsed": [],
       "code": "async saveAndInterceptPutResponse(): Promise<{ status: number; body: any }> {\n    const responsePromise = this.page.waitForResponse(\n      (resp) => resp.url().includes('/api/temps') && resp.request().method() === 'PUT'\n    );\n    await this.saveButton.click();\n    const response = await responsePromise;\n    let body = {};\n    try {\n      body = await response.json();\n    } catch {\n      // response body not json\n    }\n    return { status: response.status(), body };\n  }",
@@ -9971,8 +9978,8 @@
       "kind": "method",
       "parent": "TempDetailPage",
       "name": "saveAndInterceptPostResponse",
-      "startLine": 76,
-      "endLine": 89,
+      "startLine": 80,
+      "endLine": 93,
       "signature": "async saveAndInterceptPostResponse()",
       "locatorsUsed": [],
       "code": "async saveAndInterceptPostResponse(): Promise<{ status: number; body: any }> {\n    const responsePromise = this.page.waitForResponse(\n      (resp) => resp.url().includes('/api/temps') && resp.request().method() === 'POST'\n    );\n    await this.saveButton.click();\n    const response = await responsePromise;\n    let body = {};\n    try {\n      body = await response.json();\n    } catch {\n      // response body not json\n    }\n    return { status: response.status(), body };\n  }",
@@ -9985,8 +9992,8 @@
       "kind": "method",
       "parent": "TempDetailPage",
       "name": "areAllFieldsDisabled",
-      "startLine": 91,
-      "endLine": 93,
+      "startLine": 95,
+      "endLine": 97,
       "signature": "async areAllFieldsDisabled()",
       "locatorsUsed": [],
       "code": "async areAllFieldsDisabled(): Promise<boolean> {\n    return await this.areAllTempFieldsDisabled();\n  }",
@@ -9999,8 +10006,8 @@
       "kind": "method",
       "parent": "TempDetailPage",
       "name": "areAllFieldsEnabled",
-      "startLine": 95,
-      "endLine": 97,
+      "startLine": 99,
+      "endLine": 101,
       "signature": "async areAllFieldsEnabled()",
       "locatorsUsed": [],
       "code": "async areAllFieldsEnabled(): Promise<boolean> {\n    return await this.areAllTempFieldsEnabled();\n  }",
@@ -10013,8 +10020,8 @@
       "kind": "method",
       "parent": "TempDetailPage",
       "name": "pressEnterKey",
-      "startLine": 99,
-      "endLine": 101,
+      "startLine": 103,
+      "endLine": 105,
       "signature": "async pressEnterKey()",
       "locatorsUsed": [],
       "code": "async pressEnterKey(): Promise<void> {\n    await this.page.keyboard.press('Enter');\n  }",
@@ -10027,8 +10034,8 @@
       "kind": "method",
       "parent": "TempDetailPage",
       "name": "createTempViaApi",
-      "startLine": 103,
-      "endLine": 106,
+      "startLine": 107,
+      "endLine": 110,
       "signature": "async createTempViaApi(payload: TempPayload)",
       "locatorsUsed": [],
       "code": "async createTempViaApi(payload: TempPayload): Promise<any> {\n    const response = await this.page.request.post('/api/temps', { data: payload });\n    return await response.json();\n  }",
@@ -10041,8 +10048,8 @@
       "kind": "method",
       "parent": "TempDetailPage",
       "name": "createTempRawViaApi",
-      "startLine": 108,
-      "endLine": 117,
+      "startLine": 112,
+      "endLine": 121,
       "signature": "async createTempRawViaApi(payload: Partial<TempPayload> & Record<string, any>)",
       "locatorsUsed": [],
       "code": "async createTempRawViaApi(payload: Partial<TempPayload> & Record<string, any>): Promise<{ status: number; body: any }> {\n    const response = await this.page.request.post('/api/temps', { data: payload });\n    let body: any = {};\n    try {\n      body = await response.json();\n    } catch {\n      body = { rawText: await response.text() };\n    }\n    return { status: response.status(), body };\n  }",
@@ -10055,8 +10062,8 @@
       "kind": "method",
       "parent": "TempDetailPage",
       "name": "updateTempRawViaApi",
-      "startLine": 119,
-      "endLine": 131,
+      "startLine": 123,
+      "endLine": 135,
       "signature": "async updateTempRawViaApi(id: number | string, payload: Partial<TempPayload> & Record<string, any>)",
       "locatorsUsed": [],
       "code": "async updateTempRawViaApi(\n    id: number | string,\n    payload: Partial<TempPayload> & Record<string, any>\n  ): Promise<{ status: number; body: any }> {\n    const response = await this.page.request.put(`/api/temps/${id}`, { data: payload });\n    let body: any = {};\n    try {\n      body = await response.json();\n    } catch {\n      body = { rawText: await response.text() };\n    }\n    return { status: response.status(), body };\n  }",
@@ -10069,8 +10076,8 @@
       "kind": "method",
       "parent": "TempDetailPage",
       "name": "clickDelete",
-      "startLine": 133,
-      "endLine": 135,
+      "startLine": 137,
+      "endLine": 139,
       "signature": "async clickDelete()",
       "locatorsUsed": [],
       "code": "async clickDelete(): Promise<void> {\n    await this.deleteButton.click();\n  }",
@@ -10083,8 +10090,8 @@
       "kind": "method",
       "parent": "TempDetailPage",
       "name": "confirmDelete",
-      "startLine": 137,
-      "endLine": 139,
+      "startLine": 141,
+      "endLine": 143,
       "signature": "async confirmDelete()",
       "locatorsUsed": [],
       "code": "async confirmDelete(): Promise<void> {\n    await this.modalConfirmDeleteButton.click();\n  }",
@@ -10097,8 +10104,8 @@
       "kind": "method",
       "parent": "TempDetailPage",
       "name": "cancelDeleteModal",
-      "startLine": 141,
-      "endLine": 143,
+      "startLine": 145,
+      "endLine": 147,
       "signature": "async cancelDeleteModal()",
       "locatorsUsed": [],
       "code": "async cancelDeleteModal(): Promise<void> {\n    await this.modalCancelButton.click();\n  }",
@@ -10111,8 +10118,8 @@
       "kind": "method",
       "parent": "TempDetailPage",
       "name": "closeDeleteModal",
-      "startLine": 145,
-      "endLine": 147,
+      "startLine": 149,
+      "endLine": 151,
       "signature": "async closeDeleteModal()",
       "locatorsUsed": [],
       "code": "async closeDeleteModal(): Promise<void> {\n    await this.modalCloseButton.click();\n  }",
@@ -10125,8 +10132,8 @@
       "kind": "method",
       "parent": "TempDetailPage",
       "name": "deleteAndInterceptResponse",
-      "startLine": 149,
-      "endLine": 162,
+      "startLine": 153,
+      "endLine": 166,
       "signature": "async deleteAndInterceptResponse()",
       "locatorsUsed": [],
       "code": "async deleteAndInterceptResponse(): Promise<{ status: number; body: any }> {\n    const responsePromise = this.page.waitForResponse(\n      (resp) => resp.url().includes('/api/temps') && resp.request().method() === 'DELETE'\n    );\n    await this.confirmDelete();\n    const response = await responsePromise;\n    let body = {};\n    try {\n      body = await response.json();\n    } catch {\n      // response body not json\n    }\n    return { status: response.status(), body };\n  }",
@@ -10139,8 +10146,8 @@
       "kind": "method",
       "parent": "TempDetailPage",
       "name": "deleteTempViaApi",
-      "startLine": 164,
-      "endLine": 167,
+      "startLine": 168,
+      "endLine": 171,
       "signature": "async deleteTempViaApi(id: number | string)",
       "locatorsUsed": [],
       "code": "async deleteTempViaApi(id: number | string): Promise<any> {\n    const response = await this.page.request.delete(`/api/temps/${id}`);\n    return response.status();\n  }",
@@ -15238,6 +15245,101 @@
       "contentHash": "a3a6dd745b87be26"
     },
     {
+      "id": "tests/postCreateViewMode.spec.ts#TC-01_-_Temp_Create_transitions_to_View_mode_and_s",
+      "file": "tests/postCreateViewMode.spec.ts",
+      "kind": "test",
+      "parent": "CTMQ-90 - Temp & Client Post-Create View Mode & Action Buttons",
+      "name": "TC-01 - Temp Create transitions to View mode and supports immediate Edit, Cancel, Update & Delete",
+      "startLine": 5,
+      "endLine": 82,
+      "fixtures": [
+        "authenticatedTempDetailPage",
+        "cleanup",
+        "page"
+      ],
+      "locatorsUsed": [],
+      "code": "test('TC-01 - Temp Create transitions to View mode and supports immediate Edit, Cancel, Update & Delete', async ({\n    authenticatedTempDetailPage,\n    cleanup,\n    page,\n  }) => {\n    const { temp, httpStatus } = postCreateViewModeData;\n    const { certification, specialty } = await authenticatedTempDetailPage.getActiveMappedCertAndSpecialtyViaApi();\n    const payload = { ...temp.generateTemp('ctmq90-t1'), certification, specialty };\n\n    // 1. Create mode initial state: editable fields and ONLY Save & Cancel (no Delete or Edit)\n    await authenticatedTempDetailPage.gotoAddTemp();\n    await expect(authenticatedTempDetailPage.pageHeading).toHaveText(temp.headings.create);\n    await expect(authenticatedTempDetailPage.saveButton).toBeVisible();\n    await expect(authenticatedTempDetailPage.cancelButton).toBeVisible();\n    await expect(authenticatedTempDetailPage.editButton).toBeHidden();\n    await expect(authenticatedTempDetailPage.deleteButton).toBeHidden();\n\n    // 2. Create Temp -> transitions to /temp/:id in read-only View mode with banner and ONLY Edit & Delete\n    await authenticatedTempDetailPage.fillForm(payload);\n    const postRes = await authenticatedTempDetailPage.saveAndInterceptPostResponse();\n    expect(postRes.status).toBe(httpStatus.created);\n    const tempId = postRes.body.id;\n    expect(tempId).toBeTruthy();\n    cleanup.trackTemp(tempId);\n\n    await expect(page).toHaveURL(temp.urls.detailPattern(tempId));\n    await expect(authenticatedTempDetailPage.pageHeading).toHaveText(temp.headings.view);\n    await expect(authenticatedTempDetailPage.createSuccessBanner).toBeVisible();\n    await expect(authenticatedTempDetailPage.editButton).toBeVisible();\n    await expect(authenticatedTempDetailPage.deleteButton).toBeVisible();\n    await expect(authenticatedTempDetailPage.saveButton).toBeHidden();\n    await expect(authenticatedTempDetailPage.cancelButton).toBeHidden();\n    expect(await authenticatedTempDetailPage.areAllFieldsDisabled()).toBe(true);\n\n    // 3. Edit mode shows ONLY Save & Cancel (Delete hidden), and Cancel restores read-only View mode\n    await authenticatedTempDetailPage.clickEdit();\n    await expect(authenticatedTempDetailPage.pageHeading).toHaveText(temp.headings.edit);\n    await expect(authenticatedTempDetailPage.saveButton).toBeVisible();\n    await expect(authenticatedTempDetailPage.cancelButton).toBeVisible();\n    await expect(authenticatedTempDetailPage.editButton).toBeHidden();\n    await expect(authenticatedTempDetailPage.deleteButton).toBeHidden();\n    expect(await authenticatedTempDetailPage.areAllFieldsEnabled()).toBe(true);\n\n    await authenticatedTempDetailPage.fillForm({ firstName: `${payload.firstName}${temp.editSuffixes.cancelled}` });\n    await authenticatedTempDetailPage.clickCancel();\n    await expect(authenticatedTempDetailPage.pageHeading).toHaveText(temp.headings.view);\n    await expect(authenticatedTempDetailPage.firstNameInput).toHaveValue(payload.firstName);\n    await expect(authenticatedTempDetailPage.editButton).toBeVisible();\n    await expect(authenticatedTempDetailPage.deleteButton).toBeVisible();\n    await expect(authenticatedTempDetailPage.saveButton).toBeHidden();\n    await expect(authenticatedTempDetailPage.cancelButton).toBeHidden();\n    expect(await authenticatedTempDetailPage.areAllFieldsDisabled()).toBe(true);\n\n    // 4. Immediate post-create Update (PUT /api/temps/:id) persists & returns to View mode\n    const updatedFirstName = `${payload.firstName}${temp.editSuffixes.updated}`;\n    await authenticatedTempDetailPage.clickEdit();\n    await authenticatedTempDetailPage.fillForm({ firstName: updatedFirstName });\n    const putRes = await authenticatedTempDetailPage.saveAndInterceptPutResponse();\n    expect(putRes.status).toBe(httpStatus.ok);\n\n    await expect(authenticatedTempDetailPage.pageHeading).toHaveText(temp.headings.view);\n    await expect(authenticatedTempDetailPage.saveSuccessBanner).toBeVisible();\n    await expect(authenticatedTempDetailPage.firstNameInput).toHaveValue(updatedFirstName);\n    await expect(authenticatedTempDetailPage.editButton).toBeVisible();\n    await expect(authenticatedTempDetailPage.deleteButton).toBeVisible();\n    await expect(authenticatedTempDetailPage.saveButton).toBeHidden();\n    await expect(authenticatedTempDetailPage.cancelButton).toBeHidden();\n    expect(await authenticatedTempDetailPage.areAllFieldsDisabled()).toBe(true);\n\n    // 5. Immediate post-create Delete (DELETE /api/temps/:id) via confirmation modal\n    await authenticatedTempDetailPage.clickDelete();\n    await expect(authenticatedTempDetailPage.deleteModal).toBeVisible();\n    await expect(authenticatedTempDetailPage.modalTitle).toBeVisible();\n    await expect(authenticatedTempDetailPage.modalPrompt).toBeVisible();\n    const deleteRes = await authenticatedTempDetailPage.deleteAndInterceptResponse();\n    expect(deleteRes.status).toBe(httpStatus.ok);\n    await expect(page).toHaveURL(temp.urls.listPattern);\n  })",
+      "corpus": "code",
+      "contentHash": "e8239c3846ba2b83"
+    },
+    {
+      "id": "tests/postCreateViewMode.spec.ts#TC-02_-_Client_Create_transitions_to_View_mode_and",
+      "file": "tests/postCreateViewMode.spec.ts",
+      "kind": "test",
+      "parent": "CTMQ-90 - Temp & Client Post-Create View Mode & Action Buttons",
+      "name": "TC-02 - Client Create transitions to View mode and supports immediate Edit, Cancel, Update & Delete",
+      "startLine": 84,
+      "endLine": 160,
+      "fixtures": [
+        "authenticatedClientDetailPage",
+        "cleanup",
+        "page"
+      ],
+      "locatorsUsed": [],
+      "code": "test('TC-02 - Client Create transitions to View mode and supports immediate Edit, Cancel, Update & Delete', async ({\n    authenticatedClientDetailPage,\n    cleanup,\n    page,\n  }) => {\n    const { client, httpStatus } = postCreateViewModeData;\n    const payload = client.generateClient('ctmq90-c2');\n\n    // 1. Create mode initial state: editable fields and ONLY Save & Cancel (no Delete or Edit)\n    await authenticatedClientDetailPage.gotoAddClient();\n    await expect(authenticatedClientDetailPage.pageHeading).toHaveText(client.headings.create);\n    await expect(authenticatedClientDetailPage.saveButton).toBeVisible();\n    await expect(authenticatedClientDetailPage.cancelButton).toBeVisible();\n    await expect(authenticatedClientDetailPage.editButton).toBeHidden();\n    await expect(authenticatedClientDetailPage.deleteButton).toBeHidden();\n\n    // 2. Create Client -> transitions to /client/:id in read-only View mode with banner and ONLY Edit & Delete\n    await authenticatedClientDetailPage.fillForm(payload);\n    const postRes = await authenticatedClientDetailPage.saveAndInterceptPostResponse();\n    expect(postRes.status).toBe(httpStatus.created);\n    const clientId = postRes.body.id;\n    expect(clientId).toBeTruthy();\n    cleanup.trackClient(clientId);\n\n    await expect(page).toHaveURL(client.urls.detailPattern(clientId));\n    await expect(authenticatedClientDetailPage.pageHeading).toHaveText(client.headings.view);\n    await expect(authenticatedClientDetailPage.createSuccessBanner).toBeVisible();\n    await expect(authenticatedClientDetailPage.editButton).toBeVisible();\n    await expect(authenticatedClientDetailPage.deleteButton).toBeVisible();\n    await expect(authenticatedClientDetailPage.saveButton).toBeHidden();\n    await expect(authenticatedClientDetailPage.cancelButton).toBeHidden();\n    expect(await authenticatedClientDetailPage.areAllFieldsDisabled()).toBe(true);\n\n    // 3. Edit mode shows ONLY Save & Cancel (Delete hidden), and Cancel restores read-only View mode\n    await authenticatedClientDetailPage.clickEdit();\n    await expect(authenticatedClientDetailPage.pageHeading).toHaveText(client.headings.edit);\n    await expect(authenticatedClientDetailPage.saveButton).toBeVisible();\n    await expect(authenticatedClientDetailPage.cancelButton).toBeVisible();\n    await expect(authenticatedClientDetailPage.editButton).toBeHidden();\n    await expect(authenticatedClientDetailPage.deleteButton).toBeHidden();\n    expect(await authenticatedClientDetailPage.areAllFieldsEnabled()).toBe(true);\n\n    await authenticatedClientDetailPage.fillForm({ fullName: `${payload.fullName}${client.editSuffixes.cancelled}` });\n    await authenticatedClientDetailPage.clickCancel();\n    await expect(authenticatedClientDetailPage.pageHeading).toHaveText(client.headings.view);\n    await expect(authenticatedClientDetailPage.fullNameInput).toHaveValue(payload.fullName);\n    await expect(authenticatedClientDetailPage.editButton).toBeVisible();\n    await expect(authenticatedClientDetailPage.deleteButton).toBeVisible();\n    await expect(authenticatedClientDetailPage.saveButton).toBeHidden();\n    await expect(authenticatedClientDetailPage.cancelButton).toBeHidden();\n    expect(await authenticatedClientDetailPage.areAllFieldsDisabled()).toBe(true);\n\n    // 4. Immediate post-create Update (PUT /api/clients/:id) persists & returns to View mode\n    const updatedFullName = `${payload.fullName}${client.editSuffixes.updated}`;\n    await authenticatedClientDetailPage.clickEdit();\n    await authenticatedClientDetailPage.fillForm({ fullName: updatedFullName });\n    const putRes = await authenticatedClientDetailPage.saveAndInterceptPutResponse();\n    expect(putRes.status).toBe(httpStatus.ok);\n\n    await expect(authenticatedClientDetailPage.pageHeading).toHaveText(client.headings.view);\n    await expect(authenticatedClientDetailPage.saveSuccessBanner).toBeVisible();\n    await expect(authenticatedClientDetailPage.fullNameInput).toHaveValue(updatedFullName);\n    await expect(authenticatedClientDetailPage.editButton).toBeVisible();\n    await expect(authenticatedClientDetailPage.deleteButton).toBeVisible();\n    await expect(authenticatedClientDetailPage.saveButton).toBeHidden();\n    await expect(authenticatedClientDetailPage.cancelButton).toBeHidden();\n    expect(await authenticatedClientDetailPage.areAllFieldsDisabled()).toBe(true);\n\n    // 5. Immediate post-create Delete (DELETE /api/clients/:id) via confirmation modal\n    await authenticatedClientDetailPage.clickDelete();\n    await expect(authenticatedClientDetailPage.deleteModal).toBeVisible();\n    await expect(authenticatedClientDetailPage.modalTitle).toBeVisible();\n    await expect(authenticatedClientDetailPage.modalPrompt).toBeVisible();\n    const deleteRes = await authenticatedClientDetailPage.deleteAndInterceptResponse();\n    expect(deleteRes.status).toBe(httpStatus.ok);\n    await expect(page).toHaveURL(client.urls.listPattern);\n  })",
+      "corpus": "code",
+      "contentHash": "43c255342a324e81"
+    },
+    {
+      "id": "tests/postCreateViewMode.spec.ts#TC-03_-_Existing_Temp___Client_View_Edit_mode_butt",
+      "file": "tests/postCreateViewMode.spec.ts",
+      "kind": "test",
+      "parent": "CTMQ-90 - Temp & Client Post-Create View Mode & Action Buttons",
+      "name": "TC-03 - Existing Temp & Client View/Edit mode button visibility parity (Delete hidden in Edit mode)",
+      "startLine": 162,
+      "endLine": 228,
+      "fixtures": [
+        "authenticatedTempDetailPage",
+        "clientDetailPage",
+        "cleanup"
+      ],
+      "locatorsUsed": [],
+      "code": "test('TC-03 - Existing Temp & Client View/Edit mode button visibility parity (Delete hidden in Edit mode)', async ({\n    authenticatedTempDetailPage,\n    clientDetailPage,\n    cleanup,\n  }) => {\n    const { temp, client } = postCreateViewModeData;\n    const { certification, specialty } = await authenticatedTempDetailPage.getActiveMappedCertAndSpecialtyViaApi();\n    const createdTemp = await authenticatedTempDetailPage.createTempViaApi({\n      ...temp.generateTemp('ctmq90-t3'),\n      certification,\n      specialty,\n    });\n    cleanup.trackTemp(createdTemp.id);\n\n    const createdClient = await clientDetailPage.createClientViaApi(client.generateClient('ctmq90-c3'));\n    cleanup.trackClient(createdClient.id);\n\n    // Existing Temp: View -> Edit (Delete hidden) -> Cancel (View restored)\n    await authenticatedTempDetailPage.gotoTempDetail(createdTemp.id);\n    await expect(authenticatedTempDetailPage.pageHeading).toHaveText(temp.headings.view);\n    await expect(authenticatedTempDetailPage.editButton).toBeVisible();\n    await expect(authenticatedTempDetailPage.deleteButton).toBeVisible();\n    await expect(authenticatedTempDetailPage.saveButton).toBeHidden();\n    await expect(authenticatedTempDetailPage.cancelButton).toBeHidden();\n    expect(await authenticatedTempDetailPage.areAllFieldsDisabled()).toBe(true);\n\n    await authenticatedTempDetailPage.clickEdit();\n    await expect(authenticatedTempDetailPage.pageHeading).toHaveText(temp.headings.edit);\n    await expect(authenticatedTempDetailPage.saveButton).toBeVisible();\n    await expect(authenticatedTempDetailPage.cancelButton).toBeVisible();\n    await expect(authenticatedTempDetailPage.editButton).toBeHidden();\n    await expect(authenticatedTempDetailPage.deleteButton).toBeHidden();\n    expect(await authenticatedTempDetailPage.areAllFieldsEnabled()).toBe(true);\n\n    await authenticatedTempDetailPage.clickCancel();\n    await expect(authenticatedTempDetailPage.pageHeading).toHaveText(temp.headings.view);\n    await expect(authenticatedTempDetailPage.editButton).toBeVisible();\n    await expect(authenticatedTempDetailPage.deleteButton).toBeVisible();\n    await expect(authenticatedTempDetailPage.saveButton).toBeHidden();\n    await expect(authenticatedTempDetailPage.cancelButton).toBeHidden();\n    expect(await authenticatedTempDetailPage.areAllFieldsDisabled()).toBe(true);\n\n    // Existing Client: View -> Edit (Delete hidden) -> Cancel (View restored)\n    await clientDetailPage.gotoClientDetail(createdClient.id);\n    await expect(clientDetailPage.pageHeading).toHaveText(client.headings.view);\n    await expect(clientDetailPage.editButton).toBeVisible();\n    await expect(clientDetailPage.deleteButton).toBeVisible();\n    await expect(clientDetailPage.saveButton).toBeHidden();\n    await expect(clientDetailPage.cancelButton).toBeHidden();\n    expect(await clientDetailPage.areAllFieldsDisabled()).toBe(true);\n\n    await clientDetailPage.clickEdit();\n    await expect(clientDetailPage.pageHeading).toHaveText(client.headings.edit);\n    await expect(clientDetailPage.saveButton).toBeVisible();\n    await expect(clientDetailPage.cancelButton).toBeVisible();\n    await expect(clientDetailPage.editButton).toBeHidden();\n    await expect(clientDetailPage.deleteButton).toBeHidden();\n    expect(await clientDetailPage.areAllFieldsEnabled()).toBe(true);\n\n    await clientDetailPage.clickCancel();\n    await expect(clientDetailPage.pageHeading).toHaveText(client.headings.view);\n    await expect(clientDetailPage.editButton).toBeVisible();\n    await expect(clientDetailPage.deleteButton).toBeVisible();\n    await expect(clientDetailPage.saveButton).toBeHidden();\n    await expect(clientDetailPage.cancelButton).toBeHidden();\n    expect(await clientDetailPage.areAllFieldsDisabled()).toBe(true);\n  })",
+      "corpus": "code",
+      "contentHash": "ec5a45c565cbafec"
+    },
+    {
+      "id": "tests/postCreateViewMode.spec.ts#TC-04___TC-05_-_Temp___Client_validation_and_dupli",
+      "file": "tests/postCreateViewMode.spec.ts",
+      "kind": "test",
+      "parent": "CTMQ-90 - Temp & Client Post-Create View Mode & Action Buttons",
+      "name": "TC-04 & TC-05 - Temp & Client validation and duplicate email (409) errors keep form in Create mode",
+      "startLine": 230,
+      "endLine": 305,
+      "fixtures": [
+        "authenticatedTempDetailPage",
+        "clientDetailPage",
+        "cleanup",
+        "page"
+      ],
+      "locatorsUsed": [],
+      "code": "test('TC-04 & TC-05 - Temp & Client validation and duplicate email (409) errors keep form in Create mode', async ({\n    authenticatedTempDetailPage,\n    clientDetailPage,\n    cleanup,\n    page,\n  }) => {\n    const { temp, client, httpStatus } = postCreateViewModeData;\n    const { certification, specialty } = await authenticatedTempDetailPage.getActiveMappedCertAndSpecialtyViaApi();\n\n    // Seed baseline records to guarantee deterministic 409 Conflict emails\n    const seedTemp = await authenticatedTempDetailPage.createTempViaApi({\n      ...temp.generateTemp('ctmq90-seed-t'),\n      certification,\n      specialty,\n    });\n    cleanup.trackTemp(seedTemp.id);\n\n    const seedClient = await clientDetailPage.createClientViaApi(client.generateClient('ctmq90-seed-c'));\n    cleanup.trackClient(seedClient.id);\n\n    // Temp Create: empty submit + 409 duplicate email stay on /temp/new with editable fields & Save/Cancel only\n    await authenticatedTempDetailPage.gotoAddTemp();\n    await authenticatedTempDetailPage.clickSave();\n    await expect(page).toHaveURL(new RegExp(`${temp.urls.create}$`));\n    await expect(authenticatedTempDetailPage.saveButton).toBeVisible();\n    await expect(authenticatedTempDetailPage.cancelButton).toBeVisible();\n    await expect(authenticatedTempDetailPage.editButton).toBeHidden();\n    await expect(authenticatedTempDetailPage.deleteButton).toBeHidden();\n\n    const dupTempPayload = {\n      ...temp.generateTemp('ctmq90-dup-t'),\n      email: seedTemp.email,\n      certification,\n      specialty,\n    };\n    await authenticatedTempDetailPage.fillForm(dupTempPayload);\n    const tempDupRes = await authenticatedTempDetailPage.saveAndInterceptPostResponse();\n    expect(tempDupRes.status).toBe(httpStatus.conflict);\n\n    await expect(page).toHaveURL(new RegExp(`${temp.urls.create}$`));\n    await expect(authenticatedTempDetailPage.pageHeading).toHaveText(temp.headings.create);\n    await expect(authenticatedTempDetailPage.duplicateEmailError).toBeVisible();\n    await expect(authenticatedTempDetailPage.firstNameInput).toHaveValue(dupTempPayload.firstName);\n    await expect(authenticatedTempDetailPage.saveButton).toBeVisible();\n    await expect(authenticatedTempDetailPage.cancelButton).toBeVisible();\n    await expect(authenticatedTempDetailPage.editButton).toBeHidden();\n    await expect(authenticatedTempDetailPage.deleteButton).toBeHidden();\n    expect(await authenticatedTempDetailPage.areAllFieldsEnabled()).toBe(true);\n\n    // Client Create: empty submit + 409 duplicate email stay on /client/new with editable fields & Save/Cancel only\n    await clientDetailPage.gotoAddClient();\n    await clientDetailPage.clickSave();\n    await expect(page).toHaveURL(new RegExp(`${client.urls.create}$`));\n    await expect(clientDetailPage.saveButton).toBeVisible();\n    await expect(clientDetailPage.cancelButton).toBeVisible();\n    await expect(clientDetailPage.editButton).toBeHidden();\n    await expect(clientDetailPage.deleteButton).toBeHidden();\n\n    const dupClientPayload = {\n      ...client.generateClient('ctmq90-dup-c'),\n      email: seedClient.email,\n    };\n    await clientDetailPage.fillForm(dupClientPayload);\n    const clientDupRes = await clientDetailPage.saveAndInterceptPostResponse();\n    expect(clientDupRes.status).toBe(httpStatus.conflict);\n\n    await expect(page).toHaveURL(new RegExp(`${client.urls.create}$`));\n    await expect(clientDetailPage.pageHeading).toHaveText(client.headings.create);\n    await expect(clientDetailPage.duplicateEmailError).toBeVisible();\n    await expect(clientDetailPage.fullNameInput).toHaveValue(dupClientPayload.fullName);\n    await expect(clientDetailPage.saveButton).toBeVisible();\n    await expect(clientDetailPage.cancelButton).toBeVisible();\n    await expect(clientDetailPage.editButton).toBeHidden();\n    await expect(clientDetailPage.deleteButton).toBeHidden();\n    expect(await clientDetailPage.areAllFieldsEnabled()).toBe(true);\n  })",
+      "corpus": "code",
+      "contentHash": "9cb9a9bd27ae85a8"
+    },
+    {
+      "id": "tests/postCreateViewMode.spec.ts#TC-06___TC-07_-_Reload_and_browser_Back_Forward_on",
+      "file": "tests/postCreateViewMode.spec.ts",
+      "kind": "test",
+      "parent": "CTMQ-90 - Temp & Client Post-Create View Mode & Action Buttons",
+      "name": "TC-06 & TC-07 - Reload and browser Back/Forward on transitioned Temp & Client clear one-shot creation banner",
+      "startLine": 307,
+      "endLine": 381,
+      "fixtures": [
+        "authenticatedTempPage",
+        "tempDetailPage",
+        "clientPage",
+        "clientDetailPage",
+        "navigationPage",
+        "cleanup",
+        "page"
+      ],
+      "locatorsUsed": [],
+      "code": "test('TC-06 & TC-07 - Reload and browser Back/Forward on transitioned Temp & Client clear one-shot creation banner', async ({\n    authenticatedTempPage,\n    tempDetailPage,\n    clientPage,\n    clientDetailPage,\n    navigationPage,\n    cleanup,\n    page,\n  }) => {\n    const { temp, client, httpStatus } = postCreateViewModeData;\n    const { certification, specialty } = await tempDetailPage.getActiveMappedCertAndSpecialtyViaApi();\n\n    // Temp flow: /temp -> + Add Temp -> Create -> /temp/:id -> Reload -> Back (/temp) -> Forward (/temp/:id)\n    await authenticatedTempPage.clickAddTemp();\n    await expect(page).toHaveURL(new RegExp(`${temp.urls.create}$`));\n    const tempPayload = { ...temp.generateTemp('ctmq90-t67'), certification, specialty };\n    await tempDetailPage.fillForm(tempPayload);\n    const tempPost = await tempDetailPage.saveAndInterceptPostResponse();\n    expect(tempPost.status).toBe(httpStatus.created);\n    const tempId = tempPost.body.id;\n    cleanup.trackTemp(tempId);\n\n    await expect(page).toHaveURL(temp.urls.detailPattern(tempId));\n    await expect(tempDetailPage.createSuccessBanner).toBeVisible();\n\n    await navigationPage.reloadPage();\n    await expect(page).toHaveURL(temp.urls.detailPattern(tempId));\n    await expect(tempDetailPage.pageHeading).toHaveText(temp.headings.view);\n    await expect(tempDetailPage.createSuccessBanner).toBeHidden();\n    await expect(tempDetailPage.editButton).toBeVisible();\n    await expect(tempDetailPage.deleteButton).toBeVisible();\n    expect(await tempDetailPage.areAllFieldsDisabled()).toBe(true);\n\n    await navigationPage.goBack();\n    await expect(page).toHaveURL(temp.urls.listPattern);\n    await navigationPage.goForward();\n    await expect(page).toHaveURL(temp.urls.detailPattern(tempId));\n    await expect(tempDetailPage.pageHeading).toHaveText(temp.headings.view);\n    await expect(tempDetailPage.createSuccessBanner).toBeHidden();\n    await expect(tempDetailPage.editButton).toBeVisible();\n    await expect(tempDetailPage.deleteButton).toBeVisible();\n    expect(await tempDetailPage.areAllFieldsDisabled()).toBe(true);\n\n    // Client flow: /client -> + Add Client -> Create -> /client/:id -> Reload -> Back (/client) -> Forward (/client/:id)\n    await clientPage.gotoClient();\n    await clientPage.clickAddClient();\n    await expect(page).toHaveURL(new RegExp(`${client.urls.create}$`));\n    const clientPayload = client.generateClient('ctmq90-c67');\n    await clientDetailPage.fillForm(clientPayload);\n    const clientPost = await clientDetailPage.saveAndInterceptPostResponse();\n    expect(clientPost.status).toBe(httpStatus.created);\n    const clientId = clientPost.body.id;\n    cleanup.trackClient(clientId);\n\n    await expect(page).toHaveURL(client.urls.detailPattern(clientId));\n    await expect(clientDetailPage.createSuccessBanner).toBeVisible();\n\n    await navigationPage.reloadPage();\n    await expect(page).toHaveURL(client.urls.detailPattern(clientId));\n    await expect(clientDetailPage.pageHeading).toHaveText(client.headings.view);\n    await expect(clientDetailPage.createSuccessBanner).toBeHidden();\n    await expect(clientDetailPage.editButton).toBeVisible();\n    await expect(clientDetailPage.deleteButton).toBeVisible();\n    expect(await clientDetailPage.areAllFieldsDisabled()).toBe(true);\n\n    await navigationPage.goBack();\n    await expect(page).toHaveURL(client.urls.listPattern);\n    await navigationPage.goForward();\n    await expect(page).toHaveURL(client.urls.detailPattern(clientId));\n    await expect(clientDetailPage.pageHeading).toHaveText(client.headings.view);\n    await expect(clientDetailPage.createSuccessBanner).toBeHidden();\n    await expect(clientDetailPage.editButton).toBeVisible();\n    await expect(clientDetailPage.deleteButton).toBeVisible();\n    expect(await clientDetailPage.areAllFieldsDisabled()).toBe(true);\n  })",
+      "corpus": "code",
+      "contentHash": "ad194838fa02530c"
+    },
+    {
       "id": "tests/shifts.spec.ts#TC-01_-_Verify_navigation_to_Shifts_page_from_Admi",
       "file": "tests/shifts.spec.ts",
       "kind": "test",
@@ -19330,6 +19432,24 @@
       "code": "export const ordersNavData = {\n  tabs: {\n    home: 'Home',\n    orders: 'Orders',\n    longTerm: 'Long Term',\n    temp: 'Temp',\n    client: 'Client',\n    admin: 'Admin',\n  },\n  urls: {\n    home: '/',\n    orders: '/orders',\n    longTerm: '/long-term',\n    admin: '/admin',\n    loginPattern: /\\/login/,\n  },\n  newTabs: [\n    {\n      name: 'Orders',\n      route: '/orders',\n      urlPattern: /\\/orders$/,\n",
       "corpus": "code",
       "contentHash": "15abc868b6186f18"
+    },
+    {
+      "id": "test-data/postCreateViewModeData.ts#postCreateViewModeData",
+      "file": "test-data/postCreateViewModeData.ts",
+      "kind": "data",
+      "parent": "const",
+      "name": "postCreateViewModeData",
+      "startLine": 4,
+      "endLine": 56,
+      "properties": [
+        "temp",
+        "client",
+        "httpStatus"
+      ],
+      "signature": "const postCreateViewModeData (temp, client, httpStatus)",
+      "code": "export const postCreateViewModeData = {\n  temp: {\n    urls: {\n      list: addTempData.urls.tempList,\n      create: addTempData.urls.addTemp,\n      detailPattern: (id: number | string) => new RegExp(`/temp/${id}$`),\n      listPattern: /\\/temp\\/?$/,\n    },\n    headings: {\n      create: addTempData.headings.addTemp,\n      view: 'View Temp',\n      edit: 'Edit Temp',\n    },\n    messages: {\n      create",
+      "corpus": "code",
+      "contentHash": "922ebe275b74829c"
     },
     {
       "id": "test-data/shiftsData.ts#shiftsData",

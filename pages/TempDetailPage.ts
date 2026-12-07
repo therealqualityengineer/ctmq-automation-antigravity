@@ -18,6 +18,8 @@ export class TempDetailPage extends BaseTempFormPage {
   readonly modalConfirmDeleteButton: Locator;
   readonly deleteSuccessBanner: Locator;
   readonly deleteErrorBanner: Locator;
+  readonly createSuccessBanner: Locator;
+  readonly saveSuccessBanner: Locator;
 
   constructor(page: Page) {
     super(page);
@@ -36,6 +38,8 @@ export class TempDetailPage extends BaseTempFormPage {
     this.modalConfirmDeleteButton = this.deleteModal.getByRole('button', { name: 'Delete', exact: true });
     this.deleteSuccessBanner = page.getByText('Temp deleted successfully.');
     this.deleteErrorBanner = page.locator('[role="alert"], p.text-red-600, p.text-red-700, span.text-red-600');
+    this.createSuccessBanner = page.locator('p[role="status"]').filter({ hasText: 'Temp created successfully.' });
+    this.saveSuccessBanner = page.locator('p[role="status"]').filter({ hasText: 'Temp saved successfully.' });
   }
 
   async gotoTempDetail(id: number | string): Promise<void> {
