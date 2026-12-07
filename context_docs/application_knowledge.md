@@ -26,7 +26,7 @@ CTMQ is a healthcare staffing and facility management platform managing temps (h
 | :--- | :--- | :--- | :--- |
 | **Authentication** | `/login` | Username/password login, session cookie storage (`.auth_cookies.json`), redirect to dashboard | `LoginPage.ts` |
 | **Global Shell** | `/*` | Horizontal `PrimaryNav` (`Home \| Orders \| Long Term \| Temp \| Client \| Admin`), top bar with CTMQ logo, user full name, logout, conditional `AdminSubNav` (only under `/admin`), full-width layout (no left sidebar), `select-none` chrome | `NavigationPage.ts`, `LayoutPage.ts` |
-| **Orders** | `/orders` | Authenticated minimal placeholder module (`OrdersPage`, standard heading `text-xl font-semibold text-slate-900`, no forms/tables/actions yet) | `NavigationPage.ts` |
+| **Orders** | `/orders` | Authenticated Orders page with **New** button launching **New Order** popup modal (`POST /api/orders`) supporting Active Client/Temp lookup, Job Date, Shift + Start/End auto-fill, Active Certification $\leftrightarrow$ Specialty cascade, Active `PerDiem` Order Type (with `isDefault`), and `Save & Done` / `Save & New` / `Save & Clone` / `Reset Form` actions | `NavigationPage.ts`, `OrdersPage.ts` |
 | **Long Term** | `/long-term` | Authenticated minimal placeholder module (`LongTermPage`, standard heading `text-xl font-semibold text-slate-900`, no forms/tables/actions yet) | `NavigationPage.ts` |
 | **Temps (Workers)** | `/temps`<br>`/temps/add`<br>`/temps/:id` | Healthcare worker profiles, contact info, SSN/tax info, status tracking, active certifications, specialties | `TempPage.ts`<br>`AddTempPage.ts`<br>`TempDetailPage.ts`<br>`BaseTempFormPage.ts` |
 | **Clients (Facilities)**| `/clients`<br>`/clients/add`<br>`/clients/:id` | Healthcare facilities, billing addresses, contact persons, contracted specialties, active status | `ClientPage.ts`<br>`ClientDetailPage.ts` |
@@ -87,6 +87,17 @@ CTMQ is a healthcare staffing and facility management platform managing temps (h
   - Missing required fields on Add User or Edit User block submission and surface validation feedback in **both** the top `FeedbackBanner` and inline beneath the offending field(s).
   - On Add User, mismatched **Password** and **Confirm Password** blocks submission and displays `"Password and Confirm Password must match."` in both the top `FeedbackBanner` and inline beneath `Confirm Password`; typing in either password field clears the mismatch error.
   - Duplicate `userName` or `email` returns `409 Conflict`; self-deactivation and self-deletion guards remain enforced.
+
+### E. Orders Lifecycle & Creation (`/orders`, `POST /api/orders`)
+- **Trigger & Modal Shell**: `/orders` displays a **New** button that opens the **New Order** popup modal with 4 action buttons (`Save & Done`, `Save & New`, `Save & Clone`, `Reset Form`) duplicated at both top and bottom toolbars plus a Close control.
+- **Required Fields (8 Mandatory Fields with red `*`)**: `Client`, `Job Date`, `Shift`, `Start`, `End`, `Certification`, `Specialty`, and `Type` (`Order Type`). `Temp Name` is optional (no asterisk) to support open/unfilled orders (`temp_id = NULL`).
+- **Active-Only Lookups**: Client and Temp lookup controls support typing + `Enter` / `Search`, `Browse` (all Active), and `Clear`, backed by active-only filtering on `GET /api/clients?status=Active` and `GET /api/temps?status=Active`. Inactive clients/temps never appear and are rejected with `400 Bad Request` by `POST /api/orders`.
+- **Dynamic Master Integrations**:
+  - `Shift` loads from `GET /api/admin/shifts` and auto-populates editable `Start`/`End` times from the selected shift's `startTime`/`endTime`.
+  - `Certification` loads Active certifications (`GET /api/admin/certifications?status=Active`); `Specialty` dynamically filters to Active specialties mapped to the selected Certification and clears unmapped selections when Certification changes.
+  - `Type` loads Active `PerDiem` order types (`GET /api/admin/order-types?category=PerDiem`, excluding `Hidden` and `LongTerm`) and defaults to the `isDefault` active `PerDiem` option (restored on `Reset Form` / `Save & New`).
+- **Save Action Semantics**: `Save & Done` persists (`201 Created`) and closes modal; `Save & New` persists, keeps modal open, and resets to defaults; `Save & Clone` persists, keeps modal open with all entered values pre-filled; `Reset Form` restores defaults without saving or closing.
+- **Persistence & Auth**: `[Authorize]` `POST /api/orders` returns `401` when unauthenticated, `400` JSON on invalid/inactive/unmapped references, and persists to the `orders` table (`id`, `client_id`, `temp_id`, `job_date`, `shift_option_id`, `start_time`, `end_time`, `certification`, `specialty`, `order_type_id`, `created_at`, `updated_at`). Order list/edit/delete are deferred to future tickets.
 
 ---
 

@@ -1,6 +1,8 @@
 import { Page, Route } from '@playwright/test';
+import { queryDb } from './dbClient';
 
 export type CleanupEntity =
+  | 'order'
   | 'temp'
   | 'client'
   | 'user'
@@ -11,6 +13,7 @@ export type CleanupEntity =
   | 'statusOption';
 
 const ENTITY_ENDPOINTS: Record<CleanupEntity, string> = {
+  order: '/api/orders',
   temp: '/api/temps',
   client: '/api/clients',
   user: '/api/admin/users',
@@ -86,6 +89,10 @@ export class TestCleanup {
     if (idx !== -1) {
       this.tracked.splice(idx, 1);
     }
+  }
+
+  trackOrder(id: number | string | null | undefined): void {
+    this.track('order', id);
   }
 
   trackTemp(id: number | string | null | undefined): void {
@@ -218,6 +225,10 @@ export class TestCleanup {
           const status = response.status();
 
           if (status >= 200 && status < 300) {
+            deletedInPass++;
+          } else if (record.entity === 'order' && (status === 404 || status === 405)) {
+            // Order DELETE API is deferred past CTMQ-86; clean up test orders directly in Neon DB
+            await queryDb('DELETE FROM orders WHERE id = $1', [record.id]);
             deletedInPass++;
           } else if (status === 404) {
             // Already deleted by the test itself

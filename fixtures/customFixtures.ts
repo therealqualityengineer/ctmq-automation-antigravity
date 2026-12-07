@@ -18,6 +18,7 @@ import { ShiftsPage } from '../pages/ShiftsPage';
 import { OrderTypesPage } from '../pages/OrderTypesPage';
 import { StatusOptionsPage } from '../pages/StatusOptionsPage';
 import { UserDetailPage } from '../pages/UserDetailPage';
+import { OrdersPage } from '../pages/OrdersPage';
 import { authData } from '../test-data/authData';
 import { TestCleanup } from '../utils/testCleanup';
 import { getStagingHostname } from '../utils/envConfig';
@@ -139,6 +140,8 @@ type TestFixtures = {
   authenticatedStatusOptionsPage: StatusOptionsPage;
   userDetailPage: UserDetailPage;
   authenticatedUserDetailPage: UserDetailPage;
+  ordersPage: OrdersPage;
+  authenticatedOrdersPage: OrdersPage;
   cleanup: TestCleanup;
 };
 
@@ -326,6 +329,17 @@ export const test = baseTest.extend<TestFixtures>({
     const userDetailPage = new UserDetailPage(page);
     await ensureAuthenticated(page, context);
     await use(userDetailPage);
+  },
+  ordersPage: async ({ page }, use) => {
+    const ordersPage = new OrdersPage(page);
+    await use(ordersPage);
+  },
+  authenticatedOrdersPage: async ({ page, context }, use) => {
+    const ordersPage = new OrdersPage(page);
+    await ensureAuthenticated(page, context);
+    await ordersPage.gotoOrders();
+    await page.waitForURL(/.*\/orders.*/);
+    await use(ordersPage);
   },
   cleanup: async ({ page }, use) => {
     const cleanup = new TestCleanup(page);
