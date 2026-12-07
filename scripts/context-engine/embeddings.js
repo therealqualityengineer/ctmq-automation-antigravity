@@ -55,8 +55,10 @@ async function getEmbeddingEngine(options = {}) {
     return { provider: cachedProvider, model: MODEL_ID, dims: EMBEDDING_DIMS, extractor: cachedPipeline };
   }
 
+  const localCached = hasLocalModelCache();
+
   // If network download is disallowed (e.g. query time) and cache doesn't exist, fall back cleanly
-  if (!allowDownload && !hasLocalModelCache()) {
+  if (!allowDownload && !localCached) {
     return { provider: 'hash-fallback', model: 'hash-384', dims: EMBEDDING_DIMS, extractor: null };
   }
 
@@ -67,12 +69,32 @@ async function getEmbeddingEngine(options = {}) {
     }
     env.cacheDir = MODEL_CACHE_DIR;
     env.allowLocalModels = true;
-    env.allowRemoteModels = Boolean(allowDownload);
 
-    const extractor = await pipeline('feature-extraction', MODEL_ID, {
-      dtype: 'q8',
-      local_files_only: !allowDownload
-    });
+    let extractor = null;
+    if (localCached) {
+      // Always try local ONNX cache first (zero network call even during index:sync)
+      try {
+        env.allowRemoteModels = false;
+        extractor = await pipeline('feature-extraction', MODEL_ID, {
+          dtype: 'q8',
+          local_files_only: true
+        });
+      } catch {
+        extractor = null;
+      }
+    }
+
+    if (!extractor && allowDownload) {
+      env.allowRemoteModels = true;
+      extractor = await pipeline('feature-extraction', MODEL_ID, {
+        dtype: 'q8',
+        local_files_only: false
+      });
+    }
+
+    if (!extractor) {
+      return { provider: 'hash-fallback', model: 'hash-384', dims: EMBEDDING_DIMS, extractor: null };
+    }
 
     cachedPipeline = extractor;
     cachedProvider = 'bge-small-en-v1.5';

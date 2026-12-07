@@ -139,10 +139,16 @@ Emit milestone check-in:
      npm run telemetry:emit -- --ticket {TicketNumber} --agent plan-agent --stage DEFINE --step jira-fetch --status passed --message "Fetched {TicketNumber} summary, acceptance criteria, and sub-tasks"
      ```
    - **Step 2.2 (`blueprint-read` & `testcase-design`)**:
-     ```bash
-     npm run telemetry:emit -- --ticket {TicketNumber} --agent plan-agent --stage DEFINE --step blueprint-read --status passed --artifact "context_docs/application_knowledge.md" --message "Grounded domain rules from context_docs/application_knowledge.md"
-     npm run telemetry:emit -- --ticket {TicketNumber} --agent plan-agent --stage DEFINE --step testcase-design --status in_progress --message "Designing Positive, Negative, and Edge/BVA test scenarios"
-     ```
+     - Run Plan-Scoped Hybrid RAG (`--scope planning`) to retrieve related prior Jira tickets, cross-module domain rules, and existing test plans (strictly excluding raw code):
+       ```bash
+       npm run rag:query -- --scope planning --ticket {TicketNumber} "<summary & domain keywords>"
+       ```
+     - Respect the `ABSTAIN` gate if ungrounded.
+     - Emit telemetry:
+       ```bash
+       npm run telemetry:emit -- --ticket {TicketNumber} --agent plan-agent --stage DEFINE --step blueprint-read --status passed --artifact "context_docs/application_knowledge.md" --message "Grounded requirements via Plan-Scoped Hybrid RAG (--scope planning)"
+       npm run telemetry:emit -- --ticket {TicketNumber} --agent plan-agent --stage DEFINE --step testcase-design --status in_progress --message "Designing Positive, Negative, and Edge/BVA test scenarios"
+       ```
 2. **Strict Role Boundary During Planning**:
    - Focus purely on business requirements, acceptance criteria, and domain logic from `context_docs/application_knowledge.md`.
    - Design Positive, Negative, and Edge/Boundary test scenarios using Equivalence Partitioning (EP), Boundary Value Analysis (BVA), State Transition, and Decision Table techniques.
@@ -176,14 +182,14 @@ Emit milestone check-in:
      ```bash
      npm run telemetry:emit -- --ticket {TicketNumber} --agent script-agent --stage BUILD --step corpus-query --status in_progress --message "Querying AST code corpus for reusable Page Objects & scenarios"
      ```
-   - Query the AST Code Corpus:
+   - Query the Script-Scoped Hybrid RAG Engine (BM25F + `int8` Vectors + Structural/Tickets Graph + Cross-Encoder Rerank + Duplicate & Affected-Specs Check):
      ```bash
-     npm run corpus:query -- "<feature keywords>"
+     npm run rag:query -- --scope automation --ticket {TicketNumber} "<feature keywords>"
      ```
-   - Deduplicate scenarios against existing `tests/*.spec.ts` and reuse existing Page Objects, fixtures, and `test-data/` exports.
+   - Deduplicate scenarios against existing `tests/*.spec.ts` (including semantic duplicate alerts `>= 0.85`) and reuse existing Page Objects, fixtures, and `test-data/` exports.
    - Consume `test-plans/{TicketNumber}-manual-report.md` (if present) and execute `script-agent`'s **Mandatory Triage, Segregation & Consolidation Plan (Step 2.5)**: classify every `plan-agent` TC into *Automate (Standalone)*, *Bundle / Parameterized Loop*, *Skip (Already Automated)*, or *Skip (Manual / One-Time Check)* — never blindly automating all Jira TCs 1-to-1 or creating single-visibility tests.
-   - Follow the **No Full-File Reads (`#L1-end`)** rule on files returned by `corpus:query` (always use targeted `StartLine`/`EndLine` ranges).
-   - Consult `context_docs/app_gotchas.md` for known timing, modal, or selector traps.
+   - Follow the **No Full-File Reads (`#L1-end`)** rule on files returned by `rag:query` / `corpus:query` (always use targeted `StartLine`/`EndLine` ranges).
+   - Consult `context_docs/app_gotchas.md` (and gotchas surfaced by `rag:query`) for known timing, modal, or selector traps.
    - Emit `passed` for `corpus-query` and `gotchas-check`, and `in_progress` for `code-author`:
      ```bash
      npm run telemetry:emit -- --ticket {TicketNumber} --agent script-agent --stage BUILD --step corpus-query --status passed --reused <count> --message "Queried code-corpus.json and checked deduplication"
@@ -231,13 +237,13 @@ Emit milestone check-in:
         - **Next Options**: Ask the user how they would like to proceed (e.g., log a defect, skip the blocked scenario, or re-run after an app fix).
 7. **Post-Pass Knowledge Sync (`corpus-sync`)** (Only when 100% of tests pass):
    - Update `test-plans/{TicketNumber}.md` and `context_docs/app_gotchas.md`.
-   - Rebuild the AST Code Corpus:
+   - Sync all 3 corpora, BM25F indexes, local `int8` vector stores, and Partitioned Knowledge Graph (~0.8s offline):
      ```bash
-     npm run build:corpus
+     npm run index:sync
      ```
    - Emit `VERIFY:corpus-sync`:
      ```bash
-     npm run telemetry:emit -- --ticket {TicketNumber} --agent script-agent --stage VERIFY --step corpus-sync --status passed --artifact ".context/code-corpus.json" --message "Synchronized AST code corpus and app_gotchas.md"
+     npm run telemetry:emit -- --ticket {TicketNumber} --agent script-agent --stage VERIFY --step corpus-sync --status passed --artifact ".context/code-corpus.json" --message "Synchronized 3-corpus BM25F, int8 vectors, Knowledge Graph, and app_gotchas.md"
      ```
 
 ---

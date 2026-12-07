@@ -45,11 +45,22 @@ Add Testcase {JiraTicket}
    - Summary & Description
    - Acceptance Criteria, Definition of Done, and User Persona
    - Existing sub-tasks (to check if `"QA Testing Antigravity"` already exists)
-4. **Domain Grounding**: Read `context_docs/application_knowledge.md` to evaluate the ticket against known entity relationships, roles, routes, and business rules.
+4. **Plan-Scoped Hybrid RAG Grounding (`--scope planning`)**:
+   - Run the Role-Scoped Hybrid RAG query using the ticket key and primary domain keywords:
+     ```bash
+     npm run rag:query -- --scope planning --ticket {JiraTicket} "<summary & domain keywords>"
+     ```
+   - This automatically fuses **BM25F + local `int8` vectors (`bge-small-en-v1.5`) + Tickets Knowledge Graph + Cross-Encoder Reranking (`ms-marco-MiniLM-L-6-v2`)** across **Corpus 1 (prior Jira tickets, test plans, TC rows, manual reports)** and **Corpus 2 (`application_knowledge.md`)** while mechanically blocking all raw automation code (`pages/`, `tests/`, `fixtures/`).
+   - Use the returned grounded packet to:
+     - Spot related prior Jira tickets, cross-module business rules (e.g., how Orders interact with Clients, Temps, Shifts, Certifications, Specialties), and historical bugs/edge cases.
+     - Check **`🚨 POTENTIAL SEMANTIC DUPLICATES`** (`cosine >= 0.85`) so you do not duplicate scenarios already covered by earlier tickets.
+     - Remember: Jira ticket text is labeled **`REQUIREMENT INPUT`** (not proven runtime behavior); prefer `Observed` manual reports and `Active` domain docs when resolving ambiguities.
+     - **Targeted Reads Only**: Use the `[Lstart-end]` line ranges returned by `rag:query` when reading specific sections of `context_docs/application_knowledge.md` or prior `test-plans/*.md`.
+   - **Calibrated `ABSTAIN` Safety Gate**: If `rag:query` returns `## ABSTAIN - THIS PACKET IS NOT GROUNDED`, do **not** invent unverified cross-module rules or legacy constraints. Refine your query keywords once if needed, or ground strictly in `{JiraTicket}`'s explicit Acceptance Criteria and flag any missing domain rules as open questions / live-verification items.
 5. Emit completion telemetry for `jira-fetch` and `blueprint-read`, and `in_progress` for `testcase-design`:
    ```bash
    npm run telemetry:emit -- --ticket {JiraTicket} --agent plan-agent --stage DEFINE --step jira-fetch --status passed --message "Fetched {JiraTicket} requirements & sub-tasks"
-   npm run telemetry:emit -- --ticket {JiraTicket} --agent plan-agent --stage DEFINE --step blueprint-read --status passed --artifact "context_docs/application_knowledge.md" --message "Grounded domain rules from context_docs/application_knowledge.md"
+   npm run telemetry:emit -- --ticket {JiraTicket} --agent plan-agent --stage DEFINE --step blueprint-read --status passed --artifact "context_docs/application_knowledge.md" --message "Grounded requirements via Plan-Scoped Hybrid RAG (--scope planning)"
    npm run telemetry:emit -- --ticket {JiraTicket} --agent plan-agent --stage DEFINE --step testcase-design --status in_progress --message "Designing Positive, Negative, and Edge/BVA test scenarios"
    ```
 
@@ -97,13 +108,17 @@ Structure test cases into three primary categories:
 1. Save the identical test plan locally under `test-plans/{JiraTicket}.md`.
 2. This establishes local repository knowledge so `script-agent` can author automation specs offline without re-querying Jira, ensuring Git traceability alongside code changes.
 
-### Step 5: Update Application Knowledge Blueprint & Emit Live Telemetry
+### Step 5: Update Application Knowledge Blueprint, Sync 3-Corpus Index & Emit Live Telemetry
 1. If the ticket introduces new business rules, entity lifecycles, permissions, or routes, append/update them into `context_docs/application_knowledge.md`.
-2. Emit `DEFINE` stage telemetry so the **QA-SDLC Live Dashboard** (`http://127.0.0.1:5174`) reflects test design completion:
+2. Run incremental 3-Corpus + Vector + Knowledge Graph sync (~0.8s offline) so the new test plan and updated domain rules are immediately indexed for subsequent tickets:
    ```bash
-   npm run telemetry:emit -- --ticket {JiraTicket} --agent plan-agent --stage DEFINE --step subtask-sync --status passed --message "Updated QA Testing Antigravity sub-task & saved test-plans/{JiraTicket}.md"
+   npm run index:sync
    ```
-3. This ensures subsequent tickets benefit from cumulative domain learning and real-time velocity tracking.
+3. Emit `DEFINE` stage telemetry so the **QA-SDLC Live Dashboard** (`http://127.0.0.1:5174`) reflects test design completion:
+   ```bash
+   npm run telemetry:emit -- --ticket {JiraTicket} --agent plan-agent --stage DEFINE --step subtask-sync --status passed --message "Updated QA Testing Antigravity sub-task, saved test-plans/{JiraTicket}.md & synced RAG index"
+   ```
+4. This ensures subsequent tickets benefit from cumulative domain learning and real-time velocity tracking.
 
 ---
 

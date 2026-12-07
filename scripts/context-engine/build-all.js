@@ -15,8 +15,10 @@ const path = require('path');
 const { buildJiraCorpus } = require('./jira-chunker');
 const { buildDocsCorpus } = require('./doc-chunker');
 const { buildCodeCorpus } = require('./ast-chunker');
+const { buildKnowledgeGraph } = require('./graph-builder');
 
 const VECTOR_STORE_PATH = path.join(__dirname, 'vector-store.js');
+const RERANKER_PATH = path.join(__dirname, 'reranker.js');
 
 function parseArgs(argv = process.argv.slice(2)) {
   const opts = {
@@ -73,6 +75,19 @@ async function buildAll(options = {}) {
     console.log('');
   }
 
+  // 5. Phase 6.1: Partitioned Knowledge Graph (graph-structural.json + graph-tickets.json)
+  const graphOut = buildKnowledgeGraph();
+  console.log('');
+
+  // 6. Phase 6.2: Warm local ONNX Cross-Encoder Reranker during full builds (never blocks offline sync)
+  let rerankerProvider = null;
+  if (!options.sync && options.withVectors && fs.existsSync(RERANKER_PATH)) {
+    const { warmRerankerModel } = require('./reranker');
+    const rk = await warmRerankerModel();
+    rerankerProvider = rk.provider;
+    console.log(`🎯 Cross-Encoder Reranker Ready: ${rk.provider} (${rk.model})\n`);
+  }
+
   const totalChunks =
     jiraOut.corpus.chunks.length +
     docsOut.corpus.chunks.length +
@@ -84,7 +99,7 @@ async function buildAll(options = {}) {
   const elapsedSec = ((Date.now() - start) / 1000).toFixed(2);
 
   console.log('='.repeat(72));
-  console.log(`✅ 3-Corpus ${modeLabel} Complete in ${elapsedSec}s`);
+  console.log(`✅ 3-Corpus + Graph ${modeLabel} Complete in ${elapsedSec}s`);
   console.log(`   • Corpus 1 (Jira & Test Plans): ${jiraOut.corpus.chunks.length} chunks`);
   console.log(`   • Corpus 2 (Domain & Gotcha Docs): ${docsOut.corpus.chunks.length} chunks`);
   console.log(`   • Corpus 3 (TypeScript Code AST): ${codeOut.corpus.chunks.length} chunks`);
@@ -94,9 +109,16 @@ async function buildAll(options = {}) {
       `   • Local int8 Vectors: ${vectorStats.totalVectors} vectors (${vectorStats.provider}, reused=${vectorStats.reused}, embedded=${vectorStats.embedded}, disk=${vectorStats.totalKb} KB)`
     );
   }
+  console.log(
+    `   • Partitioned Graph: structural=${graphOut.structuralGraph.metadata.totalNodes}n/${graphOut.structuralGraph.metadata.totalEdges}e | ` +
+    `tickets=${graphOut.ticketsGraph.metadata.totalNodes}n/${graphOut.ticketsGraph.metadata.totalEdges}e`
+  );
+  if (rerankerProvider) {
+    console.log(`   • Cross-Encoder Reranker: ${rerankerProvider}`);
+  }
   console.log('='.repeat(72) + '\n');
 
-  return { jira: jiraOut, docs: docsOut, code: codeOut, vectorStats };
+  return { jira: jiraOut, docs: docsOut, code: codeOut, vectorStats, graphOut, rerankerProvider };
 }
 
 if (require.main === module) {

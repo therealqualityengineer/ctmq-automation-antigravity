@@ -59,24 +59,29 @@ Before querying code or authoring Playwright tests, `script-agent` automatically
      - Use the exact verified routes, visible labels, accessible control names, toast/validation error strings, and timing quirks to avoid selector guesswork and eliminate RCA retries.
      - Use the manual verification results to safely classify already-verified visual/layout/copy/one-time scenarios into **Bucket 4 (`Manual / One-Time Check — Already Verified Live`)** so the Playwright suite stays lean.
 
-### Step 2: Query Code Corpus & Deduplication Check (The Agent's Retrieval Step)
-Before inspecting raw files, run the Code Corpus Query tool with the ticket's primary keywords:
+### Step 2: Script-Scoped Hybrid RAG Retrieval, Deduplication & Impact Check (`--scope automation`)
+Before inspecting raw files, run the Role-Scoped Hybrid RAG Engine with the ticket key and feature keywords:
 ```bash
-npm run corpus:query -- "<feature keywords>"
+npm run rag:query -- --scope automation --ticket {JiraTicket} "<feature keywords>"
 ```
-*(Example: `npm run corpus:query -- "certifications specialties"` or `npm run corpus:query -- "status options"`)*
+*(Example: `npm run rag:query -- --scope automation --ticket CTMQ-86 "Orders New Order modal active client listbox"`)*
+*(For targeted single-corpus lexical lookups or debugging, `npm run corpus:query -- "<keywords>"` remains available.)*
 
-Evaluate the returned AST chunks:
-1. **Existing Test Scenarios (Strict Deduplication & Pruning Check)**:
-   - Review every existing test scenario and fixture returned by `corpus:query`.
+This automatically fuses **Anchor Exact Matches + BM25F + local `int8` vectors (`bge-small-en-v1.5`) + Partitioned Knowledge Graph + Cross-Encoder Reranking (`ms-marco-MiniLM-L-6-v2`)** across **Corpus 3 (TS Code AST)** and **Corpus 2 (`app_gotchas.md` & `application_knowledge.md`)**, plus ticket-to-spec links.
+
+Evaluate the returned grounded RAG packet:
+1. **Calibrated `ABSTAIN` Safety Gate**:
+   - If `rag:query` emits `## ABSTAIN - THIS PACKET IS NOT GROUNDED`, **never guess selectors, fixtures, or routes**. Refine query terms once if needed; if still ungrounded (e.g., brand-new module), rely strictly on `test-plans/{JiraTicket}-manual-report.md` from `manual-qa-agent` and/or a targeted `scratch/` DOM probe.
+2. **Existing Test Scenarios & Semantic Duplicate Alerts (`cosine >= 0.85`)**:
+   - Review every existing test scenario and **`🚨 POTENTIAL SEMANTIC DUPLICATES`** alert returned by `rag:query`.
    - Compare each Jira test case from `plan-agent` against the existing suite.
    - If a scenario (e.g., duplicate email checks, required field validations, unauthenticated redirect, responsive layout, page reload, modal cancel/close, or an existing CRUD happy path) is already automated by previous tickets, **do NOT write a duplicate test**. Either mark it **`Skip — Already Automated`** (citing the exact existing spec & test title) or augment an existing test only if genuinely new assertions are required.
-2. **Page Objects & Reusable Methods**:
-   - Inspect which Page Object classes already exist and what properties and methods/signatures (`[Lstart-end]`) are returned by `corpus:query`.
-   - Identify which existing methods can be called directly in the new spec vs. what truly needs to be created new.
+3. **Page Objects, Fixtures, Gotchas & Graph-Linked Affected Specs**:
+   - Inspect matched Page Object classes, properties, methods (`[Lstart-end]`), fixtures, `test-data/` exports, attached `app_gotchas.md` entries, and `🕸️ GRAPH-LINKED AFFECTED SPECS`.
+   - When modifying shared Page Objects, fixtures, or utilities, run `npm run graph:affected -- <changed files>` to identify all impacted regression specs.
    - **Strict Surgical Read Rule (No Full-File Reads)**:
-     - **Never** call `read_file` without `StartLine` and `EndLine` (`#L1-end`) on Page Objects, Specs, `customFixtures.ts`, or `test-data/` files that are already returned by `corpus:query`.
-     - Use the complete property list, method signatures, and `[Lstart-end]` line ranges emitted by `corpus:query` directly.
+     - **Never** call `read_file` without `StartLine` and `EndLine` (`#L1-end`) on Page Objects, Specs, `customFixtures.ts`, or `test-data/` files returned by `rag:query` / `corpus:query`.
+     - Use the complete property list, method signatures, and `[Lstart-end]` line ranges emitted directly.
      - When you need to inspect a specific method or read the bottom of a Page Object / Test Data file to prepare an `edit_file` target, **always pass a narrow `StartLine` and `EndLine` window** (e.g., 15–25 lines such as `StartLine: 275, EndLine: 293`).
 
 ### Step 2.5: Mandatory Automation Triage, Segregation & Consolidation Plan (BEFORE Writing Any Code)
@@ -202,8 +207,8 @@ Only after tests pass successfully (or after explicit user resolution):
    - Add a comment or update description with the **Automation Triage & Execution Summary**:
      - Total Jira TCs reviewed vs. lean Playwright tests authored (with breakdown of Bundled/Loop, Skipped Duplicates, and Manual/One-Time).
      - Spec file path, test execution pass status, and PR/branch reference.
-4. **Auto-Update Code Corpus (`.context/code-corpus.json`)**:
-   - Execute `npm run build:corpus` to immediately sync all newly created or updated Page Objects, methods, and test scenarios into the repository's AST code corpus.
+4. **Auto-Update 3-Corpus Index, Local `int8` Vectors & Knowledge Graph**:
+   - Execute `npm run index:sync` (~0.8s incremental offline sync) to immediately synchronize all newly created or updated Page Objects, methods, test scenarios, test plans, `app_gotchas.md`, `int8` vector stores (`.i8`), and partitioned Knowledge Graph (`graph-structural.json` & `graph-tickets.json`).
 
 ---
 
@@ -306,9 +311,9 @@ export const profileData = {
 
 ## Live Dashboard Telemetry Hooks (`http://127.0.0.1:5174`)
 During `Write test {JiraTicket}`, emit stage events via `npm run telemetry:emit` so the **QA-SDLC Live Dashboard** updates in real time:
-1. **After Step 2 (`corpus:query`)**:
+1. **After Step 2 (`rag:query --scope automation`)**:
    ```bash
-   npm run telemetry:emit -- --ticket {JiraTicket} --agent script-agent --stage BUILD --step corpus-query --status passed --reused <count> --message "Queried code-corpus.json and checked deduplication"
+   npm run telemetry:emit -- --ticket {JiraTicket} --agent script-agent --stage BUILD --step corpus-query --status passed --reused <count> --message "Queried Script-Scoped Hybrid RAG (--scope automation) and checked deduplication & affected specs"
    ```
 2. **After Step 4 (`code-author`)**:
    ```bash
@@ -324,7 +329,7 @@ During `Write test {JiraTicket}`, emit stage events via `npm run telemetry:emit`
      ```bash
      npm run telemetry:emit -- --ticket {JiraTicket} --agent script-agent --stage VERIFY --step rca-heal --status repaired --rcaAttempt 1 --message "Diagnosed and fixed failure via probe"
      ```
-4. **After Corpus Rebuild (`build:corpus`)**:
+4. **After 3-Corpus + Graph Sync (`index:sync`)**:
    ```bash
-   npm run telemetry:emit -- --ticket {JiraTicket} --agent script-agent --stage VERIFY --step corpus-sync --status passed --artifact ".context/code-corpus.json" --message "Synchronized AST code corpus and app_gotchas.md"
+   npm run telemetry:emit -- --ticket {JiraTicket} --agent script-agent --stage VERIFY --step corpus-sync --status passed --artifact ".context/code-corpus.json" --message "Synchronized 3-corpus BM25F, int8 vectors, Knowledge Graph, and app_gotchas.md"
    ```
