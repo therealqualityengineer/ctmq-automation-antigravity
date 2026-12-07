@@ -2,17 +2,17 @@
   "metadata": {
     "version": "1.0.0",
     "partition": "structural",
-    "generatedAt": "2026-12-07T12:12:29.360Z",
-    "totalNodes": 171,
-    "totalEdges": 366,
+    "generatedAt": "2026-12-07T13:01:21.960Z",
+    "totalNodes": 174,
+    "totalEdges": 378,
     "nodeCountsByType": {
       "page_object": 20,
       "route": 29,
-      "test_data": 28,
+      "test_data": 29,
       "util": 6,
       "fixture": 39,
-      "spec": 34,
-      "gotcha": 15
+      "spec": 35,
+      "gotcha": 16
     }
   },
   "nodes": {
@@ -84,7 +84,7 @@
       "module": "clients",
       "chunkId": "pages/ClientDetailPage.ts#ClientDetailPage",
       "startLine": 5,
-      "endLine": 330
+      "endLine": 332
     },
     "page:pages/ClientPage.ts": {
       "id": "page:pages/ClientPage.ts",
@@ -184,7 +184,7 @@
       "module": "temps",
       "chunkId": "pages/TempDetailPage.ts#TempDetailPage",
       "startLine": 5,
-      "endLine": 168
+      "endLine": 172
     },
     "page:pages/TempPage.ts": {
       "id": "page:pages/TempPage.ts",
@@ -538,6 +538,14 @@
       "file": "test-data/ordersNavData.ts",
       "module": "orders",
       "chunkId": "test-data/ordersNavData.ts#ordersNavData"
+    },
+    "data:test-data/postCreateViewModeData.ts": {
+      "id": "data:test-data/postCreateViewModeData.ts",
+      "type": "test_data",
+      "name": "postCreateViewModeData",
+      "file": "test-data/postCreateViewModeData.ts",
+      "module": "general",
+      "chunkId": "test-data/postCreateViewModeData.ts#postCreateViewModeData"
     },
     "data:test-data/shiftsData.ts": {
       "id": "data:test-data/shiftsData.ts",
@@ -1524,6 +1532,24 @@
         "tests/ordersNewModal.spec.ts#TC-10_-_Verify_POST__api_orders_401_auth_guard__40"
       ]
     },
+    "spec:tests/postCreateViewMode.spec.ts": {
+      "id": "spec:tests/postCreateViewMode.spec.ts",
+      "type": "spec",
+      "name": "postCreateViewMode.spec.ts",
+      "file": "tests/postCreateViewMode.spec.ts",
+      "module": "general",
+      "testCount": 5,
+      "describes": [
+        "CTMQ-90 - Temp & Client Post-Create View Mode & Action Buttons"
+      ],
+      "chunkIds": [
+        "tests/postCreateViewMode.spec.ts#TC-01_-_Temp_Create_transitions_to_View_mode_and_s",
+        "tests/postCreateViewMode.spec.ts#TC-02_-_Client_Create_transitions_to_View_mode_and",
+        "tests/postCreateViewMode.spec.ts#TC-03_-_Existing_Temp___Client_View_Edit_mode_butt",
+        "tests/postCreateViewMode.spec.ts#TC-04___TC-05_-_Temp___Client_validation_and_dupli",
+        "tests/postCreateViewMode.spec.ts#TC-06___TC-07_-_Reload_and_browser_Back_Forward_on"
+      ]
+    },
     "spec:tests/shifts.spec.ts": {
       "id": "spec:tests/shifts.spec.ts",
       "type": "spec",
@@ -2005,16 +2031,27 @@
       "startLine": 170,
       "endLine": 184
     },
-    "gotcha:context_docs/app_gotchas.md#15_how_to_add_new_learnings_here": {
-      "id": "gotcha:context_docs/app_gotchas.md#15_how_to_add_new_learnings_here",
+    "gotcha:context_docs/app_gotchas.md#15_temp_client_post_create_view_transition_replace_true_hist": {
+      "id": "gotcha:context_docs/app_gotchas.md#15_temp_client_post_create_view_transition_replace_true_hist",
       "type": "gotcha",
-      "name": "15. How to Add New Learnings Here",
+      "name": "15. Temp & Client Post-Create View Transition, `replace: true` History & Inline `409` Error (`CTMQ-90`)",
       "file": "context_docs/app_gotchas.md",
-      "module": "general",
-      "chunkId": "context_docs/app_gotchas.md#15_how_to_add_new_learnings_here",
+      "module": "temps",
+      "chunkId": "context_docs/app_gotchas.md#15_temp_client_post_create_view_transition_replace_true_hist",
       "evidenceTier": "Active",
       "startLine": 185,
-      "endLine": 190
+      "endLine": 196
+    },
+    "gotcha:context_docs/app_gotchas.md#16_how_to_add_new_learnings_here": {
+      "id": "gotcha:context_docs/app_gotchas.md#16_how_to_add_new_learnings_here",
+      "type": "gotcha",
+      "name": "16. How to Add New Learnings Here",
+      "file": "context_docs/app_gotchas.md",
+      "module": "general",
+      "chunkId": "context_docs/app_gotchas.md#16_how_to_add_new_learnings_here",
+      "evidenceTier": "Active",
+      "startLine": 197,
+      "endLine": 202
     }
   },
   "edges": [
@@ -2466,6 +2503,11 @@
     {
       "from": "page:pages/ClientDetailPage.ts",
       "relation": "has_gotcha",
+      "to": "gotcha:context_docs/app_gotchas.md#15_temp_client_post_create_view_transition_replace_true_hist"
+    },
+    {
+      "from": "page:pages/ClientDetailPage.ts",
+      "relation": "has_gotcha",
       "to": "gotcha:context_docs/app_gotchas.md#7_dynamic_status_options_temp_client_status_length_constrain"
     },
     {
@@ -2815,6 +2857,11 @@
     },
     {
       "from": "page:pages/TempDetailPage.ts",
+      "relation": "has_gotcha",
+      "to": "gotcha:context_docs/app_gotchas.md#15_temp_client_post_create_view_transition_replace_true_hist"
+    },
+    {
+      "from": "page:pages/TempDetailPage.ts",
       "relation": "imports_data",
       "to": "data:test-data/addTempData.ts"
     },
@@ -2837,6 +2884,11 @@
       "from": "page:pages/TempPage.ts",
       "relation": "extends",
       "to": "page:pages/BasePage.ts"
+    },
+    {
+      "from": "page:pages/TempPage.ts",
+      "relation": "has_gotcha",
+      "to": "gotcha:context_docs/app_gotchas.md#15_temp_client_post_create_view_transition_replace_true_hist"
     },
     {
       "from": "page:pages/TempPage.ts",
@@ -3542,6 +3594,51 @@
       "from": "spec:tests/orderTypes.spec.ts",
       "relation": "uses_fixture",
       "to": "fixture:orderTypesPage"
+    },
+    {
+      "from": "spec:tests/postCreateViewMode.spec.ts",
+      "relation": "imports_data",
+      "to": "data:test-data/postCreateViewModeData.ts"
+    },
+    {
+      "from": "spec:tests/postCreateViewMode.spec.ts",
+      "relation": "uses_fixture",
+      "to": "fixture:authenticatedClientDetailPage"
+    },
+    {
+      "from": "spec:tests/postCreateViewMode.spec.ts",
+      "relation": "uses_fixture",
+      "to": "fixture:authenticatedTempDetailPage"
+    },
+    {
+      "from": "spec:tests/postCreateViewMode.spec.ts",
+      "relation": "uses_fixture",
+      "to": "fixture:authenticatedTempPage"
+    },
+    {
+      "from": "spec:tests/postCreateViewMode.spec.ts",
+      "relation": "uses_fixture",
+      "to": "fixture:cleanup"
+    },
+    {
+      "from": "spec:tests/postCreateViewMode.spec.ts",
+      "relation": "uses_fixture",
+      "to": "fixture:clientDetailPage"
+    },
+    {
+      "from": "spec:tests/postCreateViewMode.spec.ts",
+      "relation": "uses_fixture",
+      "to": "fixture:clientPage"
+    },
+    {
+      "from": "spec:tests/postCreateViewMode.spec.ts",
+      "relation": "uses_fixture",
+      "to": "fixture:navigationPage"
+    },
+    {
+      "from": "spec:tests/postCreateViewMode.spec.ts",
+      "relation": "uses_fixture",
+      "to": "fixture:tempDetailPage"
     },
     {
       "from": "spec:tests/shifts.spec.ts",
@@ -4297,6 +4394,10 @@
       },
       {
         "relation": "has_gotcha",
+        "to": "gotcha:context_docs/app_gotchas.md#15_temp_client_post_create_view_transition_replace_true_hist"
+      },
+      {
+        "relation": "has_gotcha",
         "to": "gotcha:context_docs/app_gotchas.md#7_dynamic_status_options_temp_client_status_length_constrain"
       },
       {
@@ -4596,6 +4697,10 @@
         "to": "page:pages/BaseTempFormPage.ts"
       },
       {
+        "relation": "has_gotcha",
+        "to": "gotcha:context_docs/app_gotchas.md#15_temp_client_post_create_view_transition_replace_true_hist"
+      },
+      {
         "relation": "imports_data",
         "to": "data:test-data/addTempData.ts"
       },
@@ -4616,6 +4721,10 @@
       {
         "relation": "extends",
         "to": "page:pages/BasePage.ts"
+      },
+      {
+        "relation": "has_gotcha",
+        "to": "gotcha:context_docs/app_gotchas.md#15_temp_client_post_create_view_transition_replace_true_hist"
       },
       {
         "relation": "imports_page",
@@ -5230,6 +5339,44 @@
       {
         "relation": "uses_fixture",
         "to": "fixture:orderTypesPage"
+      }
+    ],
+    "spec:tests/postCreateViewMode.spec.ts": [
+      {
+        "relation": "imports_data",
+        "to": "data:test-data/postCreateViewModeData.ts"
+      },
+      {
+        "relation": "uses_fixture",
+        "to": "fixture:authenticatedClientDetailPage"
+      },
+      {
+        "relation": "uses_fixture",
+        "to": "fixture:authenticatedTempDetailPage"
+      },
+      {
+        "relation": "uses_fixture",
+        "to": "fixture:authenticatedTempPage"
+      },
+      {
+        "relation": "uses_fixture",
+        "to": "fixture:cleanup"
+      },
+      {
+        "relation": "uses_fixture",
+        "to": "fixture:clientDetailPage"
+      },
+      {
+        "relation": "uses_fixture",
+        "to": "fixture:clientPage"
+      },
+      {
+        "relation": "uses_fixture",
+        "to": "fixture:navigationPage"
+      },
+      {
+        "relation": "uses_fixture",
+        "to": "fixture:tempDetailPage"
       }
     ],
     "spec:tests/shifts.spec.ts": [
@@ -6224,6 +6371,20 @@
         "from": "page:pages/OrdersPage.ts"
       }
     ],
+    "gotcha:context_docs/app_gotchas.md#15_temp_client_post_create_view_transition_replace_true_hist": [
+      {
+        "relation": "has_gotcha",
+        "from": "page:pages/ClientDetailPage.ts"
+      },
+      {
+        "relation": "has_gotcha",
+        "from": "page:pages/TempDetailPage.ts"
+      },
+      {
+        "relation": "has_gotcha",
+        "from": "page:pages/TempPage.ts"
+      }
+    ],
     "data:test-data/clientData.ts": [
       {
         "relation": "imports_data",
@@ -6527,6 +6688,10 @@
       },
       {
         "relation": "uses_fixture",
+        "from": "spec:tests/postCreateViewMode.spec.ts"
+      },
+      {
+        "relation": "uses_fixture",
         "from": "spec:tests/tempDetail.spec.ts"
       }
     ],
@@ -6578,6 +6743,10 @@
       {
         "relation": "uses_fixture",
         "from": "spec:tests/orderTypes.spec.ts"
+      },
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/postCreateViewMode.spec.ts"
       },
       {
         "relation": "uses_fixture",
@@ -6915,6 +7084,10 @@
       },
       {
         "relation": "uses_fixture",
+        "from": "spec:tests/postCreateViewMode.spec.ts"
+      },
+      {
+        "relation": "uses_fixture",
         "from": "spec:tests/tempNavigation.spec.ts"
       }
     ],
@@ -6972,6 +7145,10 @@
       {
         "relation": "uses_fixture",
         "from": "spec:tests/deleteConfirmationFeedback.spec.ts"
+      },
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/postCreateViewMode.spec.ts"
       }
     ],
     "fixture:authenticatedClientPage": [
@@ -6996,6 +7173,10 @@
       {
         "relation": "uses_fixture",
         "from": "spec:tests/dynamicStatusOptions.spec.ts"
+      },
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/postCreateViewMode.spec.ts"
       }
     ],
     "fixture:clientPage": [
@@ -7006,6 +7187,10 @@
       {
         "relation": "uses_fixture",
         "from": "spec:tests/clientNavigation.spec.ts"
+      },
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/postCreateViewMode.spec.ts"
       }
     ],
     "data:test-data/clientNavData.ts": [
@@ -7045,6 +7230,10 @@
       },
       {
         "relation": "uses_fixture",
+        "from": "spec:tests/postCreateViewMode.spec.ts"
+      },
+      {
+        "relation": "uses_fixture",
         "from": "spec:tests/tempCertificationSpecialty.spec.ts"
       },
       {
@@ -7080,6 +7269,10 @@
       {
         "relation": "uses_fixture",
         "from": "spec:tests/dynamicStatusOptions.spec.ts"
+      },
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/postCreateViewMode.spec.ts"
       },
       {
         "relation": "uses_fixture",
@@ -7158,6 +7351,12 @@
       {
         "relation": "imports_data",
         "from": "spec:tests/orderTypes.spec.ts"
+      }
+    ],
+    "data:test-data/postCreateViewModeData.ts": [
+      {
+        "relation": "imports_data",
+        "from": "spec:tests/postCreateViewMode.spec.ts"
       }
     ],
     "data:test-data/shiftsData.ts": [

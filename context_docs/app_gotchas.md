@@ -182,7 +182,19 @@ This living register records practical DOM quirks, timing workarounds, locator p
 
 ---
 
-## 15. How to Add New Learnings Here
+## 15. Temp & Client Post-Create View Transition, `replace: true` History & Inline `409` Error (`CTMQ-90`)
+- **Symptom / Quirk**:
+  1. Direct navigation to `/temp/:id` or `/client/:id` renders a brief async loading state before `h1` (`View Temp` / `View Client`) and form inputs mount; calling `areAllFieldsDisabled()` immediately after `waitForURL` can inspect zero inputs.
+  2. Post-create navigation from `/temp/new` $\rightarrow$ `/temp/:id` and `/client/new` $\rightarrow$ `/client/:id` uses router `replace: true` and clears one-shot creation feedback state (`p[role="status"]` `"Temp created successfully."` / `"Client created successfully."`). Browser Back from `/:id` returns directly to `/temp` or `/client` (not `/new`), and Forward returns to `/:id` with no stale banner.
+  3. Duplicate email (`409 Conflict`) on both `/temp/new` and `/client/new` renders an inline `<p class="mt-1 text-xs text-red-700">That email address is already in use.</p>` rather than `[role="alert"]`.
+- **Solution**:
+  - Always wait for `expect(pageHeading).toHaveText('View Temp' | 'View Client')` (or `editButton` visible) before checking `areAllFieldsDisabled()`.
+  - Use `TempDetailPage.duplicateEmailError` and `ClientDetailPage.duplicateEmailError` (`getByText('That email address is already in use.')`) instead of `[role="alert"]` for `409` duplicate-email assertions.
+  - Assert `expect(deleteButton).toBeHidden()` in Create and Edit modes (`Delete` is strictly View-mode-only).
+
+---
+
+## 16. How to Add New Learnings Here
 When you complete RCA on a failed test or discover an application quirk:
 1. Provide a clear **Symptom / Quirk** description.
 2. Provide the verified **Solution / Workaround** implemented in Page Objects or fixtures.

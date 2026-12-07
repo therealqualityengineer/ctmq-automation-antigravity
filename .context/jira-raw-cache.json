@@ -1,10 +1,10 @@
 {
   "metadata": {
     "project": "CTMQ",
-    "lastSyncedAt": "2026-12-07T12:07:31.056Z",
-    "highWaterUpdated": "2026-12-07T13:33+0530",
-    "source": "import:output.txt",
-    "issueCount": 99
+    "lastSyncedAt": "2026-12-07T12:41:53.457Z",
+    "highWaterUpdated": "2026-12-07T18:11+0530",
+    "source": "import:jira-upsert-CTMQ-90.json",
+    "issueCount": 100
   },
   "issues": {
     "CTMQ-88": {
@@ -119,22 +119,16 @@
     },
     "CTMQ-90": {
       "key": "CTMQ-90",
-      "id": "10491",
+      "id": "CTMQ-90",
       "summary": "[Temp/Client] Form stays editable with Save/Cancel buttons after creating a new Temp or Client instead of switching to View mode with Edit and Delete",
-      "description": "## Environment\n\n* **Reported URL**: `https://ctmq-7r5p.onrender.com/temp/new` (also reproducible on `/client/new` and local dev `http://localhost:5173`)\n* **API**: `POST /api/temps`, `POST /api/clients` (local dev `https://localhost:7031`)\n* **User Role**: Staffing Admin\n* **Affected Modules**: Temp (`AddTempPage`, `TempEditPage`), Client (`AddClientPage`, `ClientEditPage`)\n\n## Preconditions\n\n* Signed in as an active **Staffing Admin** user.\n* At least one active Temp Status option, Client Status option, Certification, and mapped Specialty exist in Admin General Settings.\n\n## Steps to Reproduce\n\n### Scenario A — Create New Temp\n\n1. Navigate to **Temp** (`/temp`) and click **+ Add Temp** (`/temp/new`).\n2. Fill in all mandatory fields with valid values (e.g., First Name, Last Name, Cell Phone, unique Email, Address, City, State, valid 5-digit ZIP to populate County, Status, Certification, and Specialty; optionally Date of Birth, Gender, Marital Status).\n3. Click **Save**.\n4. Observe the page state, form inputs, and action buttons after the success banner (`Temp created successfully.`) appears.\n\n### Scenario B — Create New Client\n\n1. Navigate to **Client** (`/client`) and click **+ Add Client** (`/client/new`).\n2. Fill in all mandatory fields with valid values (Full Name, unique Email, Address, City, State, valid 5-digit ZIP to populate County, Status).\n3. Click **Save**.\n4. Observe the page state, form inputs, and action buttons after the success banner (`Client created successfully.`) appears.\n\n### Scenario C — Edit Mode Action Buttons (Temp & Client)\n\n1. Open any existing Temp (`/temp/:id`) or Client (`/client/:id`) in View mode.\n2. Click **Edit** to enter Edit mode.\n3. Observe the action buttons at the bottom of the form.\n\n## Expected Result\n\n* **After saving a newly created Temp or Client**:\n\n    * The record is created and the success banner (`Temp created successfully.` / `Client created successfully.`) is displayed.\n    * The page transitions to read-only **View** mode for the newly created record (e.g., navigating to `/temp/:id` or `/client/:id` with the persisted record and success banner).\n    * All form fields become **non-editable** (disabled/read-only).\n    * Only two action buttons are displayed: **Edit** and **Delete**.\n    \n* **Button visibility rules across Create, Edit, and View modes (Temp & Client)**:\n\n    * **Create mode** (`/temp/new`, `/client/new`) and **Edit mode** (`TempEditPage`, `ClientEditPage` while editing): fields are editable and **only** **Save** and **Cancel** buttons are displayed (no **Delete** button).\n    * **View mode** (after saving a new record, after saving edits, or when opening an existing record): all fields are non-editable and **only** **Edit** and **Delete** buttons are displayed.\n    \n\n## Actual Result\n\n* After clicking **Save** on **Add Temp** (`/temp/new`) or **Add Client** (`/client/new`), the record is created and the success banner is shown, **but**:\n\n    * The page remains on `/temp/new` (or `/client/new`) with the heading still showing **Add Temp** / **Add Client**.\n    * All form fields remain **editable**.\n    * The action buttons remain **Save** and **Cancel** instead of switching to **Edit** and **Delete**.\n    \n* Additionally, when switching an existing Temp (`/temp/:id`) or Client (`/client/:id`) into **Edit** mode, **Delete** remains visible alongside **Save** and **Cancel** (3 buttons instead of only **Save** and **Cancel**).\n\n## Acceptance Criteria\n\n1. On **Add Temp** (`/temp/new`), after a successful `POST /api/temps`, the page transitions into read-only **View** mode for the newly created Temp (`/temp/:id`), displaying the `Temp created successfully.` success banner, all fields disabled/non-editable, and **only** the **Edit** and **Delete** buttons.\n2. On **Add Client** (`/client/new`), after a successful `POST /api/clients`, the page transitions into read-only **View** mode for the newly created Client (`/client/:id`), displaying the `Client created successfully.` success banner, all fields disabled/non-editable, and **only** the **Edit** and **Delete** buttons.\n3. In **View** mode on both Temp (`/temp/:id`) and Client (`/client/:id`), clicking **Edit** enables the fields and displays **only** **Save** and **Cancel** (the **Delete** button is hidden while editing).\n4. In **Edit** mode on both Temp (`/temp/:id`) and Client (`/client/:id`), clicking **Save** (on success) or **Cancel** returns all fields to non-editable **View** mode and displays **only** **Edit** and **Delete**.\n5. In **View** mode immediately after creating a Temp or Client, clicking **Edit** allows updating the newly created record (`PUT /api/temps/{id}` / `PUT /api/clients/{id}`), and clicking **Delete** opens the confirmation modal and deletes the newly created record (`DELETE /api/temps/{id}` / `DELETE /api/clients/{id}`).\n6. On validation or API error during Create (`400`/`409`/network error), the form stays in Create mode with fields editable, displays the error feedback, and keeps **Save** and **Cancel** buttons.\n7. Page refresh and browser Back/Forward navigation work cleanly on the transitioned `/temp/:id` and `/client/:id` routes without re-displaying stale one-shot creation success banners.\n\n## Technical / Implementation Notes\n\n* Both `POST /api/temps` (`TempsController.cs`) and `POST /api/clients` (`ClientsController.cs`) already return `201 Created` with the created detail DTO containing `id`.\n* `frontend/src/temp/AddTempPage.tsx` (line 295) and `frontend/src/client/AddClientPage.tsx` (line 230) currently only call `setSaveState('success')` instead of reading the created record's `id` and navigating to `/temp/${created.id}` / `/client/${created.id}` (e.g., passing the one-shot success feedback via router `state` consumed by `TempEditPage` / `ClientEditPage`, and clearing history state so refresh doesn't replay the banner).\n* `frontend/src/temp/TempEditPage.tsx` (lines 854–889) and `frontend/src/client/ClientEditPage.tsx` (lines 624–659) currently render the **Delete** button outside the `isEditing ? (...) : (...)` branch; moving **Delete** inside the View-mode branch ensures Edit mode shows only **Save** and **Cancel**, and View mode shows only **Edit** and **Delete**.\n\n## Suggested Severity / Priority\n\n* **Priority**: High (breaks expected post-create workflow on both Temp and Client and leaves an active Save button that allows accidental duplicate submissions).",
+      "description": "",
       "issueType": "Bug",
       "status": "QA Testing",
-      "priority": "High",
-      "labels": [
-        "bug",
-        "client",
-        "ctmq",
-        "frontend",
-        "temp"
-      ],
+      "priority": null,
+      "labels": [],
       "parentKey": null,
       "linkedIssues": [],
-      "createdAt": "2026-12-05T20:52+0530",
+      "createdAt": null,
       "updatedAt": "2026-12-07T12:05+0530",
       "comments": []
     },
@@ -1753,6 +1747,21 @@
       "comments": [
         "**Additional Requirements / Scope Update:**\n\nThe Orders page is displaying all orders in descending order of Order ID. Please add the following interactive edit behavior:\n\n1. **Clickable Blue Order ID Link:**\n\n    * The Order ID for each order row in the Orders table must be a clickable link styled in blue.\n    \n2. **Pre-filled Editable Order Popup:**\n\n    * Clicking an Order ID link opens the same Order popup modal used for creating a new order.\n    * All fields are pre-filled with that order's existing data and remain editable (same layout and editable behavior as the New Order popup, just pre-filled with the selected order).\n    * The popup displays the same action buttons (**Save & Done**, **Save & New**, **Save & Clone**, **Reset Form**, and **Close/Cancel**), allowing the Staffing Admin to edit and update the order."
       ]
+    },
+    "CTMQ-100": {
+      "key": "CTMQ-100",
+      "id": "CTMQ-100",
+      "summary": "QA Testing Antigravity",
+      "description": "",
+      "issueType": "Subtask",
+      "status": "To Do",
+      "priority": null,
+      "labels": [],
+      "parentKey": "CTMQ-90",
+      "linkedIssues": [],
+      "createdAt": null,
+      "updatedAt": "2026-12-07T18:11+0530",
+      "comments": []
     }
   }
 }

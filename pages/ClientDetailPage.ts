@@ -42,6 +42,7 @@ export class ClientDetailPage extends BasePage {
   readonly feedbackErrorBanner: Locator;
   readonly feedbackSuccessBanner: Locator;
   readonly noCountyFoundMessage: Locator;
+  readonly duplicateEmailError: Locator;
 
   constructor(page: Page) {
     super(page);
@@ -84,6 +85,7 @@ export class ClientDetailPage extends BasePage {
     this.feedbackErrorBanner = page.locator('[role="alert"]');
     this.feedbackSuccessBanner = page.locator('[role="status"]');
     this.noCountyFoundMessage = page.getByText('No county found for this ZIP — please check the ZIP.');
+    this.duplicateEmailError = page.getByText('That email address is already in use.');
   }
 
   async gotoAddClient(): Promise<void> {

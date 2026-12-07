@@ -46,6 +46,9 @@ CTMQ is a healthcare staffing and facility management platform managing temps (h
 - **Unique Constraints**: Email and SSN/Tax ID must be unique across all temps.
 - **Status Lifecycle**: `Applicant` $\rightarrow$ `Interviewing` $\rightarrow$ `Active` $\rightarrow$ `On Assignment` $\rightarrow$ `Inactive` $\rightarrow$ `Terminated`.
 - **Certifications & Specialties**: A temp cannot be assigned to specialized clinical shifts without active, non-expired certifications matching the shift requirements.
+- **Post-Create View Mode & Action Buttons (`CTMQ-90`)**:
+  - After a successful `POST /api/temps` on `/temp/new`, the app navigates directly to `/temp/:id` in read-only **View** mode displaying a one-shot `Temp created successfully.` banner (cleared from history state so page refresh and Back/Forward do not replay it).
+  - **Create** (`/temp/new`) and **Edit** (`/temp/:id` while editing) modes display **only** `Save` and `Cancel` buttons (`Delete` is hidden). **View** mode (`/temp/:id`) disables all inputs and displays **only** `Edit` and `Delete` buttons.
 
 ### B. Clients Lifecycle & Validation
 - **Required Fields (6 Mandatory Fields)**: `Full Name`, `Email`, `Address`, `City`, `State`, and `ZIP`.
@@ -53,6 +56,9 @@ CTMQ is a healthcare staffing and facility management platform managing temps (h
   - Non-marked fields (`County`, `Status`) do **not** display a red asterisk.
   - Both frontend forms (`AddClientPage` and `ClientEditPage`) and backend endpoints (`POST /api/clients`, `PUT /api/clients/{id}`) enforce required validation for all 6 fields (returning `400 Bad Request` when missing or whitespace-only).
 - **Client Status**: `Lead` $\rightarrow$ `Active Contract` $\rightarrow$ `On Hold` $\rightarrow$ `Terminated` (or dynamic active Admin Status Options for `Client`). Only `Active` / `Active Contract` clients can request shifts.
+- **Post-Create View Mode & Action Buttons (`CTMQ-90`)**:
+  - After a successful `POST /api/clients` on `/client/new`, the app navigates directly to `/client/:id` in read-only **View** mode displaying a one-shot `Client created successfully.` banner (cleared from history state so page refresh and Back/Forward do not replay it).
+  - **Create** (`/client/new`) and **Edit** (`/client/:id` while editing) modes display **only** `Save` and `Cancel` buttons (`Delete` is hidden). **View** mode (`/client/:id`) disables all inputs and displays **only** `Edit` and `Delete` buttons.
 
 ### C. Admin Master Configurations (Status Options, Certifications, Specialties, Shifts, Order Types)
 - **Status Options**: Can be tagged specifically for `Client` or `Temp`. Creating a duplicate status code/name within the same target type is blocked with a validation toast/error dialog. Baseline `Active` and `Inactive` status options are seeded for both `Temp` and `Client`.
