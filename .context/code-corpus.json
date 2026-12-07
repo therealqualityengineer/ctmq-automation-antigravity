@@ -1,7 +1,7 @@
 {
   "metadata": {
     "corpusName": "code",
-    "generatedAt": "2026-12-07T07:59:21.648Z",
+    "generatedAt": "2026-12-07T12:07:32.150Z",
     "generator": "AST Symbol Chunker v2.0 (Phase 5.2)",
     "totalFilesScanned": 89,
     "totalChunks": 1033,
@@ -85,7 +85,7 @@
       "signature": "class AddTempPage extends BaseTempFormPage",
       "code": "export class AddTempPage extends BaseTempFormPage {\n  readonly pageHeading: Locator;\n  readonly noCountyFoundMessage: Locator;\n  readonly successBanner: Locator;\n  readonly successStatus: Locator;\n  readonly emailDuplicateError: Locator;\n  readonly serverErrorBanner: Locator;\n\n  constructor(page: Page) {\n    super(page);\n    this.pageHeading = page.getByRole('heading', { name: 'Add Temp', level: 1...",
       "corpus": "code",
-      "contentHash": "b080219fc561b763"
+      "contentHash": "36ac2235c288719e"
     },
     {
       "id": "pages/AddTempPage.ts#AddTempPage.gotoAddTemp",
@@ -388,7 +388,7 @@
       "signature": "class AddUserPage extends BasePage",
       "code": "export class AddUserPage extends BasePage {\n  readonly pageHeading: Locator;\n  readonly fullNameInput: Locator;\n  readonly usernameInput: Locator;\n  readonly titleInput: Locator;\n  readonly emailInput: Locator;\n  readonly passwordInput: Locator;\n  readonly confirmPasswordInput: Locator;\n  readonly roleDisplay: Locator;\n  readonly statusSelect: Locator;\n  readonly saveButton: Locator;\n  readonly ca...",
       "corpus": "code",
-      "contentHash": "c744f23b016f2a7a"
+      "contentHash": "6733d9add33946a5"
     },
     {
       "id": "pages/AddUserPage.ts#AddUserPage.gotoAddUser",
@@ -933,7 +933,7 @@
       "signature": "class AdminPage extends BasePage",
       "code": "export class AdminPage extends BasePage {\n  readonly primaryNav: Locator;\n  readonly adminLink: Locator;\n  readonly adminSubNav: Locator;\n  readonly userManagerSubTab: Locator;\n  readonly contentArea: Locator;\n  readonly headerLogo: Locator;\n  readonly logoutButton: Locator;\n  readonly userIdentity: Locator;\n\n  // CTMQ-45: General Settings Card Locators\n  readonly generalSettingsCard: Locator;\n  r...",
       "corpus": "code",
-      "contentHash": "c80be279885784ef"
+      "contentHash": "c84e971c22727027"
     },
     {
       "id": "pages/AdminPage.ts#AdminPage.gotoAdmin",
@@ -1336,7 +1336,7 @@
       "signature": "class BasePage",
       "code": "export abstract class BasePage {\n  readonly page: Page;\n\n  constructor(page: Page) {\n    this.page = page;\n  }\n\n  async navigate(path: string = ''): Promise<void> {\n    await this.page.goto(path, { waitUntil: 'domcontentloaded' });\n  }\n\n  async waitForPageLoaded(): Promise<void> {\n    await this.page.waitForLoadState('domcontentloaded');\n  }\n\n  async getTitle(): Promise<string> {\n    return await ...",
       "corpus": "code",
-      "contentHash": "cfd5356dbaf942fa"
+      "contentHash": "1ae7ceb824cede5c"
     },
     {
       "id": "pages/BasePage.ts#BasePage.navigate",
@@ -1933,7 +1933,7 @@
       "signature": "class BaseTempFormPage extends BasePage",
       "code": "export abstract class BaseTempFormPage extends BasePage {\n  readonly leftBox: Locator;\n  readonly rightBox: Locator;\n\n  // Left Box - Contact & Address\n  readonly firstNameInput: Locator;\n  readonly lastNameInput: Locator;\n  readonly cellPhoneInput: Locator;\n  readonly emailInput: Locator;\n  readonly addressInput: Locator;\n  readonly cityInput: Locator;\n  readonly stateSelect: Locator;\n  readonly ...",
       "corpus": "code",
-      "contentHash": "baded0af1b2359bf"
+      "contentHash": "8e4bbb0410d8a4b5"
     },
     {
       "id": "pages/BaseTempFormPage.ts#BaseTempFormPage.fillForm",
@@ -2583,7 +2583,7 @@
       "signature": "class CertificationsPage extends BasePage",
       "code": "export class CertificationsPage extends BasePage {\n  // AppShell & Navigation\n  readonly primaryNav: Locator;\n  readonly adminLink: Locator;\n  readonly adminSubNav: Locator;\n\n  // Page Header & Controls\n  readonly heading: Locator;\n  readonly addCertButton: Locator;\n  readonly addCertButtonContainer: Locator;\n  readonly searchInput: Locator;\n  readonly searchButton: Locator;\n\n  // Table & Paginati...",
       "corpus": "code",
-      "contentHash": "ddb81ea102f454b7"
+      "contentHash": "b46022964ce91c1b"
     },
     {
       "id": "pages/CertificationsPage.ts#CertificationsPage.gotoCertifications",
@@ -3304,7 +3304,7 @@
       "signature": "class ClientDetailPage extends BasePage",
       "code": "export class ClientDetailPage extends BasePage {\n  readonly pageHeading: Locator;\n  readonly leftBox: Locator;\n  readonly rightBox: Locator;\n\n  // Left Box Form Fields\n  readonly fullNameInput: Locator;\n  readonly emailInput: Locator;\n  readonly addressInput: Locator;\n  readonly cityInput: Locator;\n  readonly stateSelect: Locator;\n  readonly zipInput: Locator;\n  readonly countySelect: Locator;\n\n  ...",
       "corpus": "code",
-      "contentHash": "4717b544397649c7"
+      "contentHash": "f6011b1589484162"
     },
     {
       "id": "pages/ClientDetailPage.ts#ClientDetailPage.gotoAddClient",
@@ -3903,7 +3903,7 @@
       "signature": "class ClientPage extends BasePage",
       "code": "export class ClientPage extends BasePage {\n  readonly pageHeading: Locator;\n  readonly addClientButton: Locator;\n  readonly searchInput: Locator;\n  readonly searchButton: Locator;\n  readonly clientsTable: Locator;\n  readonly tableHeaders: Locator;\n  readonly tableRows: Locator;\n  readonly noRecordsMessage: Locator;\n  readonly prevButton: Locator;\n  readonly nextButton: Locator;\n\n  constructor(page...",
       "corpus": "code",
-      "contentHash": "add2bd5ea482b912"
+      "contentHash": "d18e1c5da008b653"
     },
     {
       "id": "pages/ClientPage.ts#ClientPage.gotoClient",
@@ -4213,7 +4213,7 @@
       "signature": "class LayoutPage extends BasePage",
       "code": "export class LayoutPage extends BasePage {\n  readonly header: Locator;\n  readonly headerLogo: Locator;\n  readonly navContainer: Locator;\n  readonly homeTab: Locator;\n  readonly tempTab: Locator;\n  readonly adminTab: Locator;\n  readonly userInfo: Locator;\n  readonly logoutButton: Locator;\n  readonly adminSubmenu: Locator;\n  readonly userManagerSubTab: Locator;\n  readonly mainContent: Locator;\n  rea...",
       "corpus": "code",
-      "contentHash": "3c8c38e431efdc1c"
+      "contentHash": "dc4d698d32bbcaa6"
     },
     {
       "id": "pages/LayoutPage.ts#LayoutPage.gotoHome",
@@ -4648,7 +4648,7 @@
       "signature": "class LoginPage extends BasePage",
       "code": "export class LoginPage extends BasePage {\n  readonly logo: Locator;\n  readonly usernameInput: Locator;\n  readonly passwordInput: Locator;\n  readonly loginButton: Locator;\n  readonly errorMessage: Locator;\n  readonly loginCard: Locator;\n  readonly usernameLabel: Locator;\n  readonly passwordLabel: Locator;\n\n  constructor(page: Page) {\n    super(page);\n    this.logo = page.getByAltText('CTMQ — Contra...",
       "corpus": "code",
-      "contentHash": "f424054a84a2f5ed"
+      "contentHash": "66fda38dee3ac603"
     },
     {
       "id": "pages/LoginPage.ts#LoginPage.gotoLoginPage",
@@ -4991,7 +4991,7 @@
       "signature": "class NavigationPage extends BasePage",
       "code": "export class NavigationPage extends BasePage {\n  readonly navContainer: Locator;\n  readonly appShellRoot: Locator;\n  readonly homeLink: Locator;\n  readonly ordersLink: Locator;\n  readonly longTermLink: Locator;\n  readonly tempLink: Locator;\n  readonly clientLink: Locator;\n  readonly adminLink: Locator;\n  readonly headerLogo: Locator;\n  readonly logoutButton: Locator;\n  readonly userIdentity: Locat...",
       "corpus": "code",
-      "contentHash": "0b04a904d1286464"
+      "contentHash": "01a77a40925b67cb"
     },
     {
       "id": "pages/NavigationPage.ts#NavigationPage.gotoHome",
@@ -5574,7 +5574,7 @@
       "signature": "class OrderTypesPage extends BasePage",
       "code": "export class OrderTypesPage extends BasePage {\n  // AppShell & Navigation\n  readonly primaryNav: Locator;\n  readonly adminLink: Locator;\n  readonly adminSubNav: Locator;\n\n  // Page Header & Controls\n  readonly heading: Locator;\n  readonly addOrderTypeButton: Locator;\n  readonly addOrderTypeButtonContainer: Locator;\n  readonly categoryTabsNav: Locator;\n  readonly perDiemTab: Locator;\n  readonly lon...",
       "corpus": "code",
-      "contentHash": "ee85e5e69e1e5ade"
+      "contentHash": "5b1c3ce2fc0682a7"
     },
     {
       "id": "pages/OrderTypesPage.ts#OrderTypesPage.gotoOrderTypes",
@@ -6527,7 +6527,7 @@
       "signature": "class OrdersPage extends BasePage",
       "code": "export class OrdersPage extends BasePage {\n  readonly heading: Locator;\n  readonly newButton: Locator;\n  readonly pageFeedbackBanner: Locator;\n  readonly searchInput: Locator;\n  readonly listSearchButton: Locator;\n  readonly ordersTable: Locator;\n  readonly tableHeaders: Locator;\n  readonly tableBodyRows: Locator;\n  readonly tableErrorCell: Locator;\n  readonly previousPageButton: Locator;\n  readon...",
       "corpus": "code",
-      "contentHash": "d18a35c506168f91"
+      "contentHash": "61275e85c6931393"
     },
     {
       "id": "pages/OrdersPage.ts#OrdersPage.gotoOrders",
@@ -7836,7 +7836,7 @@
       "signature": "class ShiftsPage extends BasePage",
       "code": "export class ShiftsPage extends BasePage {\n  // AppShell & Navigation\n  readonly primaryNav: Locator;\n  readonly adminLink: Locator;\n  readonly adminSubNav: Locator;\n\n  // Page Header & Controls\n  readonly heading: Locator;\n  readonly addShiftButton: Locator;\n  readonly addShiftButtonContainer: Locator;\n  readonly searchInput: Locator;\n  readonly searchButton: Locator;\n\n  // Table & Pagination\n  r...",
       "corpus": "code",
-      "contentHash": "e2a60cbf4ff6b5e0"
+      "contentHash": "aca8fe8f3a020043"
     },
     {
       "id": "pages/ShiftsPage.ts#ShiftsPage.gotoShifts",
@@ -8484,7 +8484,7 @@
       "signature": "class SpecialtiesPage extends BasePage",
       "code": "export class SpecialtiesPage extends BasePage {\n  // AppShell & Navigation\n  readonly primaryNav: Locator;\n  readonly adminLink: Locator;\n  readonly adminSubNav: Locator;\n\n  // Page Header & Controls\n  readonly heading: Locator;\n  readonly addSpecialtyButton: Locator;\n  readonly addSpecialtyButtonContainer: Locator;\n  readonly searchInput: Locator;\n  readonly searchButton: Locator;\n\n  // Table & P...",
       "corpus": "code",
-      "contentHash": "ab2468ff20896862"
+      "contentHash": "a03f946fac5816f6"
     },
     {
       "id": "pages/SpecialtiesPage.ts#SpecialtiesPage.gotoSpecialties",
@@ -9208,7 +9208,7 @@
       "signature": "class StatusOptionsPage extends BasePage",
       "code": "export class StatusOptionsPage extends BasePage {\n  // AppShell & Navigation\n  readonly primaryNav: Locator;\n  readonly adminLink: Locator;\n  readonly adminSubNav: Locator;\n\n  // Page Header & Controls\n  readonly heading: Locator;\n  readonly addStatusOptionButton: Locator;\n  readonly addStatusOptionButtonContainer: Locator;\n  readonly subTabsContainer: Locator;\n  readonly clientTabButton: Locator;...",
       "corpus": "code",
-      "contentHash": "405e34c2bedcd0ec"
+      "contentHash": "ea37605464ad9ee0"
     },
     {
       "id": "pages/StatusOptionsPage.ts#StatusOptionsPage.gotoStatusOptions",
@@ -9879,7 +9879,7 @@
       "signature": "class TempDetailPage extends BaseTempFormPage",
       "code": "export class TempDetailPage extends BaseTempFormPage {\n  readonly pageHeading: Locator;\n  readonly notFoundMessage: Locator;\n  readonly editButton: Locator;\n  readonly duplicateEmailError: Locator;\n\n  // Delete Action & Modal\n  readonly deleteButton: Locator;\n  readonly deleteModal: Locator;\n  readonly modalTitle: Locator;\n  readonly modalPrompt: Locator;\n  readonly modalCloseButton: Locator;\n  re...",
       "corpus": "code",
-      "contentHash": "c666e21bb120bcde"
+      "contentHash": "45fd9ed84af5f67f"
     },
     {
       "id": "pages/TempDetailPage.ts#TempDetailPage.gotoTempDetail",
@@ -10200,7 +10200,7 @@
       "signature": "class TempPage extends BasePage",
       "code": "export class TempPage extends BasePage {\n  readonly pageHeading: Locator;\n  readonly addTempButton: Locator;\n  readonly searchInput: Locator;\n  readonly searchButton: Locator;\n  readonly tempsTable: Locator;\n  readonly tableRows: Locator;\n\n  constructor(page: Page) {\n    super(page);\n    this.pageHeading = page.getByRole('heading', { name: 'Temp', level: 1 });\n    this.addTempButton = page.getByRo...",
       "corpus": "code",
-      "contentHash": "2ab634551cd7501b"
+      "contentHash": "52c5fc8939f8fa09"
     },
     {
       "id": "pages/TempPage.ts#TempPage.gotoTemp",
@@ -10475,7 +10475,7 @@
       "signature": "class UserDetailPage extends BasePage",
       "code": "export class UserDetailPage extends BasePage {\n  readonly pageHeading: Locator;\n\n  // Form Fields\n  readonly fullNameInput: Locator;\n  readonly usernameInput: Locator;\n  readonly titleInput: Locator;\n  readonly emailInput: Locator;\n  readonly roleDisplay: Locator;\n  readonly statusSelect: Locator;\n\n  // Action Buttons\n  readonly editButton: Locator;\n  readonly saveButton: Locator;\n  readonly cance...",
       "corpus": "code",
-      "contentHash": "c9d379b0c6e102cf"
+      "contentHash": "3554f304e4bea008"
     },
     {
       "id": "pages/UserDetailPage.ts#UserDetailPage.gotoUserDetail",
@@ -10941,7 +10941,7 @@
       "signature": "class UserManagerPage extends BasePage",
       "code": "export class UserManagerPage extends BasePage {\n  readonly addUserButton: Locator;\n  readonly addUserPlusIcon: Locator;\n  readonly pageHeading: Locator;\n  readonly searchInput: Locator;\n  readonly searchButton: Locator;\n  readonly primaryNav: Locator;\n  readonly homeNavLink: Locator;\n  readonly adminNavLink: Locator;\n  readonly userManagerNavLink: Locator;\n  readonly headerLogo: Locator;\n  readonl...",
       "corpus": "code",
-      "contentHash": "54ca37275a524af0"
+      "contentHash": "c7f3b75e8f0784f2"
     },
     {
       "id": "pages/UserManagerPage.ts#UserManagerPage.gotoUserManager",
@@ -17992,7 +17992,7 @@
       "signature": "type TestFixtures (36 fixtures)",
       "code": "type TestFixtures = {\n  loginPage: LoginPage;\n  userManagerPage: UserManagerPage;\n  authenticatedUserManagerPage: UserManagerPage;\n  addUserPage: AddUserPage;\n  authenticatedAddUserPage: AddUserPage;\n  navigationPage: NavigationPage;\n  authenticatedNavigationPage: NavigationPage;\n  tempPage: TempPage;\n  authenticatedTempPage: TempPage;\n  addTempPage: AddTempPage;\n  authenticatedAddTempPage: AddTempPage;\n  tempDetailPage: TempDetailPage;\n  authenticatedTempDetailPage: TempDetailPage;\n  clientPage: ClientPage;\n  authenticatedClientPage: ClientPage;\n  clientDetailPage: ClientDetailPage;\n  authenticatedClientDetailPage: ClientDetailPage;\n  layoutPage: LayoutPage;\n  authenticatedLayoutPage: LayoutPage;\n  adminPage: AdminPage;\n  authenticatedAdminPage: AdminPage;\n  specialtiesPage: SpecialtiesPage;\n  authenticatedSpecialtiesPage: SpecialtiesPage;\n  certificationsPage: CertificationsPage;\n  authenticatedCertificationsPage: CertificationsPage;\n  shiftsPage: ShiftsPage;\n  authenticatedShiftsPage: ShiftsPage;\n  orderTypesPage: OrderTypesPage;\n  authenticatedOrderTypesPage: OrderTypesPage;\n  statusOptionsPage: StatusOptionsPage;\n  authenticatedStatusOptionsPage: StatusOptionsPage;\n  userDetailPage: UserDetailPage;\n  authenticatedUserDetailPage: UserDetailPage;\n  ordersPage: OrdersPage;\n  authenticatedOrdersPage: OrdersPage;\n  cleanup: TestCleanup;\n};",
       "corpus": "code",
-      "contentHash": "3d62580ce35e9336"
+      "contentHash": "d5bcc2fdde82ed4d"
     },
     {
       "id": "fixtures/customFixtures.ts#fixture.loginPage",
@@ -18634,7 +18634,7 @@
       "signature": "interface TempPayload { firstName, lastName, cellPhone, email, address, city, state, zip, county, status, certification, specialty, dateOfBirth, gender, maritalStatus }",
       "code": "export interface TempPayload {\n  firstName: string;\n  lastName: string;\n  cellPhone: string;\n  email: string;\n  address: string;\n  city: string;\n  state: string;\n  zip: string;\n  county: string;\n  status: 'Active' | 'Inactive' | string;\n  certification?: string;\n  specialty?: string;\n  dateOfBirth: string;\n  gender: 'Male' | 'Female' | 'Other';\n  maritalStatus: 'Single' | 'Married' | 'Divorced' | 'Widowed';\n}",
       "corpus": "code",
-      "contentHash": "f8f74d8d27a7352b"
+      "contentHash": "9b8e67da2c078614"
     },
     {
       "id": "test-data/addTempData.ts#addTempData",
@@ -18658,7 +18658,7 @@
       "signature": "const addTempData (urls, headings, messages, statuses, genders, maritalStatuses, zipLookups, all50States, generateTemp)",
       "code": "export const addTempData = {\n  urls: {\n    addTemp: '/temp/new',\n    tempList: '/temp',\n    apiTemps: '/api/temps',\n    login: '/login',\n  },\n  headings: {\n    addTemp: 'Add Temp',\n    tempList: 'Temp',\n  },\n  messages: {\n    successCreated: 'Temp created successfully.',\n    duplicateEmail: 'That email address is already in use.',\n    noCountyFound: 'No county found for this ZIP — please check the",
       "corpus": "code",
-      "contentHash": "2d3e2768420f38a7"
+      "contentHash": "dacc63c72c12a11c"
     },
     {
       "id": "test-data/addTempData.ts#timestamp",
@@ -18698,7 +18698,7 @@
       "signature": "const addUserData (urls, roles, statuses, messages, mandatoryLabels, nonMandatoryLabels, existingUsers, defaultPassword, invalidEmails, boundaryLengths, generateUser)",
       "code": "export const addUserData = {\n  urls: {\n    addUser: '/admin/users/new',\n    userManager: '/admin/users',\n    login: '/login',\n    apiUsers: '/api/admin/users',\n  },\n  roles: {\n    defaultRole: 'Staffing Admin',\n  },\n  statuses: {\n    active: 'active' as const,\n    inactive: 'inactive' as const,\n    activeDisplay: 'Active',\n    inactiveDisplay: 'Inactive',\n  },\n  messages: {\n    userCreatedSuccess:",
       "corpus": "code",
-      "contentHash": "9dce69c8a08e1f24"
+      "contentHash": "f56fdf759bc2981e"
     },
     {
       "id": "test-data/addUserData.ts#uniqueId",
@@ -18734,7 +18734,7 @@
       "signature": "const adminBidirectionalMappingData (routes, tableHeaders, fallbackPlaceholder, baseEntities, status, generators, viewports)",
       "code": "export const adminBidirectionalMappingData = {\n  routes: {\n    certifications: '/admin/certifications',\n    specialties: '/admin/specialties',\n    login: '/login',\n  },\n  tableHeaders: {\n    certifications: ['CERTIFICATION NAME', 'MAPPED SPECIALTIES', 'STATUS'],\n    specialties: ['SPECIALTY NAME', 'CERTIFICATION MAPPING', 'STATUS'],\n  },\n  fallbackPlaceholder: '-',\n  baseEntities: {\n    cardiology",
       "corpus": "code",
-      "contentHash": "8fd708189d4c4d0c"
+      "contentHash": "c7ea3b29d7b41e6e"
     },
     {
       "id": "test-data/adminGeneralSettingsData.ts#adminGeneralSettingsData",
@@ -18756,7 +18756,7 @@
       "signature": "const adminGeneralSettingsData (cardTitle, subsectionTitle, settingItems, itemRoutes, urls, styles, viewports)",
       "code": "export const adminGeneralSettingsData = {\n  cardTitle: 'GENERAL SETTINGS',\n  subsectionTitle: 'General',\n  settingItems: [\n    'Certifications',\n    'Specialties',\n    'Shifts',\n    'Order Types',\n    'Status Options',\n  ],\n  itemRoutes: {\n    'Certifications': /\\/admin\\/certifications$/,\n    'Specialties': /\\/admin\\/specialties$/,\n    'Shifts': /\\/admin\\/shifts$/,\n    'Order Types': /\\/admin\\/ord",
       "corpus": "code",
-      "contentHash": "2534f808b88431c0"
+      "contentHash": "61e038a3a017e2c5"
     },
     {
       "id": "test-data/adminGeneralSettingsEditData.ts#adminGeneralSettingsEditData",
@@ -18776,7 +18776,7 @@
       "signature": "const adminGeneralSettingsEditData (routes, modalTitles, successBanners, immutableFieldClasses, testPayloads)",
       "code": "export const adminGeneralSettingsEditData = {\n  routes: {\n    shifts: '/admin/shifts',\n    orderTypes: '/admin/order-types',\n    statusOptions: '/admin/status-options',\n    login: '/login',\n  },\n  modalTitles: {\n    editShift: 'Edit Shift Option',\n    editOrderType: 'Edit Order Type',\n    editStatusOption: 'Edit Status Option',\n    addShift: /Add Shift Option|Creating Shift Option/i,\n    addOrderT",
       "corpus": "code",
-      "contentHash": "f97afef12150c175"
+      "contentHash": "7fec2ed0dc55e739"
     },
     {
       "id": "test-data/adminHeadingsData.ts#adminHeadingsData",
@@ -18795,7 +18795,7 @@
       "signature": "const adminHeadingsData (headings, typography, routes, viewports)",
       "code": "export const adminHeadingsData = {\n  headings: {\n    shifts: 'Shifts',\n    orderTypes: 'Order Types',\n    statusOptions: 'Status Options',\n    specialties: 'Specialties',\n    certifications: 'Certifications',\n  },\n  typography: {\n    expectedTag: 'H1',\n    cssClass: 'text-xl font-semibold text-slate-900',\n    fontSize: '22px',\n    fontWeight: '600',\n  },\n  routes: {\n    shifts: '/admin/shifts',\n  ",
       "corpus": "code",
-      "contentHash": "c7badd762dacd38b"
+      "contentHash": "2a6368cc8b0f7aad"
     },
     {
       "id": "test-data/adminModalSubmitResetData.ts#adminModalSubmitResetData",
@@ -18814,7 +18814,7 @@
       "signature": "const adminModalSubmitResetData (routes, submitButtonText, savingStatePattern, testPayloads)",
       "code": "export const adminModalSubmitResetData = {\n  routes: {\n    shifts: '/admin/shifts',\n    orderTypes: '/admin/order-types',\n    statusOptions: '/admin/status-options',\n    certifications: '/admin/certifications',\n    specialties: '/admin/specialties',\n  },\n  submitButtonText: {\n    shifts: /Save Shift|Save/i,\n    orderTypes: /Save Order Type|Save/i,\n    statusOptions: /Save/i,\n    certifications: /S",
       "corpus": "code",
-      "contentHash": "729f9987fe121008"
+      "contentHash": "041a1bd8ad0af9e3"
     },
     {
       "id": "test-data/adminNavData.ts#adminNavData",
@@ -18833,7 +18833,7 @@
       "signature": "const adminNavData (urls, tabs, styles, viewports)",
       "code": "export const adminNavData = {\n  urls: {\n    admin: '/admin',\n    adminUsers: '/admin/users',\n    adminUsersNew: '/admin/users/new',\n    login: '/login',\n    home: '/',\n  },\n  tabs: {\n    home: 'Home',\n    temp: 'Temp',\n    client: 'Client',\n    admin: 'Admin',\n    userManager: 'User Manager',\n  },\n  styles: {\n    activeAdminNavPattern: /border-blue-900/,\n    activeUserSubmenuPattern: /bg-blue-900/",
       "corpus": "code",
-      "contentHash": "989cc9648c1e30ae"
+      "contentHash": "7734f11492b4ca98"
     },
     {
       "id": "test-data/authData.ts#authData",
@@ -18856,7 +18856,7 @@
       "signature": "const authData (validUser, invalidUser, inactiveUser, nonExistentUser, branding, messages, viewports, apiEndpoints)",
       "code": "export const authData = {\n  validUser: {\n    username: process.env.Staffing_USERNAME || 'qaengineer',\n    password: process.env.Staffing_PASSWORD || '[REDACTED_Staffing_PASSWORD]',\n  },\n  invalidUser: {\n    username: 'invalid_user_antigravity@test.com',\n    password: 'WrongPassword!',\n  },\n  inactiveUser: {\n    username: 'inactive_staffing_user',\n    password: 'Password123!',\n  },\n  nonExistentUser: {\n    username",
       "corpus": "code",
-      "contentHash": "9f85afce597d9d75"
+      "contentHash": "cfd68c6e5fb47792"
     },
     {
       "id": "test-data/certificationsData.ts#certificationsData",
@@ -18881,7 +18881,7 @@
       "signature": "const certificationsData (routes, pageHeading, addButtonText, tableHeaders, status, validationMessages, modal, defaultCertifications, testPayloads, viewports)",
       "code": "export const certificationsData = {\n  routes: {\n    certifications: '/admin/certifications',\n    admin: '/admin',\n    login: '/login',\n  },\n  pageHeading: 'Certifications',\n  addButtonText: 'Add Certification',\n  tableHeaders: ['Certification Name', 'Mapped Specialties', 'Status'],\n  status: {\n    active: 'Active',\n    inactive: 'Inactive',\n  },\n  validationMessages: {\n    nameRequired: 'Certifica",
       "corpus": "code",
-      "contentHash": "05ab6d8a1dca5e8e"
+      "contentHash": "b05a0a824f895c6b"
     },
     {
       "id": "test-data/certificationsData.ts#prefix",
@@ -18918,7 +18918,7 @@
       "signature": "interface ClientPayload { fullName, email, address, city, state, zip, county, status }",
       "code": "export interface ClientPayload {\n  fullName: string;\n  email: string;\n  address: string;\n  city: string;\n  state: string;\n  zip: string;\n  county: string;\n  status: string;\n}",
       "corpus": "code",
-      "contentHash": "5fb849541cc17796"
+      "contentHash": "a9e19667494a3dba"
     },
     {
       "id": "test-data/clientData.ts#clientData",
@@ -18945,7 +18945,7 @@
       "signature": "const clientData (urls, headings, tableHeaders, statuses, mandatoryLabels, nonMarkedLabels, invalidValues, messages, zipLookups, viewports, generateClient, invalidEmails)",
       "code": "export const clientData = {\n  urls: {\n    client: '/client',\n    clientNew: '/client/new',\n    apiClients: '/api/clients',\n    login: '/login',\n  },\n  headings: {\n    client: 'Client',\n    addClient: 'Add Client',\n    viewClient: 'View Client',\n    editClient: 'Edit Client',\n  },\n  tableHeaders: ['FULL NAME', 'EMAIL', 'STATUS'],\n  statuses: {\n    active: 'Active',\n    inactive: 'Inactive',\n  },\n  ",
       "corpus": "code",
-      "contentHash": "3ef9baa2b785d46c"
+      "contentHash": "fc22787aeafe13e9"
     },
     {
       "id": "test-data/clientData.ts#timestamp",
@@ -18980,7 +18980,7 @@
       "signature": "const clientNavData (urls, tabs, styles, headings, buttons, header)",
       "code": "export const clientNavData = {\n  urls: {\n    home: '/',\n    temp: '/temp',\n    client: '/client',\n    clientNew: '/client/new',\n    adminUsers: '/admin/users',\n    login: '/login',\n  },\n  tabs: {\n    expectedOrder: ['Home', 'Temp', 'Client', 'Admin'],\n    home: 'Home',\n    temp: 'Temp',\n    client: 'Client',\n    admin: 'Admin',\n  },\n  styles: {\n    activeClassPattern: /border-blue-900.*text-blue-9",
       "corpus": "code",
-      "contentHash": "946a90efa1852601"
+      "contentHash": "6dccc76f7d7dc97c"
     },
     {
       "id": "test-data/countyZipSyncData.ts#countyZipSyncData",
@@ -18999,7 +18999,7 @@
       "signature": "const countyZipSyncData (validZips, invalidZips, defaultCountyOption, messages)",
       "code": "export const countyZipSyncData = {\n  validZips: {\n    suffolk: {\n      zip: '02108',\n      expectedCounty: 'Suffolk County',\n    },\n    hampden: {\n      zip: addTempData.zipLookups.singleMatchHampden.zip,\n      expectedCounty: addTempData.zipLookups.singleMatchHampden.county,\n    },\n    beverlyHills: {\n      zip: addTempData.zipLookups.singleMatchBeverlyHills.zip,\n      expectedCounty: addTempData",
       "corpus": "code",
-      "contentHash": "a36642e925b94ea5"
+      "contentHash": "4e8e9bfbe3dc21e0"
     },
     {
       "id": "test-data/deleteConfirmationData.ts#deleteConfirmationData",
@@ -19022,7 +19022,7 @@
       "signature": "const deleteConfirmationData (urls, modal, styles, banners, mockErrors, generateTemp, generateClient, generateUser)",
       "code": "export const deleteConfirmationData = {\n  urls: {\n    tempList: '/temp',\n    tempDetailPrefix: '/temp/',\n    clientList: '/client',\n    clientDetailPrefix: '/client/',\n    userManager: '/admin/users',\n    userDetailPrefix: '/admin/users/',\n    apiTemps: '/api/temps',\n    apiClients: '/api/clients',\n    apiUsers: '/api/admin/users',\n  },\n  modal: {\n    prompt: \"Are you sure? This can't be undone.\",",
       "corpus": "code",
-      "contentHash": "09bdc3a17c580b2c"
+      "contentHash": "4c3dbe3de5421aa2"
     },
     {
       "id": "test-data/deleteConfirmationData.ts#timestamp",
@@ -19084,7 +19084,7 @@
       "signature": "const layoutData (viewports, urls, thresholds, labels, styles)",
       "code": "export const layoutData = {\n  viewports: {\n    ultrawide: { width: 2560, height: 1440 },\n    desktopWide: { width: 1920, height: 1080 },\n    desktopStandard: { width: 1440, height: 900 },\n    desktopCompact: { width: 1280, height: 720 },\n    tablet: { width: 768, height: 1024 },\n    mobile: { width: 375, height: 667 },\n  },\n  urls: {\n    home: '/',\n    temp: '/temp',\n    tempNew: '/temp/new',\n    ",
       "corpus": "code",
-      "contentHash": "4345cff3654b27d3"
+      "contentHash": "1db913df9f50563a"
     },
     {
       "id": "test-data/orderTypesData.ts#orderTypesData",
@@ -19110,7 +19110,7 @@
       "signature": "const orderTypesData (routes, pageHeading, addButtonText, tabs, tableHeaders, status, defaultIndicators, modal, validationMessages, testPayloads, viewports)",
       "code": "export const orderTypesData = {\n  routes: {\n    orderTypes: '/admin/order-types',\n    admin: '/admin',\n    login: '/login',\n  },\n  pageHeading: 'Order Types',\n  addButtonText: 'Add Order Type',\n  tabs: {\n    perDiem: 'Per Diem Order Types',\n    longTerm: 'Long Term Order Types',\n  },\n  tableHeaders: {\n    perDiem: ['#', 'Order Type Name', 'Status', 'Order Form Default'],\n    longTerm: ['#', 'Order",
       "corpus": "code",
-      "contentHash": "5c057cae95a6cbc3"
+      "contentHash": "8680ac674ec9aaa0"
     },
     {
       "id": "test-data/orderTypesData.ts#prefix",
@@ -19142,7 +19142,7 @@
       "signature": "interface OrderFieldIndicatorSpec { htmlFor, labelText, required }",
       "code": "export interface OrderFieldIndicatorSpec {\n  htmlFor: string;\n  labelText: string;\n  required: boolean;\n}",
       "corpus": "code",
-      "contentHash": "a1035c40f1a9f4e8"
+      "contentHash": "852a3a52de64df66"
     },
     {
       "id": "test-data/ordersData.ts#NegativeOrderApiCase",
@@ -19161,7 +19161,7 @@
       "signature": "interface NegativeOrderApiCase { name, payload, expectedStatus, expectedMessagePattern }",
       "code": "export interface NegativeOrderApiCase {\n  name: string;\n  payload: Record<string, unknown>;\n  expectedStatus: number;\n  expectedMessagePattern: RegExp;\n}",
       "corpus": "code",
-      "contentHash": "376fab14d3747c6d"
+      "contentHash": "9e44941204293732"
     },
     {
       "id": "test-data/ordersData.ts#OrdersListApiBoundaryCase",
@@ -19183,7 +19183,7 @@
       "signature": "interface OrdersListApiBoundaryCase { name, query, expectedStatus, expectedPage, expectedPageSizeMin, expectedPageSizeMax, expectedExactPageSize }",
       "code": "export interface OrdersListApiBoundaryCase {\n  name: string;\n  query: string;\n  expectedStatus: number;\n  expectedPage: number;\n  expectedPageSizeMin: number;\n  expectedPageSizeMax: number;\n  expectedExactPageSize?: number;\n}",
       "corpus": "code",
-      "contentHash": "3a69728138a4eb5b"
+      "contentHash": "ab357e76b7563d10"
     },
     {
       "id": "test-data/ordersData.ts#OrderSeedContext",
@@ -19224,7 +19224,7 @@
       "signature": "interface OrderSeedContext { activeClientId, activeClientName, inactiveClientId, inactiveClientName, activeTempId, activeTempFirstName, activeTempFullName, inactiveTempId, inactiveTempFirstName, shiftId, shiftName, shiftStart24h, shiftEnd24h, baseCertName, baseSpecName, altCertName, altSpecName, inactiveCertName, defaultOrderTypeId, defaultOrderTypeName, altOrderTypeId, altOrderTypeName, hiddenOrderTypeId, hiddenOrderTypeName, longTermOrderTypeId, longTermOrderTypeName }",
       "code": "export interface OrderSeedContext {\n  activeClientId: number;\n  activeClientName: string;\n  inactiveClientId: number;\n  inactiveClientName: string;\n  activeTempId: number;\n  activeTempFirstName: string;\n  activeTempFullName: string;\n  inactiveTempId: number;\n  inactiveTempFirstName: string;\n  shiftId: number;\n  shiftName: string;\n  shiftStart24h: string;\n  shiftEnd24h: string;\n  baseCertName: string;\n  baseSpecName: string;\n  altCertName: string;\n  altSpecName: string;\n  inactiveCertName: string;\n  defaultOrderTypeId: number;\n  defaultOrderTypeName: string;\n  altOrderTypeId: number;\n  altOrderTypeName: string;\n  hiddenOrderTypeId: number;\n  hiddenOrderTypeName: string;\n  longTermOrderTypeId: number;\n  longTermOrderTypeName: string;\n}",
       "corpus": "code",
-      "contentHash": "cd0d90389aec7e04"
+      "contentHash": "aa2a397bd9c1cbb6"
     },
     {
       "id": "test-data/ordersData.ts#ordersData",
@@ -19253,7 +19253,7 @@
       "signature": "const ordersData (route, longTermRoute, headings, constrainedViewport, buttons, fieldIndicators, excludedLegacyTerms, messages, sampleDates, customTimes, list, nonexistentSearchQuery, generateRunTag, buildNegativeApiCases)",
       "code": "export const ordersData = {\n  route: '/orders',\n  longTermRoute: '/long-term',\n  headings: {\n    page: 'Orders',\n    modal: 'New Order',\n    editOrderModalPrefix: 'Edit Order #',\n    longTermPage: 'Long Term',\n    longTermModal: 'New Long Term Order',\n  },\n  constrainedViewport: {\n    width: 1280,\n    height: 550,\n  },\n  buttons: {\n    newOrder: 'New',\n    toolbarActions: ['Save & Done', 'Save & N",
       "corpus": "code",
-      "contentHash": "8ea4daf2c15b2369"
+      "contentHash": "651e88b4554d4223"
     },
     {
       "id": "test-data/ordersData.ts#unique",
@@ -19291,7 +19291,7 @@
       "signature": "const validBase (clientId, tempId, jobDate, shiftOptionId, startTime, endTime, certification, specialty, orderTypeId)",
       "code": "const validBase = {\n      clientId: seed.activeClientId,\n      tempId: seed.activeTempId,\n      jobDate: ordersData.sampleDates.apiValidation,\n      shiftOptionId: seed.shiftId,\n      startTime: seed.shiftStart24h,\n      endTime: seed.shiftEnd24h,\n      certification: seed.baseCertName,\n      specialty: seed.baseSpecName,\n      orderTypeId: seed.defaultOrderTypeId,\n    };",
       "corpus": "code",
-      "contentHash": "3e89223bd506f580"
+      "contentHash": "e2d2cc71be7c5355"
     },
     {
       "id": "test-data/ordersNavData.ts#PrimaryNavTabCase",
@@ -19310,7 +19310,7 @@
       "signature": "interface PrimaryNavTabCase { name, route, urlPattern, expectedHeading }",
       "code": "export interface PrimaryNavTabCase {\n  name: string;\n  route: string;\n  urlPattern: RegExp;\n  expectedHeading: string;\n}",
       "corpus": "code",
-      "contentHash": "4ad6b7b0b3daf674"
+      "contentHash": "4d7531af0cad3dbb"
     },
     {
       "id": "test-data/ordersNavData.ts#ordersNavData",
@@ -19329,7 +19329,7 @@
       "signature": "const ordersNavData (tabs, urls, newTabs, styles)",
       "code": "export const ordersNavData = {\n  tabs: {\n    home: 'Home',\n    orders: 'Orders',\n    longTerm: 'Long Term',\n    temp: 'Temp',\n    client: 'Client',\n    admin: 'Admin',\n  },\n  urls: {\n    home: '/',\n    orders: '/orders',\n    longTerm: '/long-term',\n    admin: '/admin',\n    loginPattern: /\\/login/,\n  },\n  newTabs: [\n    {\n      name: 'Orders',\n      route: '/orders',\n      urlPattern: /\\/orders$/,\n",
       "corpus": "code",
-      "contentHash": "bfeb39a612d5cb29"
+      "contentHash": "15abc868b6186f18"
     },
     {
       "id": "test-data/shiftsData.ts#shiftsData",
@@ -19354,7 +19354,7 @@
       "signature": "const shiftsData (routes, pageHeading, addButtonText, tableHeaders, defaultShiftOptions, validationMessages, modal, defaultShifts, testPayloads, viewports)",
       "code": "export const shiftsData = {\n  routes: {\n    shifts: '/admin/shifts',\n    admin: '/admin',\n    login: '/login',\n  },\n  pageHeading: 'Shifts',\n  addButtonText: 'Add Shift Option',\n  tableHeaders: ['#', 'Shift Name', 'Start Time', 'End Time', 'Default Shift'],\n  defaultShiftOptions: {\n    yes: 'Yes',\n    no: 'No',\n  },\n  validationMessages: {\n    nameRequired: 'Shift Name is required.',\n    startTime",
       "corpus": "code",
-      "contentHash": "7b732b632a8f2550"
+      "contentHash": "ee346521e1b9b344"
     },
     {
       "id": "test-data/shiftsData.ts#prefix",
@@ -19386,7 +19386,7 @@
       "signature": "const editData (routes, specialties, certifications)",
       "code": "export const editData = {\n  routes: {\n    specialties: specialtiesData.routes.specialties,\n    certifications: certificationsData.routes.certifications,\n    login: specialtiesData.routes.login,\n  },\n  specialties: {\n    editTitle: specialtiesData.modal.editTitle,\n    saveChangesButton: specialtiesData.modal.saveChangesButton,\n    updateSuccess: specialtiesData.validationMessages.updateSuccess,\n   ",
       "corpus": "code",
-      "contentHash": "7def85259a87810f"
+      "contentHash": "16396e6ace74d9d8"
     },
     {
       "id": "test-data/specialtiesData.ts#specialtiesData",
@@ -19411,7 +19411,7 @@
       "signature": "const specialtiesData (routes, pageHeading, addButtonText, tableHeaders, status, validationMessages, modal, defaultSpecialties, testPayloads, viewports)",
       "code": "export const specialtiesData = {\n  routes: {\n    specialties: '/admin/specialties',\n    admin: '/admin',\n    login: '/login',\n  },\n  pageHeading: 'Specialties',\n  addButtonText: 'Add Specialty',\n  tableHeaders: ['Specialty Name', 'Certification Mapping', 'Status'],\n  status: {\n    active: 'Active',\n    inactive: 'Inactive',\n  },\n  validationMessages: {\n    nameRequired: 'Specialty Name is required",
       "corpus": "code",
-      "contentHash": "fce426aa7aa07e39"
+      "contentHash": "c5c2f6b62d1eed27"
     },
     {
       "id": "test-data/specialtiesData.ts#prefix",
@@ -19451,7 +19451,7 @@
       "signature": "const statusOptionsData (routes, addButtonText, tabs, tableHeaders, status, validationMessages, modal, defaultStatusOptions, testPayloads, viewports, dynamicDropdowns)",
       "code": "export const statusOptionsData = {\n  routes: {\n    statusOptions: '/admin/status-options',\n    admin: '/admin',\n    login: '/login',\n  },\n  addButtonText: 'Add Status Option',\n  tabs: {\n    client: 'Client',\n    temp: 'Temp',\n  },\n  tableHeaders: ['#', 'STATUS NAME', 'STATUS DESCRIPTION', 'CURRENTLY ACTIVE'],\n  status: {\n    active: 'Active',\n    inactive: 'Inactive',\n    activeDisplay: 'Yes',\n   ",
       "corpus": "code",
-      "contentHash": "3b073fba5f257dac"
+      "contentHash": "b5a96c6510033814"
     },
     {
       "id": "test-data/statusOptionsData.ts#prefix",
@@ -19529,7 +19529,7 @@
       "signature": "const tempCertSpecialtyData (urls, labels, placeholders, messages, seedData, testTemps, viewports)",
       "code": "export const tempCertSpecialtyData = {\n  urls: {\n    addTemp: '/temp/new',\n    tempList: '/temp',\n    tempDetail: (id: number | string) => `/temp/${id}`,\n    apiTemps: '/api/temps',\n    apiAdminCertifications: '/api/admin/certifications',\n    apiAdminSpecialties: '/api/admin/specialties',\n    login: '/login',\n  },\n  labels: {\n    certification: 'Certification',\n    specialty: 'Specialty',\n  },\n  p",
       "corpus": "code",
-      "contentHash": "3c75e144dbf03153"
+      "contentHash": "4e5f34a251e9ee2f"
     },
     {
       "id": "test-data/tempDetailData.ts#tempDetailData",
@@ -19550,7 +19550,7 @@
       "signature": "const tempDetailData (urls, headings, messages, testValues, viewports, generateTemp)",
       "code": "export const tempDetailData = {\n  urls: {\n    tempList: '/temp',\n    addTemp: '/temp/new',\n    login: '/login',\n    apiTemps: '/api/temps',\n  },\n  headings: {\n    viewTemp: 'View Temp',\n    editTemp: 'Edit Temp',\n    addTemp: 'Add Temp',\n    tempList: 'Temp',\n  },\n  messages: {\n    duplicateEmail: 'That email address is already in use.',\n    notFound: 'This temp could not be found.',\n    noCountyF",
       "corpus": "code",
-      "contentHash": "93f83fad30265ff0"
+      "contentHash": "df6d33be9d139247"
     },
     {
       "id": "test-data/tempDetailData.ts#timestamp",
@@ -19587,7 +19587,7 @@
       "signature": "const tempMandatoryFieldsData (mandatoryLabels, nonMarkedLabels, messages, invalidValues, apiInvalidPostCases, apiInvalidPutCases, generateUniqueEmail, generateValidTemp)",
       "code": "export const tempMandatoryFieldsData = {\n  mandatoryLabels: [\n    'First Name',\n    'Last Name',\n    'Cell Phone',\n    'Email',\n    'Address',\n    'City',\n    'State',\n    'ZIP',\n    'Certification',\n    'Specialty',\n  ] as const,\n\n  nonMarkedLabels: [\n    'County',\n    'Status',\n    'Date of Birth',\n    'Gender',\n    'Marital Status',\n  ] as const,\n\n  messages: {\n    tempCreated: 'Temp created su",
       "corpus": "code",
-      "contentHash": "5877c3516dc09670"
+      "contentHash": "6d3952e2eb6b57ee"
     },
     {
       "id": "test-data/tempMandatoryFieldsData.ts#unique",
@@ -19621,7 +19621,7 @@
       "signature": "const tempNavData (urls, tabs, styles, placeholder, header)",
       "code": "export const tempNavData = {\n  urls: {\n    home: '/',\n    temp: '/temp',\n    adminUsers: '/admin/users',\n    login: '/login',\n  },\n  tabs: {\n    expectedOrder: ['Home', 'Temp', 'Admin'],\n    home: 'Home',\n    temp: 'Temp',\n    admin: 'Admin',\n  },\n  styles: {\n    activeClassPattern: /border-blue-900.*text-blue-900/,\n    inactiveClassPattern: /border-transparent.*text-slate-600/,\n  },\n  placeholder",
       "corpus": "code",
-      "contentHash": "2359276b95e6c043"
+      "contentHash": "4beec5cafa72d6ea"
     },
     {
       "id": "test-data/userDetailData.ts#UserDetailPayload",
@@ -19644,7 +19644,7 @@
       "signature": "interface UserDetailPayload { fullName, username, title, email, password, confirmPassword, isActive, role }",
       "code": "export interface UserDetailPayload {\n  fullName: string;\n  username: string;\n  title: string;\n  email: string;\n  password?: string;\n  confirmPassword?: string;\n  isActive: boolean;\n  role?: string;\n}",
       "corpus": "code",
-      "contentHash": "a9ed88fa480d095a"
+      "contentHash": "4a3f24015e9ef562"
     },
     {
       "id": "test-data/userDetailData.ts#userDetailData",
@@ -19669,7 +19669,7 @@
       "signature": "const userDetailData (urls, headings, roles, statuses, messages, mandatoryLabels, nonMandatoryLabels, modal, adminUser, generateUser)",
       "code": "export const userDetailData = {\n  urls: {\n    userManager: '/admin/users',\n    userDetailPrefix: '/admin/users/',\n    apiUsers: '/api/admin/users',\n    apiAuthMe: '/api/auth/me',\n  },\n  headings: {\n    viewUser: 'View User',\n    editUser: 'Edit User',\n  },\n  roles: {\n    defaultRole: 'Staffing Admin',\n  },\n  statuses: {\n    active: 'active' as const,\n    inactive: 'inactive' as const,\n    activeDi",
       "corpus": "code",
-      "contentHash": "5008389300d1ac23"
+      "contentHash": "db09807c98eb7bcd"
     },
     {
       "id": "test-data/userDetailData.ts#uniqueId",
@@ -19707,7 +19707,7 @@
       "signature": "const userManagerData (validUser, urls, button, navigation, table, search, messages, viewports, apiEndpoints)",
       "code": "export const userManagerData = {\n  validUser: {\n    username: process.env.Staffing_USERNAME || 'qaengineer',\n    password: process.env.Staffing_PASSWORD || '[REDACTED_Staffing_PASSWORD]',\n  },\n  urls: {\n    userManager: '/admin/users',\n    login: '/login',\n    adminUserDetailPrefix: '/admin/users/',\n  },\n  button: {\n    name: 'Add User',\n    ariaLabel: 'Add User',\n    tailwindClasses: {\n      bg: 'bg-blue-600',\n  ",
       "corpus": "code",
-      "contentHash": "e654cd700bea562f"
+      "contentHash": "a7acf8a91833c80e"
     },
     {
       "id": "utils/dbClient.ts#normalizeNeonConnectionString",
@@ -19954,7 +19954,7 @@
       "signature": "class TelemetryReporter",
       "code": "class TelemetryReporter implements Reporter {\n  private rootDir: string;\n  private telemetryDir: string;\n  private startTime: number = 0;\n  private totalTests: number = 0;\n  private passedTests: number = 0;\n  private failedTests: number = 0;\n  private skippedTests: number = 0;\n  private retriedTests: number = 0;\n  private detectedTicket: string = 'CTMQ-LIVE';\n  private branch: string = 'main';\n  p...",
       "corpus": "code",
-      "contentHash": "204f094001f39e63"
+      "contentHash": "3d5312d3b97e70f2"
     },
     {
       "id": "utils/telemetryReporter.ts#TelemetryReporter.resolveBranch",
@@ -20145,7 +20145,7 @@
       "signature": "class TestCleanup",
       "code": "export class TestCleanup {\n  private readonly page: Page;\n  private readonly tracked: TrackedRecord[] = [];\n  private readonly registeredEntities = new Set<CleanupEntity>();\n  private readonly registeredRoutes: RegisteredRoute[] = [];\n  private readonly routeSetupPromises: Promise<void>[] = [];\n\n  constructor(page: Page) {\n    this.page = page;\n  }\n\n  /**\n   * Explicitly track a created entity ID ...",
       "corpus": "code",
-      "contentHash": "913fc8a784268b09"
+      "contentHash": "822d62ade27e1d03"
     },
     {
       "id": "utils/testCleanup.ts#TestCleanup.track",
@@ -20358,7 +20358,7 @@
       "signature": "interface TrackedRecord { entity, id }",
       "code": "interface TrackedRecord {\n  entity: CleanupEntity;\n  id: string;\n}",
       "corpus": "code",
-      "contentHash": "6ff25c1f8973b74a"
+      "contentHash": "2e2bbb3ed8991c3c"
     },
     {
       "id": "utils/testCleanup.ts#RegisteredRoute",
@@ -20375,7 +20375,7 @@
       "signature": "interface RegisteredRoute { pattern, handler }",
       "code": "interface RegisteredRoute {\n  pattern: string;\n  handler: (route: Route) => Promise<void>;\n}",
       "corpus": "code",
-      "contentHash": "2f1684979af51917"
+      "contentHash": "0b8cd605d3e05de7"
     },
     {
       "id": "utils/testHelper.ts#generateRandomEmail",

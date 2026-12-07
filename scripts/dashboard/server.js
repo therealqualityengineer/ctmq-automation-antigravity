@@ -9,17 +9,23 @@ const fs = require('fs');
 const path = require('path');
 const { execSync } = require('child_process');
 require('dotenv').config({ path: path.resolve(__dirname, '../../.env') });
-const { seedHistory } = require('../telemetry/seed-history');
-const { emitEvent, sliceLatestRun, TELEMETRY_DIR, STEP_LABELS } = require('../telemetry/emit');
+const {
+  emitEvent,
+  sliceLatestRun,
+  pruneTelemetryHistory,
+  getLedgerLatestTimestampMs,
+  MAX_TELEMETRY_RUNS,
+  TELEMETRY_DIR,
+  STEP_LABELS
+} = require('../telemetry/emit');
 
 const ROOT_DIR = path.resolve(__dirname, '../..');
 const PUBLIC_DIR = path.join(__dirname, 'public');
 const PORT = Number(process.env.DASHBOARD_PORT || 5174);
 const HOST = process.env.DASHBOARD_HOST || '127.0.0.1';
 
-// Ensure historical telemetry exists on startup
-if (!fs.existsSync(path.join(TELEMETRY_DIR, 'tickets-summary.json'))) {
-  seedHistory();
+if (!fs.existsSync(TELEMETRY_DIR)) {
+  fs.mkdirSync(TELEMETRY_DIR, { recursive: true });
 }
 
 const sseClients = new Set();
@@ -89,37 +95,123 @@ function inspectArchitectureGates() {
   if (fs.existsSync(corpusPath)) {
     try {
       const corpus = JSON.parse(fs.readFileSync(corpusPath, 'utf8'));
-      const poList = corpus.pageObjects || [];
-      let methodsCount = 0;
-      let locatorsCount = 0;
-      const breakdown = poList.map((po) => {
-        const mCount = (po.methods || []).length;
-        const lCount = (po.properties || []).length;
-        methodsCount += mCount;
-        locatorsCount += lCount;
-        return {
-          className: po.className,
-          file: po.file,
-          extendsClass: po.extendsClass || 'None',
-          methodsCount: mCount,
-          locatorsCount: lCount
+      if (Array.isArray(corpus.chunks)) {
+        // Phase 5.2+ 3-Corpus AST schema (`chunks[]`)
+        const classChunks = corpus.chunks.filter((c) => c.kind === 'class');
+        const methodChunks = corpus.chunks.filter((c) => c.kind === 'method');
+        const fixtureChunks = corpus.chunks.filter((c) => c.kind === 'fixture');
+        const testChunks = corpus.chunks.filter((c) => c.kind === 'test');
+        const dataChunks = corpus.chunks.filter((c) => c.kind === 'data');
+
+        let totalLocatorsCount = 0;
+        const breakdown = classChunks
+          .map((po) => {
+            const mCount = Array.isArray(po.methodsSummary)
+              ? po.methodsSummary.length
+              : methodChunks.filter((m) => m.parent === po.name).length;
+            const lCount = Array.isArray(po.properties) ? po.properties.length : 0;
+            totalLocatorsCount += lCount;
+            let extendsClass = po.parent || 'None';
+            if (extendsClass === 'None' && po.signature) {
+              const extMatch = po.signature.match(/extends\s+([A-Za-z0-9_]+)/);
+              if (extMatch) extendsClass = extMatch[1];
+            }
+            return {
+              className: po.name,
+              file: po.file,
+              extendsClass,
+              methodsCount: mCount,
+              locatorsCount: lCount
+            };
+          })
+          .sort((a, b) => a.className.localeCompare(b.className));
+
+        corpusStats = {
+          exists: true,
+          generatedAt:
+            corpus.metadata?.generatedAt || fs.statSync(corpusPath).mtime.toISOString(),
+          pageObjectsCount: classChunks.length || pageObjects.length,
+          specsCount: specs.length,
+          testsCount: testChunks.length,
+          testDataCount: dataChunks.length || testDataFiles.length,
+          totalMethodsCount: methodChunks.length,
+          totalLocatorsCount,
+          fixturesCount: fixtureChunks.length,
+          pageObjectBreakdown: breakdown
         };
-      });
-      corpusStats = {
-        exists: true,
-        generatedAt: corpus.generatedAt || fs.statSync(corpusPath).mtime.toISOString(),
-        pageObjectsCount: poList.length || pageObjects.length,
-        specsCount: (corpus.specs || []).length || specs.length,
-        testDataCount: (corpus.testData || []).length || testDataFiles.length,
-        totalMethodsCount: methodsCount,
-        totalLocatorsCount: locatorsCount,
-        fixturesCount: (corpus.fixtures || []).length,
-        pageObjectBreakdown: breakdown
-      };
+      } else {
+        // Legacy v1 schema fallback
+        const poList = corpus.pageObjects || [];
+        let methodsCount = 0;
+        let locatorsCount = 0;
+        const breakdown = poList.map((po) => {
+          const mCount = (po.methods || []).length;
+          const lCount = (po.properties || []).length;
+          methodsCount += mCount;
+          locatorsCount += lCount;
+          return {
+            className: po.className,
+            file: po.file,
+            extendsClass: po.extendsClass || 'None',
+            methodsCount: mCount,
+            locatorsCount: lCount
+          };
+        });
+        corpusStats = {
+          exists: true,
+          generatedAt: corpus.generatedAt || fs.statSync(corpusPath).mtime.toISOString(),
+          pageObjectsCount: poList.length || pageObjects.length,
+          specsCount: (corpus.specs || []).length || specs.length,
+          testsCount: 0,
+          testDataCount: (corpus.testData || []).length || testDataFiles.length,
+          totalMethodsCount: methodsCount,
+          totalLocatorsCount: locatorsCount,
+          fixturesCount: (corpus.fixtures || []).length,
+          pageObjectBreakdown: breakdown
+        };
+      }
     } catch {
       // fallback
     }
   }
+
+  // Hybrid RAG 3-Corpus + ONNX Vector + Knowledge Graph live readiness snapshot
+  const readJsonSafe = (relPath) => {
+    try {
+      const p = path.join(ROOT_DIR, relPath);
+      if (!fs.existsSync(p)) return null;
+      return JSON.parse(fs.readFileSync(p, 'utf8'));
+    } catch {
+      return null;
+    }
+  };
+
+  const jiraCorpus = readJsonSafe('.context/jira-corpus.json');
+  const docsCorpus = readJsonSafe('.context/docs-corpus.json');
+  const codeVec = readJsonSafe('.context/code.i8.json');
+  const jiraVec = readJsonSafe('.context/jira.i8.json');
+  const docsVec = readJsonSafe('.context/docs.i8.json');
+  const jiraRawCache = readJsonSafe('.context/jira-raw-cache.json');
+  const structGraph = readJsonSafe('.context/graph-structural.json');
+  const ticketsGraph = readJsonSafe('.context/graph-tickets.json');
+
+  const codeChunksCount = codeVec?.metadata?.totalVectors || 0;
+  const jiraChunksCount = jiraCorpus?.chunks?.length || jiraVec?.metadata?.totalVectors || 0;
+  const docsChunksCount = docsCorpus?.chunks?.length || docsVec?.metadata?.totalVectors || 0;
+  const ragStats = {
+    totalChunks: codeChunksCount + jiraChunksCount + docsChunksCount,
+    codeChunks: codeChunksCount,
+    jiraChunks: jiraChunksCount,
+    docsChunks: docsChunksCount,
+    cachedJiraIssues: jiraRawCache?.metadata?.issueCount || Object.keys(jiraRawCache?.issues || {}).length,
+    vectorProvider: codeVec?.metadata?.provider || 'bge-small-en-v1.5',
+    vectorDims: codeVec?.metadata?.dims || 384,
+    rerankerModel: 'ms-marco-MiniLM-L-6-v2',
+    structuralNodes: structGraph?.metadata?.totalNodes || 0,
+    structuralEdges: structGraph?.metadata?.totalEdges || 0,
+    ticketsNodes: ticketsGraph?.metadata?.totalNodes || 0,
+    ticketsEdges: ticketsGraph?.metadata?.totalEdges || 0
+  };
 
   // Count gotchas & blueprint sections
   let gotchasItems = [];
@@ -144,6 +236,7 @@ function inspectArchitectureGates() {
     specsImportingTestData,
     waitForTimeoutViolations,
     corpusStats,
+    ragStats,
     gotchasItems,
     blueprintModules
   };
@@ -371,6 +464,7 @@ function buildLiveTicketSummary(tId, evts) {
   const secToMin = (sec) => Number(((sec || 0) / 60).toFixed(2));
   const planSec =
     (stepMap['jira-fetch']?.durationSec || 0) +
+    (stepMap['rag-plan-query']?.durationSec || 0) +
     (stepMap['blueprint-read']?.durationSec || 0) +
     (stepMap['testcase-design']?.durationSec || 0) +
     (stepMap['subtask-sync']?.durationSec || 0);
@@ -548,12 +642,15 @@ function buildLiveTicketSummary(tId, evts) {
     rcaDetails,
     skippedSteps: hasCorpusMetrics ? ['full-file-reads'] : [],
     strategyDecision: {
-      recommended: 'AST Corpus Surgical Read + Existing Page Objects',
-      chosen: hasCorpusMetrics
+      recommended: 'Hybrid RAG (bge-small + ms-marco + Knowledge Graph)',
+      chosen: stepMap['corpus-query']?.ragHits
+        ? `RAG fetched ${stepMap['corpus-query'].ragHits} hits` +
+          (hasCorpusMetrics ? ` • Reused ${reusedMethods} methods (${dryReusePct}% DRY)` : '')
+        : hasCorpusMetrics
         ? `Reused ${reusedMethods} methods (${dryReusePct}% DRY)`
-        : 'Pending AST corpus query...',
+        : 'Pending Hybrid RAG (--scope automation) query...',
       gotchaApplied: stepMap['gotchas-check']
-        ? 'Active Gotchas Guardrails (#1-#8)'
+        ? 'Active Gotchas Guardrails (context_docs/app_gotchas.md)'
         : 'Pending Gotchas Memory check...'
     },
     artifacts: Array.from(artifactMap.values())
@@ -645,91 +742,75 @@ function computeAgentEvaluationMetrics(tickets) {
 }
 
 function buildFullDashboardState(requestedTicket) {
-  const summaryPath = path.join(TELEMETRY_DIR, 'tickets-summary.json');
   const activeStatePath = path.join(TELEMETRY_DIR, 'active-state.json');
-
-  const summary = fs.existsSync(summaryPath)
-    ? JSON.parse(fs.readFileSync(summaryPath, 'utf8'))
-    : seedHistory();
 
   const activeState = fs.existsSync(activeStatePath)
     ? JSON.parse(fs.readFileSync(activeStatePath, 'utf8'))
-    : { activeTicket: 'CTMQ-75' };
+    : { activeTicket: null };
 
-  // Discover any live .jsonl tickets not in static summary.tickets
-  const allJsonlFiles = fs.existsSync(TELEMETRY_DIR)
+  // Enforce rolling retention cap (keep only the last 10 runs on disk)
+  pruneTelemetryHistory(MAX_TELEMETRY_RUNS, activeState.activeTicket);
+
+  // Discover real local telemetry .jsonl ledgers sorted chronologically (oldest -> newest)
+  const ledgerEntries = fs.existsSync(TELEMETRY_DIR)
     ? fs
         .readdirSync(TELEMETRY_DIR)
         .filter((f) => f.endsWith('.jsonl'))
-        .map((f) => f.replace(/\.jsonl$/, ''))
-        .sort()
+        .map((f) => {
+          const fullPath = path.join(TELEMETRY_DIR, f);
+          return {
+            ticket: f.replace(/\.jsonl$/, '').toUpperCase(),
+            latestMs: getLedgerLatestTimestampMs(fullPath)
+          };
+        })
+        .sort((a, b) => a.latestMs - b.latestMs)
     : [];
 
-  const knownTicketMap = new Map(summary.tickets.map((t, idx) => [t.ticket, idx]));
-  for (const tId of allJsonlFiles) {
-    const evts = readLedgerEvents(tId);
-    if (!knownTicketMap.has(tId)) {
-      summary.tickets.push(buildLiveTicketSummary(tId, evts));
-    } else {
-      const hasLiveActivity =
-        (tId === activeState.activeTicket &&
-          evts.some(
-            (e) =>
-              e.status === 'in_progress' ||
-              e.status === 'failed' ||
-              e.agent === 'qa-orchestrator-agent' ||
-              (e.id && e.id.startsWith('evt_'))
-          )) ||
-        evts.some(
-          (e) =>
-            e.status === 'in_progress' ||
-            e.status === 'failed' ||
-            e.step === 'orchestrator-start'
-        );
-      if (hasLiveActivity) {
-        const idx = knownTicketMap.get(tId);
-        const existing = summary.tickets[idx];
-        const liveSummary = buildLiveTicketSummary(tId, evts);
-        summary.tickets[idx] = {
-          ...existing,
-          ...liveSummary,
-          title:
-            liveSummary.title && !liveSummary.title.startsWith('Live Agent Execution')
-              ? liveSummary.title
-              : existing.title || liveSummary.title
-        };
-      }
-    }
-  }
+  // Keep only the last 10 runs (including the current/active run)
+  let recentTickets = ledgerEntries
+    .slice(-MAX_TELEMETRY_RUNS)
+    .map((entry) => buildLiveTicketSummary(entry.ticket, readLedgerEvents(entry.ticket)));
 
   // If a brand-new ticket is requested via ?ticket=CTMQ-XX before any telemetry event exists,
-  // create a clean "waiting" placeholder so all agents/stages display as Waiting/Pending
-  // instead of falling back to an older completed ticket.
+  // create a clean "waiting" placeholder while still capping total visible runs to 10 (including current)
   const normalizedRequested = requestedTicket ? String(requestedTicket).trim().toUpperCase() : '';
-  if (normalizedRequested && !summary.tickets.some((t) => t.ticket === normalizedRequested)) {
-    summary.tickets.push(buildLiveTicketSummary(normalizedRequested, []));
+  if (normalizedRequested && !recentTickets.some((t) => t.ticket === normalizedRequested)) {
+    if (recentTickets.length >= MAX_TELEMETRY_RUNS) {
+      recentTickets = recentTickets.slice(-(MAX_TELEMETRY_RUNS - 1));
+    }
+    recentTickets.push(buildLiveTicketSummary(normalizedRequested, []));
+  }
+
+  // Safe empty-state placeholder if no runs have been recorded yet
+  if (recentTickets.length === 0) {
+    const fallbackId = normalizedRequested || activeState.activeTicket || 'CTMQ-LIVE';
+    recentTickets.push(buildLiveTicketSummary(fallbackId, []));
   }
 
   const selectedTicketId =
-    normalizedRequested || activeState.activeTicket || summary.tickets[summary.tickets.length - 1].ticket;
+    normalizedRequested ||
+    (activeState.activeTicket && recentTickets.some((t) => t.ticket === activeState.activeTicket)
+      ? activeState.activeTicket
+      : recentTickets[recentTickets.length - 1].ticket);
   const selectedTicket =
-    summary.tickets.find((t) => t.ticket === selectedTicketId) ||
-    summary.tickets[summary.tickets.length - 1];
+    recentTickets.find((t) => t.ticket === selectedTicketId) ||
+    recentTickets[recentTickets.length - 1];
 
   const events = readLedgerEvents(selectedTicket.ticket);
   const executionContext = detectExecutionContext(events);
-  const evaluation = computeAgentEvaluationMetrics(summary.tickets);
+  const evaluation = computeAgentEvaluationMetrics(recentTickets);
   const architecture = inspectArchitectureGates();
   const gitInfo = getGitInfo();
 
   return {
     serverPort: PORT,
+    maxHistoryRuns: MAX_TELEMETRY_RUNS,
     ctmqAppUrl: process.env.BASE_URL || process.env.URL || 'Not configured (set URL in .env)',
     gitInfo,
     activeState,
     selectedTicket,
     executionContext,
-    tickets: summary.tickets,
+    tickets: recentTickets,
     events,
     evaluation,
     architecture
@@ -852,11 +933,19 @@ const server = http.createServer((req, res) => {
   fs.createReadStream(filePath).pipe(res);
 });
 
-server.listen(PORT, HOST, () => {
-  const stagingTarget = process.env.BASE_URL || process.env.URL || 'Not configured (set URL in .env)';
-  console.log(`\n==================================================================`);
-  console.log(`  🚀 QA-SDLC Live Dashboard running at: http://${HOST}:${PORT}`);
-  console.log(`  🌐 CTMQ Staging Target:               ${stagingTarget}`);
-  console.log(`  📡 Real-time SSE Telemetry Stream:    http://${HOST}:${PORT}/api/stream`);
-  console.log(`==================================================================\n`);
-});
+if (require.main === module) {
+  server.listen(PORT, HOST, () => {
+    const stagingTarget = process.env.BASE_URL || process.env.URL || 'Not configured (set URL in .env)';
+    console.log(`\n==================================================================`);
+    console.log(`  🚀 QA-SDLC Live Dashboard running at: http://${HOST}:${PORT}`);
+    console.log(`  🌐 CTMQ Staging Target:               ${stagingTarget}`);
+    console.log(`  📡 Real-time SSE Telemetry Stream:    http://${HOST}:${PORT}/api/stream`);
+    console.log(`==================================================================\n`);
+  });
+}
+
+module.exports = {
+  buildFullDashboardState,
+  inspectArchitectureGates,
+  buildLiveTicketSummary
+};

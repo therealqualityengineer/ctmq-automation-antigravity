@@ -323,7 +323,12 @@ function runGraphTier(scope, seedChunks, anchors, chunkIndexById, chunkIndexByFi
       if (c.kind === 'class' && sGraph.nodes[`page:${c.file}`]) {
         seedNodeIds.add(`page:${c.file}`);
       } else if (c.kind === 'method' && sGraph.nodes[`page:${c.file}`]) {
+        const pageNode = sGraph.nodes[`page:${c.file}`];
         seedNodeIds.add(`page:${c.file}`);
+        // Explicitly surface the parent Page Object class chunk when one of its methods is a top seed
+        if (pageNode.chunkId && chunkIndexById.has(pageNode.chunkId)) {
+          addExpanded(chunkIndexById.get(pageNode.chunkId), 1.25, 'struct-graph:method_of->page_object');
+        }
       } else if (c.kind === 'test' && sGraph.nodes[`spec:${c.file}`]) {
         seedNodeIds.add(`spec:${c.file}`);
       } else if (c.kind === 'fixture' && sGraph.nodes[`fixture:${c.name}`]) {
@@ -902,6 +907,47 @@ async function runCli() {
   }
 
   const packet = await runHybridRagQuery(args);
+
+  // Emit live Hybrid RAG telemetry to QA-SDLC Dashboard when running against a real ticket
+  if (args.ticket && process.env.CTMQ_DISABLE_RAG_TELEMETRY !== '1') {
+    try {
+      const { emitEvent } = require('../telemetry/emit');
+      const isPlanning = packet.scope === 'planning';
+      const status = packet.abstain ? 'skipped' : 'passed';
+      const provStr = `${packet.providers.vector} + ${packet.providers.reranker}`;
+      const dupCount = (packet.duplicateAlerts || []).length;
+      const topNames = (packet.results || [])
+        .slice(0, 3)
+        .map(r => r.chunk.name || r.chunk.id)
+        .join(', ');
+      const msg = packet.abstain
+        ? `Hybrid RAG (${packet.scope}) ABSTAINED [${provStr}] — ${packet.abstainReason}`
+        : `Hybrid RAG (${packet.scope}) [${provStr}] → ${packet.results.length} grounded hits` +
+          (dupCount > 0 ? ` (${dupCount} dup alert${dupCount > 1 ? 's' : ''})` : '') +
+          (topNames ? ` | Top: ${topNames.slice(0, 120)}` : '');
+      emitEvent({
+        ticket: args.ticket,
+        agent: isPlanning ? 'plan-agent' : 'script-agent',
+        stage: isPlanning ? 'DEFINE' : 'BUILD',
+        step: isPlanning ? 'rag-plan-query' : 'corpus-query',
+        status,
+        duration: Math.max(1, Math.round((packet.elapsedMs || 500) / 1000)),
+        message: msg,
+        reason: packet.abstain ? packet.abstainReason : '',
+        artifact: isPlanning
+          ? '.context/jira-corpus.json,.context/graph-tickets.json'
+          : '.context/code-corpus.json,.context/graph-structural.json',
+        ragScope: packet.scope,
+        ragProviders: provStr,
+        ragHits: packet.results.length,
+        ragAbstain: packet.abstain,
+        ragDuplicates: dupCount
+      });
+    } catch {
+      // Telemetry emission must never break RAG retrieval
+    }
+  }
+
   if (args.json) {
     // Emit clean JSON without huge raw code bodies for downstream tooling/evals
     const slim = {

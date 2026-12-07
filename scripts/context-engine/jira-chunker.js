@@ -187,18 +187,38 @@ function mergeIssuesIntoCache(rawIssues, sourceLabel = 'mcp-import') {
 }
 
 /**
- * Imports issues from a JSON file (e.g., Atlassian MCP `searchJiraIssuesUsingJql` output).
+ * Extracts one or more raw Jira issues from any Atlassian MCP or REST JSON payload:
+ *   - Array of issues (`[ { key, fields }, ... ]`)
+ *   - Search response (`{ issues: [...] }` or `{ data: { issues: [...] } }`)
+ *   - Single `getJiraIssue` response (`{ key, fields }` or `{ data: { key, fields } }`)
+ */
+function extractIssuesFromPayload(raw) {
+  if (!raw) return [];
+  if (Array.isArray(raw)) return raw;
+  if (Array.isArray(raw?.data?.issues)) return raw.data.issues;
+  if (Array.isArray(raw?.issues)) return raw.issues;
+  if (raw?.data?.key) return [raw.data];
+  if (raw?.issue?.key) return [raw.issue];
+  if (raw?.key) return [raw];
+  return [];
+}
+
+/**
+ * Imports issues from a JSON file (e.g., Atlassian MCP `searchJiraIssuesUsingJql` or `getJiraIssue` output).
  */
 function importJiraSnapshot(snapshotPath) {
   const raw = JSON.parse(fs.readFileSync(snapshotPath, 'utf-8'));
-  const issues = Array.isArray(raw)
-    ? raw
-    : Array.isArray(raw?.data?.issues)
-      ? raw.data.issues
-      : Array.isArray(raw?.issues)
-        ? raw.issues
-        : [];
+  const issues = extractIssuesFromPayload(raw);
   return mergeIssuesIntoCache(issues, `import:${path.basename(snapshotPath)}`);
+}
+
+/**
+ * Upserts one or more raw Jira issues from an inline JSON string (e.g. MCP single-ticket sync).
+ */
+function upsertJiraJsonString(jsonStr, sourceLabel = 'mcp-upsert') {
+  const raw = JSON.parse(jsonStr);
+  const issues = extractIssuesFromPayload(raw);
+  return mergeIssuesIntoCache(issues, sourceLabel);
 }
 
 /**
@@ -464,6 +484,11 @@ async function buildJiraCorpus(options = {}) {
     if (!silent) console.log(`📥 Imported ${upserted} Jira issues into ${path.relative(REPO_ROOT, JIRA_CACHE_FILE)}`);
   }
 
+  if (options.upsertJson) {
+    const { upserted } = upsertJiraJsonString(options.upsertJson, 'mcp-upsert');
+    if (!silent) console.log(`📥 Upserted ${upserted} Jira issue(s) into ${path.relative(REPO_ROOT, JIRA_CACHE_FILE)}`);
+  }
+
   if (options.fetchRest) {
     try {
       const restRes = await fetchJiraRestIncremental({ since: options.since });
@@ -570,10 +595,13 @@ async function buildJiraCorpus(options = {}) {
 }
 
 function parseCliArgs(argv = process.argv.slice(2)) {
-  const opts = { importPath: null, since: null, fetchRest: true };
+  const opts = { importPath: null, upsertJson: null, since: null, fetchRest: true };
   for (let i = 0; i < argv.length; i++) {
-    if (argv[i] === '--import' && argv[i + 1]) {
+    if ((argv[i] === '--import' || argv[i] === '--upsert-file') && argv[i + 1]) {
       opts.importPath = path.resolve(argv[i + 1]);
+      i++;
+    } else if (argv[i] === '--upsert-json' && argv[i + 1]) {
+      opts.upsertJson = argv[i + 1];
       i++;
     } else if (argv[i] === '--since' && argv[i + 1]) {
       opts.since = argv[i + 1];

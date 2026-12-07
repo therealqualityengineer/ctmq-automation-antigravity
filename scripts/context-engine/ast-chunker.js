@@ -25,6 +25,14 @@ function computeContentHash(chunk) {
   hash.update(String(chunk.signature || ''));
   hash.update('|');
   hash.update(String(chunk.code || chunk.text || ''));
+  if (Array.isArray(chunk.properties) && chunk.properties.length > 0) {
+    hash.update('|props:');
+    hash.update(chunk.properties.join(','));
+  }
+  if (Array.isArray(chunk.methodsSummary) && chunk.methodsSummary.length > 0) {
+    hash.update('|methods:');
+    hash.update(chunk.methodsSummary.map(m => m.name || m.signature).join(','));
+  }
   return hash.digest('hex').slice(0, 16);
 }
 
