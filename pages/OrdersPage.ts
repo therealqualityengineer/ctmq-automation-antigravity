@@ -71,6 +71,33 @@ export interface OrderDbRow {
   order_type_id: string;
 }
 
+export interface OrdersListLayoutSnapshot {
+  asideCount: number;
+  tableWrapperHasOverflowXAuto: boolean;
+  headers: string[];
+  rowIds: number[];
+  paginationText: string;
+  firstOrderIdLink: {
+    tag: string;
+    className: string;
+    color: string;
+    cursor: string;
+  } | null;
+}
+
+export interface EditFormValuesSnapshot {
+  client: string;
+  temp: string;
+  jobDate: string;
+  shiftValue: string;
+  startTime: string;
+  endTime: string;
+  certificationText: string;
+  specialtyText: string;
+  orderTypeValue: string;
+  allFieldsEditable: boolean;
+}
+
 function to24HourTime(raw: string): string {
   const trimmed = String(raw || '').trim();
   const ampmMatch = /^(\d{1,2}):(\d{2})\s*(AM|PM)$/i.exec(trimmed);
@@ -94,6 +121,14 @@ export class OrdersPage extends BasePage {
   readonly heading: Locator;
   readonly newButton: Locator;
   readonly pageFeedbackBanner: Locator;
+  readonly searchInput: Locator;
+  readonly listSearchButton: Locator;
+  readonly ordersTable: Locator;
+  readonly tableHeaders: Locator;
+  readonly tableBodyRows: Locator;
+  readonly tableErrorCell: Locator;
+  readonly previousPageButton: Locator;
+  readonly nextPageButton: Locator;
 
   readonly modalDialog: Locator;
   readonly modalTitle: Locator;
@@ -125,6 +160,14 @@ export class OrdersPage extends BasePage {
     this.heading = page.locator('main h1').first();
     this.newButton = page.getByRole('button', { name: ordersData.buttons.newOrder, exact: true });
     this.pageFeedbackBanner = page.locator('main [role="status"], main [role="alert"]').first();
+    this.searchInput = page.getByPlaceholder(ordersData.list.searchPlaceholder);
+    this.listSearchButton = page.locator('main form button[type="submit"]').first();
+    this.ordersTable = page.locator('main table').first();
+    this.tableHeaders = this.ordersTable.locator('thead th');
+    this.tableBodyRows = this.ordersTable.locator('tbody tr');
+    this.tableErrorCell = this.ordersTable.locator('tbody td.text-red-700').first();
+    this.previousPageButton = page.getByRole('button', { name: ordersData.buttons.previous, exact: true });
+    this.nextPageButton = page.getByRole('button', { name: ordersData.buttons.next, exact: true });
 
     this.modalDialog = page.locator('[role="dialog"][aria-labelledby="order-form-modal-title"]');
     this.modalTitle = this.modalDialog.locator('#order-form-modal-title');
@@ -177,13 +220,21 @@ export class OrdersPage extends BasePage {
 
   async openEditOrderModalById(orderId: number | string): Promise<void> {
     const orderIdButton = this.page
-      .locator('tbody tr')
+      .locator('tbody tr td:first-child')
       .getByRole('button', { name: String(orderId), exact: true })
       .first();
     await orderIdButton.waitFor({ state: 'visible', timeout: 10000 });
     await orderIdButton.click();
     await this.modalDialog.waitFor({ state: 'visible' });
     await this.orderTypeSelect.locator('option').nth(1).waitFor({ state: 'attached', timeout: 10000 });
+    await this.page.waitForFunction(
+      () => {
+        const dateEl = document.querySelector<HTMLInputElement>('#order-job-date');
+        const shiftEl = document.querySelector<HTMLSelectElement>('#order-shift');
+        return Boolean(dateEl && dateEl.value && shiftEl && shiftEl.value);
+      },
+      { timeout: 10000 }
+    );
   }
 
   async closeModal(): Promise<void> {
@@ -895,5 +946,264 @@ export class OrdersPage extends BasePage {
       UNION ALL SELECT 'order_types', COUNT(*)::int FROM order_types
     `);
     return Object.fromEntries(rows.map((r) => [r.tbl, Number(r.cnt)]));
+  }
+
+  // ---------------------------------------------------------------------------
+  // Orders List, Search, Pagination & Edit Order Helpers (CTMQ-96)
+  // ---------------------------------------------------------------------------
+
+  async waitForOrdersTableLoaded(): Promise<void> {
+    await this.ordersTable.waitFor({ state: 'visible', timeout: 10000 });
+    await this.page.waitForFunction(
+      (loadingText) => {
+        const tbody = document.querySelector('main table tbody');
+        if (!tbody) return false;
+        const text = (tbody.textContent || '').trim();
+        return text.length > 0 && text !== loadingText;
+      },
+      ordersData.messages.loadingOrders,
+      { timeout: 10000 }
+    );
+  }
+
+  async gotoOrdersAndWaitForList(): Promise<void> {
+    await this.gotoOrders();
+    await this.waitForOrdersTableLoaded();
+  }
+
+  async getOrdersListLayoutSnapshot(): Promise<OrdersListLayoutSnapshot> {
+    await this.waitForOrdersTableLoaded();
+    return this.page.evaluate(() => {
+      const asideCount = document.querySelectorAll('aside').length;
+      const table = document.querySelector('main table');
+      const wrapperClass = table?.parentElement?.className || '';
+      const headers = Array.from(document.querySelectorAll('main table thead th')).map((th) =>
+        (th.textContent || '').trim()
+      );
+      const idButtons = Array.from(
+        document.querySelectorAll<HTMLButtonElement>('main table tbody tr td:first-child button')
+      );
+      const rowIds = idButtons.map((btn) => Number((btn.textContent || '').trim())).filter((n) => !Number.isNaN(n));
+      const firstBtn = idButtons[0];
+      const firstStyle = firstBtn ? window.getComputedStyle(firstBtn) : null;
+      const mainText = document.querySelector('main')?.innerText || '';
+      const paginationMatch = mainText.match(/Page \d+ of \d+ \(\d+ total\)/);
+      return {
+        asideCount,
+        tableWrapperHasOverflowXAuto: wrapperClass.includes('overflow-x-auto'),
+        headers,
+        rowIds,
+        paginationText: paginationMatch ? paginationMatch[0] : '',
+        firstOrderIdLink: firstBtn
+          ? {
+              tag: firstBtn.tagName,
+              className: firstBtn.className,
+              color: firstStyle?.color || '',
+              cursor: firstStyle?.cursor || '',
+            }
+          : null,
+      };
+    });
+  }
+
+  async getVisibleOrderIds(): Promise<number[]> {
+    await this.waitForOrdersTableLoaded();
+    return this.ordersTable
+      .locator('tbody tr td:first-child button')
+      .evaluateAll((els) => els.map((e) => Number((e.textContent || '').trim())));
+  }
+
+  async getRowCellsByOrderId(orderId: number | string): Promise<string[]> {
+    const row = this.tableBodyRows.filter({
+      has: this.page.locator('td:first-child button', {
+        hasText: new RegExp(`^${escapeRegExp(String(orderId))}$`),
+      }),
+    });
+    await row.first().waitFor({ state: 'visible', timeout: 10000 });
+    const cells = await row.first().locator('td').allTextContents();
+    return cells.map((c) => c.trim());
+  }
+
+  async getPaginationFooterText(): Promise<string> {
+    const mainText = await this.page.locator('main').innerText();
+    const match = mainText.match(/Page \d+ of \d+ \(\d+ total\)/);
+    return match ? match[0] : '';
+  }
+
+  async searchOrders(query: string): Promise<void> {
+    await this.searchInput.fill(query);
+    await Promise.all([
+      this.page.waitForResponse(
+        (res) => res.url().includes('/api/orders') && res.request().method() === 'GET'
+      ),
+      this.listSearchButton.click(),
+    ]);
+    await this.waitForOrdersTableLoaded();
+  }
+
+  async goToNextPage(): Promise<void> {
+    await Promise.all([
+      this.page.waitForResponse(
+        (res) => res.url().includes('/api/orders') && res.request().method() === 'GET'
+      ),
+      this.nextPageButton.click(),
+    ]);
+    await this.waitForOrdersTableLoaded();
+  }
+
+  async goToPreviousPage(): Promise<void> {
+    await Promise.all([
+      this.page.waitForResponse(
+        (res) => res.url().includes('/api/orders') && res.request().method() === 'GET'
+      ),
+      this.previousPageButton.click(),
+    ]);
+    await this.waitForOrdersTableLoaded();
+  }
+
+  async getEditFormValuesSnapshot(): Promise<EditFormValuesSnapshot> {
+    return this.modalDialog.evaluate((el) => {
+      const clientEl = el.querySelector<HTMLInputElement>('#order-client');
+      const tempEl = el.querySelector<HTMLInputElement>('#order-temp');
+      const dateEl = el.querySelector<HTMLInputElement>('#order-job-date');
+      const shiftEl = el.querySelector<HTMLSelectElement>('#order-shift');
+      const startEl = el.querySelector<HTMLInputElement>('#order-start-time');
+      const endEl = el.querySelector<HTMLInputElement>('#order-end-time');
+      const certEl = el.querySelector<HTMLButtonElement>('#order-certification');
+      const specEl = el.querySelector<HTMLButtonElement>('#order-specialty');
+      const typeEl = el.querySelector<HTMLSelectElement>('#order-type');
+      const controls = [clientEl, tempEl, dateEl, shiftEl, startEl, endEl, certEl, specEl, typeEl];
+      return {
+        client: clientEl?.value || '',
+        temp: tempEl?.value || '',
+        jobDate: dateEl?.value || '',
+        shiftValue: shiftEl?.value || '',
+        startTime: startEl?.value || '',
+        endTime: endEl?.value || '',
+        certificationText: (certEl?.textContent || '').replace(/×/g, '').trim(),
+        specialtyText: (specEl?.textContent || '').replace(/×/g, '').trim(),
+        orderTypeValue: typeEl?.value || '',
+        allFieldsEditable: controls.every((c) => Boolean(c) && !c!.disabled),
+      };
+    });
+  }
+
+  async submitEditActionAndCaptureResponse(
+    action: OrderSaveAction
+  ): Promise<{ status: number; method: string; body: any }> {
+    const [response] = await Promise.all([
+      this.page.waitForResponse(
+        (res) =>
+          /\/api\/orders\/\d+/.test(res.url()) &&
+          (res.request().method() === 'PUT' || res.request().method() === 'PATCH')
+      ),
+      this.getToolbarButton(action).click(),
+    ]);
+    let body: any = null;
+    try {
+      body = await response.json();
+    } catch {
+      body = await response.text();
+    }
+    return { status: response.status(), method: response.request().method(), body };
+  }
+
+  async observeDelayedLoadingState(delayMs: number = 800): Promise<boolean> {
+    let sawLoading = false;
+    const handler = async (route: any) => {
+      await new Promise((r) => setTimeout(r, delayMs));
+      try {
+        await route.continue();
+      } catch {
+        // Ignore if route was already unrouted
+      }
+    };
+    await this.page.route('**/api/orders*', handler);
+    try {
+      const responsePromise = this.page.waitForResponse(
+        (res) => res.url().includes('/api/orders') && res.request().method() === 'GET'
+      );
+      await this.searchInput.fill('');
+      await this.listSearchButton.click();
+      await this.page.waitForTimeout(200);
+      const tbodyText = (await this.ordersTable.locator('tbody').innerText()).trim();
+      sawLoading = tbodyText.includes(ordersData.messages.loadingOrders);
+      await responsePromise;
+    } finally {
+      await this.page.unroute('**/api/orders*', handler);
+    }
+    await this.waitForOrdersTableLoaded();
+    return sawLoading;
+  }
+
+  async triggerOrdersFetchErrorAndGetText(): Promise<string> {
+    const handler = async (route: any) => {
+      await route.fulfill({
+        status: 500,
+        contentType: 'application/json',
+        body: JSON.stringify({ message: 'Simulated server error' }),
+      });
+    };
+    await this.page.route('**/api/orders*', handler);
+    try {
+      await this.searchInput.fill('ctmq96_err_check');
+      await this.listSearchButton.click();
+      await this.tableErrorCell.waitFor({ state: 'visible', timeout: 8000 });
+      return (await this.tableErrorCell.textContent())?.trim() || '';
+    } finally {
+      await this.page.unroute('**/api/orders*', handler);
+    }
+  }
+
+  async triggerOrdersFetch401AndWaitForLogin(): Promise<string> {
+    const handler = async (route: any) => {
+      await route.fulfill({
+        status: 401,
+        contentType: 'application/json',
+        body: JSON.stringify({ message: 'Unauthorized' }),
+      });
+    };
+    await this.page.route('**/api/orders*', handler);
+    try {
+      await this.searchInput.fill('ctmq96_unauth_check');
+      await this.listSearchButton.click();
+      await this.page.waitForURL('**/login', { timeout: 8000 });
+      return this.page.url();
+    } finally {
+      await this.page.unroute('**/api/orders*', handler);
+    }
+  }
+
+  async listOrdersViaApi(queryString: string = ''): Promise<{ status: number; data: any }> {
+    return this.apiJson('GET', `/api/orders${queryString}`);
+  }
+
+  async listOrdersUnauthenticatedViaApi(): Promise<number> {
+    const res = await fetch(`${getStagingOrigin()}/api/orders`, { method: 'GET' });
+    return res.status;
+  }
+
+  async createAdditionalActiveClientViaApi(
+    fullName: string,
+    email: string,
+    cleanup: TestCleanup
+  ): Promise<{ id: number; fullName: string }> {
+    const clientsList = await this.apiJson('GET', '/api/clients?page=1&pageSize=10');
+    const sampleId = clientsList.data?.items?.[0]?.id || 1;
+    const sample = (await this.apiJson('GET', `/api/clients/${sampleId}`)).data;
+    const res = await this.apiJson('POST', '/api/clients', {
+      ...sample,
+      id: undefined,
+      createdAt: undefined,
+      updatedAt: undefined,
+      fullName,
+      email,
+      status: 'Active',
+    });
+    if (res.status !== 201 || !res.data?.id) {
+      throw new Error(`Failed to create secondary Active client (${res.status}): ${JSON.stringify(res.data)}`);
+    }
+    cleanup.trackClient(res.data.id);
+    return { id: Number(res.data.id), fullName };
   }
 }
