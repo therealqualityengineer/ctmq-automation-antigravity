@@ -167,7 +167,22 @@ This living register records practical DOM quirks, timing workarounds, locator p
 
 ---
 
-## 14. How to Add New Learnings Here
+## 14. Orders List Table Loading Row, Edit Modal Async Hydration, `500` Error Cell & Render WAF (`CTMQ-96`)
+- **Symptom / Quirk**:
+  1. Navigating to `/orders` initially renders a single `tbody tr` containing `"Loading…"` while `GET /api/orders` is in flight; generic `waitForSelector('table tbody tr')` resolves prematurely on the loading row.
+  2. Clicking a blue Order ID `<button>` (`text-blue-600`) opens `Edit Order #{id}` and asynchronously hydrates form inputs/master selects; typing edits immediately after dialog visibility can be overwritten when hydration finishes.
+  3. On `GET /api/orders` `500` failure, `/orders` renders the error inside a table cell (`<td class="px-4 py-6 text-center text-red-700">Could not load orders. Please try again.</td>`) with **no** `role="alert"` attribute.
+  4. Sending literal SQL-injection payloads (e.g., `' OR 1=1 --`) to `GET /api/orders?search=...` on Render staging is intercepted at the Cloudflare/Render WAF edge with `403 Forbidden` before reaching the backend.
+- **Solution**:
+  - Use `OrdersPage.waitForOrdersTableLoaded()` (waits until `tbody` text is non-empty and !== `"Loading…"`) before inspecting rows or Order IDs.
+  - `OrdersPage.openEditOrderModalById(orderId)` waits until both `#order-job-date` and `#order-shift` have non-empty hydrated values before returning.
+  - Assert `500` fetch errors via `OrdersPage.tableErrorCell` (`main table tbody td.text-red-700`).
+  - Test special-character search safety on staging with non-WAF strings such as `O'Connor & Co. #123` (`200 OK`).
+- **Reference Probe**: [scratch/probe-ctmq96-manual.mjs](file:///Users/arunramalingam/Documents/GitHub/ctmq-automation-antigravity/scratch/probe-ctmq96-manual.mjs)
+
+---
+
+## 15. How to Add New Learnings Here
 When you complete RCA on a failed test or discover an application quirk:
 1. Provide a clear **Symptom / Quirk** description.
 2. Provide the verified **Solution / Workaround** implemented in Page Objects or fixtures.

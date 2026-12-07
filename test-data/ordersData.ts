@@ -11,6 +11,16 @@ export interface NegativeOrderApiCase {
   expectedMessagePattern: RegExp;
 }
 
+export interface OrdersListApiBoundaryCase {
+  name: string;
+  query: string;
+  expectedStatus: number;
+  expectedPage: number;
+  expectedPageSizeMin: number;
+  expectedPageSizeMax: number;
+  expectedExactPageSize?: number;
+}
+
 export interface OrderSeedContext {
   activeClientId: number;
   activeClientName: string;
@@ -61,6 +71,8 @@ export const ordersData = {
     search: 'Search',
     browse: 'Browse',
     clear: 'Clear',
+    previous: 'Previous',
+    next: 'Next',
   },
   fieldIndicators: [
     { htmlFor: 'order-client', labelText: 'Client', required: true },
@@ -100,6 +112,13 @@ export const ordersData = {
     createdSaveClone: 'Order created successfully. Form values retained for cloning.',
     longTermCreatedOnPage: 'Long term order created successfully.',
     orderUpdatedOnPage: (orderId: number | string) => `Order #${orderId} updated successfully.`,
+    orderUpdatedSaveClone: (orderId: number | string) =>
+      `Order #${orderId} updated successfully. Form values retained for cloning.`,
+    orderUpdatedSaveNew: (orderId: number | string) =>
+      `Order #${orderId} updated successfully. Ready for next order.`,
+    noRecordsFound: 'No records found.',
+    loadingOrders: 'Loading…',
+    ordersLoadError: 'Could not load orders. Please try again.',
     savingIndicator: 'Saving...',
     noMatches: 'No matches found.',
     emptySubmitAlert: 'Client is required.',
@@ -133,6 +152,86 @@ export const ordersData = {
   customTimes: {
     overrideStart: '08:30',
     overrideEnd: '16:45',
+    editStart: '08:15',
+    editEnd: '16:15',
+  },
+  list: {
+    tableHeaders: [
+      'Order ID',
+      'Client',
+      'Temp',
+      'Job Date',
+      'Shift',
+      'Certification',
+      'Specialty',
+      'Order Type',
+    ] as const,
+    searchPlaceholder: 'Search by Order ID, client, temp, certification, or specialty',
+    unassignedTempDisplay: '—',
+    defaultPageSize: 20,
+    paginationTargetTotal: 22,
+    specialCharSearchQuery: "O'Connor & Co. #123",
+    nonexistentListSearchQuery: 'NoSuchOrder_CTMQ96_XYZ_99999',
+    editDates: {
+      initial: '2026-12-20',
+      resetCandidate: '2026-12-28',
+      saved: '2026-12-26',
+      savedDisplay: '12/26/2026',
+      cancelCandidate: '2026-12-31',
+      cloneSaved: '2026-12-27',
+    },
+    apiBoundaryCases: [
+      {
+        name: 'Default pagination params',
+        query: '',
+        expectedStatus: 200,
+        expectedPage: 1,
+        expectedPageSizeMin: 20,
+        expectedPageSizeMax: 20,
+        expectedExactPageSize: 20,
+      },
+      {
+        name: 'Zero page clamps to 1',
+        query: '?page=0',
+        expectedStatus: 200,
+        expectedPage: 1,
+        expectedPageSizeMin: 1,
+        expectedPageSizeMax: 100,
+      },
+      {
+        name: 'Negative page clamps to 1',
+        query: '?page=-5',
+        expectedStatus: 200,
+        expectedPage: 1,
+        expectedPageSizeMin: 1,
+        expectedPageSizeMax: 100,
+      },
+      {
+        name: 'Zero pageSize clamps to 1..100',
+        query: '?pageSize=0',
+        expectedStatus: 200,
+        expectedPage: 1,
+        expectedPageSizeMin: 1,
+        expectedPageSizeMax: 100,
+      },
+      {
+        name: 'Negative pageSize clamps to 1..100',
+        query: '?pageSize=-1',
+        expectedStatus: 200,
+        expectedPage: 1,
+        expectedPageSizeMin: 1,
+        expectedPageSizeMax: 100,
+      },
+      {
+        name: 'Excessive pageSize=500 clamps to 100',
+        query: '?pageSize=500',
+        expectedStatus: 200,
+        expectedPage: 1,
+        expectedPageSizeMin: 100,
+        expectedPageSizeMax: 100,
+        expectedExactPageSize: 100,
+      },
+    ] as OrdersListApiBoundaryCase[],
   },
   nonexistentSearchQuery: 'NonExistent_CTMQ86_XYZ_99999',
   generateRunTag(prefix: string = 'OrdQA'): string {

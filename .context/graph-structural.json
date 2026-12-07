@@ -2,17 +2,17 @@
   "metadata": {
     "version": "1.0.0",
     "partition": "structural",
-    "generatedAt": "2026-12-07T07:00:20.100Z",
-    "totalNodes": 169,
-    "totalEdges": 362,
+    "generatedAt": "2026-12-07T07:59:44.405Z",
+    "totalNodes": 171,
+    "totalEdges": 366,
     "nodeCountsByType": {
       "page_object": 20,
       "route": 29,
       "test_data": 28,
       "util": 6,
       "fixture": 39,
-      "spec": 33,
-      "gotcha": 14
+      "spec": 34,
+      "gotcha": 15
     }
   },
   "nodes": {
@@ -143,8 +143,8 @@
       "file": "pages/OrdersPage.ts",
       "module": "orders",
       "chunkId": "pages/OrdersPage.ts#OrdersPage",
-      "startLine": 93,
-      "endLine": 899
+      "startLine": 120,
+      "endLine": 1209
     },
     "page:pages/ShiftsPage.ts": {
       "id": "page:pages/ShiftsPage.ts",
@@ -1455,6 +1455,24 @@
         "tests/orderTypes.spec.ts#TC-16_-_Verify_Order_Type_Name_max_length_boundary"
       ]
     },
+    "spec:tests/ordersList.spec.ts": {
+      "id": "spec:tests/ordersList.spec.ts",
+      "type": "spec",
+      "name": "ordersList.spec.ts",
+      "file": "tests/ordersList.spec.ts",
+      "module": "orders",
+      "testCount": 5,
+      "describes": [
+        "CTMQ-96 - Orders Paginated List, Descending Order ID, Search & Editable Order Popup"
+      ],
+      "chunkIds": [
+        "tests/ordersList.spec.ts#TC-01_TC-02_-_Verify_Orders_list_layout__columns__",
+        "tests/ordersList.spec.ts#TC-03_-_Verify_clickable_blue_Order_ID_link_opens_",
+        "tests/ordersList.spec.ts#TC-04_TC-05_-_Verify_20_page_pagination__Page_1_re",
+        "tests/ordersList.spec.ts#TC-06_-_Verify_Loading__Empty___No_records_found__",
+        "tests/ordersList.spec.ts#TC-07_-_Verify_GET__api_orders_401_auth_guard__bou"
+      ]
+    },
     "spec:tests/ordersLongTermNavigation.spec.ts": {
       "id": "spec:tests/ordersLongTermNavigation.spec.ts",
       "type": "spec",
@@ -1976,16 +1994,27 @@
       "startLine": 156,
       "endLine": 169
     },
-    "gotcha:context_docs/app_gotchas.md#14_how_to_add_new_learnings_here": {
-      "id": "gotcha:context_docs/app_gotchas.md#14_how_to_add_new_learnings_here",
+    "gotcha:context_docs/app_gotchas.md#14_orders_list_table_loading_row_edit_modal_async_hydration_": {
+      "id": "gotcha:context_docs/app_gotchas.md#14_orders_list_table_loading_row_edit_modal_async_hydration_",
       "type": "gotcha",
-      "name": "14. How to Add New Learnings Here",
+      "name": "14. Orders List Table Loading Row, Edit Modal Async Hydration, `500` Error Cell & Render WAF (`CTMQ-96`)",
       "file": "context_docs/app_gotchas.md",
-      "module": "general",
-      "chunkId": "context_docs/app_gotchas.md#14_how_to_add_new_learnings_here",
+      "module": "orders",
+      "chunkId": "context_docs/app_gotchas.md#14_orders_list_table_loading_row_edit_modal_async_hydration_",
       "evidenceTier": "Active",
       "startLine": 170,
-      "endLine": 175
+      "endLine": 184
+    },
+    "gotcha:context_docs/app_gotchas.md#15_how_to_add_new_learnings_here": {
+      "id": "gotcha:context_docs/app_gotchas.md#15_how_to_add_new_learnings_here",
+      "type": "gotcha",
+      "name": "15. How to Add New Learnings Here",
+      "file": "context_docs/app_gotchas.md",
+      "module": "general",
+      "chunkId": "context_docs/app_gotchas.md#15_how_to_add_new_learnings_here",
+      "evidenceTier": "Active",
+      "startLine": 185,
+      "endLine": 190
     }
   },
   "edges": [
@@ -2613,6 +2642,11 @@
       "from": "page:pages/OrdersPage.ts",
       "relation": "has_gotcha",
       "to": "gotcha:context_docs/app_gotchas.md#13_shared_orderformmodal_single_top_action_bar_edit_order_tr"
+    },
+    {
+      "from": "page:pages/OrdersPage.ts",
+      "relation": "has_gotcha",
+      "to": "gotcha:context_docs/app_gotchas.md#14_orders_list_table_loading_row_edit_modal_async_hydration_"
     },
     {
       "from": "page:pages/OrdersPage.ts",
@@ -3418,6 +3452,21 @@
       "from": "spec:tests/login.spec.ts",
       "relation": "uses_fixture",
       "to": "fixture:loginPage"
+    },
+    {
+      "from": "spec:tests/ordersList.spec.ts",
+      "relation": "imports_data",
+      "to": "data:test-data/ordersData.ts"
+    },
+    {
+      "from": "spec:tests/ordersList.spec.ts",
+      "relation": "uses_fixture",
+      "to": "fixture:authenticatedOrdersPage"
+    },
+    {
+      "from": "spec:tests/ordersList.spec.ts",
+      "relation": "uses_fixture",
+      "to": "fixture:cleanup"
     },
     {
       "from": "spec:tests/ordersLongTermNavigation.spec.ts",
@@ -4401,6 +4450,10 @@
         "to": "gotcha:context_docs/app_gotchas.md#13_shared_orderformmodal_single_top_action_bar_edit_order_tr"
       },
       {
+        "relation": "has_gotcha",
+        "to": "gotcha:context_docs/app_gotchas.md#14_orders_list_table_loading_row_edit_modal_async_hydration_"
+      },
+      {
         "relation": "imports_data",
         "to": "data:test-data/ordersData.ts"
       },
@@ -5095,6 +5148,20 @@
       {
         "relation": "uses_fixture",
         "to": "fixture:loginPage"
+      }
+    ],
+    "spec:tests/ordersList.spec.ts": [
+      {
+        "relation": "imports_data",
+        "to": "data:test-data/ordersData.ts"
+      },
+      {
+        "relation": "uses_fixture",
+        "to": "fixture:authenticatedOrdersPage"
+      },
+      {
+        "relation": "uses_fixture",
+        "to": "fixture:cleanup"
       }
     ],
     "spec:tests/ordersLongTermNavigation.spec.ts": [
@@ -6283,10 +6350,20 @@
         "from": "page:pages/OrdersPage.ts"
       }
     ],
+    "gotcha:context_docs/app_gotchas.md#14_orders_list_table_loading_row_edit_modal_async_hydration_": [
+      {
+        "relation": "has_gotcha",
+        "from": "page:pages/OrdersPage.ts"
+      }
+    ],
     "data:test-data/ordersData.ts": [
       {
         "relation": "imports_data",
         "from": "page:pages/OrdersPage.ts"
+      },
+      {
+        "relation": "imports_data",
+        "from": "spec:tests/ordersList.spec.ts"
       },
       {
         "relation": "imports_data",
@@ -6485,6 +6562,10 @@
       {
         "relation": "uses_fixture",
         "from": "spec:tests/dynamicStatusOptions.spec.ts"
+      },
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/ordersList.spec.ts"
       },
       {
         "relation": "uses_fixture",
@@ -7053,13 +7134,11 @@
         "from": "spec:tests/login.spec.ts"
       }
     ],
-    "data:test-data/ordersNavData.ts": [
-      {
-        "relation": "imports_data",
-        "from": "spec:tests/ordersLongTermNavigation.spec.ts"
-      }
-    ],
     "fixture:authenticatedOrdersPage": [
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/ordersList.spec.ts"
+      },
       {
         "relation": "uses_fixture",
         "from": "spec:tests/ordersModalActionBar.spec.ts"
@@ -7067,6 +7146,12 @@
       {
         "relation": "uses_fixture",
         "from": "spec:tests/ordersNewModal.spec.ts"
+      }
+    ],
+    "data:test-data/ordersNavData.ts": [
+      {
+        "relation": "imports_data",
+        "from": "spec:tests/ordersLongTermNavigation.spec.ts"
       }
     ],
     "data:test-data/orderTypesData.ts": [

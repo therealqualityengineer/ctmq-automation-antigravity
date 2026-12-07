@@ -1,10 +1,10 @@
 {
   "metadata": {
     "corpusName": "docs",
-    "generatedAt": "2026-12-07T07:00:17.554Z",
+    "generatedAt": "2026-12-07T07:59:21.380Z",
     "generator": "Domain & Evidence Doc Chunker v1.0 (Phase 5.2)",
     "totalFilesScanned": 2,
-    "totalChunks": 24,
+    "totalChunks": 25,
     "redactions": 1,
     "redactionByRule": {
       "inline_slash_credentials": 1
@@ -18,10 +18,10 @@
     "stats": {
       "filesProcessed": 2,
       "domainDocs": 10,
-      "gotchas": 14,
+      "gotchas": 15,
       "explorations": 0,
       "byEvidenceTier": {
-        "Active": 24
+        "Active": 25
       }
     }
   },
@@ -192,10 +192,10 @@
       "evidenceTier": "Active",
       "evidenceWeight": 1,
       "startLine": 91,
-      "endLine": 103,
+      "endLine": 109,
       "signature": "[Active] Application Knowledge Base & Domain Blueprint > 3. Core Business Rules & Entity Lifecycles > E. Orders Lifecycle & Creation (`/orders`, `POST /api/orders`)",
-      "text": "### E. Orders Lifecycle & Creation (`/orders`, `POST /api/orders`)\n- **Trigger & Modal Shell**: `/orders` displays a **New** button that opens the **New Order** popup modal (and clicking an existing order opens **Edit Order**), and `/long-term` opens the **New Long Term Order** popup modal via the shared `OrderFormModal` shell. Per **CTMQ-97**, the modal renders a **single top action bar** directly beneath the modal header containing the 4 action buttons (`Save & Done`, `Save & New`, `Save & Clone`, `Reset Form`) plus a Close control, with **no duplicate bottom action bar** or footer container below the `overflow-y-auto` form body inside `max-h-[90vh]`.\n- **Required Fields (8 Mandatory Fields with red `*`)**: `Client`, `Job Date`, `Shift`, `Start`, `End`, `Certification`, `Specialty`, and `Type` (`Order Type`). `Temp Name` is optional (no asterisk) to support open/unfilled orders (`temp_id = NULL`).\n- **Active-Only Lookups**: Client and Temp lookup controls support typing + `Enter` / `Search`, `Browse` (all Active), and `Clear`, backed by active-only filtering on `GET /api/clients?status=Active` and `GET /api/temps?status=Active`. Inactive clients/temps never appear and are rejected with `400 Bad Request` by `POST /api/orders`.\n- **Dynamic Master Integrations**:\n  - `Shift` loads from `GET /api/admin/shifts` and auto-populates editable `Start`/`End` times from the selected shift's `startTime`/`endTime`.\n  - `Certification` loads Active certifications (`GET /api/admin/certifications?status=Active`); `Specialty` dynamically filters to Active specialties mapped to the selected Certification and clears unmapped selections when Certification changes.\n  - `Type` loads Active `PerDiem` order types (`GET /api/admin/order-types?category=PerDiem`, excluding `Hidden` and `LongTerm`) and defaults to the `isDefault` active `PerDiem` option (restored on `Reset Form` / `Save & New`).\n- **Save Action Semantics**: `Save & Done` persists (`201 Created`) and closes modal; `Save & New` persists, keeps modal open, and resets to defaults; `Save & Clone` persists, keeps modal open with all entered values pre-filled; `Reset Form` restores defaults without saving or closing.\n- **Persistence & Auth**: `[Authorize]` `POST /api/orders` returns `401` when unauthenticated, `400` JSON on invalid/inactive/unmapped references, and persists to the `orders` table (`id`, `client_id`, `temp_id`, `job_date`, `shift_option_id`, `start_time`, `end_time`, `certification`, `specialty`, `order_type_id`, `created_at`, `updated_at`). Order list/edit/delete are deferred to future tickets.\n\n---",
-      "contentHash": "49e31d8f384789a0"
+      "text": "### E. Orders Lifecycle & Creation (`/orders`, `POST /api/orders`)\n- **Trigger & Modal Shell**: `/orders` displays a **New** button that opens the **New Order** popup modal (and clicking an existing order opens **Edit Order**), and `/long-term` opens the **New Long Term Order** popup modal via the shared `OrderFormModal` shell. Per **CTMQ-97**, the modal renders a **single top action bar** directly beneath the modal header containing the 4 action buttons (`Save & Done`, `Save & New`, `Save & Clone`, `Reset Form`) plus a Close control, with **no duplicate bottom action bar** or footer container below the `overflow-y-auto` form body inside `max-h-[90vh]`.\n- **Required Fields (8 Mandatory Fields with red `*`)**: `Client`, `Job Date`, `Shift`, `Start`, `End`, `Certification`, `Specialty`, and `Type` (`Order Type`). `Temp Name` is optional (no asterisk) to support open/unfilled orders (`temp_id = NULL`).\n- **Active-Only Lookups**: Client and Temp lookup controls support typing + `Enter` / `Search`, `Browse` (all Active), and `Clear`, backed by active-only filtering on `GET /api/clients?status=Active` and `GET /api/temps?status=Active`. Inactive clients/temps never appear and are rejected with `400 Bad Request` by `POST /api/orders`.\n- **Dynamic Master Integrations**:\n  - `Shift` loads from `GET /api/admin/shifts` and auto-populates editable `Start`/`End` times from the selected shift's `startTime`/`endTime`.\n  - `Certification` loads Active certifications (`GET /api/admin/certifications?status=Active`); `Specialty` dynamically filters to Active specialties mapped to the selected Certification and clears unmapped selections when Certification changes.\n  - `Type` loads Active `PerDiem` order types (`GET /api/admin/order-types?category=PerDiem`, excluding `Hidden` and `LongTerm`) and defaults to the `isDefault` active `PerDiem` option (restored on `Reset Form` / `Save & New`).\n- **Save Action Semantics**: `Save & Done` persists (`201 Created`) and closes modal; `Save & New` persists, keeps modal open, and resets to defaults; `Save & Clone` persists, keeps modal open with all entered values pre-filled; `Reset Form` restores defaults without saving or closing.\n- **Persistence & Auth**: `[Authorize]` `POST /api/orders` returns `401` when unauthenticated, `400` JSON on invalid/inactive/unmapped references, and persists to the `orders` table (`id`, `client_id`, `temp_id`, `job_date`, `shift_option_id`, `start_time`, `end_time`, `certification`, `specialty`, `order_type_id`, `created_at`, `updated_at`).\n- **Orders List, Search, Pagination & Edit Popup (`/orders`, `GET /api/orders`, CTMQ-96)**:\n  - `/orders` displays created Per Diem orders in a full-width list matching `/temps` and `/clients` (centered `FeedbackBanner`, `+ New` / `New` button, `Orders` heading, Search form, responsive table with columns `Order ID`, `Client`, `Temp`, `Job Date`, `Shift`, `Certification`, `Specialty`, `Order Type`, and pagination footer `Page X of Y (N total)` at `20` items/page).\n  - Orders are sorted strictly descending by unique numeric `orders.id` (`ORDER BY id DESC`), latest first. Unassigned orders (`tempId = null`) render cleanly in the `Temp` column.\n  - `GET /api/orders?search=&page=&pageSize=` (`[Authorize]`, `401` unauthenticated) supports trimmed case-insensitive search across `Order ID`, `Client`, `Temp`, `Certification`, and `Specialty`, clamps `page >= 1` and `pageSize` to `1..100` (default `20`), and resets to page 1 on search.\n  - Auto-refreshes the Orders table after creating orders via `Save & Done`, or closing the modal after `Save & New` / `Save & Clone`.\n  - **Clickable Blue Order ID Link**: Clicking an order's blue `Order ID` link opens the shared Order popup modal pre-filled with that order's existing data in editable mode with all standard action buttons (`Save & Done`, `Save & New`, `Save & Clone`, `Reset Form`, and `Close`). Order deletion and `/long-term` list view remain deferred to separate tickets.\n\n---",
+      "contentHash": "902c2c012ac83c8d"
     },
     {
       "id": "context_docs/application_knowledge.md#4_test_environment_data_state_dependencies",
@@ -210,8 +210,8 @@
       "module": "temps",
       "evidenceTier": "Active",
       "evidenceWeight": 1,
-      "startLine": 104,
-      "endLine": 111,
+      "startLine": 110,
+      "endLine": 117,
       "signature": "[Active] Application Knowledge Base & Domain Blueprint > 4. Test Environment, Data & State Dependencies",
       "text": "## 4. Test Environment, Data & State Dependencies\n- **Target Environment (Staging Only)**: All QA testing runs against the deployed **Render (single-container SPA + ASP.NET Core API)** + **Neon PostgreSQL (`ctmq-qa` / `neondb`)** staging environment configured in `.env` (`URL` / `BASE_URL` and `DATABASE_URL`). Localhost is reserved for development and is blocked by `utils/envConfig.ts`.\n- **Render & Neon Cold Start**: Both Render free tier and Neon free compute spin down after ~10–15 minutes of inactivity. `utils/globalSetup.ts` wakes the staging URL prior to test execution.\n- **Database Verification**: Direct SQL table checks against Neon staging use `utils/dbClient.ts` (`DATABASE_URL` in gitignored `.env`).\n- **Authentication**: All authenticated tests use `.auth_cookies.json` seeded via custom fixtures (validated against the staging hostname) to bypass repetitive manual UI login.\n- **Shared Form Components**: Temp Creation (`AddTempPage`) and Temp Details (`TempDetailPage`) share core form controls inherited from `BaseTempFormPage`.\n- **Dynamic Entities**: Generated test entities (temps, clients, custom statuses) must use unique timestamped or random suffixes (`utils/`) to prevent conflict during parallel or consecutive test execution.",
       "contentHash": "9de5605ed32c3ba6"
@@ -464,23 +464,42 @@
       "contentHash": "7edbb2ebc3f40a4d"
     },
     {
-      "id": "context_docs/app_gotchas.md#14_how_to_add_new_learnings_here",
+      "id": "context_docs/app_gotchas.md#14_orders_list_table_loading_row_edit_modal_async_hydration_",
       "corpus": "docs",
       "file": "context_docs/app_gotchas.md",
       "kind": "gotcha",
       "docType": "gotcha",
       "parent": "Application Quirks, Timing & RCA Gotchas Memory Bank",
-      "name": "14. How to Add New Learnings Here",
-      "heading": "14. How to Add New Learnings Here",
-      "sectionPath": "Application Quirks, Timing & RCA Gotchas Memory Bank > 14. How to Add New Learnings Here",
-      "module": "general",
+      "name": "14. Orders List Table Loading Row, Edit Modal Async Hydration, `500` Error Cell & Render WAF (`CTMQ-96`)",
+      "heading": "14. Orders List Table Loading Row, Edit Modal Async Hydration, `500` Error Cell & Render WAF (`CTMQ-96`)",
+      "sectionPath": "Application Quirks, Timing & RCA Gotchas Memory Bank > 14. Orders List Table Loading Row, Edit Modal Async Hydration, `500` Error Cell & Render WAF (`CTMQ-96`)",
+      "module": "orders",
       "evidenceTier": "Active",
       "evidenceWeight": 1,
       "startLine": 170,
-      "endLine": 175,
-      "signature": "[Active] Application Quirks, Timing & RCA Gotchas Memory Bank > 14. How to Add New Learnings Here",
-      "text": "## 14. How to Add New Learnings Here\nWhen you complete RCA on a failed test or discover an application quirk:\n1. Provide a clear **Symptom / Quirk** description.\n2. Provide the verified **Solution / Workaround** implemented in Page Objects or fixtures.\n3. Link the diagnostic script in `scratch/` (e.g. `[scratch/probe-<feature>.ts](file:///...)`).",
-      "contentHash": "5a21cf332b74e586"
+      "endLine": 184,
+      "signature": "[Active] Application Quirks, Timing & RCA Gotchas Memory Bank > 14. Orders List Table Loading Row, Edit Modal Async Hydration, `500` Error Cell & Render WAF (`CTMQ-96`)",
+      "text": "## 14. Orders List Table Loading Row, Edit Modal Async Hydration, `500` Error Cell & Render WAF (`CTMQ-96`)\n- **Symptom / Quirk**:\n  1. Navigating to `/orders` initially renders a single `tbody tr` containing `\"Loading…\"` while `GET /api/orders` is in flight; generic `waitForSelector('table tbody tr')` resolves prematurely on the loading row.\n  2. Clicking a blue Order ID `<button>` (`text-blue-600`) opens `Edit Order #{id}` and asynchronously hydrates form inputs/master selects; typing edits immediately after dialog visibility can be overwritten when hydration finishes.\n  3. On `GET /api/orders` `500` failure, `/orders` renders the error inside a table cell (`<td class=\"px-4 py-6 text-center text-red-700\">Could not load orders. Please try again.</td>`) with **no** `role=\"alert\"` attribute.\n  4. Sending literal SQL-injection payloads (e.g., `' OR 1=1 --`) to `GET /api/orders?search=...` on Render staging is intercepted at the Cloudflare/Render WAF edge with `403 Forbidden` before reaching the backend.\n- **Solution**:\n  - Use `OrdersPage.waitForOrdersTableLoaded()` (waits until `tbody` text is non-empty and !== `\"Loading…\"`) before inspecting rows or Order IDs.\n  - `OrdersPage.openEditOrderModalById(orderId)` waits until both `#order-job-date` and `#order-shift` have non-empty hydrated values before returning.\n  - Assert `500` fetch errors via `OrdersPage.tableErrorCell` (`main table tbody td.text-red-700`).\n  - Test special-character search safety on staging with non-WAF strings such as `O'Connor & Co. #123` (`200 OK`).\n- **Reference Probe**: [scratch/probe-ctmq96-manual.mjs](file:///Users/arunramalingam/Documents/GitHub/ctmq-automation-antigravity/scratch/probe-ctmq96-manual.mjs)\n\n---",
+      "contentHash": "84c68bf3e9c65c67"
+    },
+    {
+      "id": "context_docs/app_gotchas.md#15_how_to_add_new_learnings_here",
+      "corpus": "docs",
+      "file": "context_docs/app_gotchas.md",
+      "kind": "gotcha",
+      "docType": "gotcha",
+      "parent": "Application Quirks, Timing & RCA Gotchas Memory Bank",
+      "name": "15. How to Add New Learnings Here",
+      "heading": "15. How to Add New Learnings Here",
+      "sectionPath": "Application Quirks, Timing & RCA Gotchas Memory Bank > 15. How to Add New Learnings Here",
+      "module": "general",
+      "evidenceTier": "Active",
+      "evidenceWeight": 1,
+      "startLine": 185,
+      "endLine": 190,
+      "signature": "[Active] Application Quirks, Timing & RCA Gotchas Memory Bank > 15. How to Add New Learnings Here",
+      "text": "## 15. How to Add New Learnings Here\nWhen you complete RCA on a failed test or discover an application quirk:\n1. Provide a clear **Symptom / Quirk** description.\n2. Provide the verified **Solution / Workaround** implemented in Page Objects or fixtures.\n3. Link the diagnostic script in `scratch/` (e.g. `[scratch/probe-<feature>.ts](file:///...)`).",
+      "contentHash": "3d6fef69418d1c72"
     }
   ]
 }
