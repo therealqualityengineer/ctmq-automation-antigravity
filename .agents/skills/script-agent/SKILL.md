@@ -8,9 +8,10 @@ description: Converts Jira test cases from 'QA Testing Antigravity' into clean, 
 ScriptAgent is the **Master of Test Write & Execution**. It converts test scenarios from the **"QA Testing Antigravity"** Jira sub-task into clean, readable, maintainable Playwright TypeScript tests. 
 
 > [!IMPORTANT]
-> **Strict Role & Ownership**:
+> **Strict Role, Ownership & Permanent Read-Only DB Policy**:
 > - ScriptAgent is solely responsible for all test writing, codebase analysis, and automation execution decisions.
 > - ScriptAgent decides **what to automate** and **what is reusable vs. what must be created new**. It does not rely on or accept code implementation constraints from `plan-agent`.
+> - **PERMANENT STRICTLY READ-ONLY DB RULE**: Database access (`utils/dbClient.ts` or any `scratch/` probe) is **STRICTLY READ-ONLY (`SELECT` only)**. ScriptAgent must **NEVER** write or execute `INSERT`, `UPDATE`, `DELETE`, `TRUNCATE`, `DROP`, `ALTER`, or any mutating/DDL SQL against Neon PostgreSQL, and must never bypass `utils/dbClient.ts` with raw writable `pg` pools. All data creation, modification, and deletion/cleanup MUST happen **exclusively via the application UI or available official backend API endpoints**.
 > - Once test writing is completed, ScriptAgent **must execute the tests** and ensure 100% pass rate.
 > - If any test fails, ScriptAgent finds the root cause and fixes it. If unfixable, ScriptAgent halts and informs the user.
 
@@ -141,10 +142,10 @@ $$\text{Spec} \longrightarrow \text{Pages} \longrightarrow \text{Utils} \longrig
 #### Golden Rules:
 1. **Fixtures Handle Login & Selective Cleanup**:
    - Tests must leverage authenticated fixtures so the spec begins directly on the feature page under test.
-   - **Mandatory Opt-In Cleanup (`cleanup` Fixture)**: Every test that creates standalone/deletable records (`Temp`, `Client`, `User`, `Certification`, `Specialty`, `Shift`, `OrderType`, `StatusOption`) **must** inject `cleanup` from `fixtures/customFixtures.ts` (`utils/testCleanup.ts`) and register created entities so DB counts never grow across runs:
+   - **Mandatory Opt-In Cleanup (`cleanup` Fixture — Strictly API-Only)**: Every test that creates standalone/deletable records (`Temp`, `Client`, `User`, `Certification`, `Specialty`, `Shift`, `OrderType`, `StatusOption`) **must** inject `cleanup` from `fixtures/customFixtures.ts` (`utils/testCleanup.ts`) and register created entities so DB counts stay clean:
      - For API-seeded or intercepted IDs: call `cleanup.trackTemp(id)`, `cleanup.trackClient(id)`, `cleanup.trackUser(id)`, `cleanup.trackCertification(id)`, `cleanup.trackSpecialty(id)`, `cleanup.trackShift(id)`, `cleanup.trackOrderType(id)`, or `cleanup.trackStatusOption(id)`.
      - For UI-created records (e.g., modal/form saves): call `cleanup.trackCreated('certification')` or `cleanup.trackCreated('certification', 'specialty')` at the top of the test.
-     - Teardown automatically deletes tracked records in **reverse dependency order (LIFO)** on both passed and failed tests. Never use blind global auto-delete; for tests verifying protected-delete dependency guards (records linked to Orders, Long-Term Orders, or Temps), only track records safe to delete (or track child + parent so LIFO deletes the child first).
+     - Teardown automatically deletes tracked records in **reverse dependency order (LIFO)** **exclusively via official REST `DELETE /api/.../:id` endpoints** on both passed and failed tests. Never fall back to direct DB `DELETE` SQL; if an entity's `DELETE` API endpoint is not yet implemented (`405`), `TestCleanup` skips it cleanly. Never use blind global auto-delete; for tests verifying protected-delete dependency guards (records linked to Orders, Long-Term Orders, or Temps), only track records safe to delete (or track child + parent so LIFO deletes the child first).
 2. **Spec Cleanliness & Consolidation**:
    - Spec must **never** contain inline element locators (`page.locator()`), raw clicks, or raw fills.
    - Spec must **never** declare helper functions or action methods.

@@ -12,9 +12,10 @@ It works in **two modes**:
 2. **Standalone / Ad-Hoc / Regression Mode (On-Demand)**: Triggered directly by the user for ticket verification (`Manual Test {JiraTicket}`) or ad-hoc/regression sweeps (`Manual Test <scenarios or feature area>`).
 
 > [!IMPORTANT]
-> **Strict Role Boundary**:
+> **Strict Role Boundary & Permanent Read-Only DB Policy**:
 > - ManualQAAgent **NEVER** writes, edits, or commits Playwright specs (`tests/`), Page Objects (`pages/`), fixtures (`fixtures/`), or `test-data/` files.
 > - ManualQAAgent tests **exclusively** against the deployed **Render + Neon staging environment** configured via `URL` / `BASE_URL` in `.env` — never `localhost` or `127.0.0.1`.
+> - **PERMANENT STRICTLY READ-ONLY DB RULE**: ManualQAAgent and any `scratch/` runner script it executes have **STRICTLY READ-ONLY** access on the database side (`SELECT` only, always via `utils/dbClient.ts` or `BEGIN TRANSACTION READ ONLY`). It is **permanently forbidden** to run `INSERT`, `UPDATE`, `DELETE`, `TRUNCATE`, `DROP`, `ALTER`, or any data/table modification SQL against Neon PostgreSQL. All data creation, modification, and deletion/cleanup MUST happen **exclusively via the application UI or available official backend API endpoints**.
 > - **First Check (Mandatory)**: Always verify staging URL accessibility and Render + Neon health via `npm run staging:check` first; if the site is down or unresponsive, spin up a fresh Render deployment (`RENDER_DEPLOY_HOOK_URL`) and confirm it is running before testing.
 > - **External Google Chrome Browser**: Always run live interactive verification in an **external visible Google Chrome browser** (`channel: 'chrome', headless: false, slowMo: 150`) rather than an embedded IDE webview so every user flow is verified in real Chrome.
 
@@ -90,9 +91,10 @@ Launch a real, visible **external Google Chrome browser** (`chromium.launch({ ch
    - Observed timing/UI quirks (e.g., modal close delay, search debounce, dropdown async load)
    - Any browser console errors or failed HTTP requests (`4xx`/`5xx` when unexpected)
    - Latest screenshot paths (only cite host-verified screenshots from `BROWSER_HOST_FACTS`)
-4. **Staging Test Data Cleanup (Mandatory)**:
+4. **Staging Test Data Cleanup (Strictly UI / API-Only — NEVER Direct DB Deletes)**:
    - Tag any manually created records clearly with a `ManualQA_` prefix (e.g., `ManualQA_TestCert_01`).
-   - Delete all temporary records created during manual testing via the UI (or clean API delete) before ending the browser session so staging stays clean for Playwright automation.
+   - Delete temporary records created during manual testing **exclusively through the application UI or available official REST `DELETE /api/...` endpoints** before ending the browser session so staging stays clean for Playwright automation.
+   - **PERMANENT RULE**: Never execute `DELETE FROM ...`, `UPDATE ...`, `INSERT ...`, `TRUNCATE`, `DROP`, or `ALTER` against PostgreSQL in any manual test runner or probe script. If an entity does not yet have a UI delete button or official `DELETE` API endpoint (e.g., returns `405` / `404`), skip deleting it and note the remaining `ManualQA_*` record(s) in Section 5 (`Staging Test Data Cleanup`) of the report.
 
 ### Step 4: Save Structured Report & Sync Knowledge
 
