@@ -1,7 +1,7 @@
 import { test, expect } from '../fixtures/customFixtures';
 import { layoutData } from '../test-data/layoutData';
 
-test.describe('CTMQ-10 - Full-Width Application Layout Across All Pages', () => {
+test.describe('CTMQ-10 - Full-Width Application Layout Across All Pages', { tag: ['@regression', '@CTMQ-10'] }, () => {
 
   test('TC-01 - Header Layout: Left-aligned logo and primary navigation tabs', async ({ authenticatedLayoutPage }) => {
     await authenticatedLayoutPage.gotoHome();
@@ -114,7 +114,7 @@ test.describe('CTMQ-10 - Full-Width Application Layout Across All Pages', () => 
     await expect(authenticatedLayoutPage.adminTab).toHaveClass(layoutData.styles.activeNavClassPattern);
   });
 
-  test('TC-10 - User logout execution from full-width header', async ({ authenticatedLayoutPage, page }) => {
+  test('TC-10 - User logout execution from full-width header', { tag: '@smoke' }, async ({ authenticatedLayoutPage, page }) => {
     await authenticatedLayoutPage.gotoHome();
     await authenticatedLayoutPage.clickLogout();
 

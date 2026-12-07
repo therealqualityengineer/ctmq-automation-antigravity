@@ -1,7 +1,7 @@
 import { test, expect } from '../fixtures/customFixtures';
 import { statusOptionsData } from '../test-data/statusOptionsData';
 
-test.describe('CTMQ-48 - Status Options Management under Admin General Settings', () => {
+test.describe('CTMQ-48 - Status Options Management under Admin General Settings', { tag: ['@regression', '@CTMQ-48'] }, () => {
   test('TC-01 - Verify navigation to Status Options page from Admin General Settings card', async ({
     authenticatedAdminPage,
   }) => {
@@ -115,7 +115,7 @@ test.describe('CTMQ-48 - Status Options Management under Admin General Settings'
     await expect(authenticatedStatusOptionsPage.modalDialog).toBeHidden();
   });
 
-  test('TC-08 - Verify successful creation of a new Status Option under Client tab', async ({
+  test('TC-08 - Verify successful creation of a new Status Option under Client tab', { tag: '@smoke' }, async ({
     authenticatedStatusOptionsPage,
     cleanup,
   }) => {

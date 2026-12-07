@@ -1,7 +1,7 @@
 import { test, expect } from '../fixtures/customFixtures';
 import { clientData } from '../test-data/clientData';
 
-test.describe('CTMQ-80 - Client Mandatory Fields & Red Asterisk Indicators', () => {
+test.describe('CTMQ-80 - Client Mandatory Fields & Red Asterisk Indicators', { tag: ['@regression', '@CTMQ-80'] }, () => {
   test('TC-01 - Verify red asterisk (*) indicator on all 6 mandatory field labels and absence on non-marked fields on Add Client (/client/new)', async ({
     authenticatedClientDetailPage,
   }) => {

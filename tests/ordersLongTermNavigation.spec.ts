@@ -1,8 +1,8 @@
 import { test, expect } from '../fixtures/customFixtures';
 import { ordersNavData } from '../test-data/ordersNavData';
 
-test.describe('CTMQ-85 - Orders and Long Term Primary Navigation Tabs', () => {
-  test('TC-01 - Primary navigation tab order, styling parity, and global chrome preservation', async ({
+test.describe('CTMQ-85 - Orders and Long Term Primary Navigation Tabs', { tag: ['@regression', '@CTMQ-85'] }, () => {
+  test('TC-01 - Primary navigation tab order, styling parity, and global chrome preservation', { tag: '@smoke' }, async ({
     authenticatedNavigationPage,
   }) => {
     await expect(authenticatedNavigationPage.homeLink).toBeVisible();
@@ -60,7 +60,7 @@ test.describe('CTMQ-85 - Orders and Long Term Primary Navigation Tabs', () => {
     expect(shellClass).toContain(ordersNavData.styles.selectNoneClass);
   });
 
-  test('TC-02 & TC-05 - Orders and Long Term navigation, exclusive active styling, headings, and AdminSubNav isolation', async ({
+  test('TC-02 & TC-05 - Orders and Long Term navigation, exclusive active styling, headings, and AdminSubNav isolation', { tag: '@smoke' }, async ({
     authenticatedNavigationPage,
     adminPage,
     page,

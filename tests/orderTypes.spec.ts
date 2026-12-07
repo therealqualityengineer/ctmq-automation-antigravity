@@ -1,7 +1,7 @@
 import { test, expect } from '../fixtures/customFixtures';
 import { orderTypesData } from '../test-data/orderTypesData';
 
-test.describe('CTMQ-50 - Order Types Management under Admin General Settings', () => {
+test.describe('CTMQ-50 - Order Types Management under Admin General Settings', { tag: ['@regression', '@CTMQ-50'] }, () => {
   test('TC-01 - Verify navigation to Order Types page from Admin General Settings card', async ({
     authenticatedAdminPage,
   }) => {
@@ -149,7 +149,7 @@ test.describe('CTMQ-50 - Order Types Management under Admin General Settings', (
     await authenticatedOrderTypesPage.closeModalViaCloseButton();
   });
 
-  test('TC-10 - Verify successful creation of Per Diem Order Type with default settings', async ({
+  test('TC-10 - Verify successful creation of Per Diem Order Type with default settings', { tag: '@smoke' }, async ({
     authenticatedOrderTypesPage,
     cleanup,
   }) => {

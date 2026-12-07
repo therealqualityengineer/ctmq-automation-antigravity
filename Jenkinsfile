@@ -16,18 +16,23 @@ pipeline {
         )
         choice(
             name: 'RUN_MODE',
-            choices: ['By Tag', 'By Spec / Folder', 'All Tests'],
+            choices: ['By Tag', 'By Spec / Folder', 'By Test Name / Ticket (Grep)', 'All Tests'],
             description: 'Choose how to select tests to execute'
         )
         choice(
             name: 'TAG',
-            choices: ['@smoke', '@auth', '@regression', '@orders', '@temps', '@clients', '@users', '@admin'],
-            description: 'Playwright tag to run (used when RUN_MODE = By Tag)'
+            choices: ['NONE', '@smoke', '@regression', '@api'],
+            description: 'Playwright tag to run (use NONE when running a full spec/folder without tag filtering)'
         )
         string(
             name: 'SPEC_PATH',
-            defaultValue: 'tests/login.spec.ts',
-            description: 'Spec file or folder path to run (used when RUN_MODE = By Spec / Folder, e.g., tests/login.spec.ts or tests/)'
+            defaultValue: '',
+            description: 'Spec file(s) or folder path (used when RUN_MODE = By Spec / Folder, e.g., tests/login.spec.ts or tests/)'
+        )
+        string(
+            name: 'TEST_FILTER',
+            defaultValue: '',
+            description: 'Playwright --grep filter: 1 test (TC-02), multiple tests (TC-01|TC-05), or ticket (@CTMQ-90 / CTMQ-90). Works standalone or combined with SPEC_PATH.'
         )
         choice(
             name: 'WORKERS',
@@ -50,20 +55,22 @@ pipeline {
         // Ensure Homebrew Node/npm binaries are discoverable by macOS Jenkins service
         PATH = "/opt/homebrew/bin:/usr/local/bin:${env.PATH}"
         CI = 'true'
-        HEADLESS = "${params.HEADLESS}"
-        WORKERS = "${params.WORKERS}"
-        RETRIES = "${params.RETRIES}"
+        TARGET_ENV = "${params.ENVIRONMENT ?: 'staging'}"
+        HEADLESS = "${params.HEADLESS != null ? params.HEADLESS : true}"
+        WORKERS = "${params.WORKERS ?: '2'}"
+        RETRIES = "${params.RETRIES ?: '1'}"
     }
 
     stages {
         stage('Build Info') {
             steps {
-                sh '''
+                sh '''#!/usr/bin/env bash
                     echo "=============================================="
-                    echo " Environment : $ENVIRONMENT"
-                    echo " Run Mode    : $RUN_MODE"
-                    echo " Tag         : $TAG"
-                    echo " Spec Path   : $SPEC_PATH"
+                    echo " Environment : $TARGET_ENV"
+                    echo " Run Mode    : ${RUN_MODE:-By Tag}"
+                    echo " Tag         : ${TAG:-NONE}"
+                    echo " Spec Path   : ${SPEC_PATH:-<empty>}"
+                    echo " Test Filter : ${TEST_FILTER:-<empty>}"
                     echo " Workers     : $WORKERS | Retries: $RETRIES | Headless: $HEADLESS"
                     echo " Node        : $(node -v)"
                     echo " npm         : $(npm -v)"
@@ -74,7 +81,8 @@ pipeline {
 
         stage('Install Dependencies') {
             steps {
-                sh '''
+                sh '''#!/usr/bin/env bash
+                    set -euo pipefail
                     npm ci
                     npx playwright install chromium
                 '''
@@ -83,7 +91,7 @@ pipeline {
 
         stage('Staging Wake-Up Check') {
             steps {
-                withCredentials([file(credentialsId: "ctmq-${params.ENVIRONMENT}-env", variable: 'ENV_FILE')]) {
+                withCredentials([file(credentialsId: "ctmq-${env.TARGET_ENV}-env", variable: 'ENV_FILE')]) {
                     sh 'npm run staging:check'
                 }
             }
@@ -91,20 +99,75 @@ pipeline {
 
         stage('Run Playwright Tests') {
             steps {
-                withCredentials([file(credentialsId: "ctmq-${params.ENVIRONMENT}-env", variable: 'ENV_FILE')]) {
-                    sh '''
+                withCredentials([file(credentialsId: "ctmq-${env.TARGET_ENV}-env", variable: 'ENV_FILE')]) {
+                    sh '''#!/usr/bin/env bash
+                        set -euo pipefail
                         rm -rf test-results playwright-report
 
-                        if [ "$RUN_MODE" = "By Tag" ]; then
-                            echo "▶ Running tests matching tag: $TAG"
-                            npx playwright test --grep "$TAG"
-                        elif [ "$RUN_MODE" = "By Spec / Folder" ]; then
-                            echo "▶ Running spec/folder: $SPEC_PATH"
-                            npx playwright test "$SPEC_PATH"
-                        else
-                            echo "▶ Running ALL tests"
-                            npx playwright test
-                        fi
+                        RUN_MODE_VAL="${RUN_MODE:-By Tag}"
+                        TAG_VAL="${TAG:-NONE}"
+                        SPEC_VAL="$(echo "${SPEC_PATH:-}" | xargs)"
+                        FILTER_VAL="$(echo "${TEST_FILTER:-}" | xargs)"
+
+                        CMD=(npx playwright test)
+
+                        case "$RUN_MODE_VAL" in
+                            "By Tag")
+                                if [ "$TAG_VAL" = "NONE" ] && [ -z "$FILTER_VAL" ]; then
+                                    echo "❌ RUN_MODE is 'By Tag', but TAG is NONE and TEST_FILTER is empty."
+                                    echo "   Select a TAG (@smoke, @regression, @api) or enter a TEST_FILTER."
+                                    exit 1
+                                fi
+                                if [ "$TAG_VAL" != "NONE" ] && [ -n "$FILTER_VAL" ]; then
+                                    CMD+=(--grep "(?=.*${TAG_VAL})(?=.*(${FILTER_VAL}))")
+                                elif [ "$TAG_VAL" != "NONE" ]; then
+                                    CMD+=(--grep "$TAG_VAL")
+                                else
+                                    CMD+=(--grep "$FILTER_VAL")
+                                fi
+                                ;;
+
+                            "By Spec / Folder")
+                                if [ -z "$SPEC_VAL" ]; then
+                                    echo "❌ RUN_MODE is 'By Spec / Folder', please provide SPEC_PATH (e.g., tests/login.spec.ts or tests/)."
+                                    exit 1
+                                fi
+                                read -r -a SPEC_ARGS <<< "$SPEC_VAL"
+                                CMD+=("${SPEC_ARGS[@]}")
+
+                                if [ "$TAG_VAL" != "NONE" ] && [ -n "$FILTER_VAL" ]; then
+                                    CMD+=(--grep "(?=.*${TAG_VAL})(?=.*(${FILTER_VAL}))")
+                                elif [ "$TAG_VAL" != "NONE" ]; then
+                                    CMD+=(--grep "$TAG_VAL")
+                                elif [ -n "$FILTER_VAL" ]; then
+                                    CMD+=(--grep "$FILTER_VAL")
+                                fi
+                                ;;
+
+                            "By Test Name / Ticket (Grep)")
+                                if [ -z "$FILTER_VAL" ]; then
+                                    echo "❌ RUN_MODE is 'By Test Name / Ticket (Grep)', please provide TEST_FILTER (e.g., TC-02, TC-01|TC-05, or @CTMQ-90)."
+                                    exit 1
+                                fi
+                                if [ -n "$SPEC_VAL" ]; then
+                                    read -r -a SPEC_ARGS <<< "$SPEC_VAL"
+                                    CMD+=("${SPEC_ARGS[@]}")
+                                fi
+                                CMD+=(--grep "$FILTER_VAL")
+                                ;;
+
+                            "All Tests")
+                                echo "▶ Running full test suite"
+                                ;;
+
+                            *)
+                                echo "❌ Unknown RUN_MODE: $RUN_MODE_VAL"
+                                exit 1
+                                ;;
+                        esac
+
+                        echo "▶ Executing: ${CMD[*]}"
+                        "${CMD[@]}"
                     '''
                 }
             }

@@ -1,7 +1,7 @@
 import { test, expect } from '../fixtures/customFixtures';
 import { adminGeneralSettingsEditData } from '../test-data/adminGeneralSettingsEditData';
 
-test.describe('CTMQ-53 - Admin General Settings: Edit Shifts, Order Types, and Status Options', () => {
+test.describe('CTMQ-53 - Admin General Settings: Edit Shifts, Order Types, and Status Options', { tag: ['@regression', '@CTMQ-53'] }, () => {
 
   test('TC-01 - Verify editing Shift Option updates times, default status, displays FeedbackBanner, and updates list', async ({
     authenticatedShiftsPage,

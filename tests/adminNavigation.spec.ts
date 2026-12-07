@@ -1,9 +1,9 @@
 import { test, expect } from '../fixtures/customFixtures';
 import { adminNavData } from '../test-data/adminNavData';
 
-test.describe('CTMQ-43 - Admin Landing Page & Sub-Navigation Suite', () => {
+test.describe('CTMQ-43 - Admin Landing Page & Sub-Navigation Suite', { tag: ['@regression', '@CTMQ-43'] }, () => {
 
-  test('TC-01 - Verify top-level Admin primary nav navigates to /admin landing page', async ({ authenticatedNavigationPage, page }) => {
+  test('TC-01 - Verify top-level Admin primary nav navigates to /admin landing page', { tag: '@smoke' }, async ({ authenticatedNavigationPage, page }) => {
     await authenticatedNavigationPage.clickAdmin();
 
     await expect(page).toHaveURL(/\/admin$/);
@@ -36,7 +36,7 @@ test.describe('CTMQ-43 - Admin Landing Page & Sub-Navigation Suite', () => {
     await expect(authenticatedAdminPage.userManagerSubTab).toBeVisible();
   });
 
-  test('TC-04 - Verify clicking User Manager sub-tab navigates to /admin/users', async ({ authenticatedAdminPage, userManagerPage, page }) => {
+  test('TC-04 - Verify clicking User Manager sub-tab navigates to /admin/users', { tag: '@smoke' }, async ({ authenticatedAdminPage, userManagerPage, page }) => {
     await authenticatedAdminPage.gotoAdmin();
     await authenticatedAdminPage.clickUserManagerSubTab();
 
