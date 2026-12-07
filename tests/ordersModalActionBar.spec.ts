@@ -1,8 +1,8 @@
 import { test, expect } from '../fixtures/customFixtures';
 import { ordersData } from '../test-data/ordersData';
 
-test.describe('CTMQ-97 - Remove Duplicate Bottom Action Buttons from Order Popup Modal', () => {
-  test('TC-01/TC-05 - Verify single top action bar, zero bottom footer/divider & pinned max-h-[90vh] scroll across New Order, Edit Order & New Long Term Order modals', async ({
+test.describe('CTMQ-97 - Remove Duplicate Bottom Action Buttons from Order Popup Modal', { tag: ['@regression', '@CTMQ-97'] }, () => {
+  test('TC-01/TC-05 - Verify single top action bar, zero bottom footer/divider & pinned max-h-[90vh] scroll across New Order, Edit Order & New Long Term Order modals', { tag: '@smoke' }, async ({
     authenticatedOrdersPage,
     cleanup,
   }) => {

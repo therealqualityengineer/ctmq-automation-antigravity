@@ -1,10 +1,10 @@
 import { test, expect } from '../fixtures/customFixtures';
 import { ordersData } from '../test-data/ordersData';
 
-test.describe('CTMQ-96 - Orders Paginated List, Descending Order ID, Search & Editable Order Popup', () => {
+test.describe('CTMQ-96 - Orders Paginated List, Descending Order ID, Search & Editable Order Popup', { tag: ['@regression', '@CTMQ-96'] }, () => {
   test.describe.configure({ mode: 'serial' });
 
-  test('TC-01/TC-02 - Verify Orders list layout, columns, clickable blue Order ID links, descending sort, unassigned Temp & auto-refresh after Save & Done / Save & New / Save & Clone', async ({
+  test('TC-01/TC-02 - Verify Orders list layout, columns, clickable blue Order ID links, descending sort, unassigned Temp & auto-refresh after Save & Done / Save & New / Save & Clone', { tag: '@smoke' }, async ({
     authenticatedOrdersPage,
     cleanup,
   }) => {
@@ -139,7 +139,7 @@ test.describe('CTMQ-96 - Orders Paginated List, Descending Order ID, Search & Ed
       .toEqual([saveCloneId, saveNewId, saveDoneId]);
   });
 
-  test('TC-03 - Verify clickable blue Order ID link opens pre-filled editable Order popup and persists edits in-place', async ({
+  test('TC-03 - Verify clickable blue Order ID link opens pre-filled editable Order popup and persists edits in-place', { tag: '@smoke' }, async ({
     authenticatedOrdersPage,
     cleanup,
   }) => {

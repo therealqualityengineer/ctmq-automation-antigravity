@@ -1,7 +1,7 @@
 import { test, expect } from '../fixtures/customFixtures';
 import { tempDetailData } from '../test-data/tempDetailData';
 
-test.describe('CTMQ-14 - Temp Details View & Edit Mode Suite', () => {
+test.describe('CTMQ-14 - Temp Details View & Edit Mode Suite', { tag: ['@regression', '@CTMQ-14'] }, () => {
 
   test('TC-01 - Create mode initial state via + Add Temp button', async ({
     authenticatedTempPage,
@@ -20,7 +20,7 @@ test.describe('CTMQ-14 - Temp Details View & Edit Mode Suite', () => {
     expect(allFieldsEnabled).toBe(true);
   });
 
-  test('TC-02 - Existing Temp record opens in read-only View mode', async ({
+  test('TC-02 - Existing Temp record opens in read-only View mode', { tag: '@smoke' }, async ({
     authenticatedTempPage,
     tempDetailPage,
     page,
@@ -59,7 +59,7 @@ test.describe('CTMQ-14 - Temp Details View & Edit Mode Suite', () => {
     expect(allFieldsEnabled).toBe(true);
   });
 
-  test('TC-04 - Successful update and persistence in Edit mode', async ({
+  test('TC-04 - Successful update and persistence in Edit mode', { tag: '@smoke' }, async ({
     authenticatedTempDetailPage,
     cleanup,
   }) => {

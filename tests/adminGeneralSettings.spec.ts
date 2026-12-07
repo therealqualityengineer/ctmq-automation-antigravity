@@ -1,7 +1,7 @@
 import { test, expect } from '../fixtures/customFixtures';
 import { adminGeneralSettingsData } from '../test-data/adminGeneralSettingsData';
 
-test.describe('CTMQ-45 - General Settings Section on Admin Landing Page', () => {
+test.describe('CTMQ-45 - General Settings Section on Admin Landing Page', { tag: ['@regression', '@CTMQ-45'] }, () => {
 
   test('TC-01 - Verify General Settings card container layout and placement on Admin landing page', async ({ authenticatedAdminPage }) => {
     await expect(authenticatedAdminPage.generalSettingsCard).toBeVisible();
@@ -25,7 +25,7 @@ test.describe('CTMQ-45 - General Settings Section on Admin Landing Page', () => 
     await expect(authenticatedAdminPage.generalSubsectionHeading).toHaveClass(/font-bold/);
   });
 
-  test('TC-04 - Verify vertical sequence and text of all 5 setting items', async ({ authenticatedAdminPage }) => {
+  test('TC-04 - Verify vertical sequence and text of all 5 setting items', { tag: '@smoke' }, async ({ authenticatedAdminPage }) => {
     await expect(authenticatedAdminPage.generalSettingItems).toHaveCount(adminGeneralSettingsData.settingItems.length);
 
     const displayedItems = await authenticatedAdminPage.getGeneralSettingItemTexts();

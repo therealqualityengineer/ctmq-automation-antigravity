@@ -2,7 +2,7 @@ import { test, expect } from '../fixtures/customFixtures';
 import { deleteConfirmationData } from '../test-data/deleteConfirmationData';
 import { userDetailData } from '../test-data/userDetailData';
 
-test.describe('CTMQ-55 - Implement Delete functionality with confirmation modal for Temp, Client, and User', () => {
+test.describe('CTMQ-55 - Implement Delete functionality with confirmation modal for Temp, Client, and User', { tag: ['@regression', '@CTMQ-55'] }, () => {
 
   test('TC-01 - Verify Delete button presence and danger styling on Temp, Client, and User detail pages', async ({
     authenticatedTempDetailPage,
@@ -181,7 +181,7 @@ test.describe('CTMQ-55 - Implement Delete functionality with confirmation modal 
     }
   });
 
-  test('TC-05 - Verify confirming Delete for Temp record deletes record, redirects to /temp, and shows banner', async ({
+  test('TC-05 - Verify confirming Delete for Temp record deletes record, redirects to /temp, and shows banner', { tag: '@smoke' }, async ({
     authenticatedTempDetailPage,
     authenticatedTempPage,
     page,
@@ -210,7 +210,7 @@ test.describe('CTMQ-55 - Implement Delete functionality with confirmation modal 
     expect(rowCount).toBe(0);
   });
 
-  test('TC-06 - Verify confirming Delete for Client record deletes record, redirects to /client, and shows banner', async ({
+  test('TC-06 - Verify confirming Delete for Client record deletes record, redirects to /client, and shows banner', { tag: '@smoke' }, async ({
     authenticatedClientDetailPage,
     authenticatedClientPage,
     page,
@@ -237,7 +237,7 @@ test.describe('CTMQ-55 - Implement Delete functionality with confirmation modal 
     expect(rowCount).toBe(0);
   });
 
-  test('TC-07 - Verify confirming Delete for User record deletes record, redirects to /admin/users, and shows banner', async ({
+  test('TC-07 - Verify confirming Delete for User record deletes record, redirects to /admin/users, and shows banner', { tag: '@smoke' }, async ({
     authenticatedUserDetailPage,
     authenticatedUserManagerPage,
     page,
@@ -324,7 +324,7 @@ test.describe('CTMQ-55 - Implement Delete functionality with confirmation modal 
   });
 });
 
-test.describe('CTMQ-57 - Delete Confirmation Error Feedback & State Transition', () => {
+test.describe('CTMQ-57 - Delete Confirmation Error Feedback & State Transition', { tag: ['@regression', '@CTMQ-57'] }, () => {
 
   test('TC-11 - Verify Temp delete failure (500) closes modal and displays prominent red error banner', async ({
     authenticatedTempDetailPage,

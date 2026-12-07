@@ -1,7 +1,7 @@
 import { test, expect } from '../fixtures/customFixtures';
 import { clientData } from '../test-data/clientData';
 
-test.describe('CTMQ-18 - Client Creation, Listing, Details, and Editing Suite', () => {
+test.describe('CTMQ-18 - Client Creation, Listing, Details, and Editing Suite', { tag: ['@regression', '@CTMQ-18'] }, () => {
 
   test('TC-01 - Navigation to Client Create form with two-panel layout', async ({ authenticatedClientPage, authenticatedClientDetailPage, page }) => {
     await authenticatedClientPage.clickAddClient();
@@ -34,7 +34,7 @@ test.describe('CTMQ-18 - Client Creation, Listing, Details, and Editing Suite', 
     await expect(authenticatedClientDetailPage.cancelButton).toBeVisible();
   });
 
-  test('TC-02 - Successful Client creation and persistence', async ({ authenticatedClientDetailPage, cleanup }) => {
+  test('TC-02 - Successful Client creation and persistence', { tag: '@smoke' }, async ({ authenticatedClientDetailPage, cleanup }) => {
     await authenticatedClientDetailPage.gotoAddClient();
 
     const newClient = clientData.generateClient('create');
@@ -53,7 +53,7 @@ test.describe('CTMQ-18 - Client Creation, Listing, Details, and Editing Suite', 
     await expect(authenticatedClientDetailPage.createSuccessBanner).toBeVisible();
   });
 
-  test('TC-03 - Client listing displays persisted records in correct column order', async ({ authenticatedClientPage }) => {
+  test('TC-03 - Client listing displays persisted records in correct column order', { tag: '@smoke' }, async ({ authenticatedClientPage }) => {
     await authenticatedClientPage.gotoClient();
 
     const headers = await authenticatedClientPage.getTableHeaders();
@@ -75,7 +75,7 @@ test.describe('CTMQ-18 - Client Creation, Listing, Details, and Editing Suite', 
     expect(allDisabled).toBe(true);
   });
 
-  test('TC-05 - Edit existing Client and save changes', async ({ authenticatedClientPage, clientDetailPage }) => {
+  test('TC-05 - Edit existing Client and save changes', { tag: '@smoke' }, async ({ authenticatedClientPage, clientDetailPage }) => {
     await authenticatedClientPage.gotoClient();
     await authenticatedClientPage.clickFirstRow();
 

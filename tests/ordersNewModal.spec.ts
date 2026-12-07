@@ -1,7 +1,7 @@
 import { test, expect } from '../fixtures/customFixtures';
 import { ordersData } from '../test-data/ordersData';
 
-test.describe('CTMQ-86 - Orders New Order Popup Modal & Create Order Functionality', () => {
+test.describe('CTMQ-86 - Orders New Order Popup Modal & Create Order Functionality', { tag: ['@regression', '@CTMQ-86'] }, () => {
   test('TC-01/TC-08/TC-09 - Verify modal shell, single top action bar, mandatory asterisks, exclusions, validation recovery & Reset Form', async ({
     authenticatedOrdersPage,
   }) => {
@@ -172,7 +172,7 @@ test.describe('CTMQ-86 - Orders New Order Popup Modal & Create Order Functionali
     expect(altSpecOptions).not.toContain(seed.baseSpecName);
   });
 
-  test('TC-05/TC-11 - Verify Save & Done (filled & open/unfilled), Start/End override, Close dismissal & Neon DB persistence', async ({
+  test('TC-05/TC-11 - Verify Save & Done (filled & open/unfilled), Start/End override, Close dismissal & Neon DB persistence', { tag: '@smoke' }, async ({
     authenticatedOrdersPage,
     cleanup,
   }) => {

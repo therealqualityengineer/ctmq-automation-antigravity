@@ -1,7 +1,7 @@
 import { test, expect } from '../fixtures/customFixtures';
 import { specialtiesData } from '../test-data/specialtiesData';
 
-test.describe('CTMQ-46 - Specialties Management under Admin General Settings', () => {
+test.describe('CTMQ-46 - Specialties Management under Admin General Settings', { tag: ['@regression', '@CTMQ-46'] }, () => {
   test('TC-01 - Verify navigation to Specialties page from Admin General Settings card', async ({
     authenticatedAdminPage,
   }) => {
@@ -129,7 +129,7 @@ test.describe('CTMQ-46 - Specialties Management under Admin General Settings', (
     await authenticatedSpecialtiesPage.closeModalViaCancel();
   });
 
-  test('TC-08 - Verify successful creation of a new Specialty with mapped certifications and active status', async ({
+  test('TC-08 - Verify successful creation of a new Specialty with mapped certifications and active status', { tag: '@smoke' }, async ({
     authenticatedSpecialtiesPage,
     cleanup,
   }) => {
