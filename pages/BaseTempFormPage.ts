@@ -279,29 +279,37 @@ export abstract class BaseTempFormPage extends BasePage {
       (r.status ? String(r.status).toLowerCase() === 'active' : true) && r.isActive !== false;
 
     const activeSpecs = specs.filter(isActiveRecord);
-    const activeSpecNames = new Set(activeSpecs.map((s) => String(s.name).toLowerCase()));
+    const activeSpecNameByLower = new Map<string, string>(
+      activeSpecs.map((s) => [String(s.name).trim().toLowerCase(), String(s.name).trim()])
+    );
     const activeCerts = certs.filter(isActiveRecord);
 
     for (const cert of activeCerts) {
       const rawMapped = cert.specialties ?? cert.mappedSpecialties ?? [];
-      let mappedNames: string[] = [];
+      let rawNames: string[] = [];
       if (typeof rawMapped === 'string') {
-        mappedNames = rawMapped
+        rawNames = rawMapped
           .split(',')
           .map((s) => s.trim())
-          .filter((name) => name.length > 0 && (activeSpecNames.size === 0 || activeSpecNames.has(name.toLowerCase())));
+          .filter(Boolean);
       } else if (Array.isArray(rawMapped)) {
-        mappedNames = rawMapped
+        rawNames = rawMapped
           .filter((s: any) => typeof s === 'string' || isActiveRecord(s))
           .map((s: any) => (typeof s === 'string' ? s.trim() : String(s.name).trim()))
           .filter(Boolean);
       }
 
+      const mappedNames = rawNames
+        .map((name) =>
+          activeSpecNameByLower.size === 0 ? name : activeSpecNameByLower.get(name.toLowerCase())
+        )
+        .filter((name): name is string => Boolean(name));
+
       if (mappedNames.length > 0) {
         const mappedSet = new Set(mappedNames.map((n) => n.toLowerCase()));
         const unmapped = activeSpecs.find((s) => !mappedSet.has(String(s.name).toLowerCase()));
         return {
-          certification: cert.name,
+          certification: String(cert.name).trim(),
           specialty: mappedNames[0],
           unmappedSpecialty: unmapped?.name,
         };

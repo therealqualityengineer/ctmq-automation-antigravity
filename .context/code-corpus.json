@@ -1,7 +1,7 @@
 {
   "metadata": {
     "corpusName": "code",
-    "generatedAt": "2026-12-08T02:58:31.967Z",
+    "generatedAt": "2026-12-08T06:46:19.204Z",
     "generator": "AST Symbol Chunker v2.0 (Phase 5.2)",
     "totalFilesScanned": 94,
     "totalChunks": 1076,
@@ -1710,7 +1710,7 @@
       "parent": "BasePage",
       "name": "BaseTempFormPage",
       "startLine": 5,
-      "endLine": 313,
+      "endLine": 321,
       "properties": [
         "leftBox",
         "rightBox",
@@ -1927,7 +1927,7 @@
           "name": "getActiveMappedCertAndSpecialtyViaApi",
           "signature": "async getActiveMappedCertAndSpecialtyViaApi()",
           "startLine": 265,
-          "endLine": 312
+          "endLine": 320
         }
       ],
       "signature": "class BaseTempFormPage extends BasePage",
@@ -2319,12 +2319,12 @@
       "parent": "BaseTempFormPage",
       "name": "getActiveMappedCertAndSpecialtyViaApi",
       "startLine": 265,
-      "endLine": 312,
+      "endLine": 320,
       "signature": "async getActiveMappedCertAndSpecialtyViaApi()",
       "locatorsUsed": [],
-      "code": "async getActiveMappedCertAndSpecialtyViaApi(): Promise<{\n    certification: string;\n    specialty: string;\n    unmappedSpecialty?: string;\n  }> {\n    const certsRes = await this.page.request.get('/api/admin/certifications?pageSize=200');\n    const certsJson = await certsRes.json();\n    const certs: any[] = Array.isArray(certsJson) ? certsJson : certsJson.items ?? certsJson.data ?? [];\n\n    const specsRes = await this.page.request.get('/api/admin/specialties?pageSize=200');\n    const specsJson = await specsRes.json();\n    const specs: any[] = Array.isArray(specsJson) ? specsJson : specsJson.items ?? specsJson.data ?? [];\n\n    const isActiveRecord = (r: any) =>\n      (r.status ? String(r.status).toLowerCase() === 'active' : true) && r.isActive !== false;\n\n    const activeSpecs = specs.filter(isActiveRecord);\n    const activeSpecNames = new Set(activeSpecs.map((s) => String(s.name).toLowerCase()));\n    const activeCerts = certs.filter(isActiveRecord);\n\n    for (const cert of activeCerts) {\n      const rawMapped = cert.specialties ?? cert.mappedSpecialties ?? [];\n      let mappedNames: string[] = [];\n      if (typeof rawMapped === 'string') {\n        mappedNames = rawMapped\n          .split(',')\n          .map((s) => s.trim())\n          .filter((name) => name.length > 0 && (activeSpecNames.size === 0 || activeSpecNames.has(name.toLowerCase())));\n      } else if (Array.isArray(rawMapped)) {\n        mappedNames = rawMapped\n          .filter((s: any) => typeof s === 'string' || isActiveRecord(s))\n          .map((s: any) => (typeof s === 'string' ? s.trim() : String(s.name).trim()))\n          .filter(Boolean);\n      }\n\n      if (mappedNames.length > 0) {\n        const mappedSet = new Set(mappedNames.map((n) => n.toLowerCase()));\n        const unmapped = activeSpecs.find((s) => !mappedSet.has(String(s.name).toLowerCase()));\n        return {\n          certification: cert.name,\n          specialty: mappedNames[0],\n          unmappedSpecialty: unmapped?.name,\n        };\n      }\n    }\n\n    throw new Error('No active Certification with a mapped active Specialty found in Admin Masters.');\n  }",
+      "code": "async getActiveMappedCertAndSpecialtyViaApi(): Promise<{\n    certification: string;\n    specialty: string;\n    unmappedSpecialty?: string;\n  }> {\n    const certsRes = await this.page.request.get('/api/admin/certifications?pageSize=200');\n    const certsJson = await certsRes.json();\n    const certs: any[] = Array.isArray(certsJson) ? certsJson : certsJson.items ?? certsJson.data ?? [];\n\n    const specsRes = await this.page.request.get('/api/admin/specialties?pageSize=200');\n    const specsJson = await specsRes.json();\n    const specs: any[] = Array.isArray(specsJson) ? specsJson : specsJson.items ?? specsJson.data ?? [];\n\n    const isActiveRecord = (r: any) =>\n      (r.status ? String(r.status).toLowerCase() === 'active' : true) && r.isActive !== false;\n\n    const activeSpecs = specs.filter(isActiveRecord);\n    const activeSpecNameByLower = new Map<string, string>(\n      activeSpecs.map((s) => [String(s.name).trim().toLowerCase(), String(s.name).trim()])\n    );\n    const activeCerts = certs.filter(isActiveRecord);\n\n    for (const cert of activeCerts) {\n      const rawMapped = cert.specialties ?? cert.mappedSpecialties ?? [];\n      let rawNames: string[] = [];\n      if (typeof rawMapped === 'string') {\n        rawNames = rawMapped\n          .split(',')\n          .map((s) => s.trim())\n          .filter(Boolean);\n      } else if (Array.isArray(rawMapped)) {\n        rawNames = rawMapped\n          .filter((s: any) => typeof s === 'string' || isActiveRecord(s))\n          .map((s: any) => (typeof s === 'string' ? s.trim() : String(s.name).trim()))\n          .filter(Boolean);\n      }\n\n      const mappedNames = rawNames\n        .map((name) =>\n          activeSpecNameByLower.size === 0 ? name : activeSpecNameByLower.get(name.toLowerCase())\n        )\n        .filter((name): name is string => Boolean(name));\n\n      if (mappedNames.length > 0) {\n        const mappedSet = new Set(mappedNames.map((n) => n.toLowerCase()));\n        const unmapped = activeSpecs.find((s) => !mappedSet.has(String(s.name).toLowerCase()));\n        return {\n          certification: String(cert.name).trim(),\n          specialty: mappedNames[0],\n          unmappedSpecialty: unmapped?.name,\n        };\n      }\n    }\n\n    throw new Error('No active Certification with a mapped active Specialty found in Admin Masters.');\n  }",
       "corpus": "code",
-      "contentHash": "f38fa966ebc37320"
+      "contentHash": "96295807be864789"
     },
     {
       "id": "pages/CertificationsPage.ts#CertificationsPage",
@@ -11275,12 +11275,12 @@
       "parent": "CTMQ-9 - Add Temp Details Form & Persistence Suite",
       "name": "TC-08 - Successful Temp record creation and persistence",
       "startLine": 88,
-      "endLine": 102,
+      "endLine": 103,
       "fixtures": [],
       "locatorsUsed": [],
-      "code": "test('TC-08 - Successful Temp record creation and persistence', { tag: '@smoke' }, async ({ authenticatedAddTempPage, cleanup }) => {\n    const newTemp = addTempData.generateTemp('persist');\n    await authenticatedAddTempPage.fillForm(newTemp);\n\n    const { status, body } = await authenticatedAddTempPage.saveAndInterceptApiResponse();\n    cleanup.trackTemp(body?.id);\n    expect(status).toBe(201);\n    expect(body.firstName).toBe(newTemp.firstName);\n    expect(body.lastName).toBe(newTemp.lastName);\n    expect(body.email).toBe(newTemp.email);\n    expect(body.zip).toBe(newTemp.zip);\n    expect(body.county).toBe(newTemp.county);\n\n    await expect(authenticatedAddTempPage.successBanner).toBeVisible();\n  })",
+      "code": "test('TC-08 - Successful Temp record creation and persistence', { tag: '@smoke' }, async ({ authenticatedAddTempPage, cleanup }) => {\n    const { certification, specialty } = await authenticatedAddTempPage.getActiveMappedCertAndSpecialtyViaApi();\n    const newTemp = { ...addTempData.generateTemp('persist'), certification, specialty };\n    await authenticatedAddTempPage.fillForm(newTemp);\n\n    const { status, body } = await authenticatedAddTempPage.saveAndInterceptApiResponse();\n    cleanup.trackTemp(body?.id);\n    expect(status).toBe(201);\n    expect(body.firstName).toBe(newTemp.firstName);\n    expect(body.lastName).toBe(newTemp.lastName);\n    expect(body.email).toBe(newTemp.email);\n    expect(body.zip).toBe(newTemp.zip);\n    expect(body.county).toBe(newTemp.county);\n\n    await expect(authenticatedAddTempPage.successBanner).toBeVisible();\n  })",
       "corpus": "code",
-      "contentHash": "399b5931dfb2a1a7"
+      "contentHash": "738f1959063577fc"
     },
     {
       "id": "tests/addTemp.spec.ts#TC-09_-_Cancel_button_discards_input_and_redirects",
@@ -11288,8 +11288,8 @@
       "kind": "test",
       "parent": "CTMQ-9 - Add Temp Details Form & Persistence Suite",
       "name": "TC-09 - Cancel button discards input and redirects",
-      "startLine": 104,
-      "endLine": 112,
+      "startLine": 105,
+      "endLine": 113,
       "fixtures": [
         "authenticatedAddTempPage",
         "page"
@@ -11305,8 +11305,8 @@
       "kind": "test",
       "parent": "CTMQ-9 - Add Temp Details Form & Persistence Suite",
       "name": "TC-10 - Mandatory field validation on empty submission",
-      "startLine": 114,
-      "endLine": 126,
+      "startLine": 115,
+      "endLine": 127,
       "fixtures": [
         "authenticatedAddTempPage"
       ],
@@ -11321,8 +11321,8 @@
       "kind": "test",
       "parent": "CTMQ-9 - Add Temp Details Form & Persistence Suite",
       "name": "TC-11 - Invalid email format validation",
-      "startLine": 128,
-      "endLine": 136,
+      "startLine": 129,
+      "endLine": 137,
       "fixtures": [
         "authenticatedAddTempPage"
       ],
@@ -11337,8 +11337,8 @@
       "kind": "test",
       "parent": "CTMQ-9 - Add Temp Details Form & Persistence Suite",
       "name": "TC-12 - Unknown or invalid ZIP code handling",
-      "startLine": 138,
-      "endLine": 144,
+      "startLine": 139,
+      "endLine": 145,
       "fixtures": [
         "authenticatedAddTempPage"
       ],
@@ -11353,8 +11353,8 @@
       "kind": "test",
       "parent": "CTMQ-9 - Add Temp Details Form & Persistence Suite",
       "name": "TC-13 - County reset on ZIP change or clearance (CTMQ-25 regression prevention)",
-      "startLine": 146,
-      "endLine": 163,
+      "startLine": 147,
+      "endLine": 164,
       "fixtures": [],
       "locatorsUsed": [],
       "code": "test('TC-13 - County reset on ZIP change or clearance (CTMQ-25 regression prevention)', { tag: '@CTMQ-25' }, async ({ authenticatedAddTempPage }) => {\n    // 1. Enter valid ZIP\n    await authenticatedAddTempPage.fillZip(addTempData.zipLookups.singleMatchHampden.zip);\n    await expect(authenticatedAddTempPage.countySelect).toHaveValue(addTempData.zipLookups.singleMatchHampden.county);\n\n    // 2. Clear ZIP -> County must reset immediately\n    await authenticatedAddTempPage.clearZip();\n    await expect(authenticatedAddTempPage.countySelect).toHaveValue('');\n\n    // 3. Enter valid ZIP again\n    await authenticatedAddTempPage.fillZip(addTempData.zipLookups.singleMatchBeverlyHills.zip);\n    await expect(authenticatedAddTempPage.countySelect).toHaveValue(addTempData.zipLookups.singleMatchBeverlyHills.county);\n\n    // 4. Change to unknown ZIP -> County must not retain previous county\n    await authenticatedAddTempPage.fillZip(addTempData.zipLookups.unknownZip);\n    await expect(authenticatedAddTempPage.countySelect).toHaveValue('');\n    await expect(authenticatedAddTempPage.noCountyFoundMessage).toBeVisible();\n  })",
@@ -11367,8 +11367,8 @@
       "kind": "test",
       "parent": "CTMQ-9 - Add Temp Details Form & Persistence Suite",
       "name": "TC-14 - Route protection for unauthenticated access",
-      "startLine": 165,
-      "endLine": 170,
+      "startLine": 166,
+      "endLine": 171,
       "fixtures": [
         "addTempPage",
         "page"
@@ -11384,8 +11384,8 @@
       "kind": "test",
       "parent": "CTMQ-9 - Add Temp Details Form & Persistence Suite",
       "name": "TC-15 - API endpoint authorization enforcement",
-      "startLine": 172,
-      "endLine": 179,
+      "startLine": 173,
+      "endLine": 180,
       "fixtures": [
         "request"
       ],
@@ -11400,8 +11400,8 @@
       "kind": "test",
       "parent": "CTMQ-9 - Add Temp Details Form & Persistence Suite",
       "name": "TC-16 - Backend server validation and error shielding",
-      "startLine": 181,
-      "endLine": 196,
+      "startLine": 182,
+      "endLine": 197,
       "fixtures": [
         "authenticatedAddTempPage",
         "page"
@@ -11417,16 +11417,16 @@
       "kind": "test",
       "parent": "CTMQ-9 - Add Temp Details Form & Persistence Suite",
       "name": "TC-17 - Leading zeros preservation in ZIP code",
-      "startLine": 198,
-      "endLine": 209,
+      "startLine": 199,
+      "endLine": 210,
       "fixtures": [
         "authenticatedAddTempPage",
         "cleanup"
       ],
       "locatorsUsed": [],
-      "code": "test('TC-17 - Leading zeros preservation in ZIP code', async ({ authenticatedAddTempPage, cleanup }) => {\n    const tempWithZeroZip = addTempData.generateTemp('zerozip');\n    tempWithZeroZip.zip = '01001';\n    await authenticatedAddTempPage.fillForm(tempWithZeroZip);\n\n    const { status, body } = await authenticatedAddTempPage.saveAndInterceptApiResponse();\n    cleanup.trackTemp(body?.id);\n    expect(status).toBe(201);\n    expect(typeof body.zip).toBe('string');\n    expect(body.zip).toBe('01001');\n    expect(body.zip.startsWith('0')).toBe(true);\n  })",
+      "code": "test('TC-17 - Leading zeros preservation in ZIP code', async ({ authenticatedAddTempPage, cleanup }) => {\n    const { certification, specialty } = await authenticatedAddTempPage.getActiveMappedCertAndSpecialtyViaApi();\n    const tempWithZeroZip = { ...addTempData.generateTemp('zerozip'), certification, specialty, zip: '01001' };\n    await authenticatedAddTempPage.fillForm(tempWithZeroZip);\n\n    const { status, body } = await authenticatedAddTempPage.saveAndInterceptApiResponse();\n    cleanup.trackTemp(body?.id);\n    expect(status).toBe(201);\n    expect(typeof body.zip).toBe('string');\n    expect(body.zip).toBe('01001');\n    expect(body.zip.startsWith('0')).toBe(true);\n  })",
       "corpus": "code",
-      "contentHash": "92561cfb58c2464f"
+      "contentHash": "259ac9947aee06b4"
     },
     {
       "id": "tests/addTemp.spec.ts#TC-18_-_Date_of_Birth_boundary_and_format_validati",
@@ -11434,8 +11434,8 @@
       "kind": "test",
       "parent": "CTMQ-9 - Add Temp Details Form & Persistence Suite",
       "name": "TC-18 - Date of Birth boundary and format validation",
-      "startLine": 211,
-      "endLine": 216,
+      "startLine": 212,
+      "endLine": 217,
       "fixtures": [
         "authenticatedAddTempPage"
       ],
@@ -11450,8 +11450,8 @@
       "kind": "test",
       "parent": "CTMQ-9 - Add Temp Details Form & Persistence Suite",
       "name": "TC-19 - Responsive two-box vertical stacking on narrow screens",
-      "startLine": 218,
-      "endLine": 223,
+      "startLine": 219,
+      "endLine": 224,
       "fixtures": [
         "authenticatedAddTempPage"
       ],
@@ -11466,16 +11466,16 @@
       "kind": "test",
       "parent": "CTMQ-9 - Add Temp Details Form & Persistence Suite",
       "name": "TC-20 - In-progress save and double-submission protection",
-      "startLine": 225,
-      "endLine": 234,
+      "startLine": 226,
+      "endLine": 236,
       "fixtures": [
         "authenticatedAddTempPage",
         "cleanup"
       ],
       "locatorsUsed": [],
-      "code": "test('TC-20 - In-progress save and double-submission protection', async ({ authenticatedAddTempPage, cleanup }) => {\n    const newTemp = addTempData.generateTemp('double');\n    await authenticatedAddTempPage.fillForm(newTemp);\n\n    await expect(authenticatedAddTempPage.saveButton).toBeEnabled();\n    const savePromise = authenticatedAddTempPage.saveAndInterceptApiResponse();\n    const { status, body } = await savePromise;\n    cleanup.trackTemp(body?.id);\n    expect(status).toBe(201);\n  })",
+      "code": "test('TC-20 - In-progress save and double-submission protection', async ({ authenticatedAddTempPage, cleanup }) => {\n    const { certification, specialty } = await authenticatedAddTempPage.getActiveMappedCertAndSpecialtyViaApi();\n    const newTemp = { ...addTempData.generateTemp('double'), certification, specialty };\n    await authenticatedAddTempPage.fillForm(newTemp);\n\n    await expect(authenticatedAddTempPage.saveButton).toBeEnabled();\n    const savePromise = authenticatedAddTempPage.saveAndInterceptApiResponse();\n    const { status, body } = await savePromise;\n    cleanup.trackTemp(body?.id);\n    expect(status).toBe(201);\n  })",
       "corpus": "code",
-      "contentHash": "372d5a74e744188e"
+      "contentHash": "028129594e8a1739"
     },
     {
       "id": "tests/addTemp.spec.ts#TC-21_-_Input_whitespace_trimming_and_normalizatio",
@@ -11483,16 +11483,16 @@
       "kind": "test",
       "parent": "CTMQ-9 - Add Temp Details Form & Persistence Suite",
       "name": "TC-21 - Input whitespace trimming and normalization",
-      "startLine": 236,
-      "endLine": 252,
+      "startLine": 238,
+      "endLine": 257,
       "fixtures": [
         "authenticatedAddTempPage",
         "cleanup"
       ],
       "locatorsUsed": [],
-      "code": "test('TC-21 - Input whitespace trimming and normalization', async ({ authenticatedAddTempPage, cleanup }) => {\n    const rawTemp = addTempData.generateTemp('trim');\n    const trimmedFirstName = rawTemp.firstName;\n    const trimmedLastName = rawTemp.lastName;\n\n    await authenticatedAddTempPage.fillForm({\n      ...rawTemp,\n      firstName: `  ${trimmedFirstName}  `,\n      lastName: `  ${trimmedLastName}  `,\n    });\n\n    const { status, body } = await authenticatedAddTempPage.saveAndInterceptApiResponse();\n    cleanup.trackTemp(body?.id);\n    expect(status).toBe(201);\n    expect(body.firstName.trim()).toBe(trimmedFirstName);\n    expect(body.lastName.trim()).toBe(trimmedLastName);\n  })",
+      "code": "test('TC-21 - Input whitespace trimming and normalization', async ({ authenticatedAddTempPage, cleanup }) => {\n    const { certification, specialty } = await authenticatedAddTempPage.getActiveMappedCertAndSpecialtyViaApi();\n    const rawTemp = addTempData.generateTemp('trim');\n    const trimmedFirstName = rawTemp.firstName;\n    const trimmedLastName = rawTemp.lastName;\n\n    await authenticatedAddTempPage.fillForm({\n      ...rawTemp,\n      certification,\n      specialty,\n      firstName: `  ${trimmedFirstName}  `,\n      lastName: `  ${trimmedLastName}  `,\n    });\n\n    const { status, body } = await authenticatedAddTempPage.saveAndInterceptApiResponse();\n    cleanup.trackTemp(body?.id);\n    expect(status).toBe(201);\n    expect(body.firstName.trim()).toBe(trimmedFirstName);\n    expect(body.lastName.trim()).toBe(trimmedLastName);\n  })",
       "corpus": "code",
-      "contentHash": "3f828fcef7a04f03"
+      "contentHash": "61c5fb76cf4fd315"
     },
     {
       "id": "tests/addUser.spec.ts#TC-01_-_Navigation_to_Add_User_form_via___Add_User",

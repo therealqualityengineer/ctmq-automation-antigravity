@@ -86,7 +86,8 @@ test.describe('CTMQ-9 - Add Temp Details Form & Persistence Suite', { tag: ['@re
   });
 
   test('TC-08 - Successful Temp record creation and persistence', { tag: '@smoke' }, async ({ authenticatedAddTempPage, cleanup }) => {
-    const newTemp = addTempData.generateTemp('persist');
+    const { certification, specialty } = await authenticatedAddTempPage.getActiveMappedCertAndSpecialtyViaApi();
+    const newTemp = { ...addTempData.generateTemp('persist'), certification, specialty };
     await authenticatedAddTempPage.fillForm(newTemp);
 
     const { status, body } = await authenticatedAddTempPage.saveAndInterceptApiResponse();
@@ -196,8 +197,8 @@ test.describe('CTMQ-9 - Add Temp Details Form & Persistence Suite', { tag: ['@re
   });
 
   test('TC-17 - Leading zeros preservation in ZIP code', async ({ authenticatedAddTempPage, cleanup }) => {
-    const tempWithZeroZip = addTempData.generateTemp('zerozip');
-    tempWithZeroZip.zip = '01001';
+    const { certification, specialty } = await authenticatedAddTempPage.getActiveMappedCertAndSpecialtyViaApi();
+    const tempWithZeroZip = { ...addTempData.generateTemp('zerozip'), certification, specialty, zip: '01001' };
     await authenticatedAddTempPage.fillForm(tempWithZeroZip);
 
     const { status, body } = await authenticatedAddTempPage.saveAndInterceptApiResponse();
@@ -223,7 +224,8 @@ test.describe('CTMQ-9 - Add Temp Details Form & Persistence Suite', { tag: ['@re
   });
 
   test('TC-20 - In-progress save and double-submission protection', async ({ authenticatedAddTempPage, cleanup }) => {
-    const newTemp = addTempData.generateTemp('double');
+    const { certification, specialty } = await authenticatedAddTempPage.getActiveMappedCertAndSpecialtyViaApi();
+    const newTemp = { ...addTempData.generateTemp('double'), certification, specialty };
     await authenticatedAddTempPage.fillForm(newTemp);
 
     await expect(authenticatedAddTempPage.saveButton).toBeEnabled();
@@ -234,12 +236,15 @@ test.describe('CTMQ-9 - Add Temp Details Form & Persistence Suite', { tag: ['@re
   });
 
   test('TC-21 - Input whitespace trimming and normalization', async ({ authenticatedAddTempPage, cleanup }) => {
+    const { certification, specialty } = await authenticatedAddTempPage.getActiveMappedCertAndSpecialtyViaApi();
     const rawTemp = addTempData.generateTemp('trim');
     const trimmedFirstName = rawTemp.firstName;
     const trimmedLastName = rawTemp.lastName;
 
     await authenticatedAddTempPage.fillForm({
       ...rawTemp,
+      certification,
+      specialty,
       firstName: `  ${trimmedFirstName}  `,
       lastName: `  ${trimmedLastName}  `,
     });
