@@ -2,6 +2,11 @@ import { defineConfig, devices } from '@playwright/test';
 import dotenv from 'dotenv';
 import path from 'path';
 import { getStagingOrigin } from './utils/envConfig';
+import {
+  REPORT_ARTIFACTS_DIR,
+  REPORT_JUNIT_FILE,
+  createMonocartOptions,
+} from './utils/monocartReport';
 
 dotenv.config({ path: process.env.ENV_FILE || path.resolve(__dirname, '.env') });
 
@@ -28,11 +33,12 @@ export default defineConfig({
   expect: {
     timeout: 10000,
   },
+  outputDir: `./${REPORT_ARTIFACTS_DIR}`,
   globalSetup: require.resolve('./utils/globalSetup'),
   reporter: [
     ['list'],
-    ['html', { outputFolder: 'playwright-report', open: 'never' }],
-    ['junit', { outputFile: 'test-results/junit.xml' }],
+    ['monocart-reporter', createMonocartOptions(stagingOrigin)],
+    ['junit', { outputFile: REPORT_JUNIT_FILE }],
     ['./utils/telemetryReporter.ts'],
   ],
   use: {

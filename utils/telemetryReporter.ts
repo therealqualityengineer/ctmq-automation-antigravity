@@ -190,7 +190,7 @@ class TelemetryReporter implements Reporter {
       testsPassed: this.passedTests,
       testsFailed: this.failedTests,
       message: `Playwright run ${finalStatus.toUpperCase()}: ${this.passedTests}/${this.totalTests} passed in ${totalDurationSec}s`,
-      artifacts: [...Array.from(this.specFiles), 'playwright-report/index.html']
+      artifacts: [...Array.from(this.specFiles), 'reports/index.html', 'reports/test-summary.md']
     });
   }
 }
