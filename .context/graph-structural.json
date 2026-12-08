@@ -2,9 +2,9 @@
   "metadata": {
     "version": "1.0.0",
     "partition": "structural",
-    "generatedAt": "2026-12-08T08:27:45.011Z",
-    "totalNodes": 181,
-    "totalEdges": 389,
+    "generatedAt": "2026-12-08T12:01:28.586Z",
+    "totalNodes": 182,
+    "totalEdges": 392,
     "nodeCountsByType": {
       "page_object": 20,
       "route": 30,
@@ -12,7 +12,7 @@
       "util": 7,
       "fixture": 39,
       "spec": 36,
-      "gotcha": 19
+      "gotcha": 20
     }
   },
   "nodes": {
@@ -214,7 +214,7 @@
       "module": "users",
       "chunkId": "pages/UserManagerPage.ts#UserManagerPage",
       "startLine": 4,
-      "endLine": 110
+      "endLine": 125
     },
     "route:/api/temps": {
       "id": "route:/api/temps",
@@ -2113,16 +2113,27 @@
       "startLine": 218,
       "endLine": 231
     },
-    "gotcha:context_docs/app_gotchas.md#19_how_to_add_new_learnings_here": {
-      "id": "gotcha:context_docs/app_gotchas.md#19_how_to_add_new_learnings_here",
+    "gotcha:context_docs/app_gotchas.md#19_user_manager_async_loading_row_race_condition_ctmq_5_tc_0": {
+      "id": "gotcha:context_docs/app_gotchas.md#19_user_manager_async_loading_row_race_condition_ctmq_5_tc_0",
       "type": "gotcha",
-      "name": "19. How to Add New Learnings Here",
+      "name": "19. User Manager Async `\"Loading…\"` Row Race Condition (`CTMQ-5` / `TC-09`)",
       "file": "context_docs/app_gotchas.md",
-      "module": "general",
-      "chunkId": "context_docs/app_gotchas.md#19_how_to_add_new_learnings_here",
+      "module": "users",
+      "chunkId": "context_docs/app_gotchas.md#19_user_manager_async_loading_row_race_condition_ctmq_5_tc_0",
       "evidenceTier": "Active",
       "startLine": 232,
-      "endLine": 237
+      "endLine": 241
+    },
+    "gotcha:context_docs/app_gotchas.md#20_how_to_add_new_learnings_here": {
+      "id": "gotcha:context_docs/app_gotchas.md#20_how_to_add_new_learnings_here",
+      "type": "gotcha",
+      "name": "20. How to Add New Learnings Here",
+      "file": "context_docs/app_gotchas.md",
+      "module": "general",
+      "chunkId": "context_docs/app_gotchas.md#20_how_to_add_new_learnings_here",
+      "evidenceTier": "Active",
+      "startLine": 242,
+      "endLine": 247
     }
   },
   "edges": [
@@ -2699,6 +2710,11 @@
     {
       "from": "page:pages/LoginPage.ts",
       "relation": "has_gotcha",
+      "to": "gotcha:context_docs/app_gotchas.md#19_user_manager_async_loading_row_race_condition_ctmq_5_tc_0"
+    },
+    {
+      "from": "page:pages/LoginPage.ts",
+      "relation": "has_gotcha",
       "to": "gotcha:context_docs/app_gotchas.md#4_delete_confirmations_cascade_warnings"
     },
     {
@@ -3034,6 +3050,11 @@
     {
       "from": "page:pages/UserDetailPage.ts",
       "relation": "has_gotcha",
+      "to": "gotcha:context_docs/app_gotchas.md#19_user_manager_async_loading_row_race_condition_ctmq_5_tc_0"
+    },
+    {
+      "from": "page:pages/UserDetailPage.ts",
+      "relation": "has_gotcha",
       "to": "gotcha:context_docs/app_gotchas.md#4_delete_confirmations_cascade_warnings"
     },
     {
@@ -3060,6 +3081,11 @@
       "from": "page:pages/UserManagerPage.ts",
       "relation": "extends",
       "to": "page:pages/BasePage.ts"
+    },
+    {
+      "from": "page:pages/UserManagerPage.ts",
+      "relation": "has_gotcha",
+      "to": "gotcha:context_docs/app_gotchas.md#19_user_manager_async_loading_row_race_condition_ctmq_5_tc_0"
     },
     {
       "from": "page:pages/UserManagerPage.ts",
@@ -4626,6 +4652,10 @@
       },
       {
         "relation": "has_gotcha",
+        "to": "gotcha:context_docs/app_gotchas.md#19_user_manager_async_loading_row_race_condition_ctmq_5_tc_0"
+      },
+      {
+        "relation": "has_gotcha",
         "to": "gotcha:context_docs/app_gotchas.md#4_delete_confirmations_cascade_warnings"
       },
       {
@@ -4912,6 +4942,10 @@
       },
       {
         "relation": "has_gotcha",
+        "to": "gotcha:context_docs/app_gotchas.md#19_user_manager_async_loading_row_race_condition_ctmq_5_tc_0"
+      },
+      {
+        "relation": "has_gotcha",
         "to": "gotcha:context_docs/app_gotchas.md#4_delete_confirmations_cascade_warnings"
       },
       {
@@ -4935,6 +4969,10 @@
       {
         "relation": "extends",
         "to": "page:pages/BasePage.ts"
+      },
+      {
+        "relation": "has_gotcha",
+        "to": "gotcha:context_docs/app_gotchas.md#19_user_manager_async_loading_row_race_condition_ctmq_5_tc_0"
       },
       {
         "relation": "has_gotcha",
@@ -6677,6 +6715,20 @@
       {
         "relation": "navigates_route",
         "from": "page:pages/TempPage.ts"
+      }
+    ],
+    "gotcha:context_docs/app_gotchas.md#19_user_manager_async_loading_row_race_condition_ctmq_5_tc_0": [
+      {
+        "relation": "has_gotcha",
+        "from": "page:pages/LoginPage.ts"
+      },
+      {
+        "relation": "has_gotcha",
+        "from": "page:pages/UserDetailPage.ts"
+      },
+      {
+        "relation": "has_gotcha",
+        "from": "page:pages/UserManagerPage.ts"
       }
     ],
     "gotcha:context_docs/app_gotchas.md#4_delete_confirmations_cascade_warnings": [
