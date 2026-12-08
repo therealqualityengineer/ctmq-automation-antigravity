@@ -102,7 +102,7 @@ pipeline {
                 withCredentials([file(credentialsId: "ctmq-${env.TARGET_ENV}-env", variable: 'ENV_FILE')]) {
                     sh '''#!/usr/bin/env bash
                         set -euo pipefail
-                        rm -rf test-results playwright-report
+                        rm -rf reports test-results playwright-report
 
                         RUN_MODE_VAL="${RUN_MODE:-By Tag}"
                         TAG_VAL="${TAG:-NONE}"
@@ -176,24 +176,24 @@ pipeline {
 
     post {
         always {
-            junit allowEmptyResults: true, testResults: 'test-results/junit.xml'
+            junit allowEmptyResults: true, testResults: 'reports/junit.xml'
 
             publishHTML(target: [
                 allowMissing: true,
                 alwaysLinkToLastBuild: true,
                 keepAll: true,
-                reportDir: 'playwright-report',
+                reportDir: 'reports',
                 reportFiles: 'index.html',
-                reportName: 'Playwright HTML Report'
+                reportName: 'Monocart Test Report'
             ])
 
-            archiveArtifacts artifacts: 'test-results/**/*', allowEmptyArchive: true
+            archiveArtifacts artifacts: 'reports/**/*', allowEmptyArchive: true
         }
         success {
-            echo '✅ Playwright CI build PASSED!'
+            echo '✅ Playwright CI build PASSED! Open Monocart Test Report or reports/test-summary.md in Build Artifacts.'
         }
         failure {
-            echo '❌ Playwright CI build FAILED. Check JUnit results, Playwright HTML Report, and archived failure artifacts.'
+            echo '❌ Playwright CI build FAILED. Check Monocart Test Report and archived reports/test-summary.md for failure root causes and evidence.'
         }
     }
 }

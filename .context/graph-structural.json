@@ -2,14 +2,14 @@
   "metadata": {
     "version": "1.0.0",
     "partition": "structural",
-    "generatedAt": "2026-12-08T02:36:32.111Z",
-    "totalNodes": 178,
+    "generatedAt": "2026-12-08T02:58:34.478Z",
+    "totalNodes": 179,
     "totalEdges": 377,
     "nodeCountsByType": {
       "page_object": 20,
       "route": 30,
       "test_data": 30,
-      "util": 6,
+      "util": 7,
       "fixture": 39,
       "spec": 36,
       "gotcha": 17
@@ -639,6 +639,13 @@
       "name": "globalSetup",
       "file": "utils/globalSetup.ts",
       "chunkId": "utils/globalSetup.ts#ensureStagingReady"
+    },
+    "util:utils/monocartReport.ts": {
+      "id": "util:utils/monocartReport.ts",
+      "type": "util",
+      "name": "monocartReport",
+      "file": "utils/monocartReport.ts",
+      "chunkId": "utils/monocartReport.ts#createMonocartOptions"
     },
     "util:utils/telemetryReporter.ts": {
       "id": "util:utils/telemetryReporter.ts",
