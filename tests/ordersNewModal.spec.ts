@@ -181,7 +181,7 @@ test.describe('CTMQ-86 - Orders New Order Popup Modal & Create Order Functionali
       ordersData.generateRunTag('Done'),
       cleanup
     );
-    const baselineCounts = await authenticatedOrdersPage.getCoreTableCountsFromDb();
+    const baselineIds = await authenticatedOrdersPage.getCoreTableBaselineIdsFromDb();
 
     // 1. Filled order (with Active Temp) via top Save & Done
     await authenticatedOrdersPage.openNewOrderModal();
@@ -241,12 +241,14 @@ test.describe('CTMQ-86 - Orders New Order Popup Modal & Create Order Functionali
     });
     expect(closePosts).toBe(0);
 
-    // 4. Core tables intact (zero data loss)
+    // 4. Core tables & permanent baseline records intact (parallel-safe, zero data loss)
     const postCounts = await authenticatedOrdersPage.getCoreTableCountsFromDb();
-    for (const [tableName, minCount] of Object.entries(baselineCounts)) {
-      expect(postCounts[tableName], `Core table ${tableName} must preserve records`).toBeGreaterThanOrEqual(
-        minCount
-      );
+    for (const [tableName, count] of Object.entries(postCounts)) {
+      expect(count, `Core table ${tableName} is unexpectedly empty`).toBeGreaterThan(0);
+    }
+    const baselinePresent = await authenticatedOrdersPage.verifyCoreTableBaselineIdsInDb(baselineIds);
+    for (const [tableName, stillExists] of Object.entries(baselinePresent)) {
+      expect(stillExists, `Baseline record #${baselineIds[tableName]} missing from core table ${tableName}`).toBe(true);
     }
   });
 

@@ -1,14 +1,14 @@
 {
   "metadata": {
     "corpusName": "code",
-    "generatedAt": "2026-12-08T07:50:30.518Z",
+    "generatedAt": "2026-12-08T08:27:42.136Z",
     "generator": "AST Symbol Chunker v2.0 (Phase 5.2)",
     "totalFilesScanned": 94,
-    "totalChunks": 1076,
+    "totalChunks": 1080,
     "redactions": 2,
     "stats": {
       "pageObjects": 20,
-      "methods": 500,
+      "methods": 504,
       "tests": 410,
       "testData": 57,
       "fixtures": 39,
@@ -2334,7 +2334,7 @@
       "parent": "BasePage",
       "name": "CertificationsPage",
       "startLine": 4,
-      "endLine": 308,
+      "endLine": 320,
       "properties": [
         "primaryNav",
         "adminLink",
@@ -2434,157 +2434,163 @@
           "name": "search",
           "signature": "async search(query: string)",
           "startLine": 105,
-          "endLine": 112
+          "endLine": 127
         },
         {
           "name": "clearSearch",
           "signature": "async clearSearch()",
-          "startLine": 114,
-          "endLine": 121
+          "startLine": 129,
+          "endLine": 136
         },
         {
           "name": "openAddCertModal",
           "signature": "async openAddCertModal()",
-          "startLine": 123,
-          "endLine": 126
+          "startLine": 138,
+          "endLine": 141
         },
         {
           "name": "closeDropdownIfOpen",
           "signature": "async closeDropdownIfOpen()",
-          "startLine": 128,
-          "endLine": 133
+          "startLine": 143,
+          "endLine": 148
         },
         {
           "name": "closeModalViaCloseButton",
           "signature": "async closeModalViaCloseButton()",
-          "startLine": 135,
-          "endLine": 139
+          "startLine": 150,
+          "endLine": 154
         },
         {
           "name": "closeModalViaCancel",
           "signature": "async closeModalViaCancel()",
-          "startLine": 141,
-          "endLine": 145
+          "startLine": 156,
+          "endLine": 160
         },
         {
           "name": "fillCertName",
           "signature": "async fillCertName(name: string)",
-          "startLine": 147,
-          "endLine": 149
+          "startLine": 162,
+          "endLine": 164
         },
         {
           "name": "toggleSpecialtiesDropdown",
           "signature": "async toggleSpecialtiesDropdown()",
-          "startLine": 151,
-          "endLine": 153
+          "startLine": 166,
+          "endLine": 168
         },
         {
           "name": "getSpecialtyCheckbox",
           "signature": "getSpecialtyCheckbox(specialtyName: string)",
-          "startLine": 155,
-          "endLine": 160
+          "startLine": 170,
+          "endLine": 175
         },
         {
           "name": "selectSpecialty",
           "signature": "async selectSpecialty(specialtyName: string)",
-          "startLine": 162,
-          "endLine": 171
+          "startLine": 177,
+          "endLine": 186
         },
         {
           "name": "deselectSpecialty",
           "signature": "async deselectSpecialty(specialtyName: string)",
-          "startLine": 173,
-          "endLine": 182
+          "startLine": 188,
+          "endLine": 197
         },
         {
           "name": "selectStatus",
           "signature": "async selectStatus(status: 'Active' | 'Inactive')",
-          "startLine": 184,
-          "endLine": 186
+          "startLine": 199,
+          "endLine": 201
         },
         {
           "name": "saveModal",
           "signature": "async saveModal()",
-          "startLine": 188,
-          "endLine": 190
+          "startLine": 203,
+          "endLine": 205
         },
         {
           "name": "createCertification",
           "signature": "async createCertification(name: string, specialties: string[] = [], status: 'Active' | 'Inactive' = 'Active')",
-          "startLine": 192,
-          "endLine": 221
+          "startLine": 207,
+          "endLine": 236
         },
         {
           "name": "openEditCertModal",
           "signature": "async openEditCertModal(name: string)",
-          "startLine": 223,
-          "endLine": 231
+          "startLine": 238,
+          "endLine": 242
         },
         {
           "name": "saveEditChanges",
           "signature": "async saveEditChanges()",
-          "startLine": 233,
-          "endLine": 243
+          "startLine": 244,
+          "endLine": 254
         },
         {
           "name": "clearAllSpecialties",
           "signature": "async clearAllSpecialties()",
-          "startLine": 245,
-          "endLine": 258
+          "startLine": 256,
+          "endLine": 269
         },
         {
           "name": "getCertRow",
           "signature": "getCertRow(name: string)",
-          "startLine": 260,
-          "endLine": 267
+          "startLine": 271,
+          "endLine": 278
+        },
+        {
+          "name": "findCertRow",
+          "signature": "async findCertRow(name: string)",
+          "startLine": 280,
+          "endLine": 287
         },
         {
           "name": "getMappedSpecialtiesLocatorFor",
           "signature": "async getMappedSpecialtiesLocatorFor(name: string)",
-          "startLine": 269,
-          "endLine": 276
+          "startLine": 289,
+          "endLine": 292
         },
         {
           "name": "getMappedSpecialtiesFor",
           "signature": "async getMappedSpecialtiesFor(name: string)",
-          "startLine": 278,
-          "endLine": 281
+          "startLine": 294,
+          "endLine": 297
         },
         {
           "name": "getStatusPillFor",
           "signature": "async getStatusPillFor(name: string)",
-          "startLine": 283,
-          "endLine": 290
+          "startLine": 299,
+          "endLine": 302
         },
         {
           "name": "reloadPage",
           "signature": "async reloadPage()",
-          "startLine": 292,
-          "endLine": 294
+          "startLine": 304,
+          "endLine": 306
         },
         {
           "name": "goBack",
           "signature": "async goBack()",
-          "startLine": 296,
-          "endLine": 298
+          "startLine": 308,
+          "endLine": 310
         },
         {
           "name": "goForward",
           "signature": "async goForward()",
-          "startLine": 300,
-          "endLine": 302
+          "startLine": 312,
+          "endLine": 314
         },
         {
           "name": "deleteCertificationViaApi",
           "signature": "async deleteCertificationViaApi(id: number | string)",
-          "startLine": 304,
-          "endLine": 307
+          "startLine": 316,
+          "endLine": 319
         }
       ],
       "signature": "class CertificationsPage extends BasePage",
       "code": "export class CertificationsPage extends BasePage {\n  // AppShell & Navigation\n  readonly primaryNav: Locator;\n  readonly adminLink: Locator;\n  readonly adminSubNav: Locator;\n\n  // Page Header & Controls\n  readonly heading: Locator;\n  readonly addCertButton: Locator;\n  readonly addCertButtonContainer: Locator;\n  readonly searchInput: Locator;\n  readonly searchButton: Locator;\n\n  // Table & Paginati...",
       "corpus": "code",
-      "contentHash": "b46022964ce91c1b"
+      "contentHash": "6b509d92bcf291b9"
     },
     {
       "id": "pages/CertificationsPage.ts#CertificationsPage.gotoCertifications",
@@ -2649,12 +2655,12 @@
       "parent": "CertificationsPage",
       "name": "search",
       "startLine": 105,
-      "endLine": 112,
+      "endLine": 127,
       "signature": "async search(query: string)",
       "locatorsUsed": [],
-      "code": "async search(query: string): Promise<void> {\n    const responsePromise = this.page.waitForResponse(\n      (resp) => resp.url().includes('/api/admin/certifications') && resp.request().method() === 'GET'\n    );\n    await this.searchInput.fill(query);\n    await this.searchButton.click();\n    await responsePromise;\n  }",
+      "code": "async search(query: string): Promise<void> {\n    const trimmed = query.trim().toLowerCase();\n    const responsePromise = this.page.waitForResponse((resp) => {\n      if (!resp.url().includes('/api/admin/certifications') || resp.request().method() !== 'GET') {\n        return false;\n      }\n      if (!trimmed) {\n        return true;\n      }\n      try {\n        const parsed = new URL(resp.url());\n        for (const val of parsed.searchParams.values()) {\n          if (val.trim().toLowerCase() === trimmed) return true;\n        }\n      } catch {\n        return resp.url().toLowerCase().includes(encodeURIComponent(trimmed));\n      }\n      return false;\n    });\n    await this.searchInput.fill(query);\n    await this.searchButton.click();\n    await responsePromise;\n  }",
       "corpus": "code",
-      "contentHash": "610618f35ee3af7e"
+      "contentHash": "792273f1a58f64a8"
     },
     {
       "id": "pages/CertificationsPage.ts#CertificationsPage.clearSearch",
@@ -2662,8 +2668,8 @@
       "kind": "method",
       "parent": "CertificationsPage",
       "name": "clearSearch",
-      "startLine": 114,
-      "endLine": 121,
+      "startLine": 129,
+      "endLine": 136,
       "signature": "async clearSearch()",
       "locatorsUsed": [],
       "code": "async clearSearch(): Promise<void> {\n    const responsePromise = this.page.waitForResponse(\n      (resp) => resp.url().includes('/api/admin/certifications') && resp.request().method() === 'GET'\n    );\n    await this.searchInput.fill('');\n    await this.searchButton.click();\n    await responsePromise;\n  }",
@@ -2676,8 +2682,8 @@
       "kind": "method",
       "parent": "CertificationsPage",
       "name": "openAddCertModal",
-      "startLine": 123,
-      "endLine": 126,
+      "startLine": 138,
+      "endLine": 141,
       "signature": "async openAddCertModal()",
       "locatorsUsed": [],
       "code": "async openAddCertModal(): Promise<void> {\n    await this.addCertButton.click();\n    await this.modalDialog.waitFor({ state: 'visible' });\n  }",
@@ -2690,8 +2696,8 @@
       "kind": "method",
       "parent": "CertificationsPage",
       "name": "closeDropdownIfOpen",
-      "startLine": 128,
-      "endLine": 133,
+      "startLine": 143,
+      "endLine": 148,
       "signature": "async closeDropdownIfOpen()",
       "locatorsUsed": [],
       "code": "async closeDropdownIfOpen(): Promise<void> {\n    const isExpanded = await this.specialtiesDropdownButton.getAttribute('aria-expanded');\n    if (isExpanded === 'true') {\n      await this.toggleSpecialtiesDropdown();\n    }\n  }",
@@ -2704,8 +2710,8 @@
       "kind": "method",
       "parent": "CertificationsPage",
       "name": "closeModalViaCloseButton",
-      "startLine": 135,
-      "endLine": 139,
+      "startLine": 150,
+      "endLine": 154,
       "signature": "async closeModalViaCloseButton()",
       "locatorsUsed": [],
       "code": "async closeModalViaCloseButton(): Promise<void> {\n    await this.closeDropdownIfOpen();\n    await this.modalCloseButton.click();\n    await this.modalDialog.waitFor({ state: 'hidden' });\n  }",
@@ -2718,8 +2724,8 @@
       "kind": "method",
       "parent": "CertificationsPage",
       "name": "closeModalViaCancel",
-      "startLine": 141,
-      "endLine": 145,
+      "startLine": 156,
+      "endLine": 160,
       "signature": "async closeModalViaCancel()",
       "locatorsUsed": [],
       "code": "async closeModalViaCancel(): Promise<void> {\n    await this.closeDropdownIfOpen();\n    await this.modalCancelButton.click();\n    await this.modalDialog.waitFor({ state: 'hidden' });\n  }",
@@ -2732,8 +2738,8 @@
       "kind": "method",
       "parent": "CertificationsPage",
       "name": "fillCertName",
-      "startLine": 147,
-      "endLine": 149,
+      "startLine": 162,
+      "endLine": 164,
       "signature": "async fillCertName(name: string)",
       "locatorsUsed": [],
       "code": "async fillCertName(name: string): Promise<void> {\n    await this.certNameInput.fill(name);\n  }",
@@ -2746,8 +2752,8 @@
       "kind": "method",
       "parent": "CertificationsPage",
       "name": "toggleSpecialtiesDropdown",
-      "startLine": 151,
-      "endLine": 153,
+      "startLine": 166,
+      "endLine": 168,
       "signature": "async toggleSpecialtiesDropdown()",
       "locatorsUsed": [],
       "code": "async toggleSpecialtiesDropdown(): Promise<void> {\n    await this.specialtiesDropdownButton.click();\n  }",
@@ -2760,8 +2766,8 @@
       "kind": "method",
       "parent": "CertificationsPage",
       "name": "getSpecialtyCheckbox",
-      "startLine": 155,
-      "endLine": 160,
+      "startLine": 170,
+      "endLine": 175,
       "signature": "getSpecialtyCheckbox(specialtyName: string)",
       "locatorsUsed": [
         "this.modalDialog\n      .locator('label', { hasText: new RegExp(`^\\\\s*${escaped}\\\\s*$`, 'i') })\n      .locator('input[type=\"checkbox\"]')",
@@ -2777,8 +2783,8 @@
       "kind": "method",
       "parent": "CertificationsPage",
       "name": "selectSpecialty",
-      "startLine": 162,
-      "endLine": 171,
+      "startLine": 177,
+      "endLine": 186,
       "signature": "async selectSpecialty(specialtyName: string)",
       "locatorsUsed": [],
       "code": "async selectSpecialty(specialtyName: string): Promise<void> {\n    const isExpanded = await this.specialtiesDropdownButton.getAttribute('aria-expanded');\n    if (isExpanded !== 'true') {\n      await this.toggleSpecialtiesDropdown();\n    }\n    const checkbox = this.getSpecialtyCheckbox(specialtyName);\n    if (!(await checkbox.isChecked())) {\n      await checkbox.check();\n    }\n  }",
@@ -2791,8 +2797,8 @@
       "kind": "method",
       "parent": "CertificationsPage",
       "name": "deselectSpecialty",
-      "startLine": 173,
-      "endLine": 182,
+      "startLine": 188,
+      "endLine": 197,
       "signature": "async deselectSpecialty(specialtyName: string)",
       "locatorsUsed": [],
       "code": "async deselectSpecialty(specialtyName: string): Promise<void> {\n    const isExpanded = await this.specialtiesDropdownButton.getAttribute('aria-expanded');\n    if (isExpanded !== 'true') {\n      await this.toggleSpecialtiesDropdown();\n    }\n    const checkbox = this.getSpecialtyCheckbox(specialtyName);\n    if (await checkbox.isChecked()) {\n      await checkbox.uncheck();\n    }\n  }",
@@ -2805,8 +2811,8 @@
       "kind": "method",
       "parent": "CertificationsPage",
       "name": "selectStatus",
-      "startLine": 184,
-      "endLine": 186,
+      "startLine": 199,
+      "endLine": 201,
       "signature": "async selectStatus(status: 'Active' | 'Inactive')",
       "locatorsUsed": [],
       "code": "async selectStatus(status: 'Active' | 'Inactive'): Promise<void> {\n    await this.statusSelect.selectOption(status);\n  }",
@@ -2819,8 +2825,8 @@
       "kind": "method",
       "parent": "CertificationsPage",
       "name": "saveModal",
-      "startLine": 188,
-      "endLine": 190,
+      "startLine": 203,
+      "endLine": 205,
       "signature": "async saveModal()",
       "locatorsUsed": [],
       "code": "async saveModal(): Promise<void> {\n    await this.modalSaveButton.click();\n  }",
@@ -2833,8 +2839,8 @@
       "kind": "method",
       "parent": "CertificationsPage",
       "name": "createCertification",
-      "startLine": 192,
-      "endLine": 221,
+      "startLine": 207,
+      "endLine": 236,
       "signature": "async createCertification(name: string, specialties: string[] = [], status: 'Active' | 'Inactive' = 'Active')",
       "locatorsUsed": [],
       "code": "async createCertification(\n    name: string,\n    specialties: string[] = [],\n    status: 'Active' | 'Inactive' = 'Active'\n  ): Promise<void> {\n    await this.openAddCertModal();\n    await this.fillCertName(name);\n\n    if (specialties.length > 0) {\n      await this.toggleSpecialtiesDropdown();\n      for (const spec of specialties) {\n        await this.selectSpecialty(spec);\n      }\n      await this.toggleSpecialtiesDropdown();\n    }\n\n    if (status !== 'Active') {\n      await this.selectStatus(status);\n    }\n\n    const postPromise = this.page.waitForResponse(\n      (resp) => resp.url().includes('/api/admin/certifications') && resp.request().method() === 'POST'\n    );\n    const getPromise = this.page.waitForResponse(\n      (resp) => resp.url().includes('/api/admin/certifications') && resp.request().method() === 'GET'\n    );\n    await this.saveModal();\n    await Promise.all([postPromise, getPromise]);\n    await this.modalDialog.waitFor({ state: 'hidden' });\n  }",
@@ -2847,17 +2853,17 @@
       "kind": "method",
       "parent": "CertificationsPage",
       "name": "openEditCertModal",
-      "startLine": 223,
-      "endLine": 231,
+      "startLine": 238,
+      "endLine": 242,
       "signature": "async openEditCertModal(name: string)",
       "locatorsUsed": [
         "row.locator('td').first().click()",
         "row.locator('td').first()",
         "row.locator('td')"
       ],
-      "code": "async openEditCertModal(name: string): Promise<void> {\n    let row = this.getCertRow(name);\n    if (!(await row.isVisible())) {\n      await this.search(name);\n      row = this.getCertRow(name);\n    }\n    await row.locator('td').first().click();\n    await this.modalDialog.waitFor({ state: 'visible' });\n  }",
+      "code": "async openEditCertModal(name: string): Promise<void> {\n    const row = await this.findCertRow(name);\n    await row.locator('td').first().click();\n    await this.modalDialog.waitFor({ state: 'visible' });\n  }",
       "corpus": "code",
-      "contentHash": "fb67c2268fcbf2e7"
+      "contentHash": "7627aa711acbbe2b"
     },
     {
       "id": "pages/CertificationsPage.ts#CertificationsPage.saveEditChanges",
@@ -2865,8 +2871,8 @@
       "kind": "method",
       "parent": "CertificationsPage",
       "name": "saveEditChanges",
-      "startLine": 233,
-      "endLine": 243,
+      "startLine": 244,
+      "endLine": 254,
       "signature": "async saveEditChanges()",
       "locatorsUsed": [],
       "code": "async saveEditChanges(): Promise<void> {\n    await this.closeDropdownIfOpen();\n    const putPromise = this.page.waitForResponse(\n      (resp) => resp.url().includes('/api/admin/certifications') && resp.request().method() === 'PUT'\n    );\n    const getPromise = this.page.waitForResponse(\n      (resp) => resp.url().includes('/api/admin/certifications') && resp.request().method() === 'GET'\n    );\n    await this.saveChangesButton.click();\n    await Promise.all([putPromise, getPromise]);\n  }",
@@ -2879,8 +2885,8 @@
       "kind": "method",
       "parent": "CertificationsPage",
       "name": "clearAllSpecialties",
-      "startLine": 245,
-      "endLine": 258,
+      "startLine": 256,
+      "endLine": 269,
       "signature": "async clearAllSpecialties()",
       "locatorsUsed": [
         "this.modalDialog.locator('div.absolute.z-50 input[type=\"checkbox\"]').first()",
@@ -2897,8 +2903,8 @@
       "kind": "method",
       "parent": "CertificationsPage",
       "name": "getCertRow",
-      "startLine": 260,
-      "endLine": 267,
+      "startLine": 271,
+      "endLine": 278,
       "signature": "getCertRow(name: string)",
       "locatorsUsed": [
         "this.tableRows\n      .filter({\n        has: this.page.locator('td').first().filter({ hasText: new RegExp(`^\\\\s*${escaped}\\\\s*$`, 'i') }),\n      })\n      .first()",
@@ -2911,21 +2917,35 @@
       "contentHash": "1f4432fa966a6b4f"
     },
     {
+      "id": "pages/CertificationsPage.ts#CertificationsPage.findCertRow",
+      "file": "pages/CertificationsPage.ts",
+      "kind": "method",
+      "parent": "CertificationsPage",
+      "name": "findCertRow",
+      "startLine": 280,
+      "endLine": 287,
+      "signature": "async findCertRow(name: string)",
+      "locatorsUsed": [],
+      "code": "async findCertRow(name: string): Promise<Locator> {\n    let row = this.getCertRow(name);\n    if (!(await row.isVisible())) {\n      await this.search(name);\n      row = this.getCertRow(name);\n    }\n    return row;\n  }",
+      "corpus": "code",
+      "contentHash": "1a935241fc301080"
+    },
+    {
       "id": "pages/CertificationsPage.ts#CertificationsPage.getMappedSpecialtiesLocatorFor",
       "file": "pages/CertificationsPage.ts",
       "kind": "method",
       "parent": "CertificationsPage",
       "name": "getMappedSpecialtiesLocatorFor",
-      "startLine": 269,
-      "endLine": 276,
+      "startLine": 289,
+      "endLine": 292,
       "signature": "async getMappedSpecialtiesLocatorFor(name: string)",
       "locatorsUsed": [
         "row.locator('td').nth(1)",
         "row.locator('td')"
       ],
-      "code": "async getMappedSpecialtiesLocatorFor(name: string): Promise<Locator> {\n    let row = this.getCertRow(name);\n    if (!(await row.isVisible())) {\n      await this.search(name);\n      row = this.getCertRow(name);\n    }\n    return row.locator('td').nth(1);\n  }",
+      "code": "async getMappedSpecialtiesLocatorFor(name: string): Promise<Locator> {\n    const row = await this.findCertRow(name);\n    return row.locator('td').nth(1);\n  }",
       "corpus": "code",
-      "contentHash": "84e3c740d0a81fc8"
+      "contentHash": "512a0cf8b9650b0e"
     },
     {
       "id": "pages/CertificationsPage.ts#CertificationsPage.getMappedSpecialtiesFor",
@@ -2933,8 +2953,8 @@
       "kind": "method",
       "parent": "CertificationsPage",
       "name": "getMappedSpecialtiesFor",
-      "startLine": 278,
-      "endLine": 281,
+      "startLine": 294,
+      "endLine": 297,
       "signature": "async getMappedSpecialtiesFor(name: string)",
       "locatorsUsed": [],
       "code": "async getMappedSpecialtiesFor(name: string): Promise<string> {\n    const loc = await this.getMappedSpecialtiesLocatorFor(name);\n    return (await loc.innerText()).trim();\n  }",
@@ -2947,17 +2967,17 @@
       "kind": "method",
       "parent": "CertificationsPage",
       "name": "getStatusPillFor",
-      "startLine": 283,
-      "endLine": 290,
+      "startLine": 299,
+      "endLine": 302,
       "signature": "async getStatusPillFor(name: string)",
       "locatorsUsed": [
         "row.locator('td').nth(2).locator('span')",
         "row.locator('td').nth(2)",
         "row.locator('td')"
       ],
-      "code": "async getStatusPillFor(name: string): Promise<Locator> {\n    let row = this.getCertRow(name);\n    if (!(await row.isVisible())) {\n      await this.search(name);\n      row = this.getCertRow(name);\n    }\n    return row.locator('td').nth(2).locator('span');\n  }",
+      "code": "async getStatusPillFor(name: string): Promise<Locator> {\n    const row = await this.findCertRow(name);\n    return row.locator('td').nth(2).locator('span');\n  }",
       "corpus": "code",
-      "contentHash": "c3c281827715a7a2"
+      "contentHash": "3d39d62894b338ee"
     },
     {
       "id": "pages/CertificationsPage.ts#CertificationsPage.reloadPage",
@@ -2965,8 +2985,8 @@
       "kind": "method",
       "parent": "CertificationsPage",
       "name": "reloadPage",
-      "startLine": 292,
-      "endLine": 294,
+      "startLine": 304,
+      "endLine": 306,
       "signature": "async reloadPage()",
       "locatorsUsed": [],
       "code": "async reloadPage(): Promise<void> {\n    await this.page.reload({ waitUntil: 'domcontentloaded' });\n  }",
@@ -2979,8 +2999,8 @@
       "kind": "method",
       "parent": "CertificationsPage",
       "name": "goBack",
-      "startLine": 296,
-      "endLine": 298,
+      "startLine": 308,
+      "endLine": 310,
       "signature": "async goBack()",
       "locatorsUsed": [],
       "code": "async goBack(): Promise<void> {\n    await this.page.goBack({ waitUntil: 'domcontentloaded' });\n  }",
@@ -2993,8 +3013,8 @@
       "kind": "method",
       "parent": "CertificationsPage",
       "name": "goForward",
-      "startLine": 300,
-      "endLine": 302,
+      "startLine": 312,
+      "endLine": 314,
       "signature": "async goForward()",
       "locatorsUsed": [],
       "code": "async goForward(): Promise<void> {\n    await this.page.goForward({ waitUntil: 'domcontentloaded' });\n  }",
@@ -3007,8 +3027,8 @@
       "kind": "method",
       "parent": "CertificationsPage",
       "name": "deleteCertificationViaApi",
-      "startLine": 304,
-      "endLine": 307,
+      "startLine": 316,
+      "endLine": 319,
       "signature": "async deleteCertificationViaApi(id: number | string)",
       "locatorsUsed": [],
       "code": "async deleteCertificationViaApi(id: number | string): Promise<number> {\n    const response = await this.page.request.delete(`/api/admin/certifications/${id}`);\n    return response.status();\n  }",
@@ -6079,7 +6099,7 @@
       "parent": "BasePage",
       "name": "OrdersPage",
       "startLine": 120,
-      "endLine": 1229,
+      "endLine": 1269,
       "properties": [
         "heading",
         "newButton",
@@ -6477,112 +6497,124 @@
           "endLine": 969
         },
         {
+          "name": "getCoreTableBaselineIdsFromDb",
+          "signature": "async getCoreTableBaselineIdsFromDb()",
+          "startLine": 971,
+          "endLine": 983
+        },
+        {
+          "name": "verifyCoreTableBaselineIdsInDb",
+          "signature": "async verifyCoreTableBaselineIdsInDb(baselineIds: Record<string, number>)",
+          "startLine": 985,
+          "endLine": 1009
+        },
+        {
           "name": "waitForOrdersTableLoaded",
           "signature": "async waitForOrdersTableLoaded()",
-          "startLine": 975,
-          "endLine": 987
+          "startLine": 1015,
+          "endLine": 1027
         },
         {
           "name": "gotoOrdersAndWaitForList",
           "signature": "async gotoOrdersAndWaitForList()",
-          "startLine": 989,
-          "endLine": 992
+          "startLine": 1029,
+          "endLine": 1032
         },
         {
           "name": "getOrdersListLayoutSnapshot",
           "signature": "async getOrdersListLayoutSnapshot()",
-          "startLine": 994,
-          "endLine": 1027
+          "startLine": 1034,
+          "endLine": 1067
         },
         {
           "name": "getVisibleOrderIds",
           "signature": "async getVisibleOrderIds()",
-          "startLine": 1029,
-          "endLine": 1034
+          "startLine": 1069,
+          "endLine": 1074
         },
         {
           "name": "getRowCellsByOrderId",
           "signature": "async getRowCellsByOrderId(orderId: number | string)",
-          "startLine": 1036,
-          "endLine": 1045
+          "startLine": 1076,
+          "endLine": 1085
         },
         {
           "name": "getPaginationFooterText",
           "signature": "async getPaginationFooterText()",
-          "startLine": 1047,
-          "endLine": 1051
+          "startLine": 1087,
+          "endLine": 1091
         },
         {
           "name": "searchOrders",
           "signature": "async searchOrders(query: string)",
-          "startLine": 1053,
-          "endLine": 1062
+          "startLine": 1093,
+          "endLine": 1102
         },
         {
           "name": "goToNextPage",
           "signature": "async goToNextPage()",
-          "startLine": 1064,
-          "endLine": 1072
+          "startLine": 1104,
+          "endLine": 1112
         },
         {
           "name": "goToPreviousPage",
           "signature": "async goToPreviousPage()",
-          "startLine": 1074,
-          "endLine": 1082
+          "startLine": 1114,
+          "endLine": 1122
         },
         {
           "name": "getEditFormValuesSnapshot",
           "signature": "async getEditFormValuesSnapshot()",
-          "startLine": 1084,
-          "endLine": 1109
+          "startLine": 1124,
+          "endLine": 1149
         },
         {
           "name": "submitEditActionAndCaptureResponse",
           "signature": "async submitEditActionAndCaptureResponse(action: OrderSaveAction)",
-          "startLine": 1111,
-          "endLine": 1129
+          "startLine": 1151,
+          "endLine": 1169
         },
         {
           "name": "observeDelayedLoadingState",
           "signature": "async observeDelayedLoadingState(delayMs: number = 800)",
-          "startLine": 1131,
-          "endLine": 1157
+          "startLine": 1171,
+          "endLine": 1197
         },
         {
           "name": "triggerOrdersFetchErrorAndGetText",
           "signature": "async triggerOrdersFetchErrorAndGetText()",
-          "startLine": 1159,
-          "endLine": 1176
+          "startLine": 1199,
+          "endLine": 1216
         },
         {
           "name": "triggerOrdersFetch401AndWaitForLogin",
           "signature": "async triggerOrdersFetch401AndWaitForLogin()",
-          "startLine": 1178,
-          "endLine": 1195
+          "startLine": 1218,
+          "endLine": 1235
         },
         {
           "name": "listOrdersViaApi",
           "signature": "async listOrdersViaApi(queryString: string = '')",
-          "startLine": 1197,
-          "endLine": 1199
+          "startLine": 1237,
+          "endLine": 1239
         },
         {
           "name": "listOrdersUnauthenticatedViaApi",
           "signature": "async listOrdersUnauthenticatedViaApi()",
-          "startLine": 1201,
-          "endLine": 1204
+          "startLine": 1241,
+          "endLine": 1244
         },
         {
           "name": "createAdditionalActiveClientViaApi",
           "signature": "async createAdditionalActiveClientViaApi(fullName: string, email: string, cleanup: TestCleanup)",
-          "startLine": 1206,
-          "endLine": 1228
+          "startLine": 1246,
+          "endLine": 1268
         }
       ],
       "signature": "class OrdersPage extends BasePage",
       "code": "export class OrdersPage extends BasePage {\n  readonly heading: Locator;\n  readonly newButton: Locator;\n  readonly pageFeedbackBanner: Locator;\n  readonly searchInput: Locator;\n  readonly listSearchButton: Locator;\n  readonly ordersTable: Locator;\n  readonly tableHeaders: Locator;\n  readonly tableBodyRows: Locator;\n  readonly tableErrorCell: Locator;\n  readonly previousPageButton: Locator;\n  readon...",
       "corpus": "code",
-      "contentHash": "61275e85c6931393"
+      "contentHash": "9675ed1888c838b9"
     },
     {
       "id": "pages/OrdersPage.ts#OrdersPage.gotoOrders",
@@ -7389,13 +7421,41 @@
       "contentHash": "203c25d6b524ca70"
     },
     {
+      "id": "pages/OrdersPage.ts#OrdersPage.getCoreTableBaselineIdsFromDb",
+      "file": "pages/OrdersPage.ts",
+      "kind": "method",
+      "parent": "OrdersPage",
+      "name": "getCoreTableBaselineIdsFromDb",
+      "startLine": 971,
+      "endLine": 983,
+      "signature": "async getCoreTableBaselineIdsFromDb()",
+      "locatorsUsed": [],
+      "code": "async getCoreTableBaselineIdsFromDb(): Promise<Record<string, number>> {\n    const rows = await queryDb<{ tbl: string; min_id: number }>(`\n      SELECT 'users' AS tbl, MIN(id)::int AS min_id FROM users\n      UNION ALL SELECT 'temps', MIN(id)::int FROM temps\n      UNION ALL SELECT 'clients', MIN(id)::int FROM clients\n      UNION ALL SELECT 'certifications', MIN(id)::int FROM certifications\n      UNION ALL SELECT 'specialties', MIN(id)::int FROM specialties\n      UNION ALL SELECT 'status_options', MIN(id)::int FROM status_options\n      UNION ALL SELECT 'shift_options', MIN(id)::int FROM shift_options\n      UNION ALL SELECT 'order_types', MIN(id)::int FROM order_types\n    `);\n    return Object.fromEntries(rows.map((r) => [r.tbl, Number(r.min_id)]));\n  }",
+      "corpus": "code",
+      "contentHash": "c7099008f3fa03f1"
+    },
+    {
+      "id": "pages/OrdersPage.ts#OrdersPage.verifyCoreTableBaselineIdsInDb",
+      "file": "pages/OrdersPage.ts",
+      "kind": "method",
+      "parent": "OrdersPage",
+      "name": "verifyCoreTableBaselineIdsInDb",
+      "startLine": 985,
+      "endLine": 1009,
+      "signature": "async verifyCoreTableBaselineIdsInDb(baselineIds: Record<string, number>)",
+      "locatorsUsed": [],
+      "code": "async verifyCoreTableBaselineIdsInDb(baselineIds: Record<string, number>): Promise<Record<string, boolean>> {\n    const rows = await queryDb<{ tbl: string; exists_flag: boolean }>(\n      `\n      SELECT 'users' AS tbl, EXISTS(SELECT 1 FROM users WHERE id = $1) AS exists_flag\n      UNION ALL SELECT 'temps', EXISTS(SELECT 1 FROM temps WHERE id = $2)\n      UNION ALL SELECT 'clients', EXISTS(SELECT 1 FROM clients WHERE id = $3)\n      UNION ALL SELECT 'certifications', EXISTS(SELECT 1 FROM certifications WHERE id = $4)\n      UNION ALL SELECT 'specialties', EXISTS(SELECT 1 FROM specialties WHERE id = $5)\n      UNION ALL SELECT 'status_options', EXISTS(SELECT 1 FROM status_options WHERE id = $6)\n      UNION ALL SELECT 'shift_options', EXISTS(SELECT 1 FROM shift_options WHERE id = $7)\n      UNION ALL SELECT 'order_types', EXISTS(SELECT 1 FROM order_types WHERE id = $8)\n      `,\n      [\n        baselineIds.users,\n        baselineIds.temps,\n        baselineIds.clients,\n        baselineIds.certifications,\n        baselineIds.specialties,\n        baselineIds.status_options,\n        baselineIds.shift_options,\n        baselineIds.order_types,\n      ]\n    );\n    return Object.fromEntries(rows.map((r) => [r.tbl, Boolean(r.exists_flag)]));\n  }",
+      "corpus": "code",
+      "contentHash": "4a034cd8d2893353"
+    },
+    {
       "id": "pages/OrdersPage.ts#OrdersPage.waitForOrdersTableLoaded",
       "file": "pages/OrdersPage.ts",
       "kind": "method",
       "parent": "OrdersPage",
       "name": "waitForOrdersTableLoaded",
-      "startLine": 975,
-      "endLine": 987,
+      "startLine": 1015,
+      "endLine": 1027,
       "signature": "async waitForOrdersTableLoaded()",
       "locatorsUsed": [],
       "code": "async waitForOrdersTableLoaded(): Promise<void> {\n    await this.ordersTable.waitFor({ state: 'visible', timeout: 10000 });\n    await this.page.waitForFunction(\n      (loadingText) => {\n        const tbody = document.querySelector('main table tbody');\n        if (!tbody) return false;\n        const text = (tbody.textContent || '').trim();\n        return text.length > 0 && text !== loadingText;\n      },\n      ordersData.messages.loadingOrders,\n      { timeout: 10000 }\n    );\n  }",
@@ -7408,8 +7468,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "gotoOrdersAndWaitForList",
-      "startLine": 989,
-      "endLine": 992,
+      "startLine": 1029,
+      "endLine": 1032,
       "signature": "async gotoOrdersAndWaitForList()",
       "locatorsUsed": [],
       "code": "async gotoOrdersAndWaitForList(): Promise<void> {\n    await this.gotoOrders();\n    await this.waitForOrdersTableLoaded();\n  }",
@@ -7422,8 +7482,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "getOrdersListLayoutSnapshot",
-      "startLine": 994,
-      "endLine": 1027,
+      "startLine": 1034,
+      "endLine": 1067,
       "signature": "async getOrdersListLayoutSnapshot()",
       "locatorsUsed": [],
       "code": "async getOrdersListLayoutSnapshot(): Promise<OrdersListLayoutSnapshot> {\n    await this.waitForOrdersTableLoaded();\n    return this.page.evaluate(() => {\n      const asideCount = document.querySelectorAll('aside').length;\n      const table = document.querySelector('main table');\n      const wrapperClass = table?.parentElement?.className || '';\n      const headers = Array.from(document.querySelectorAll('main table thead th')).map((th) =>\n        (th.textContent || '').trim()\n      );\n      const idButtons = Array.from(\n        document.querySelectorAll<HTMLButtonElement>('main table tbody tr td:first-child button')\n      );\n      const rowIds = idButtons.map((btn) => Number((btn.textContent || '').trim())).filter((n) => !Number.isNaN(n));\n      const firstBtn = idButtons[0];\n      const firstStyle = firstBtn ? window.getComputedStyle(firstBtn) : null;\n      const mainText = document.querySelector('main')?.innerText || '';\n      const paginationMatch = mainText.match(/Page \\d+ of \\d+ \\(\\d+ total\\)/);\n      return {\n        asideCount,\n        tableWrapperHasOverflowXAuto: wrapperClass.includes('overflow-x-auto'),\n        headers,\n        rowIds,\n        paginationText: paginationMatch ? paginationMatch[0] : '',\n        firstOrderIdLink: firstBtn\n          ? {\n              tag: firstBtn.tagName,\n              className: firstBtn.className,\n              color: firstStyle?.color || '',\n              cursor: firstStyle?.cursor || '',\n            }\n          : null,\n      };\n    });\n  }",
@@ -7436,8 +7496,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "getVisibleOrderIds",
-      "startLine": 1029,
-      "endLine": 1034,
+      "startLine": 1069,
+      "endLine": 1074,
       "signature": "async getVisibleOrderIds()",
       "locatorsUsed": [
         "this.ordersTable\n      .locator('tbody tr td:first-child button')\n      .evaluateAll((els) => els.map((e) => Number((e.textContent || '').trim())))",
@@ -7453,8 +7513,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "getRowCellsByOrderId",
-      "startLine": 1036,
-      "endLine": 1045,
+      "startLine": 1076,
+      "endLine": 1085,
       "signature": "async getRowCellsByOrderId(orderId: number | string)",
       "locatorsUsed": [
         "this.page.locator('td:first-child button', {\n        hasText: new RegExp(`^${escapeRegExp(String(orderId))}$`),\n      })",
@@ -7471,8 +7531,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "getPaginationFooterText",
-      "startLine": 1047,
-      "endLine": 1051,
+      "startLine": 1087,
+      "endLine": 1091,
       "signature": "async getPaginationFooterText()",
       "locatorsUsed": [
         "this.page.locator('main').innerText()",
@@ -7488,8 +7548,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "searchOrders",
-      "startLine": 1053,
-      "endLine": 1062,
+      "startLine": 1093,
+      "endLine": 1102,
       "signature": "async searchOrders(query: string)",
       "locatorsUsed": [],
       "code": "async searchOrders(query: string): Promise<void> {\n    await this.searchInput.fill(query);\n    await Promise.all([\n      this.page.waitForResponse(\n        (res) => res.url().includes('/api/orders') && res.request().method() === 'GET'\n      ),\n      this.listSearchButton.click(),\n    ]);\n    await this.waitForOrdersTableLoaded();\n  }",
@@ -7502,8 +7562,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "goToNextPage",
-      "startLine": 1064,
-      "endLine": 1072,
+      "startLine": 1104,
+      "endLine": 1112,
       "signature": "async goToNextPage()",
       "locatorsUsed": [],
       "code": "async goToNextPage(): Promise<void> {\n    await Promise.all([\n      this.page.waitForResponse(\n        (res) => res.url().includes('/api/orders') && res.request().method() === 'GET'\n      ),\n      this.nextPageButton.click(),\n    ]);\n    await this.waitForOrdersTableLoaded();\n  }",
@@ -7516,8 +7576,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "goToPreviousPage",
-      "startLine": 1074,
-      "endLine": 1082,
+      "startLine": 1114,
+      "endLine": 1122,
       "signature": "async goToPreviousPage()",
       "locatorsUsed": [],
       "code": "async goToPreviousPage(): Promise<void> {\n    await Promise.all([\n      this.page.waitForResponse(\n        (res) => res.url().includes('/api/orders') && res.request().method() === 'GET'\n      ),\n      this.previousPageButton.click(),\n    ]);\n    await this.waitForOrdersTableLoaded();\n  }",
@@ -7530,8 +7590,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "getEditFormValuesSnapshot",
-      "startLine": 1084,
-      "endLine": 1109,
+      "startLine": 1124,
+      "endLine": 1149,
       "signature": "async getEditFormValuesSnapshot()",
       "locatorsUsed": [],
       "code": "async getEditFormValuesSnapshot(): Promise<EditFormValuesSnapshot> {\n    return this.modalDialog.evaluate((el) => {\n      const clientEl = el.querySelector<HTMLInputElement>('#order-client');\n      const tempEl = el.querySelector<HTMLInputElement>('#order-temp');\n      const dateEl = el.querySelector<HTMLInputElement>('#order-job-date');\n      const shiftEl = el.querySelector<HTMLSelectElement>('#order-shift');\n      const startEl = el.querySelector<HTMLInputElement>('#order-start-time');\n      const endEl = el.querySelector<HTMLInputElement>('#order-end-time');\n      const certEl = el.querySelector<HTMLButtonElement>('#order-certification');\n      const specEl = el.querySelector<HTMLButtonElement>('#order-specialty');\n      const typeEl = el.querySelector<HTMLSelectElement>('#order-type');\n      const controls = [clientEl, tempEl, dateEl, shiftEl, startEl, endEl, certEl, specEl, typeEl];\n      return {\n        client: clientEl?.value || '',\n        temp: tempEl?.value || '',\n        jobDate: dateEl?.value || '',\n        shiftValue: shiftEl?.value || '',\n        startTime: startEl?.value || '',\n        endTime: endEl?.value || '',\n        certificationText: (certEl?.textContent || '').replace(/×/g, '').trim(),\n        specialtyText: (specEl?.textContent || '').replace(/×/g, '').trim(),\n        orderTypeValue: typeEl?.value || '',\n        allFieldsEditable: controls.every((c) => Boolean(c) && !c!.disabled),\n      };\n    });\n  }",
@@ -7544,8 +7604,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "submitEditActionAndCaptureResponse",
-      "startLine": 1111,
-      "endLine": 1129,
+      "startLine": 1151,
+      "endLine": 1169,
       "signature": "async submitEditActionAndCaptureResponse(action: OrderSaveAction)",
       "locatorsUsed": [],
       "code": "async submitEditActionAndCaptureResponse(\n    action: OrderSaveAction\n  ): Promise<{ status: number; method: string; body: any }> {\n    const [response] = await Promise.all([\n      this.page.waitForResponse(\n        (res) =>\n          /\\/api\\/orders\\/\\d+/.test(res.url()) &&\n          (res.request().method() === 'PUT' || res.request().method() === 'PATCH')\n      ),\n      this.getToolbarButton(action).click(),\n    ]);\n    let body: any = null;\n    try {\n      body = await response.json();\n    } catch {\n      body = await response.text();\n    }\n    return { status: response.status(), method: response.request().method(), body };\n  }",
@@ -7558,8 +7618,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "observeDelayedLoadingState",
-      "startLine": 1131,
-      "endLine": 1157,
+      "startLine": 1171,
+      "endLine": 1197,
       "signature": "async observeDelayedLoadingState(delayMs: number = 800)",
       "locatorsUsed": [
         "(await this.ordersTable.locator('tbody').innerText()).trim()",
@@ -7576,8 +7636,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "triggerOrdersFetchErrorAndGetText",
-      "startLine": 1159,
-      "endLine": 1176,
+      "startLine": 1199,
+      "endLine": 1216,
       "signature": "async triggerOrdersFetchErrorAndGetText()",
       "locatorsUsed": [],
       "code": "async triggerOrdersFetchErrorAndGetText(): Promise<string> {\n    const handler = async (route: any) => {\n      await route.fulfill({\n        status: 500,\n        contentType: 'application/json',\n        body: JSON.stringify({ message: 'Simulated server error' }),\n      });\n    };\n    await this.page.route('**/api/orders*', handler);\n    try {\n      await this.searchInput.fill('ctmq96_err_check');\n      await this.listSearchButton.click();\n      await this.tableErrorCell.waitFor({ state: 'visible', timeout: 8000 });\n      return (await this.tableErrorCell.textContent())?.trim() || '';\n    } finally {\n      await this.page.unroute('**/api/orders*', handler);\n    }\n  }",
@@ -7590,8 +7650,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "triggerOrdersFetch401AndWaitForLogin",
-      "startLine": 1178,
-      "endLine": 1195,
+      "startLine": 1218,
+      "endLine": 1235,
       "signature": "async triggerOrdersFetch401AndWaitForLogin()",
       "locatorsUsed": [],
       "code": "async triggerOrdersFetch401AndWaitForLogin(): Promise<string> {\n    const handler = async (route: any) => {\n      await route.fulfill({\n        status: 401,\n        contentType: 'application/json',\n        body: JSON.stringify({ message: 'Unauthorized' }),\n      });\n    };\n    await this.page.route('**/api/orders*', handler);\n    try {\n      await this.searchInput.fill('ctmq96_unauth_check');\n      await this.listSearchButton.click();\n      await this.page.waitForURL('**/login', { timeout: 8000 });\n      return this.page.url();\n    } finally {\n      await this.page.unroute('**/api/orders*', handler);\n    }\n  }",
@@ -7604,8 +7664,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "listOrdersViaApi",
-      "startLine": 1197,
-      "endLine": 1199,
+      "startLine": 1237,
+      "endLine": 1239,
       "signature": "async listOrdersViaApi(queryString: string = '')",
       "locatorsUsed": [],
       "code": "async listOrdersViaApi(queryString: string = ''): Promise<{ status: number; data: any }> {\n    return this.apiJson('GET', `/api/orders${queryString}`);\n  }",
@@ -7618,8 +7678,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "listOrdersUnauthenticatedViaApi",
-      "startLine": 1201,
-      "endLine": 1204,
+      "startLine": 1241,
+      "endLine": 1244,
       "signature": "async listOrdersUnauthenticatedViaApi()",
       "locatorsUsed": [],
       "code": "async listOrdersUnauthenticatedViaApi(): Promise<number> {\n    const res = await fetch(`${getStagingOrigin()}/api/orders`, { method: 'GET' });\n    return res.status;\n  }",
@@ -7632,8 +7692,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "createAdditionalActiveClientViaApi",
-      "startLine": 1206,
-      "endLine": 1228,
+      "startLine": 1246,
+      "endLine": 1268,
       "signature": "async createAdditionalActiveClientViaApi(fullName: string, email: string, cleanup: TestCleanup)",
       "locatorsUsed": [],
       "code": "async createAdditionalActiveClientViaApi(\n    fullName: string,\n    email: string,\n    cleanup: TestCleanup\n  ): Promise<{ id: number; fullName: string }> {\n    const clientsList = await this.apiJson('GET', '/api/clients?page=1&pageSize=10');\n    const sampleId = clientsList.data?.items?.[0]?.id || 1;\n    const sample = (await this.apiJson('GET', `/api/clients/${sampleId}`)).data;\n    const res = await this.apiJson('POST', '/api/clients', {\n      ...sample,\n      id: undefined,\n      createdAt: undefined,\n      updatedAt: undefined,\n      fullName,\n      email,\n      status: 'Active',\n    });\n    if (res.status !== 201 || !res.data?.id) {\n      throw new Error(`Failed to create secondary Active client (${res.status}): ${JSON.stringify(res.data)}`);\n    }\n    cleanup.trackClient(res.data.id);\n    return { id: Number(res.data.id), fullName };\n  }",
@@ -8289,7 +8349,7 @@
       "parent": "BasePage",
       "name": "SpecialtiesPage",
       "startLine": 4,
-      "endLine": 308,
+      "endLine": 320,
       "properties": [
         "primaryNav",
         "adminLink",
@@ -8389,157 +8449,163 @@
           "name": "search",
           "signature": "async search(query: string)",
           "startLine": 105,
-          "endLine": 112
+          "endLine": 127
         },
         {
           "name": "clearSearch",
           "signature": "async clearSearch()",
-          "startLine": 114,
-          "endLine": 121
+          "startLine": 129,
+          "endLine": 136
         },
         {
           "name": "openAddSpecialtyModal",
           "signature": "async openAddSpecialtyModal()",
-          "startLine": 123,
-          "endLine": 126
+          "startLine": 138,
+          "endLine": 141
         },
         {
           "name": "closeDropdownIfOpen",
           "signature": "async closeDropdownIfOpen()",
-          "startLine": 128,
-          "endLine": 133
+          "startLine": 143,
+          "endLine": 148
         },
         {
           "name": "closeModalViaCloseButton",
           "signature": "async closeModalViaCloseButton()",
-          "startLine": 135,
-          "endLine": 139
+          "startLine": 150,
+          "endLine": 154
         },
         {
           "name": "closeModalViaCancel",
           "signature": "async closeModalViaCancel()",
-          "startLine": 141,
-          "endLine": 145
+          "startLine": 156,
+          "endLine": 160
         },
         {
           "name": "fillSpecialtyName",
           "signature": "async fillSpecialtyName(name: string)",
-          "startLine": 147,
-          "endLine": 149
+          "startLine": 162,
+          "endLine": 164
         },
         {
           "name": "toggleCertificationDropdown",
           "signature": "async toggleCertificationDropdown()",
-          "startLine": 151,
-          "endLine": 153
+          "startLine": 166,
+          "endLine": 168
         },
         {
           "name": "getCertCheckbox",
           "signature": "getCertCheckbox(certName: string)",
-          "startLine": 155,
-          "endLine": 160
+          "startLine": 170,
+          "endLine": 175
         },
         {
           "name": "selectCertification",
           "signature": "async selectCertification(certName: string)",
-          "startLine": 162,
-          "endLine": 171
+          "startLine": 177,
+          "endLine": 186
         },
         {
           "name": "deselectCertification",
           "signature": "async deselectCertification(certName: string)",
-          "startLine": 173,
-          "endLine": 182
+          "startLine": 188,
+          "endLine": 197
         },
         {
           "name": "selectStatus",
           "signature": "async selectStatus(status: 'Active' | 'Inactive')",
-          "startLine": 184,
-          "endLine": 186
+          "startLine": 199,
+          "endLine": 201
         },
         {
           "name": "saveModal",
           "signature": "async saveModal()",
-          "startLine": 188,
-          "endLine": 190
+          "startLine": 203,
+          "endLine": 205
         },
         {
           "name": "createSpecialty",
           "signature": "async createSpecialty(name: string, certifications: string[] = [], status: 'Active' | 'Inactive' = 'Active')",
-          "startLine": 192,
-          "endLine": 221
+          "startLine": 207,
+          "endLine": 236
         },
         {
           "name": "openEditSpecialtyModal",
           "signature": "async openEditSpecialtyModal(name: string)",
-          "startLine": 223,
-          "endLine": 231
+          "startLine": 238,
+          "endLine": 242
         },
         {
           "name": "saveEditChanges",
           "signature": "async saveEditChanges()",
-          "startLine": 233,
-          "endLine": 243
+          "startLine": 244,
+          "endLine": 254
         },
         {
           "name": "clearAllCertifications",
           "signature": "async clearAllCertifications()",
-          "startLine": 245,
-          "endLine": 258
+          "startLine": 256,
+          "endLine": 269
         },
         {
           "name": "getSpecialtyRow",
           "signature": "getSpecialtyRow(name: string)",
-          "startLine": 260,
-          "endLine": 267
+          "startLine": 271,
+          "endLine": 278
+        },
+        {
+          "name": "findSpecialtyRow",
+          "signature": "async findSpecialtyRow(name: string)",
+          "startLine": 280,
+          "endLine": 287
         },
         {
           "name": "getCertificationMappingLocatorFor",
           "signature": "async getCertificationMappingLocatorFor(name: string)",
-          "startLine": 269,
-          "endLine": 276
+          "startLine": 289,
+          "endLine": 292
         },
         {
           "name": "getCertificationMappingFor",
           "signature": "async getCertificationMappingFor(name: string)",
-          "startLine": 278,
-          "endLine": 281
+          "startLine": 294,
+          "endLine": 297
         },
         {
           "name": "getStatusPillFor",
           "signature": "async getStatusPillFor(name: string)",
-          "startLine": 283,
-          "endLine": 290
+          "startLine": 299,
+          "endLine": 302
         },
         {
           "name": "reloadPage",
           "signature": "async reloadPage()",
-          "startLine": 292,
-          "endLine": 294
+          "startLine": 304,
+          "endLine": 306
         },
         {
           "name": "goBack",
           "signature": "async goBack()",
-          "startLine": 296,
-          "endLine": 298
+          "startLine": 308,
+          "endLine": 310
         },
         {
           "name": "goForward",
           "signature": "async goForward()",
-          "startLine": 300,
-          "endLine": 302
+          "startLine": 312,
+          "endLine": 314
         },
         {
           "name": "deleteSpecialtyViaApi",
           "signature": "async deleteSpecialtyViaApi(id: number | string)",
-          "startLine": 304,
-          "endLine": 307
+          "startLine": 316,
+          "endLine": 319
         }
       ],
       "signature": "class SpecialtiesPage extends BasePage",
       "code": "export class SpecialtiesPage extends BasePage {\n  // AppShell & Navigation\n  readonly primaryNav: Locator;\n  readonly adminLink: Locator;\n  readonly adminSubNav: Locator;\n\n  // Page Header & Controls\n  readonly heading: Locator;\n  readonly addSpecialtyButton: Locator;\n  readonly addSpecialtyButtonContainer: Locator;\n  readonly searchInput: Locator;\n  readonly searchButton: Locator;\n\n  // Table & P...",
       "corpus": "code",
-      "contentHash": "a03f946fac5816f6"
+      "contentHash": "a1d997c7cbe45749"
     },
     {
       "id": "pages/SpecialtiesPage.ts#SpecialtiesPage.gotoSpecialties",
@@ -8604,12 +8670,12 @@
       "parent": "SpecialtiesPage",
       "name": "search",
       "startLine": 105,
-      "endLine": 112,
+      "endLine": 127,
       "signature": "async search(query: string)",
       "locatorsUsed": [],
-      "code": "async search(query: string): Promise<void> {\n    const responsePromise = this.page.waitForResponse(\n      (resp) => resp.url().includes('/api/admin/specialties') && resp.request().method() === 'GET'\n    );\n    await this.searchInput.fill(query);\n    await this.searchButton.click();\n    await responsePromise;\n  }",
+      "code": "async search(query: string): Promise<void> {\n    const trimmed = query.trim().toLowerCase();\n    const responsePromise = this.page.waitForResponse((resp) => {\n      if (!resp.url().includes('/api/admin/specialties') || resp.request().method() !== 'GET') {\n        return false;\n      }\n      if (!trimmed) {\n        return true;\n      }\n      try {\n        const parsed = new URL(resp.url());\n        for (const val of parsed.searchParams.values()) {\n          if (val.trim().toLowerCase() === trimmed) return true;\n        }\n      } catch {\n        return resp.url().toLowerCase().includes(encodeURIComponent(trimmed));\n      }\n      return false;\n    });\n    await this.searchInput.fill(query);\n    await this.searchButton.click();\n    await responsePromise;\n  }",
       "corpus": "code",
-      "contentHash": "bae0b0c4f5339053"
+      "contentHash": "7116fa90cb83d3f4"
     },
     {
       "id": "pages/SpecialtiesPage.ts#SpecialtiesPage.clearSearch",
@@ -8617,8 +8683,8 @@
       "kind": "method",
       "parent": "SpecialtiesPage",
       "name": "clearSearch",
-      "startLine": 114,
-      "endLine": 121,
+      "startLine": 129,
+      "endLine": 136,
       "signature": "async clearSearch()",
       "locatorsUsed": [],
       "code": "async clearSearch(): Promise<void> {\n    const responsePromise = this.page.waitForResponse(\n      (resp) => resp.url().includes('/api/admin/specialties') && resp.request().method() === 'GET'\n    );\n    await this.searchInput.fill('');\n    await this.searchButton.click();\n    await responsePromise;\n  }",
@@ -8631,8 +8697,8 @@
       "kind": "method",
       "parent": "SpecialtiesPage",
       "name": "openAddSpecialtyModal",
-      "startLine": 123,
-      "endLine": 126,
+      "startLine": 138,
+      "endLine": 141,
       "signature": "async openAddSpecialtyModal()",
       "locatorsUsed": [],
       "code": "async openAddSpecialtyModal(): Promise<void> {\n    await this.addSpecialtyButton.click();\n    await this.modalDialog.waitFor({ state: 'visible' });\n  }",
@@ -8645,8 +8711,8 @@
       "kind": "method",
       "parent": "SpecialtiesPage",
       "name": "closeDropdownIfOpen",
-      "startLine": 128,
-      "endLine": 133,
+      "startLine": 143,
+      "endLine": 148,
       "signature": "async closeDropdownIfOpen()",
       "locatorsUsed": [],
       "code": "async closeDropdownIfOpen(): Promise<void> {\n    const isExpanded = await this.certMappingDropdownButton.getAttribute('aria-expanded');\n    if (isExpanded === 'true') {\n      await this.toggleCertificationDropdown();\n    }\n  }",
@@ -8659,8 +8725,8 @@
       "kind": "method",
       "parent": "SpecialtiesPage",
       "name": "closeModalViaCloseButton",
-      "startLine": 135,
-      "endLine": 139,
+      "startLine": 150,
+      "endLine": 154,
       "signature": "async closeModalViaCloseButton()",
       "locatorsUsed": [],
       "code": "async closeModalViaCloseButton(): Promise<void> {\n    await this.closeDropdownIfOpen();\n    await this.modalCloseButton.click();\n    await this.modalDialog.waitFor({ state: 'hidden' });\n  }",
@@ -8673,8 +8739,8 @@
       "kind": "method",
       "parent": "SpecialtiesPage",
       "name": "closeModalViaCancel",
-      "startLine": 141,
-      "endLine": 145,
+      "startLine": 156,
+      "endLine": 160,
       "signature": "async closeModalViaCancel()",
       "locatorsUsed": [],
       "code": "async closeModalViaCancel(): Promise<void> {\n    await this.closeDropdownIfOpen();\n    await this.modalCancelButton.click();\n    await this.modalDialog.waitFor({ state: 'hidden' });\n  }",
@@ -8687,8 +8753,8 @@
       "kind": "method",
       "parent": "SpecialtiesPage",
       "name": "fillSpecialtyName",
-      "startLine": 147,
-      "endLine": 149,
+      "startLine": 162,
+      "endLine": 164,
       "signature": "async fillSpecialtyName(name: string)",
       "locatorsUsed": [],
       "code": "async fillSpecialtyName(name: string): Promise<void> {\n    await this.specialtyNameInput.fill(name);\n  }",
@@ -8701,8 +8767,8 @@
       "kind": "method",
       "parent": "SpecialtiesPage",
       "name": "toggleCertificationDropdown",
-      "startLine": 151,
-      "endLine": 153,
+      "startLine": 166,
+      "endLine": 168,
       "signature": "async toggleCertificationDropdown()",
       "locatorsUsed": [],
       "code": "async toggleCertificationDropdown(): Promise<void> {\n    await this.certMappingDropdownButton.click();\n  }",
@@ -8715,8 +8781,8 @@
       "kind": "method",
       "parent": "SpecialtiesPage",
       "name": "getCertCheckbox",
-      "startLine": 155,
-      "endLine": 160,
+      "startLine": 170,
+      "endLine": 175,
       "signature": "getCertCheckbox(certName: string)",
       "locatorsUsed": [
         "this.modalDialog\n      .locator('label', { hasText: new RegExp(`^\\\\s*${escaped}\\\\s*$`, 'i') })\n      .locator('input[type=\"checkbox\"]')",
@@ -8732,8 +8798,8 @@
       "kind": "method",
       "parent": "SpecialtiesPage",
       "name": "selectCertification",
-      "startLine": 162,
-      "endLine": 171,
+      "startLine": 177,
+      "endLine": 186,
       "signature": "async selectCertification(certName: string)",
       "locatorsUsed": [],
       "code": "async selectCertification(certName: string): Promise<void> {\n    const isExpanded = await this.certMappingDropdownButton.getAttribute('aria-expanded');\n    if (isExpanded !== 'true') {\n      await this.toggleCertificationDropdown();\n    }\n    const checkbox = this.getCertCheckbox(certName);\n    if (!(await checkbox.isChecked())) {\n      await checkbox.check();\n    }\n  }",
@@ -8746,8 +8812,8 @@
       "kind": "method",
       "parent": "SpecialtiesPage",
       "name": "deselectCertification",
-      "startLine": 173,
-      "endLine": 182,
+      "startLine": 188,
+      "endLine": 197,
       "signature": "async deselectCertification(certName: string)",
       "locatorsUsed": [],
       "code": "async deselectCertification(certName: string): Promise<void> {\n    const isExpanded = await this.certMappingDropdownButton.getAttribute('aria-expanded');\n    if (isExpanded !== 'true') {\n      await this.toggleCertificationDropdown();\n    }\n    const checkbox = this.getCertCheckbox(certName);\n    if (await checkbox.isChecked()) {\n      await checkbox.uncheck();\n    }\n  }",
@@ -8760,8 +8826,8 @@
       "kind": "method",
       "parent": "SpecialtiesPage",
       "name": "selectStatus",
-      "startLine": 184,
-      "endLine": 186,
+      "startLine": 199,
+      "endLine": 201,
       "signature": "async selectStatus(status: 'Active' | 'Inactive')",
       "locatorsUsed": [],
       "code": "async selectStatus(status: 'Active' | 'Inactive'): Promise<void> {\n    await this.statusSelect.selectOption(status);\n  }",
@@ -8774,8 +8840,8 @@
       "kind": "method",
       "parent": "SpecialtiesPage",
       "name": "saveModal",
-      "startLine": 188,
-      "endLine": 190,
+      "startLine": 203,
+      "endLine": 205,
       "signature": "async saveModal()",
       "locatorsUsed": [],
       "code": "async saveModal(): Promise<void> {\n    await this.modalSaveButton.click();\n  }",
@@ -8788,8 +8854,8 @@
       "kind": "method",
       "parent": "SpecialtiesPage",
       "name": "createSpecialty",
-      "startLine": 192,
-      "endLine": 221,
+      "startLine": 207,
+      "endLine": 236,
       "signature": "async createSpecialty(name: string, certifications: string[] = [], status: 'Active' | 'Inactive' = 'Active')",
       "locatorsUsed": [],
       "code": "async createSpecialty(\n    name: string,\n    certifications: string[] = [],\n    status: 'Active' | 'Inactive' = 'Active'\n  ): Promise<void> {\n    await this.openAddSpecialtyModal();\n    await this.fillSpecialtyName(name);\n\n    if (certifications.length > 0) {\n      await this.toggleCertificationDropdown();\n      for (const cert of certifications) {\n        await this.selectCertification(cert);\n      }\n      await this.toggleCertificationDropdown();\n    }\n\n    if (status !== 'Active') {\n      await this.selectStatus(status);\n    }\n\n    const postPromise = this.page.waitForResponse(\n      (resp) => resp.url().includes('/api/admin/specialties') && resp.request().method() === 'POST'\n    );\n    const getPromise = this.page.waitForResponse(\n      (resp) => resp.url().includes('/api/admin/specialties') && resp.request().method() === 'GET'\n    );\n    await this.saveModal();\n    await Promise.all([postPromise, getPromise]);\n    await this.modalDialog.waitFor({ state: 'hidden' });\n  }",
@@ -8802,17 +8868,17 @@
       "kind": "method",
       "parent": "SpecialtiesPage",
       "name": "openEditSpecialtyModal",
-      "startLine": 223,
-      "endLine": 231,
+      "startLine": 238,
+      "endLine": 242,
       "signature": "async openEditSpecialtyModal(name: string)",
       "locatorsUsed": [
         "row.locator('td').first().click()",
         "row.locator('td').first()",
         "row.locator('td')"
       ],
-      "code": "async openEditSpecialtyModal(name: string): Promise<void> {\n    let row = this.getSpecialtyRow(name);\n    if (!(await row.isVisible())) {\n      await this.search(name);\n      row = this.getSpecialtyRow(name);\n    }\n    await row.locator('td').first().click();\n    await this.modalDialog.waitFor({ state: 'visible' });\n  }",
+      "code": "async openEditSpecialtyModal(name: string): Promise<void> {\n    const row = await this.findSpecialtyRow(name);\n    await row.locator('td').first().click();\n    await this.modalDialog.waitFor({ state: 'visible' });\n  }",
       "corpus": "code",
-      "contentHash": "66752e56e7974897"
+      "contentHash": "da97b7b766cde9a4"
     },
     {
       "id": "pages/SpecialtiesPage.ts#SpecialtiesPage.saveEditChanges",
@@ -8820,8 +8886,8 @@
       "kind": "method",
       "parent": "SpecialtiesPage",
       "name": "saveEditChanges",
-      "startLine": 233,
-      "endLine": 243,
+      "startLine": 244,
+      "endLine": 254,
       "signature": "async saveEditChanges()",
       "locatorsUsed": [],
       "code": "async saveEditChanges(): Promise<void> {\n    await this.closeDropdownIfOpen();\n    const putPromise = this.page.waitForResponse(\n      (resp) => resp.url().includes('/api/admin/specialties') && resp.request().method() === 'PUT'\n    );\n    const getPromise = this.page.waitForResponse(\n      (resp) => resp.url().includes('/api/admin/specialties') && resp.request().method() === 'GET'\n    );\n    await this.saveChangesButton.click();\n    await Promise.all([putPromise, getPromise]);\n  }",
@@ -8834,8 +8900,8 @@
       "kind": "method",
       "parent": "SpecialtiesPage",
       "name": "clearAllCertifications",
-      "startLine": 245,
-      "endLine": 258,
+      "startLine": 256,
+      "endLine": 269,
       "signature": "async clearAllCertifications()",
       "locatorsUsed": [
         "this.modalDialog.locator('div.absolute.z-50 input[type=\"checkbox\"]').first()",
@@ -8852,8 +8918,8 @@
       "kind": "method",
       "parent": "SpecialtiesPage",
       "name": "getSpecialtyRow",
-      "startLine": 260,
-      "endLine": 267,
+      "startLine": 271,
+      "endLine": 278,
       "signature": "getSpecialtyRow(name: string)",
       "locatorsUsed": [
         "this.tableRows\n      .filter({\n        has: this.page.locator('td').first().filter({ hasText: new RegExp(`^\\\\s*${escaped}\\\\s*$`, 'i') }),\n      })\n      .first()",
@@ -8866,21 +8932,35 @@
       "contentHash": "0ad1393f5293f73f"
     },
     {
+      "id": "pages/SpecialtiesPage.ts#SpecialtiesPage.findSpecialtyRow",
+      "file": "pages/SpecialtiesPage.ts",
+      "kind": "method",
+      "parent": "SpecialtiesPage",
+      "name": "findSpecialtyRow",
+      "startLine": 280,
+      "endLine": 287,
+      "signature": "async findSpecialtyRow(name: string)",
+      "locatorsUsed": [],
+      "code": "async findSpecialtyRow(name: string): Promise<Locator> {\n    let row = this.getSpecialtyRow(name);\n    if (!(await row.isVisible())) {\n      await this.search(name);\n      row = this.getSpecialtyRow(name);\n    }\n    return row;\n  }",
+      "corpus": "code",
+      "contentHash": "3f5571fe939437d7"
+    },
+    {
       "id": "pages/SpecialtiesPage.ts#SpecialtiesPage.getCertificationMappingLocatorFor",
       "file": "pages/SpecialtiesPage.ts",
       "kind": "method",
       "parent": "SpecialtiesPage",
       "name": "getCertificationMappingLocatorFor",
-      "startLine": 269,
-      "endLine": 276,
+      "startLine": 289,
+      "endLine": 292,
       "signature": "async getCertificationMappingLocatorFor(name: string)",
       "locatorsUsed": [
         "row.locator('td').nth(1)",
         "row.locator('td')"
       ],
-      "code": "async getCertificationMappingLocatorFor(name: string): Promise<Locator> {\n    let row = this.getSpecialtyRow(name);\n    if (!(await row.isVisible())) {\n      await this.search(name);\n      row = this.getSpecialtyRow(name);\n    }\n    return row.locator('td').nth(1);\n  }",
+      "code": "async getCertificationMappingLocatorFor(name: string): Promise<Locator> {\n    const row = await this.findSpecialtyRow(name);\n    return row.locator('td').nth(1);\n  }",
       "corpus": "code",
-      "contentHash": "e9e6dd512f4663aa"
+      "contentHash": "3596fe49ee754125"
     },
     {
       "id": "pages/SpecialtiesPage.ts#SpecialtiesPage.getCertificationMappingFor",
@@ -8888,8 +8968,8 @@
       "kind": "method",
       "parent": "SpecialtiesPage",
       "name": "getCertificationMappingFor",
-      "startLine": 278,
-      "endLine": 281,
+      "startLine": 294,
+      "endLine": 297,
       "signature": "async getCertificationMappingFor(name: string)",
       "locatorsUsed": [],
       "code": "async getCertificationMappingFor(name: string): Promise<string> {\n    const loc = await this.getCertificationMappingLocatorFor(name);\n    return (await loc.innerText()).trim();\n  }",
@@ -8902,17 +8982,17 @@
       "kind": "method",
       "parent": "SpecialtiesPage",
       "name": "getStatusPillFor",
-      "startLine": 283,
-      "endLine": 290,
+      "startLine": 299,
+      "endLine": 302,
       "signature": "async getStatusPillFor(name: string)",
       "locatorsUsed": [
         "row.locator('td').nth(2).locator('span')",
         "row.locator('td').nth(2)",
         "row.locator('td')"
       ],
-      "code": "async getStatusPillFor(name: string): Promise<Locator> {\n    let row = this.getSpecialtyRow(name);\n    if (!(await row.isVisible())) {\n      await this.search(name);\n      row = this.getSpecialtyRow(name);\n    }\n    return row.locator('td').nth(2).locator('span');\n  }",
+      "code": "async getStatusPillFor(name: string): Promise<Locator> {\n    const row = await this.findSpecialtyRow(name);\n    return row.locator('td').nth(2).locator('span');\n  }",
       "corpus": "code",
-      "contentHash": "6b1552a3bddba9f7"
+      "contentHash": "517c219ea6892914"
     },
     {
       "id": "pages/SpecialtiesPage.ts#SpecialtiesPage.reloadPage",
@@ -8920,8 +9000,8 @@
       "kind": "method",
       "parent": "SpecialtiesPage",
       "name": "reloadPage",
-      "startLine": 292,
-      "endLine": 294,
+      "startLine": 304,
+      "endLine": 306,
       "signature": "async reloadPage()",
       "locatorsUsed": [],
       "code": "async reloadPage(): Promise<void> {\n    await this.page.reload({ waitUntil: 'domcontentloaded' });\n  }",
@@ -8934,8 +9014,8 @@
       "kind": "method",
       "parent": "SpecialtiesPage",
       "name": "goBack",
-      "startLine": 296,
-      "endLine": 298,
+      "startLine": 308,
+      "endLine": 310,
       "signature": "async goBack()",
       "locatorsUsed": [],
       "code": "async goBack(): Promise<void> {\n    await this.page.goBack({ waitUntil: 'domcontentloaded' });\n  }",
@@ -8948,8 +9028,8 @@
       "kind": "method",
       "parent": "SpecialtiesPage",
       "name": "goForward",
-      "startLine": 300,
-      "endLine": 302,
+      "startLine": 312,
+      "endLine": 314,
       "signature": "async goForward()",
       "locatorsUsed": [],
       "code": "async goForward(): Promise<void> {\n    await this.page.goForward({ waitUntil: 'domcontentloaded' });\n  }",
@@ -8962,8 +9042,8 @@
       "kind": "method",
       "parent": "SpecialtiesPage",
       "name": "deleteSpecialtyViaApi",
-      "startLine": 304,
-      "endLine": 307,
+      "startLine": 316,
+      "endLine": 319,
       "signature": "async deleteSpecialtyViaApi(id: number | string)",
       "locatorsUsed": [],
       "code": "async deleteSpecialtyViaApi(id: number | string): Promise<number> {\n    const response = await this.page.request.delete(`/api/admin/specialties/${id}`);\n    return response.status();\n  }",
@@ -11239,14 +11319,14 @@
       "parent": "CTMQ-9 - Add Temp Details Form & Persistence Suite",
       "name": "TC-05 - Multi-match ZIP to County selection dropdown",
       "startLine": 60,
-      "endLine": 65,
+      "endLine": 67,
       "fixtures": [
         "authenticatedAddTempPage"
       ],
       "locatorsUsed": [],
-      "code": "test('TC-05 - Multi-match ZIP to County selection dropdown', async ({ authenticatedAddTempPage }) => {\n    await authenticatedAddTempPage.fillZip(addTempData.zipLookups.singleMatchHampden.zip);\n    const options = await authenticatedAddTempPage.getCountyOptionTexts();\n    expect(options.length).toBeGreaterThanOrEqual(1);\n    expect(options).toContain(addTempData.zipLookups.singleMatchHampden.county);\n  })",
+      "code": "test('TC-05 - Multi-match ZIP to County selection dropdown', async ({ authenticatedAddTempPage }) => {\n    await authenticatedAddTempPage.fillZip(addTempData.zipLookups.singleMatchHampden.zip);\n    await expect\n      .poll(async () => authenticatedAddTempPage.getCountyOptionTexts())\n      .toContain(addTempData.zipLookups.singleMatchHampden.county);\n    const options = await authenticatedAddTempPage.getCountyOptionTexts();\n    expect(options.length).toBeGreaterThanOrEqual(1);\n  })",
       "corpus": "code",
-      "contentHash": "1edc350b2f813325"
+      "contentHash": "2998f656eaa51e5a"
     },
     {
       "id": "tests/addTemp.spec.ts#TC-06_-_Standard_5-digit_ZIP_format_acceptance_and",
@@ -11254,8 +11334,8 @@
       "kind": "test",
       "parent": "CTMQ-9 - Add Temp Details Form & Persistence Suite",
       "name": "TC-06 - Standard 5-digit ZIP format acceptance and length constraint",
-      "startLine": 67,
-      "endLine": 74,
+      "startLine": 69,
+      "endLine": 76,
       "fixtures": [
         "authenticatedAddTempPage"
       ],
@@ -11270,8 +11350,8 @@
       "kind": "test",
       "parent": "CTMQ-9 - Add Temp Details Form & Persistence Suite",
       "name": "TC-07 - Status, Gender, and Marital Status field selection",
-      "startLine": 76,
-      "endLine": 86,
+      "startLine": 78,
+      "endLine": 88,
       "fixtures": [
         "authenticatedAddTempPage"
       ],
@@ -11286,8 +11366,8 @@
       "kind": "test",
       "parent": "CTMQ-9 - Add Temp Details Form & Persistence Suite",
       "name": "TC-08 - Successful Temp record creation and persistence",
-      "startLine": 88,
-      "endLine": 103,
+      "startLine": 90,
+      "endLine": 105,
       "fixtures": [],
       "locatorsUsed": [],
       "code": "test('TC-08 - Successful Temp record creation and persistence', { tag: '@smoke' }, async ({ authenticatedAddTempPage, cleanup }) => {\n    const { certification, specialty } = await authenticatedAddTempPage.getActiveMappedCertAndSpecialtyViaApi();\n    const newTemp = { ...addTempData.generateTemp('persist'), certification, specialty };\n    await authenticatedAddTempPage.fillForm(newTemp);\n\n    const { status, body } = await authenticatedAddTempPage.saveAndInterceptApiResponse();\n    cleanup.trackTemp(body?.id);\n    expect(status).toBe(201);\n    expect(body.firstName).toBe(newTemp.firstName);\n    expect(body.lastName).toBe(newTemp.lastName);\n    expect(body.email).toBe(newTemp.email);\n    expect(body.zip).toBe(newTemp.zip);\n    expect(body.county).toBe(newTemp.county);\n\n    await expect(authenticatedAddTempPage.successBanner).toBeVisible();\n  })",
@@ -11300,8 +11380,8 @@
       "kind": "test",
       "parent": "CTMQ-9 - Add Temp Details Form & Persistence Suite",
       "name": "TC-09 - Cancel button discards input and redirects",
-      "startLine": 105,
-      "endLine": 113,
+      "startLine": 107,
+      "endLine": 115,
       "fixtures": [
         "authenticatedAddTempPage",
         "page"
@@ -11317,8 +11397,8 @@
       "kind": "test",
       "parent": "CTMQ-9 - Add Temp Details Form & Persistence Suite",
       "name": "TC-10 - Mandatory field validation on empty submission",
-      "startLine": 115,
-      "endLine": 127,
+      "startLine": 117,
+      "endLine": 129,
       "fixtures": [
         "authenticatedAddTempPage"
       ],
@@ -11333,8 +11413,8 @@
       "kind": "test",
       "parent": "CTMQ-9 - Add Temp Details Form & Persistence Suite",
       "name": "TC-11 - Invalid email format validation",
-      "startLine": 129,
-      "endLine": 137,
+      "startLine": 131,
+      "endLine": 139,
       "fixtures": [
         "authenticatedAddTempPage"
       ],
@@ -11349,8 +11429,8 @@
       "kind": "test",
       "parent": "CTMQ-9 - Add Temp Details Form & Persistence Suite",
       "name": "TC-12 - Unknown or invalid ZIP code handling",
-      "startLine": 139,
-      "endLine": 145,
+      "startLine": 141,
+      "endLine": 147,
       "fixtures": [
         "authenticatedAddTempPage"
       ],
@@ -11365,8 +11445,8 @@
       "kind": "test",
       "parent": "CTMQ-9 - Add Temp Details Form & Persistence Suite",
       "name": "TC-13 - County reset on ZIP change or clearance (CTMQ-25 regression prevention)",
-      "startLine": 147,
-      "endLine": 164,
+      "startLine": 149,
+      "endLine": 166,
       "fixtures": [],
       "locatorsUsed": [],
       "code": "test('TC-13 - County reset on ZIP change or clearance (CTMQ-25 regression prevention)', { tag: '@CTMQ-25' }, async ({ authenticatedAddTempPage }) => {\n    // 1. Enter valid ZIP\n    await authenticatedAddTempPage.fillZip(addTempData.zipLookups.singleMatchHampden.zip);\n    await expect(authenticatedAddTempPage.countySelect).toHaveValue(addTempData.zipLookups.singleMatchHampden.county);\n\n    // 2. Clear ZIP -> County must reset immediately\n    await authenticatedAddTempPage.clearZip();\n    await expect(authenticatedAddTempPage.countySelect).toHaveValue('');\n\n    // 3. Enter valid ZIP again\n    await authenticatedAddTempPage.fillZip(addTempData.zipLookups.singleMatchBeverlyHills.zip);\n    await expect(authenticatedAddTempPage.countySelect).toHaveValue(addTempData.zipLookups.singleMatchBeverlyHills.county);\n\n    // 4. Change to unknown ZIP -> County must not retain previous county\n    await authenticatedAddTempPage.fillZip(addTempData.zipLookups.unknownZip);\n    await expect(authenticatedAddTempPage.countySelect).toHaveValue('');\n    await expect(authenticatedAddTempPage.noCountyFoundMessage).toBeVisible();\n  })",
@@ -11379,8 +11459,8 @@
       "kind": "test",
       "parent": "CTMQ-9 - Add Temp Details Form & Persistence Suite",
       "name": "TC-14 - Route protection for unauthenticated access",
-      "startLine": 166,
-      "endLine": 171,
+      "startLine": 168,
+      "endLine": 173,
       "fixtures": [
         "addTempPage",
         "page"
@@ -11396,8 +11476,8 @@
       "kind": "test",
       "parent": "CTMQ-9 - Add Temp Details Form & Persistence Suite",
       "name": "TC-15 - API endpoint authorization enforcement",
-      "startLine": 173,
-      "endLine": 180,
+      "startLine": 175,
+      "endLine": 182,
       "fixtures": [
         "request"
       ],
@@ -11412,8 +11492,8 @@
       "kind": "test",
       "parent": "CTMQ-9 - Add Temp Details Form & Persistence Suite",
       "name": "TC-16 - Backend server validation and error shielding",
-      "startLine": 182,
-      "endLine": 197,
+      "startLine": 184,
+      "endLine": 199,
       "fixtures": [
         "authenticatedAddTempPage",
         "page"
@@ -11429,8 +11509,8 @@
       "kind": "test",
       "parent": "CTMQ-9 - Add Temp Details Form & Persistence Suite",
       "name": "TC-17 - Leading zeros preservation in ZIP code",
-      "startLine": 199,
-      "endLine": 210,
+      "startLine": 201,
+      "endLine": 212,
       "fixtures": [
         "authenticatedAddTempPage",
         "cleanup"
@@ -11446,8 +11526,8 @@
       "kind": "test",
       "parent": "CTMQ-9 - Add Temp Details Form & Persistence Suite",
       "name": "TC-18 - Date of Birth boundary and format validation",
-      "startLine": 212,
-      "endLine": 217,
+      "startLine": 214,
+      "endLine": 219,
       "fixtures": [
         "authenticatedAddTempPage"
       ],
@@ -11462,8 +11542,8 @@
       "kind": "test",
       "parent": "CTMQ-9 - Add Temp Details Form & Persistence Suite",
       "name": "TC-19 - Responsive two-box vertical stacking on narrow screens",
-      "startLine": 219,
-      "endLine": 224,
+      "startLine": 221,
+      "endLine": 226,
       "fixtures": [
         "authenticatedAddTempPage"
       ],
@@ -11478,8 +11558,8 @@
       "kind": "test",
       "parent": "CTMQ-9 - Add Temp Details Form & Persistence Suite",
       "name": "TC-20 - In-progress save and double-submission protection",
-      "startLine": 226,
-      "endLine": 236,
+      "startLine": 228,
+      "endLine": 238,
       "fixtures": [
         "authenticatedAddTempPage",
         "cleanup"
@@ -11495,8 +11575,8 @@
       "kind": "test",
       "parent": "CTMQ-9 - Add Temp Details Form & Persistence Suite",
       "name": "TC-21 - Input whitespace trimming and normalization",
-      "startLine": 238,
-      "endLine": 257,
+      "startLine": 240,
+      "endLine": 259,
       "fixtures": [
         "authenticatedAddTempPage",
         "cleanup"
@@ -13056,9 +13136,9 @@
       "endLine": 156,
       "fixtures": [],
       "locatorsUsed": [],
-      "code": "test('TC-08 - Verify successful creation of a new Certification with mapped specialties and active status', { tag: '@smoke' }, async ({\n    authenticatedCertificationsPage,\n    cleanup,\n  }) => {\n    cleanup.trackCreated('certification');\n    const certName = `${certificationsData.testPayloads.validWithMapping.namePrefix}${Date.now()}`;\n    const specialties = certificationsData.testPayloads.validWithMapping.specialties;\n\n    await authenticatedCertificationsPage.createCertification(\n      certName,\n      specialties,\n      certificationsData.testPayloads.validWithMapping.status\n    );\n\n    // Modal closes\n    await expect(authenticatedCertificationsPage.modalDialog).toBeHidden();\n\n    // Success banner appears\n    await expect(authenticatedCertificationsPage.feedbackBanner).toBeVisible();\n    await expect(authenticatedCertificationsPage.feedbackBanner).toContainText(\n      certificationsData.validationMessages.createSuccess\n    );\n\n    // Verify row in table\n    const certRow = authenticatedCertificationsPage.getCertRow(certName);\n    await expect(certRow).toBeVisible();\n\n    // Verify mapped specialties text and active status pill\n    const mappingText = await authenticatedCertificationsPage.getMappedSpecialtiesFor(certName);\n    for (const spec of specialties) {\n      expect(mappingText.toLowerCase()).toContain(spec.toLowerCase());\n    }\n\n    const statusPill = await authenticatedCertificationsPage.getStatusPillFor(certName);\n    await expect(statusPill).toHaveText(certificationsData.status.active);\n  })",
+      "code": "test('TC-08 - Verify successful creation of a new Certification with mapped specialties and active status', { tag: '@smoke' }, async ({\n    authenticatedCertificationsPage,\n    cleanup,\n  }) => {\n    cleanup.trackCreated('certification');\n    const certName = `${certificationsData.testPayloads.validWithMapping.namePrefix}${Date.now()}`;\n    const specialties = certificationsData.testPayloads.validWithMapping.specialties;\n\n    await authenticatedCertificationsPage.createCertification(\n      certName,\n      specialties,\n      certificationsData.testPayloads.validWithMapping.status\n    );\n\n    // Modal closes\n    await expect(authenticatedCertificationsPage.modalDialog).toBeHidden();\n\n    // Success banner appears\n    await expect(authenticatedCertificationsPage.feedbackBanner).toBeVisible();\n    await expect(authenticatedCertificationsPage.feedbackBanner).toContainText(\n      certificationsData.validationMessages.createSuccess\n    );\n\n    // Verify row in table (searches automatically if paginated past page 1)\n    const certRow = await authenticatedCertificationsPage.findCertRow(certName);\n    await expect(certRow).toBeVisible();\n\n    // Verify mapped specialties text and active status pill\n    const mappingText = await authenticatedCertificationsPage.getMappedSpecialtiesFor(certName);\n    for (const spec of specialties) {\n      expect(mappingText.toLowerCase()).toContain(spec.toLowerCase());\n    }\n\n    const statusPill = await authenticatedCertificationsPage.getStatusPillFor(certName);\n    await expect(statusPill).toHaveText(certificationsData.status.active);\n  })",
       "corpus": "code",
-      "contentHash": "9a8fc61ced93691f"
+      "contentHash": "1cb04cdd30245264"
     },
     {
       "id": "tests/certifications.spec.ts#TC-09_-_Verify_creation_of_Certification_without_m",
@@ -13073,9 +13153,9 @@
         "cleanup"
       ],
       "locatorsUsed": [],
-      "code": "test('TC-09 - Verify creation of Certification without mapped specialties and inactive status', async ({\n    authenticatedCertificationsPage,\n    cleanup,\n  }) => {\n    cleanup.trackCreated('certification');\n    const certName = `${certificationsData.testPayloads.validWithoutMapping.namePrefix}${Date.now()}`;\n\n    await authenticatedCertificationsPage.createCertification(\n      certName,\n      [],\n      certificationsData.testPayloads.validWithoutMapping.status\n    );\n\n    // Modal closes & banner appears\n    await expect(authenticatedCertificationsPage.modalDialog).toBeHidden();\n    await expect(authenticatedCertificationsPage.feedbackBanner).toBeVisible();\n\n    // Verify row in table\n    const certRow = authenticatedCertificationsPage.getCertRow(certName);\n    await expect(certRow).toBeVisible();\n\n    // Verify unmapped display (\"-\" or empty) and inactive status pill\n    const mappingText = await authenticatedCertificationsPage.getMappedSpecialtiesFor(certName);\n    expect(mappingText === '-' || mappingText === '').toBe(true);\n\n    const statusPill = await authenticatedCertificationsPage.getStatusPillFor(certName);\n    await expect(statusPill).toHaveText(certificationsData.status.inactive);\n  })",
+      "code": "test('TC-09 - Verify creation of Certification without mapped specialties and inactive status', async ({\n    authenticatedCertificationsPage,\n    cleanup,\n  }) => {\n    cleanup.trackCreated('certification');\n    const certName = `${certificationsData.testPayloads.validWithoutMapping.namePrefix}${Date.now()}`;\n\n    await authenticatedCertificationsPage.createCertification(\n      certName,\n      [],\n      certificationsData.testPayloads.validWithoutMapping.status\n    );\n\n    // Modal closes & banner appears\n    await expect(authenticatedCertificationsPage.modalDialog).toBeHidden();\n    await expect(authenticatedCertificationsPage.feedbackBanner).toBeVisible();\n\n    // Verify row in table (searches automatically if paginated past page 1)\n    const certRow = await authenticatedCertificationsPage.findCertRow(certName);\n    await expect(certRow).toBeVisible();\n\n    // Verify unmapped display (\"-\" or empty) and inactive status pill\n    const mappingText = await authenticatedCertificationsPage.getMappedSpecialtiesFor(certName);\n    expect(mappingText === '-' || mappingText === '').toBe(true);\n\n    const statusPill = await authenticatedCertificationsPage.getStatusPillFor(certName);\n    await expect(statusPill).toHaveText(certificationsData.status.inactive);\n  })",
       "corpus": "code",
-      "contentHash": "6037548930c5cbf1"
+      "contentHash": "0ea475353c115e9a"
     },
     {
       "id": "tests/certifications.spec.ts#TC-10_-_Verify_creation_of_Certification_with_sing",
@@ -13090,9 +13170,9 @@
         "cleanup"
       ],
       "locatorsUsed": [],
-      "code": "test('TC-10 - Verify creation of Certification with single mapped specialty', async ({\n    authenticatedCertificationsPage,\n    cleanup,\n  }) => {\n    cleanup.trackCreated('certification');\n    const certName = `${certificationsData.testPayloads.validWithSingleMapping.namePrefix}${Date.now()}`;\n    const specialties = certificationsData.testPayloads.validWithSingleMapping.specialties;\n\n    await authenticatedCertificationsPage.createCertification(\n      certName,\n      specialties,\n      certificationsData.testPayloads.validWithSingleMapping.status\n    );\n\n    await expect(authenticatedCertificationsPage.modalDialog).toBeHidden();\n    await expect(authenticatedCertificationsPage.feedbackBanner).toBeVisible();\n\n    const certRow = authenticatedCertificationsPage.getCertRow(certName);\n    await expect(certRow).toBeVisible();\n\n    const mappingText = await authenticatedCertificationsPage.getMappedSpecialtiesFor(certName);\n    expect(mappingText.toLowerCase()).toContain(specialties[0].toLowerCase());\n  })",
+      "code": "test('TC-10 - Verify creation of Certification with single mapped specialty', async ({\n    authenticatedCertificationsPage,\n    cleanup,\n  }) => {\n    cleanup.trackCreated('certification');\n    const certName = `${certificationsData.testPayloads.validWithSingleMapping.namePrefix}${Date.now()}`;\n    const specialties = certificationsData.testPayloads.validWithSingleMapping.specialties;\n\n    await authenticatedCertificationsPage.createCertification(\n      certName,\n      specialties,\n      certificationsData.testPayloads.validWithSingleMapping.status\n    );\n\n    await expect(authenticatedCertificationsPage.modalDialog).toBeHidden();\n    await expect(authenticatedCertificationsPage.feedbackBanner).toBeVisible();\n\n    const certRow = await authenticatedCertificationsPage.findCertRow(certName);\n    await expect(certRow).toBeVisible();\n\n    const mappingText = await authenticatedCertificationsPage.getMappedSpecialtiesFor(certName);\n    expect(mappingText.toLowerCase()).toContain(specialties[0].toLowerCase());\n  })",
       "corpus": "code",
-      "contentHash": "49fb623f96244943"
+      "contentHash": "a71ec61e2d0f5df1"
     },
     {
       "id": "tests/certifications.spec.ts#TC-11_-_Verify_client-side_required_field_validati",
@@ -13155,9 +13235,9 @@
         "cleanup"
       ],
       "locatorsUsed": [],
-      "code": "test('TC-14 - Verify Certification Name maximum character length boundary (100 characters) and direct URL stability', async ({\n    authenticatedCertificationsPage,\n    cleanup,\n  }) => {\n    cleanup.trackCreated('certification');\n    const cert100Char = certificationsData.testPayloads.generate100CharName(Date.now());\n    expect(cert100Char.length).toBe(100);\n\n    await authenticatedCertificationsPage.createCertification(\n      cert100Char,\n      [],\n      certificationsData.status.active as 'Active'\n    );\n\n    await expect(authenticatedCertificationsPage.modalDialog).toBeHidden();\n    await expect(authenticatedCertificationsPage.feedbackBanner).toBeVisible();\n\n    // Direct reload to verify persistence and stability\n    await authenticatedCertificationsPage.reloadPage();\n    const certRow = authenticatedCertificationsPage.getCertRow(cert100Char);\n    await expect(certRow).toBeVisible();\n  })",
+      "code": "test('TC-14 - Verify Certification Name maximum character length boundary (100 characters) and direct URL stability', async ({\n    authenticatedCertificationsPage,\n    cleanup,\n  }) => {\n    cleanup.trackCreated('certification');\n    const cert100Char = certificationsData.testPayloads.generate100CharName(Date.now());\n    expect(cert100Char.length).toBe(100);\n\n    await authenticatedCertificationsPage.createCertification(\n      cert100Char,\n      [],\n      certificationsData.status.active as 'Active'\n    );\n\n    await expect(authenticatedCertificationsPage.modalDialog).toBeHidden();\n    await expect(authenticatedCertificationsPage.feedbackBanner).toBeVisible();\n\n    // Direct reload to verify persistence and stability\n    await authenticatedCertificationsPage.reloadPage();\n    const certRow = await authenticatedCertificationsPage.findCertRow(cert100Char);\n    await expect(certRow).toBeVisible();\n  })",
       "corpus": "code",
-      "contentHash": "3ecd6e869121fd25"
+      "contentHash": "537dd284bf021c10"
     },
     {
       "id": "tests/clientManagement.spec.ts#TC-01_-_Navigation_to_Client_Create_form_with_two-",
@@ -14956,12 +15036,12 @@
       "parent": "CTMQ-96 - Orders Paginated List, Descending Order ID, Search & Editable Order Popup",
       "name": "TC-01/TC-02 - Verify Orders list layout, columns, clickable blue Order ID links, descending sort, unassigned Temp & auto-refresh after Save & Done / Save & New / Save & Clone",
       "startLine": 7,
-      "endLine": 140,
+      "endLine": 154,
       "fixtures": [],
       "locatorsUsed": [],
-      "code": "test('TC-01/TC-02 - Verify Orders list layout, columns, clickable blue Order ID links, descending sort, unassigned Temp & auto-refresh after Save & Done / Save & New / Save & Clone', { tag: '@smoke' }, async ({\n    authenticatedOrdersPage,\n    cleanup,\n  }) => {\n    const tag = ordersData.generateRunTag('OrdQA');\n    const seed = await authenticatedOrdersPage.seedTestMasterDataViaApi(tag, cleanup);\n\n    // Seed 1 filled order (assigned Temp) and 1 open order (unassigned Temp = null)\n    const filledOrderRes = await authenticatedOrdersPage.createOrderViaApi({\n      clientId: seed.activeClientId,\n      tempId: seed.activeTempId,\n      jobDate: ordersData.sampleDates.filledOrder,\n      shiftOptionId: seed.shiftId,\n      startTime: seed.shiftStart24h,\n      endTime: seed.shiftEnd24h,\n      certification: seed.baseCertName,\n      specialty: seed.baseSpecName,\n      orderTypeId: seed.defaultOrderTypeId,\n    });\n    expect(filledOrderRes.status).toBe(201);\n    const filledOrderId = Number(filledOrderRes.data.id);\n    cleanup.trackOrder(filledOrderId);\n\n    const openOrderRes = await authenticatedOrdersPage.createOrderViaApi({\n      clientId: seed.activeClientId,\n      tempId: null,\n      jobDate: ordersData.sampleDates.openOrder,\n      shiftOptionId: seed.shiftId,\n      startTime: seed.shiftStart24h,\n      endTime: seed.shiftEnd24h,\n      certification: seed.altCertName,\n      specialty: seed.altSpecName,\n      orderTypeId: seed.defaultOrderTypeId,\n    });\n    expect(openOrderRes.status).toBe(201);\n    const openOrderId = Number(openOrderRes.data.id);\n    cleanup.trackOrder(openOrderId);\n\n    // TC-01: Navigate to /orders and verify layout, headers, blue Order ID button, descending order, unassigned Temp\n    await authenticatedOrdersPage.gotoOrdersAndWaitForList();\n    await expect(authenticatedOrdersPage.heading).toHaveText(ordersData.headings.page);\n    await expect(authenticatedOrdersPage.newButton).toBeVisible();\n    await expect(authenticatedOrdersPage.searchInput).toBeVisible();\n    await expect(authenticatedOrdersPage.listSearchButton).toBeVisible();\n\n    const layout = await authenticatedOrdersPage.getOrdersListLayoutSnapshot();\n    expect(layout.asideCount).toBe(0);\n    expect(layout.tableWrapperHasOverflowXAuto).toBe(true);\n    expect(layout.headers).toEqual([...ordersData.list.tableHeaders]);\n    expect(layout.paginationText).toMatch(/^Page \\d+ of \\d+ \\(\\d+ total\\)$/);\n\n    // Verify strictly descending unique numeric Order IDs with latest seeded orders on top\n    expect(layout.rowIds.length).toBeGreaterThanOrEqual(2);\n    for (let i = 1; i < layout.rowIds.length; i++) {\n      expect(layout.rowIds[i - 1]).toBeGreaterThan(layout.rowIds[i]);\n    }\n    expect(layout.rowIds[0]).toBe(openOrderId);\n    expect(layout.rowIds[1]).toBe(filledOrderId);\n\n    // Verify clickable blue Order ID link styling\n    expect(layout.firstOrderIdLink).not.toBeNull();\n    expect(layout.firstOrderIdLink!.tag).toBe('BUTTON');\n    expect(layout.firstOrderIdLink!.className).toContain('text-blue-600');\n    expect(layout.firstOrderIdLink!.cursor).toBe('pointer');\n\n    // Verify unassigned (open) and assigned rows render cleanly across all 8 columns\n    const openRowCells = await authenticatedOrdersPage.getRowCellsByOrderId(openOrderId);\n    expect(openRowCells[0]).toBe(String(openOrderId));\n    expect(openRowCells[1]).toBe(seed.activeClientName);\n    expect(openRowCells[2]).toBe(ordersData.list.unassignedTempDisplay);\n    expect(openRowCells[4]).toContain(seed.shiftName);\n    expect(openRowCells[5]).toBe(seed.altCertName);\n    expect(openRowCells[6]).toBe(seed.altSpecName);\n    expect(openRowCells[7]).toBe(seed.defaultOrderTypeName);\n\n    const filledRowCells = await authenticatedOrdersPage.getRowCellsByOrderId(filledOrderId);\n    expect(filledRowCells[2]).toBe(seed.activeTempFullName);\n\n    // TC-02a: Auto-refresh immediately after Save & Done\n    await authenticatedOrdersPage.openNewOrderModal();\n    await authenticatedOrdersPage.fillOrderForm({\n      clientSearchTerm: seed.activeClientName,\n      clientFullName: seed.activeClientName,\n      tempSearchTerm: seed.activeTempFirstName,\n      tempFullName: seed.activeTempFullName,\n      jobDate: ordersData.list.editDates.initial,\n      shiftLabel: seed.shiftName,\n      certification: seed.altCertName,\n      specialty: seed.altSpecName,\n    });\n    const saveDoneRes = await authenticatedOrdersPage.submitAndCaptureOrderResponse('Save & Done');\n    expect(saveDoneRes.status).toBe(201);\n    const saveDoneId = Number(saveDoneRes.body.id);\n    cleanup.trackOrder(saveDoneId);\n\n    await expect(authenticatedOrdersPage.modalDialog).toBeHidden();\n    await expect(authenticatedOrdersPage.pageFeedbackBanner).toContainText(ordersData.messages.createdOnPage);\n    await expect\n      .poll(async () => (await authenticatedOrdersPage.getVisibleOrderIds())[0])\n      .toBe(saveDoneId);\n\n    // TC-02b: Auto-refresh after Save & New + Save & Clone followed by Close\n    await authenticatedOrdersPage.openNewOrderModal();\n    await authenticatedOrdersPage.fillOrderForm({\n      clientSearchTerm: seed.activeClientName,\n      clientFullName: seed.activeClientName,\n      jobDate: ordersData.sampleDates.saveAndNew,\n      shiftLabel: seed.shiftName,\n      certification: seed.altCertName,\n      specialty: seed.altSpecName,\n    });\n    const saveNewRes = await authenticatedOrdersPage.submitAndCaptureOrderResponse('Save & New');\n    expect(saveNewRes.status).toBe(201);\n    const saveNewId = Number(saveNewRes.body.id);\n    cleanup.trackOrder(saveNewId);\n\n    await authenticatedOrdersPage.fillOrderForm({\n      clientSearchTerm: seed.activeClientName,\n      clientFullName: seed.activeClientName,\n      jobDate: ordersData.sampleDates.saveAndCloneInitial,\n      shiftLabel: seed.shiftName,\n      certification: seed.altCertName,\n      specialty: seed.altSpecName,\n    });\n    const saveCloneRes = await authenticatedOrdersPage.submitAndCaptureOrderResponse('Save & Clone');\n    expect(saveCloneRes.status).toBe(201);\n    const saveCloneId = Number(saveCloneRes.body.id);\n    cleanup.trackOrder(saveCloneId);\n\n    await authenticatedOrdersPage.closeModal();\n    await expect\n      .poll(async () => (await authenticatedOrdersPage.getVisibleOrderIds()).slice(0, 3))\n      .toEqual([saveCloneId, saveNewId, saveDoneId]);\n  })",
+      "code": "test('TC-01/TC-02 - Verify Orders list layout, columns, clickable blue Order ID links, descending sort, unassigned Temp & auto-refresh after Save & Done / Save & New / Save & Clone', { tag: '@smoke' }, async ({\n    authenticatedOrdersPage,\n    cleanup,\n  }) => {\n    const tag = ordersData.generateRunTag('OrdQA');\n    const seed = await authenticatedOrdersPage.seedTestMasterDataViaApi(tag, cleanup);\n\n    // Seed 1 filled order (assigned Temp) and 1 open order (unassigned Temp = null)\n    const filledOrderRes = await authenticatedOrdersPage.createOrderViaApi({\n      clientId: seed.activeClientId,\n      tempId: seed.activeTempId,\n      jobDate: ordersData.sampleDates.filledOrder,\n      shiftOptionId: seed.shiftId,\n      startTime: seed.shiftStart24h,\n      endTime: seed.shiftEnd24h,\n      certification: seed.baseCertName,\n      specialty: seed.baseSpecName,\n      orderTypeId: seed.defaultOrderTypeId,\n    });\n    expect(filledOrderRes.status).toBe(201);\n    const filledOrderId = Number(filledOrderRes.data.id);\n    cleanup.trackOrder(filledOrderId);\n\n    const openOrderRes = await authenticatedOrdersPage.createOrderViaApi({\n      clientId: seed.activeClientId,\n      tempId: null,\n      jobDate: ordersData.sampleDates.openOrder,\n      shiftOptionId: seed.shiftId,\n      startTime: seed.shiftStart24h,\n      endTime: seed.shiftEnd24h,\n      certification: seed.altCertName,\n      specialty: seed.altSpecName,\n      orderTypeId: seed.defaultOrderTypeId,\n    });\n    expect(openOrderRes.status).toBe(201);\n    const openOrderId = Number(openOrderRes.data.id);\n    cleanup.trackOrder(openOrderId);\n\n    // TC-01: Navigate to /orders and verify layout, headers, blue Order ID button, descending order, unassigned Temp\n    await authenticatedOrdersPage.gotoOrdersAndWaitForList();\n    await expect(authenticatedOrdersPage.heading).toHaveText(ordersData.headings.page);\n    await expect(authenticatedOrdersPage.newButton).toBeVisible();\n    await expect(authenticatedOrdersPage.searchInput).toBeVisible();\n    await expect(authenticatedOrdersPage.listSearchButton).toBeVisible();\n\n    const layout = await authenticatedOrdersPage.getOrdersListLayoutSnapshot();\n    expect(layout.asideCount).toBe(0);\n    expect(layout.tableWrapperHasOverflowXAuto).toBe(true);\n    expect(layout.headers).toEqual([...ordersData.list.tableHeaders]);\n    expect(layout.paginationText).toMatch(/^Page \\d+ of \\d+ \\(\\d+ total\\)$/);\n\n    // Verify strictly descending unique numeric Order IDs with our seeded orders present in descending order\n    expect(layout.rowIds.length).toBeGreaterThanOrEqual(2);\n    for (let i = 1; i < layout.rowIds.length; i++) {\n      expect(layout.rowIds[i - 1]).toBeGreaterThan(layout.rowIds[i]);\n    }\n    expect(layout.rowIds.filter((id) => id === openOrderId || id === filledOrderId)).toEqual([\n      openOrderId,\n      filledOrderId,\n    ]);\n\n    // Verify clickable blue Order ID link styling\n    expect(layout.firstOrderIdLink).not.toBeNull();\n    expect(layout.firstOrderIdLink!.tag).toBe('BUTTON');\n    expect(layout.firstOrderIdLink!.className).toContain('text-blue-600');\n    expect(layout.firstOrderIdLink!.cursor).toBe('pointer');\n\n    // Verify unassigned (open) and assigned rows render cleanly across all 8 columns\n    const openRowCells = await authenticatedOrdersPage.getRowCellsByOrderId(openOrderId);\n    expect(openRowCells[0]).toBe(String(openOrderId));\n    expect(openRowCells[1]).toBe(seed.activeClientName);\n    expect(openRowCells[2]).toBe(ordersData.list.unassignedTempDisplay);\n    expect(openRowCells[4]).toContain(seed.shiftName);\n    expect(openRowCells[5]).toBe(seed.altCertName);\n    expect(openRowCells[6]).toBe(seed.altSpecName);\n    expect(openRowCells[7]).toBe(seed.defaultOrderTypeName);\n\n    const filledRowCells = await authenticatedOrdersPage.getRowCellsByOrderId(filledOrderId);\n    expect(filledRowCells[2]).toBe(seed.activeTempFullName);\n\n    // TC-02a: Auto-refresh immediately after Save & Done\n    await authenticatedOrdersPage.openNewOrderModal();\n    await authenticatedOrdersPage.fillOrderForm({\n      clientSearchTerm: seed.activeClientName,\n      clientFullName: seed.activeClientName,\n      tempSearchTerm: seed.activeTempFirstName,\n      tempFullName: seed.activeTempFullName,\n      jobDate: ordersData.list.editDates.initial,\n      shiftLabel: seed.shiftName,\n      certification: seed.altCertName,\n      specialty: seed.altSpecName,\n    });\n    const saveDoneRes = await authenticatedOrdersPage.submitAndCaptureOrderResponse('Save & Done');\n    expect(saveDoneRes.status).toBe(201);\n    const saveDoneId = Number(saveDoneRes.body.id);\n    cleanup.trackOrder(saveDoneId);\n\n    await expect(authenticatedOrdersPage.modalDialog).toBeHidden();\n    await expect(authenticatedOrdersPage.pageFeedbackBanner).toContainText(ordersData.messages.createdOnPage);\n    await expect\n      .poll(async () => authenticatedOrdersPage.getVisibleOrderIds())\n      .toContain(saveDoneId);\n    const afterSaveDoneIds = await authenticatedOrdersPage.getVisibleOrderIds();\n    for (let i = 1; i < afterSaveDoneIds.length; i++) {\n      expect(afterSaveDoneIds[i - 1]).toBeGreaterThan(afterSaveDoneIds[i]);\n    }\n\n    // TC-02b: Auto-refresh after Save & New + Save & Clone followed by Close\n    await authenticatedOrdersPage.openNewOrderModal();\n    await authenticatedOrdersPage.fillOrderForm({\n      clientSearchTerm: seed.activeClientName,\n      clientFullName: seed.activeClientName,\n      jobDate: ordersData.sampleDates.saveAndNew,\n      shiftLabel: seed.shiftName,\n      certification: seed.altCertName,\n      specialty: seed.altSpecName,\n    });\n    const saveNewRes = await authenticatedOrdersPage.submitAndCaptureOrderResponse('Save & New');\n    expect(saveNewRes.status).toBe(201);\n    const saveNewId = Number(saveNewRes.body.id);\n    cleanup.trackOrder(saveNewId);\n\n    await authenticatedOrdersPage.fillOrderForm({\n      clientSearchTerm: seed.activeClientName,\n      clientFullName: seed.activeClientName,\n      jobDate: ordersData.sampleDates.saveAndCloneInitial,\n      shiftLabel: seed.shiftName,\n      certification: seed.altCertName,\n      specialty: seed.altSpecName,\n    });\n    const saveCloneRes = await authenticatedOrdersPage.submitAndCaptureOrderResponse('Save & Clone');\n    expect(saveCloneRes.status).toBe(201);\n    const saveCloneId = Number(saveCloneRes.body.id);\n    cleanup.trackOrder(saveCloneId);\n\n    await authenticatedOrdersPage.closeModal();\n    const expectedIds = [saveCloneId, saveNewId, saveDoneId];\n    await expect\n      .poll(async () => {\n        const visibleIds = await authenticatedOrdersPage.getVisibleOrderIds();\n        return visibleIds.filter((id) => expectedIds.includes(id));\n      })\n      .toEqual(expectedIds);\n    const afterCloneIds = await authenticatedOrdersPage.getVisibleOrderIds();\n    for (let i = 1; i < afterCloneIds.length; i++) {\n      expect(afterCloneIds[i - 1]).toBeGreaterThan(afterCloneIds[i]);\n    }\n  })",
       "corpus": "code",
-      "contentHash": "68131776619ac16e"
+      "contentHash": "b0088aa057a469eb"
     },
     {
       "id": "tests/ordersList.spec.ts#TC-03_-_Verify_clickable_blue_Order_ID_link_opens_",
@@ -14969,8 +15049,8 @@
       "kind": "test",
       "parent": "CTMQ-96 - Orders Paginated List, Descending Order ID, Search & Editable Order Popup",
       "name": "TC-03 - Verify clickable blue Order ID link opens pre-filled editable Order popup and persists edits in-place",
-      "startLine": 142,
-      "endLine": 278,
+      "startLine": 156,
+      "endLine": 292,
       "fixtures": [],
       "locatorsUsed": [
         "expect(authenticatedOrdersPage.modalDialog.getByRole('button', { name: actionLabel, exact: true })).toHaveCount(1)",
@@ -14986,8 +15066,8 @@
       "kind": "test",
       "parent": "CTMQ-96 - Orders Paginated List, Descending Order ID, Search & Editable Order Popup",
       "name": "TC-04/TC-05 - Verify 20/page pagination, Page 1 reset on search & loop-driven case-insensitive Search across all 5 fields",
-      "startLine": 280,
-      "endLine": 406,
+      "startLine": 294,
+      "endLine": 420,
       "fixtures": [
         "authenticatedOrdersPage",
         "cleanup"
@@ -15003,8 +15083,8 @@
       "kind": "test",
       "parent": "CTMQ-96 - Orders Paginated List, Descending Order ID, Search & Editable Order Popup",
       "name": "TC-06 - Verify Loading, Empty (\"No records found.\"), 500 API error & 401 Unauthorized redirect states",
-      "startLine": 408,
-      "endLine": 428,
+      "startLine": 422,
+      "endLine": 442,
       "fixtures": [
         "authenticatedOrdersPage"
       ],
@@ -15019,16 +15099,16 @@
       "kind": "test",
       "parent": "CTMQ-96 - Orders Paginated List, Descending Order ID, Search & Editable Order Popup",
       "name": "TC-07 - Verify GET /api/orders 401 auth guard, boundary query clamping (loop-driven), special-char search & DB integrity",
-      "startLine": 430,
-      "endLine": 495,
+      "startLine": 444,
+      "endLine": 517,
       "fixtures": [
         "authenticatedOrdersPage",
         "cleanup"
       ],
       "locatorsUsed": [],
-      "code": "test('TC-07 - Verify GET /api/orders 401 auth guard, boundary query clamping (loop-driven), special-char search & DB integrity', async ({\n    authenticatedOrdersPage,\n    cleanup,\n  }) => {\n    const baselineCounts = await authenticatedOrdersPage.getCoreTableCountsFromDb();\n\n    // 1. Unauthenticated GET /api/orders -> 401\n    const unauthStatus = await authenticatedOrdersPage.listOrdersUnauthenticatedViaApi();\n    expect(unauthStatus).toBe(401);\n\n    // Seed 1 order so trimmed search has a guaranteed unique target\n    const tag = ordersData.generateRunTag('OrdQA');\n    const seed = await authenticatedOrdersPage.seedTestMasterDataViaApi(tag, cleanup);\n    const createdRes = await authenticatedOrdersPage.createOrderViaApi({\n      clientId: seed.activeClientId,\n      tempId: seed.activeTempId,\n      jobDate: ordersData.sampleDates.apiValidation,\n      shiftOptionId: seed.shiftId,\n      startTime: seed.shiftStart24h,\n      endTime: seed.shiftEnd24h,\n      certification: seed.altCertName,\n      specialty: seed.altSpecName,\n      orderTypeId: seed.defaultOrderTypeId,\n    });\n    expect(createdRes.status).toBe(201);\n    const createdOrderId = Number(createdRes.data.id);\n    cleanup.trackOrder(createdOrderId);\n\n    // 2. Loop-driven boundary clamping matrix\n    for (const boundaryCase of ordersData.list.apiBoundaryCases) {\n      const res = await authenticatedOrdersPage.listOrdersViaApi(boundaryCase.query);\n      expect(res.status, boundaryCase.name).toBe(boundaryCase.expectedStatus);\n      expect(res.data.page, boundaryCase.name).toBe(boundaryCase.expectedPage);\n      expect(res.data.pageSize, boundaryCase.name).toBeGreaterThanOrEqual(boundaryCase.expectedPageSizeMin);\n      expect(res.data.pageSize, boundaryCase.name).toBeLessThanOrEqual(boundaryCase.expectedPageSizeMax);\n      if (boundaryCase.expectedExactPageSize !== undefined) {\n        expect(res.data.pageSize, boundaryCase.name).toBe(boundaryCase.expectedExactPageSize);\n      }\n      expect(Array.isArray(res.data.items), boundaryCase.name).toBe(true);\n      expect(typeof res.data.totalCount, boundaryCase.name).toBe('number');\n      // Verify descending Order ID order in API response\n      const apiIds = res.data.items.map((item: { id: number }) => Number(item.id));\n      for (let i = 1; i < apiIds.length; i++) {\n        expect(apiIds[i - 1]).toBeGreaterThan(apiIds[i]);\n      }\n    }\n\n    // 3. Whitespace-trimmed search & special-character safety\n    const trimmedSearchRes = await authenticatedOrdersPage.listOrdersViaApi(\n      `?search=${encodeURIComponent(`   ${seed.altCertName}   `)}`\n    );\n    expect(trimmedSearchRes.status).toBe(200);\n    expect(trimmedSearchRes.data.items.map((i: { id: number }) => Number(i.id))).toContain(createdOrderId);\n\n    const specialSearchRes = await authenticatedOrdersPage.listOrdersViaApi(\n      `?search=${encodeURIComponent(ordersData.list.specialCharSearchQuery)}`\n    );\n    expect(specialSearchRes.status).toBe(200);\n    expect(specialSearchRes.data.items).toEqual([]);\n\n    // 4. Verify core DB tables preserved (no destructive data loss)\n    const afterCounts = await authenticatedOrdersPage.getCoreTableCountsFromDb();\n    for (const [table, baseCount] of Object.entries(baselineCounts)) {\n      expect(afterCounts[table], `Table ${table} lost records`).toBeGreaterThanOrEqual(baseCount);\n    }\n  })",
+      "code": "test('TC-07 - Verify GET /api/orders 401 auth guard, boundary query clamping (loop-driven), special-char search & DB integrity', async ({\n    authenticatedOrdersPage,\n    cleanup,\n  }) => {\n    const baselineIds = await authenticatedOrdersPage.getCoreTableBaselineIdsFromDb();\n\n    // 1. Unauthenticated GET /api/orders -> 401\n    const unauthStatus = await authenticatedOrdersPage.listOrdersUnauthenticatedViaApi();\n    expect(unauthStatus).toBe(401);\n\n    // Seed 1 order so trimmed search has a guaranteed unique target\n    const tag = ordersData.generateRunTag('OrdQA');\n    const seed = await authenticatedOrdersPage.seedTestMasterDataViaApi(tag, cleanup);\n    const createdRes = await authenticatedOrdersPage.createOrderViaApi({\n      clientId: seed.activeClientId,\n      tempId: seed.activeTempId,\n      jobDate: ordersData.sampleDates.apiValidation,\n      shiftOptionId: seed.shiftId,\n      startTime: seed.shiftStart24h,\n      endTime: seed.shiftEnd24h,\n      certification: seed.altCertName,\n      specialty: seed.altSpecName,\n      orderTypeId: seed.defaultOrderTypeId,\n    });\n    expect(createdRes.status).toBe(201);\n    const createdOrderId = Number(createdRes.data.id);\n    cleanup.trackOrder(createdOrderId);\n\n    // 2. Loop-driven boundary clamping matrix\n    for (const boundaryCase of ordersData.list.apiBoundaryCases) {\n      const res = await authenticatedOrdersPage.listOrdersViaApi(boundaryCase.query);\n      expect(res.status, boundaryCase.name).toBe(boundaryCase.expectedStatus);\n      expect(res.data.page, boundaryCase.name).toBe(boundaryCase.expectedPage);\n      expect(res.data.pageSize, boundaryCase.name).toBeGreaterThanOrEqual(boundaryCase.expectedPageSizeMin);\n      expect(res.data.pageSize, boundaryCase.name).toBeLessThanOrEqual(boundaryCase.expectedPageSizeMax);\n      if (boundaryCase.expectedExactPageSize !== undefined) {\n        expect(res.data.pageSize, boundaryCase.name).toBe(boundaryCase.expectedExactPageSize);\n      }\n      expect(Array.isArray(res.data.items), boundaryCase.name).toBe(true);\n      expect(typeof res.data.totalCount, boundaryCase.name).toBe('number');\n      // Verify descending Order ID order in API response\n      const apiIds = res.data.items.map((item: { id: number }) => Number(item.id));\n      for (let i = 1; i < apiIds.length; i++) {\n        expect(apiIds[i - 1]).toBeGreaterThan(apiIds[i]);\n      }\n    }\n\n    // 3. Whitespace-trimmed search & special-character safety\n    const trimmedSearchRes = await authenticatedOrdersPage.listOrdersViaApi(\n      `?search=${encodeURIComponent(`   ${seed.altCertName}   `)}`\n    );\n    expect(trimmedSearchRes.status).toBe(200);\n    expect(trimmedSearchRes.data.items.map((i: { id: number }) => Number(i.id))).toContain(createdOrderId);\n\n    const specialSearchRes = await authenticatedOrdersPage.listOrdersViaApi(\n      `?search=${encodeURIComponent(ordersData.list.specialCharSearchQuery)}`\n    );\n    expect(specialSearchRes.status).toBe(200);\n    expect(specialSearchRes.data.items).toEqual([]);\n\n    // 4. Verify core DB tables & permanent baseline records preserved (parallel-safe, no destructive data loss)\n    const afterCounts = await authenticatedOrdersPage.getCoreTableCountsFromDb();\n    for (const [table, count] of Object.entries(afterCounts)) {\n      expect(count, `Table ${table} is unexpectedly empty`).toBeGreaterThan(0);\n    }\n    const baselinePresent = await authenticatedOrdersPage.verifyCoreTableBaselineIdsInDb(baselineIds);\n    for (const [table, stillExists] of Object.entries(baselinePresent)) {\n      expect(stillExists, `Baseline record #${baselineIds[table]} missing from table ${table}`).toBe(true);\n    }\n    const persistedOrder = await authenticatedOrdersPage.getOrderFromDb(createdOrderId);\n    expect(persistedOrder).not.toBeNull();\n    expect(Number(persistedOrder?.client_id)).toBe(seed.activeClientId);\n    expect(Number(persistedOrder?.temp_id)).toBe(seed.activeTempId);\n  })",
       "corpus": "code",
-      "contentHash": "fa2efc2d4e031215"
+      "contentHash": "02a29a40d75ab662"
     },
     {
       "id": "tests/ordersLongTermNavigation.spec.ts#TC-01_-_Primary_navigation_tab_order__styling_pari",
@@ -15180,12 +15260,12 @@
       "parent": "CTMQ-86 - Orders New Order Popup Modal & Create Order Functionality",
       "name": "TC-05/TC-11 - Verify Save & Done (filled & open/unfilled), Start/End override, Close dismissal & Neon DB persistence",
       "startLine": 175,
-      "endLine": 251,
+      "endLine": 253,
       "fixtures": [],
       "locatorsUsed": [],
-      "code": "test('TC-05/TC-11 - Verify Save & Done (filled & open/unfilled), Start/End override, Close dismissal & Neon DB persistence', { tag: '@smoke' }, async ({\n    authenticatedOrdersPage,\n    cleanup,\n  }) => {\n    cleanup.trackCreated('order');\n    const seed = await authenticatedOrdersPage.seedTestMasterDataViaApi(\n      ordersData.generateRunTag('Done'),\n      cleanup\n    );\n    const baselineCounts = await authenticatedOrdersPage.getCoreTableCountsFromDb();\n\n    // 1. Filled order (with Active Temp) via top Save & Done\n    await authenticatedOrdersPage.openNewOrderModal();\n    await authenticatedOrdersPage.fillOrderForm({\n      clientSearchTerm: seed.activeClientName,\n      clientFullName: seed.activeClientName,\n      tempSearchTerm: seed.activeTempFirstName,\n      tempFullName: seed.activeTempFirstName,\n      jobDate: ordersData.sampleDates.filledOrder,\n      shiftLabel: seed.shiftName,\n      certification: seed.baseCertName,\n      specialty: seed.baseSpecName,\n    });\n    const filledResult = await authenticatedOrdersPage.submitAndCaptureOrderResponse('Save & Done');\n    expect(filledResult.status).toBe(201);\n    cleanup.trackOrder(filledResult.body?.id);\n    await expect(authenticatedOrdersPage.modalDialog).toBeHidden();\n    await expect(authenticatedOrdersPage.pageFeedbackBanner).toContainText(\n      ordersData.messages.createdOnPage\n    );\n\n    const filledRow = await authenticatedOrdersPage.getOrderFromDb(filledResult.body.id);\n    expect(filledRow).not.toBeNull();\n    expect(Number(filledRow!.client_id)).toBe(seed.activeClientId);\n    expect(Number(filledRow!.temp_id)).toBe(seed.activeTempId);\n    expect(filledRow!.certification).toBe(seed.baseCertName);\n    expect(filledRow!.specialty).toBe(seed.baseSpecName);\n\n    // 2. Open/unfilled order (no Temp) + editable Start/End override via top Save & Done\n    await authenticatedOrdersPage.openNewOrderModal();\n    await authenticatedOrdersPage.fillOrderForm({\n      clientSearchTerm: seed.activeClientName,\n      clientFullName: seed.activeClientName,\n      jobDate: ordersData.sampleDates.timeOverride,\n      shiftLabel: seed.shiftName,\n      overrideStartTime: ordersData.customTimes.overrideStart,\n      overrideEndTime: ordersData.customTimes.overrideEnd,\n      certification: seed.baseCertName,\n      specialty: seed.baseSpecName,\n    });\n    const openResult = await authenticatedOrdersPage.submitAndCaptureOrderResponse('Save & Done');\n    expect(openResult.status).toBe(201);\n    cleanup.trackOrder(openResult.body?.id);\n    await expect(authenticatedOrdersPage.modalDialog).toBeHidden();\n\n    const openRow = await authenticatedOrdersPage.getOrderFromDb(openResult.body.id);\n    expect(openRow).not.toBeNull();\n    expect(openRow!.temp_id).toBeNull();\n    expect(String(openRow!.start_time)).toContain(ordersData.customTimes.overrideStart);\n    expect(String(openRow!.end_time)).toContain(ordersData.customTimes.overrideEnd);\n\n    // 3. Close control dismisses modal without saving\n    await authenticatedOrdersPage.openNewOrderModal();\n    await authenticatedOrdersPage.fillJobDate(ordersData.sampleDates.dismissCheck);\n    const closePosts = await authenticatedOrdersPage.countOrderPostsDuring(async () => {\n      await authenticatedOrdersPage.closeModal();\n    });\n    expect(closePosts).toBe(0);\n\n    // 4. Core tables intact (zero data loss)\n    const postCounts = await authenticatedOrdersPage.getCoreTableCountsFromDb();\n    for (const [tableName, minCount] of Object.entries(baselineCounts)) {\n      expect(postCounts[tableName], `Core table ${tableName} must preserve records`).toBeGreaterThanOrEqual(\n        minCount\n      );\n    }\n  })",
+      "code": "test('TC-05/TC-11 - Verify Save & Done (filled & open/unfilled), Start/End override, Close dismissal & Neon DB persistence', { tag: '@smoke' }, async ({\n    authenticatedOrdersPage,\n    cleanup,\n  }) => {\n    cleanup.trackCreated('order');\n    const seed = await authenticatedOrdersPage.seedTestMasterDataViaApi(\n      ordersData.generateRunTag('Done'),\n      cleanup\n    );\n    const baselineIds = await authenticatedOrdersPage.getCoreTableBaselineIdsFromDb();\n\n    // 1. Filled order (with Active Temp) via top Save & Done\n    await authenticatedOrdersPage.openNewOrderModal();\n    await authenticatedOrdersPage.fillOrderForm({\n      clientSearchTerm: seed.activeClientName,\n      clientFullName: seed.activeClientName,\n      tempSearchTerm: seed.activeTempFirstName,\n      tempFullName: seed.activeTempFirstName,\n      jobDate: ordersData.sampleDates.filledOrder,\n      shiftLabel: seed.shiftName,\n      certification: seed.baseCertName,\n      specialty: seed.baseSpecName,\n    });\n    const filledResult = await authenticatedOrdersPage.submitAndCaptureOrderResponse('Save & Done');\n    expect(filledResult.status).toBe(201);\n    cleanup.trackOrder(filledResult.body?.id);\n    await expect(authenticatedOrdersPage.modalDialog).toBeHidden();\n    await expect(authenticatedOrdersPage.pageFeedbackBanner).toContainText(\n      ordersData.messages.createdOnPage\n    );\n\n    const filledRow = await authenticatedOrdersPage.getOrderFromDb(filledResult.body.id);\n    expect(filledRow).not.toBeNull();\n    expect(Number(filledRow!.client_id)).toBe(seed.activeClientId);\n    expect(Number(filledRow!.temp_id)).toBe(seed.activeTempId);\n    expect(filledRow!.certification).toBe(seed.baseCertName);\n    expect(filledRow!.specialty).toBe(seed.baseSpecName);\n\n    // 2. Open/unfilled order (no Temp) + editable Start/End override via top Save & Done\n    await authenticatedOrdersPage.openNewOrderModal();\n    await authenticatedOrdersPage.fillOrderForm({\n      clientSearchTerm: seed.activeClientName,\n      clientFullName: seed.activeClientName,\n      jobDate: ordersData.sampleDates.timeOverride,\n      shiftLabel: seed.shiftName,\n      overrideStartTime: ordersData.customTimes.overrideStart,\n      overrideEndTime: ordersData.customTimes.overrideEnd,\n      certification: seed.baseCertName,\n      specialty: seed.baseSpecName,\n    });\n    const openResult = await authenticatedOrdersPage.submitAndCaptureOrderResponse('Save & Done');\n    expect(openResult.status).toBe(201);\n    cleanup.trackOrder(openResult.body?.id);\n    await expect(authenticatedOrdersPage.modalDialog).toBeHidden();\n\n    const openRow = await authenticatedOrdersPage.getOrderFromDb(openResult.body.id);\n    expect(openRow).not.toBeNull();\n    expect(openRow!.temp_id).toBeNull();\n    expect(String(openRow!.start_time)).toContain(ordersData.customTimes.overrideStart);\n    expect(String(openRow!.end_time)).toContain(ordersData.customTimes.overrideEnd);\n\n    // 3. Close control dismisses modal without saving\n    await authenticatedOrdersPage.openNewOrderModal();\n    await authenticatedOrdersPage.fillJobDate(ordersData.sampleDates.dismissCheck);\n    const closePosts = await authenticatedOrdersPage.countOrderPostsDuring(async () => {\n      await authenticatedOrdersPage.closeModal();\n    });\n    expect(closePosts).toBe(0);\n\n    // 4. Core tables & permanent baseline records intact (parallel-safe, zero data loss)\n    const postCounts = await authenticatedOrdersPage.getCoreTableCountsFromDb();\n    for (const [tableName, count] of Object.entries(postCounts)) {\n      expect(count, `Core table ${tableName} is unexpectedly empty`).toBeGreaterThan(0);\n    }\n    const baselinePresent = await authenticatedOrdersPage.verifyCoreTableBaselineIdsInDb(baselineIds);\n    for (const [tableName, stillExists] of Object.entries(baselinePresent)) {\n      expect(stillExists, `Baseline record #${baselineIds[tableName]} missing from core table ${tableName}`).toBe(true);\n    }\n  })",
       "corpus": "code",
-      "contentHash": "2befd83cceceb0cc"
+      "contentHash": "6c227d859cf62e32"
     },
     {
       "id": "tests/ordersNewModal.spec.ts#TC-06_TC-07_-_Verify_Save___New_resets_to_defaults",
@@ -15193,8 +15273,8 @@
       "kind": "test",
       "parent": "CTMQ-86 - Orders New Order Popup Modal & Create Order Functionality",
       "name": "TC-06/TC-07 - Verify Save & New resets to defaults and Save & Clone retains values for rapid second order",
-      "startLine": 253,
-      "endLine": 330,
+      "startLine": 255,
+      "endLine": 332,
       "fixtures": [
         "authenticatedOrdersPage",
         "cleanup"
@@ -15210,8 +15290,8 @@
       "kind": "test",
       "parent": "CTMQ-86 - Orders New Order Popup Modal & Create Order Functionality",
       "name": "TC-10 - Verify POST /api/orders 401 auth guard, 400 validation matrix (loop-driven) & active-only API filters",
-      "startLine": 332,
-      "endLine": 376,
+      "startLine": 334,
+      "endLine": 378,
       "fixtures": [
         "authenticatedOrdersPage",
         "cleanup"
@@ -15692,9 +15772,9 @@
       "endLine": 161,
       "fixtures": [],
       "locatorsUsed": [],
-      "code": "test('TC-08 - Verify successful creation of a new Specialty with mapped certifications and active status', { tag: '@smoke' }, async ({\n    authenticatedSpecialtiesPage,\n    cleanup,\n  }) => {\n    cleanup.trackCreated('specialty');\n    const uniqueName = `${specialtiesData.testPayloads.validWithMapping.namePrefix}${Date.now()}`;\n    await authenticatedSpecialtiesPage.createSpecialty(\n      uniqueName,\n      specialtiesData.testPayloads.validWithMapping.certifications,\n      specialtiesData.testPayloads.validWithMapping.status\n    );\n\n    // Verify modal dismissed and feedback banner\n    await expect(authenticatedSpecialtiesPage.modalDialog).toBeHidden();\n    await expect(authenticatedSpecialtiesPage.feedbackBanner).toBeVisible();\n    await expect(authenticatedSpecialtiesPage.feedbackBanner).toContainText(\n      specialtiesData.validationMessages.createSuccess\n    );\n\n    // Verify record in table\n    const createdRow = authenticatedSpecialtiesPage.getSpecialtyRow(uniqueName);\n    await expect(createdRow).toBeVisible();\n\n    const certText = await authenticatedSpecialtiesPage.getCertificationMappingFor(uniqueName);\n    expect(certText.toLowerCase()).toContain('bls');\n    expect(certText.toLowerCase()).toContain('rn');\n\n    const statusPill = await authenticatedSpecialtiesPage.getStatusPillFor(uniqueName);\n    await expect(statusPill).toHaveText(specialtiesData.status.active);\n  })",
+      "code": "test('TC-08 - Verify successful creation of a new Specialty with mapped certifications and active status', { tag: '@smoke' }, async ({\n    authenticatedSpecialtiesPage,\n    cleanup,\n  }) => {\n    cleanup.trackCreated('specialty');\n    const uniqueName = `${specialtiesData.testPayloads.validWithMapping.namePrefix}${Date.now()}`;\n    await authenticatedSpecialtiesPage.createSpecialty(\n      uniqueName,\n      specialtiesData.testPayloads.validWithMapping.certifications,\n      specialtiesData.testPayloads.validWithMapping.status\n    );\n\n    // Verify modal dismissed and feedback banner\n    await expect(authenticatedSpecialtiesPage.modalDialog).toBeHidden();\n    await expect(authenticatedSpecialtiesPage.feedbackBanner).toBeVisible();\n    await expect(authenticatedSpecialtiesPage.feedbackBanner).toContainText(\n      specialtiesData.validationMessages.createSuccess\n    );\n\n    // Verify record in table (searches automatically if paginated past page 1)\n    const createdRow = await authenticatedSpecialtiesPage.findSpecialtyRow(uniqueName);\n    await expect(createdRow).toBeVisible();\n\n    const certText = await authenticatedSpecialtiesPage.getCertificationMappingFor(uniqueName);\n    expect(certText.toLowerCase()).toContain('bls');\n    expect(certText.toLowerCase()).toContain('rn');\n\n    const statusPill = await authenticatedSpecialtiesPage.getStatusPillFor(uniqueName);\n    await expect(statusPill).toHaveText(specialtiesData.status.active);\n  })",
       "corpus": "code",
-      "contentHash": "4bb88d0732520827"
+      "contentHash": "1cc533360df13a47"
     },
     {
       "id": "tests/specialties.spec.ts#TC-09_-_Verify_creation_of_Specialty_without_certi",
@@ -15709,9 +15789,9 @@
         "cleanup"
       ],
       "locatorsUsed": [],
-      "code": "test('TC-09 - Verify creation of Specialty without certification mapping', async ({\n    authenticatedSpecialtiesPage,\n    cleanup,\n  }) => {\n    cleanup.trackCreated('specialty');\n    const uniqueName = `${specialtiesData.testPayloads.validWithoutMapping.namePrefix}${Date.now()}`;\n    await authenticatedSpecialtiesPage.createSpecialty(\n      uniqueName,\n      [],\n      specialtiesData.testPayloads.validWithoutMapping.status\n    );\n\n    await expect(authenticatedSpecialtiesPage.modalDialog).toBeHidden();\n    await expect(authenticatedSpecialtiesPage.feedbackBanner).toBeVisible();\n\n    const createdRow = authenticatedSpecialtiesPage.getSpecialtyRow(uniqueName);\n    await expect(createdRow).toBeVisible();\n\n    const certText = await authenticatedSpecialtiesPage.getCertificationMappingFor(uniqueName);\n    expect(certText === '-' || certText === '').toBe(true);\n  })",
+      "code": "test('TC-09 - Verify creation of Specialty without certification mapping', async ({\n    authenticatedSpecialtiesPage,\n    cleanup,\n  }) => {\n    cleanup.trackCreated('specialty');\n    const uniqueName = `${specialtiesData.testPayloads.validWithoutMapping.namePrefix}${Date.now()}`;\n    await authenticatedSpecialtiesPage.createSpecialty(\n      uniqueName,\n      [],\n      specialtiesData.testPayloads.validWithoutMapping.status\n    );\n\n    await expect(authenticatedSpecialtiesPage.modalDialog).toBeHidden();\n    await expect(authenticatedSpecialtiesPage.feedbackBanner).toBeVisible();\n\n    const createdRow = await authenticatedSpecialtiesPage.findSpecialtyRow(uniqueName);\n    await expect(createdRow).toBeVisible();\n\n    const certText = await authenticatedSpecialtiesPage.getCertificationMappingFor(uniqueName);\n    expect(certText === '-' || certText === '').toBe(true);\n  })",
       "corpus": "code",
-      "contentHash": "8f7c6c7bd9d55781"
+      "contentHash": "c02b137c9d1cd866"
     },
     {
       "id": "tests/specialties.spec.ts#TC-10_-_Verify_client-side_required_field_validati",
@@ -15758,9 +15838,9 @@
         "cleanup"
       ],
       "locatorsUsed": [],
-      "code": "test('TC-12 - Verify Specialty Name maximum character length boundary (100 characters)', async ({\n    authenticatedSpecialtiesPage,\n    cleanup,\n  }) => {\n    cleanup.trackCreated('specialty');\n    await authenticatedSpecialtiesPage.openAddSpecialtyModal();\n    await expect(authenticatedSpecialtiesPage.specialtyNameInput).toHaveAttribute('maxlength', '100');\n\n    const boundaryName = specialtiesData.testPayloads.generate100CharName(Date.now());\n    expect(boundaryName.length).toBe(100);\n\n    await authenticatedSpecialtiesPage.fillSpecialtyName(boundaryName);\n    await authenticatedSpecialtiesPage.saveModal();\n\n    await expect(authenticatedSpecialtiesPage.modalDialog).toBeHidden();\n    await expect(authenticatedSpecialtiesPage.feedbackBanner).toBeVisible();\n\n    const createdRow = authenticatedSpecialtiesPage.getSpecialtyRow(boundaryName);\n    await expect(createdRow).toBeVisible();\n  })",
+      "code": "test('TC-12 - Verify Specialty Name maximum character length boundary (100 characters)', async ({\n    authenticatedSpecialtiesPage,\n    cleanup,\n  }) => {\n    cleanup.trackCreated('specialty');\n    await authenticatedSpecialtiesPage.openAddSpecialtyModal();\n    await expect(authenticatedSpecialtiesPage.specialtyNameInput).toHaveAttribute('maxlength', '100');\n\n    const boundaryName = specialtiesData.testPayloads.generate100CharName(Date.now());\n    expect(boundaryName.length).toBe(100);\n\n    await authenticatedSpecialtiesPage.fillSpecialtyName(boundaryName);\n    await authenticatedSpecialtiesPage.saveModal();\n\n    await expect(authenticatedSpecialtiesPage.modalDialog).toBeHidden();\n    await expect(authenticatedSpecialtiesPage.feedbackBanner).toBeVisible();\n\n    const createdRow = await authenticatedSpecialtiesPage.findSpecialtyRow(boundaryName);\n    await expect(createdRow).toBeVisible();\n  })",
       "corpus": "code",
-      "contentHash": "2765e9f059374ef9"
+      "contentHash": "58c297f91949c5eb"
     },
     {
       "id": "tests/specialties.spec.ts#TC-13_-_Verify_unauthenticated_access_protection_f",

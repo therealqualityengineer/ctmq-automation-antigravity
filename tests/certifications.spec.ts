@@ -141,8 +141,8 @@ test.describe('CTMQ-47 - Certifications Management under Admin General Settings'
       certificationsData.validationMessages.createSuccess
     );
 
-    // Verify row in table
-    const certRow = authenticatedCertificationsPage.getCertRow(certName);
+    // Verify row in table (searches automatically if paginated past page 1)
+    const certRow = await authenticatedCertificationsPage.findCertRow(certName);
     await expect(certRow).toBeVisible();
 
     // Verify mapped specialties text and active status pill
@@ -172,8 +172,8 @@ test.describe('CTMQ-47 - Certifications Management under Admin General Settings'
     await expect(authenticatedCertificationsPage.modalDialog).toBeHidden();
     await expect(authenticatedCertificationsPage.feedbackBanner).toBeVisible();
 
-    // Verify row in table
-    const certRow = authenticatedCertificationsPage.getCertRow(certName);
+    // Verify row in table (searches automatically if paginated past page 1)
+    const certRow = await authenticatedCertificationsPage.findCertRow(certName);
     await expect(certRow).toBeVisible();
 
     // Verify unmapped display ("-" or empty) and inactive status pill
@@ -201,7 +201,7 @@ test.describe('CTMQ-47 - Certifications Management under Admin General Settings'
     await expect(authenticatedCertificationsPage.modalDialog).toBeHidden();
     await expect(authenticatedCertificationsPage.feedbackBanner).toBeVisible();
 
-    const certRow = authenticatedCertificationsPage.getCertRow(certName);
+    const certRow = await authenticatedCertificationsPage.findCertRow(certName);
     await expect(certRow).toBeVisible();
 
     const mappingText = await authenticatedCertificationsPage.getMappedSpecialtiesFor(certName);
@@ -274,7 +274,7 @@ test.describe('CTMQ-47 - Certifications Management under Admin General Settings'
 
     // Direct reload to verify persistence and stability
     await authenticatedCertificationsPage.reloadPage();
-    const certRow = authenticatedCertificationsPage.getCertRow(cert100Char);
+    const certRow = await authenticatedCertificationsPage.findCertRow(cert100Char);
     await expect(certRow).toBeVisible();
   });
 });

@@ -1,10 +1,10 @@
 {
   "metadata": {
     "corpusName": "docs",
-    "generatedAt": "2026-12-08T07:50:30.326Z",
+    "generatedAt": "2026-12-08T08:27:41.963Z",
     "generator": "Domain & Evidence Doc Chunker v1.0 (Phase 5.2)",
     "totalFilesScanned": 2,
-    "totalChunks": 28,
+    "totalChunks": 29,
     "redactions": 1,
     "redactionByRule": {
       "inline_slash_credentials": 1
@@ -18,10 +18,10 @@
     "stats": {
       "filesProcessed": 2,
       "domainDocs": 10,
-      "gotchas": 18,
+      "gotchas": 19,
       "explorations": 0,
       "byEvidenceTier": {
-        "Active": 28
+        "Active": 29
       }
     }
   },
@@ -540,23 +540,42 @@
       "contentHash": "13e2fbeb9ad3640d"
     },
     {
-      "id": "context_docs/app_gotchas.md#18_how_to_add_new_learnings_here",
+      "id": "context_docs/app_gotchas.md#18_admin_table_pagination_past_page_1_parallel_db_count_race",
       "corpus": "docs",
       "file": "context_docs/app_gotchas.md",
       "kind": "gotcha",
       "docType": "gotcha",
       "parent": "Application Quirks, Timing & RCA Gotchas Memory Bank",
-      "name": "18. How to Add New Learnings Here",
-      "heading": "18. How to Add New Learnings Here",
-      "sectionPath": "Application Quirks, Timing & RCA Gotchas Memory Bank > 18. How to Add New Learnings Here",
-      "module": "general",
+      "name": "18. Admin Table Pagination Past Page 1, Parallel DB Count Races, Interleaved Order IDs & Async ZIP Hydration (`Jenkins Build #6 Triage`)",
+      "heading": "18. Admin Table Pagination Past Page 1, Parallel DB Count Races, Interleaved Order IDs & Async ZIP Hydration (`Jenkins Build #6 Triage`)",
+      "sectionPath": "Application Quirks, Timing & RCA Gotchas Memory Bank > 18. Admin Table Pagination Past Page 1, Parallel DB Count Races, Interleaved Order IDs & Async ZIP Hydration (`Jenkins Build #6 Triage`)",
+      "module": "orders",
       "evidenceTier": "Active",
       "evidenceWeight": 1,
       "startLine": 218,
-      "endLine": 223,
-      "signature": "[Active] Application Quirks, Timing & RCA Gotchas Memory Bank > 18. How to Add New Learnings Here",
-      "text": "## 18. How to Add New Learnings Here\nWhen you complete RCA on a failed test or discover an application quirk:\n1. Provide a clear **Symptom / Quirk** description.\n2. Provide the verified **Solution / Workaround** implemented in Page Objects or fixtures.\n3. Link the diagnostic script in `scratch/` (e.g. `[scratch/probe-<feature>.ts](file:///...)`).",
-      "contentHash": "39621a81246efd1a"
+      "endLine": 231,
+      "signature": "[Active] Application Quirks, Timing & RCA Gotchas Memory Bank > 18. Admin Table Pagination Past Page 1, Parallel DB Count Races, Interleaved Order IDs & Async ZIP Hydration (`Jenkins Build #6 Triage`)",
+      "text": "## 18. Admin Table Pagination Past Page 1, Parallel DB Count Races, Interleaved Order IDs & Async ZIP Hydration (`Jenkins Build #6 Triage`)\n- **Symptom / Quirk**:\n  1. `/admin/certifications` and `/admin/specialties` paginate 20 rows/page alphabetically. Once staging accumulates >20 records (e.g., from FK-protected order master records), newly created records starting with later letters (`PALS-QA-...`, `Pediatrics-QA-...`, `Orthopedics-QA-...`, `Specialty-100-Char-...`) land on Page 2, causing direct `getCertRow(name)` / `getSpecialtyRow(name)` visibility assertions to time out.\n  2. Comparing global `COUNT(*)` before/after (`getCoreTableCountsFromDb()`) under parallel Playwright workers (`workers >= 2`) causes false-positive `Table <name> lost records` failures whenever a sibling worker's `cleanup` fixture deletes a transient test record mid-test.\n  3. Asserting exact contiguous top Order IDs (`rowIds[0]`, `.slice(0, 3)`) in `ordersList.spec.ts` flakes when another parallel worker creates an intervening Order ID between seeded/created orders.\n  4. `BaseTempFormPage.fillZip()` only waits a hardcoded `300ms`; immediately reading `getCountyOptionTexts()` can return `[\"None\"]` before Render staging's ZIP lookup API responds.\n- **Solution**:\n  - Use `CertificationsPage.findCertRow(name)` and `SpecialtiesPage.findSpecialtyRow(name)` (which automatically fall back to query-matched `search(name)` when the row is not on Page 1), and match `search(query)` responses against `URL.searchParams` so reloads/refreshes cannot resolve `waitForResponse` prematurely.\n  - For parallel-safe read-only DB integrity checks, use `OrdersPage.getCoreTableBaselineIdsFromDb()` + `verifyCoreTableBaselineIdsInDb()` (verifying every core table is non-empty and its permanent `MIN(id)` baseline row persists) alongside direct `getOrderFromDb(id)` checks (coercing `pg` `BIGINT` strings with `Number(...)`).\n  - Assert strict descending order across all visible Order IDs AND filter `visibleIds` to the current test's own created IDs (`visibleIds.filter((id) => expectedIds.includes(id))`) to verify descending auto-refresh order safely under parallel workers.\n  - Use web-first `expect.poll(() => page.getCountyOptionTexts()).toContain(...)` when verifying async ZIP-to-County dropdown hydration.\n\n---",
+      "contentHash": "0084fb6b996dfcbb"
+    },
+    {
+      "id": "context_docs/app_gotchas.md#19_how_to_add_new_learnings_here",
+      "corpus": "docs",
+      "file": "context_docs/app_gotchas.md",
+      "kind": "gotcha",
+      "docType": "gotcha",
+      "parent": "Application Quirks, Timing & RCA Gotchas Memory Bank",
+      "name": "19. How to Add New Learnings Here",
+      "heading": "19. How to Add New Learnings Here",
+      "sectionPath": "Application Quirks, Timing & RCA Gotchas Memory Bank > 19. How to Add New Learnings Here",
+      "module": "general",
+      "evidenceTier": "Active",
+      "evidenceWeight": 1,
+      "startLine": 232,
+      "endLine": 237,
+      "signature": "[Active] Application Quirks, Timing & RCA Gotchas Memory Bank > 19. How to Add New Learnings Here",
+      "text": "## 19. How to Add New Learnings Here\nWhen you complete RCA on a failed test or discover an application quirk:\n1. Provide a clear **Symptom / Quirk** description.\n2. Provide the verified **Solution / Workaround** implemented in Page Objects or fixtures.\n3. Link the diagnostic script in `scratch/` (e.g. `[scratch/probe-<feature>.ts](file:///...)`).",
+      "contentHash": "7705b6e3ffd3a0bf"
     }
   ]
 }
