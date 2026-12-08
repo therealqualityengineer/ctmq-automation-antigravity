@@ -148,8 +148,8 @@ test.describe('CTMQ-46 - Specialties Management under Admin General Settings', {
       specialtiesData.validationMessages.createSuccess
     );
 
-    // Verify record in table
-    const createdRow = authenticatedSpecialtiesPage.getSpecialtyRow(uniqueName);
+    // Verify record in table (searches automatically if paginated past page 1)
+    const createdRow = await authenticatedSpecialtiesPage.findSpecialtyRow(uniqueName);
     await expect(createdRow).toBeVisible();
 
     const certText = await authenticatedSpecialtiesPage.getCertificationMappingFor(uniqueName);
@@ -175,7 +175,7 @@ test.describe('CTMQ-46 - Specialties Management under Admin General Settings', {
     await expect(authenticatedSpecialtiesPage.modalDialog).toBeHidden();
     await expect(authenticatedSpecialtiesPage.feedbackBanner).toBeVisible();
 
-    const createdRow = authenticatedSpecialtiesPage.getSpecialtyRow(uniqueName);
+    const createdRow = await authenticatedSpecialtiesPage.findSpecialtyRow(uniqueName);
     await expect(createdRow).toBeVisible();
 
     const certText = await authenticatedSpecialtiesPage.getCertificationMappingFor(uniqueName);
@@ -233,7 +233,7 @@ test.describe('CTMQ-46 - Specialties Management under Admin General Settings', {
     await expect(authenticatedSpecialtiesPage.modalDialog).toBeHidden();
     await expect(authenticatedSpecialtiesPage.feedbackBanner).toBeVisible();
 
-    const createdRow = authenticatedSpecialtiesPage.getSpecialtyRow(boundaryName);
+    const createdRow = await authenticatedSpecialtiesPage.findSpecialtyRow(boundaryName);
     await expect(createdRow).toBeVisible();
   });
 

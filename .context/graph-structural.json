@@ -2,9 +2,9 @@
   "metadata": {
     "version": "1.0.0",
     "partition": "structural",
-    "generatedAt": "2026-12-08T07:50:41.412Z",
-    "totalNodes": 180,
-    "totalEdges": 385,
+    "generatedAt": "2026-12-08T08:27:45.011Z",
+    "totalNodes": 181,
+    "totalEdges": 389,
     "nodeCountsByType": {
       "page_object": 20,
       "route": 30,
@@ -12,7 +12,7 @@
       "util": 7,
       "fixture": 39,
       "spec": 36,
-      "gotcha": 18
+      "gotcha": 19
     }
   },
   "nodes": {
@@ -74,7 +74,7 @@
       "module": "certifications",
       "chunkId": "pages/CertificationsPage.ts#CertificationsPage",
       "startLine": 4,
-      "endLine": 308
+      "endLine": 320
     },
     "page:pages/ClientDetailPage.ts": {
       "id": "page:pages/ClientDetailPage.ts",
@@ -144,7 +144,7 @@
       "module": "orders",
       "chunkId": "pages/OrdersPage.ts#OrdersPage",
       "startLine": 120,
-      "endLine": 1229
+      "endLine": 1269
     },
     "page:pages/ShiftsPage.ts": {
       "id": "page:pages/ShiftsPage.ts",
@@ -164,7 +164,7 @@
       "module": "specialties",
       "chunkId": "pages/SpecialtiesPage.ts#SpecialtiesPage",
       "startLine": 4,
-      "endLine": 308
+      "endLine": 320
     },
     "page:pages/StatusOptionsPage.ts": {
       "id": "page:pages/StatusOptionsPage.ts",
@@ -2102,16 +2102,27 @@
       "startLine": 206,
       "endLine": 217
     },
-    "gotcha:context_docs/app_gotchas.md#18_how_to_add_new_learnings_here": {
-      "id": "gotcha:context_docs/app_gotchas.md#18_how_to_add_new_learnings_here",
+    "gotcha:context_docs/app_gotchas.md#18_admin_table_pagination_past_page_1_parallel_db_count_race": {
+      "id": "gotcha:context_docs/app_gotchas.md#18_admin_table_pagination_past_page_1_parallel_db_count_race",
       "type": "gotcha",
-      "name": "18. How to Add New Learnings Here",
+      "name": "18. Admin Table Pagination Past Page 1, Parallel DB Count Races, Interleaved Order IDs & Async ZIP Hydration (`Jenkins Build #6 Triage`)",
       "file": "context_docs/app_gotchas.md",
-      "module": "general",
-      "chunkId": "context_docs/app_gotchas.md#18_how_to_add_new_learnings_here",
+      "module": "orders",
+      "chunkId": "context_docs/app_gotchas.md#18_admin_table_pagination_past_page_1_parallel_db_count_race",
       "evidenceTier": "Active",
       "startLine": 218,
-      "endLine": 223
+      "endLine": 231
+    },
+    "gotcha:context_docs/app_gotchas.md#19_how_to_add_new_learnings_here": {
+      "id": "gotcha:context_docs/app_gotchas.md#19_how_to_add_new_learnings_here",
+      "type": "gotcha",
+      "name": "19. How to Add New Learnings Here",
+      "file": "context_docs/app_gotchas.md",
+      "module": "general",
+      "chunkId": "context_docs/app_gotchas.md#19_how_to_add_new_learnings_here",
+      "evidenceTier": "Active",
+      "startLine": 232,
+      "endLine": 237
     }
   },
   "edges": [
@@ -2528,6 +2539,11 @@
     {
       "from": "page:pages/BaseTempFormPage.ts",
       "relation": "has_gotcha",
+      "to": "gotcha:context_docs/app_gotchas.md#18_admin_table_pagination_past_page_1_parallel_db_count_race"
+    },
+    {
+      "from": "page:pages/BaseTempFormPage.ts",
+      "relation": "has_gotcha",
       "to": "gotcha:context_docs/app_gotchas.md#7_dynamic_status_options_temp_client_status_length_constrain"
     },
     {
@@ -2549,6 +2565,11 @@
       "from": "page:pages/CertificationsPage.ts",
       "relation": "extends",
       "to": "page:pages/BasePage.ts"
+    },
+    {
+      "from": "page:pages/CertificationsPage.ts",
+      "relation": "has_gotcha",
+      "to": "gotcha:context_docs/app_gotchas.md#18_admin_table_pagination_past_page_1_parallel_db_count_race"
     },
     {
       "from": "page:pages/CertificationsPage.ts",
@@ -2777,6 +2798,11 @@
     },
     {
       "from": "page:pages/OrdersPage.ts",
+      "relation": "has_gotcha",
+      "to": "gotcha:context_docs/app_gotchas.md#18_admin_table_pagination_past_page_1_parallel_db_count_race"
+    },
+    {
+      "from": "page:pages/OrdersPage.ts",
       "relation": "imports_data",
       "to": "data:test-data/ordersData.ts"
     },
@@ -2889,6 +2915,11 @@
       "from": "page:pages/SpecialtiesPage.ts",
       "relation": "extends",
       "to": "page:pages/BasePage.ts"
+    },
+    {
+      "from": "page:pages/SpecialtiesPage.ts",
+      "relation": "has_gotcha",
+      "to": "gotcha:context_docs/app_gotchas.md#18_admin_table_pagination_past_page_1_parallel_db_count_race"
     },
     {
       "from": "page:pages/SpecialtiesPage.ts",
@@ -4457,6 +4488,10 @@
       },
       {
         "relation": "has_gotcha",
+        "to": "gotcha:context_docs/app_gotchas.md#18_admin_table_pagination_past_page_1_parallel_db_count_race"
+      },
+      {
+        "relation": "has_gotcha",
         "to": "gotcha:context_docs/app_gotchas.md#7_dynamic_status_options_temp_client_status_length_constrain"
       },
       {
@@ -4476,6 +4511,10 @@
       {
         "relation": "extends",
         "to": "page:pages/BasePage.ts"
+      },
+      {
+        "relation": "has_gotcha",
+        "to": "gotcha:context_docs/app_gotchas.md#18_admin_table_pagination_past_page_1_parallel_db_count_race"
       },
       {
         "relation": "has_gotcha",
@@ -4670,6 +4709,10 @@
         "to": "gotcha:context_docs/app_gotchas.md#17_fixture_promise_race_dangling_waits_mandatory_red_asteris"
       },
       {
+        "relation": "has_gotcha",
+        "to": "gotcha:context_docs/app_gotchas.md#18_admin_table_pagination_past_page_1_parallel_db_count_race"
+      },
+      {
         "relation": "imports_data",
         "to": "data:test-data/ordersData.ts"
       },
@@ -4766,6 +4809,10 @@
       {
         "relation": "extends",
         "to": "page:pages/BasePage.ts"
+      },
+      {
+        "relation": "has_gotcha",
+        "to": "gotcha:context_docs/app_gotchas.md#18_admin_table_pagination_past_page_1_parallel_db_count_race"
       },
       {
         "relation": "has_gotcha",
@@ -6458,6 +6505,24 @@
       {
         "relation": "navigates_route",
         "from": "page:pages/UserManagerPage.ts"
+      }
+    ],
+    "gotcha:context_docs/app_gotchas.md#18_admin_table_pagination_past_page_1_parallel_db_count_race": [
+      {
+        "relation": "has_gotcha",
+        "from": "page:pages/BaseTempFormPage.ts"
+      },
+      {
+        "relation": "has_gotcha",
+        "from": "page:pages/CertificationsPage.ts"
+      },
+      {
+        "relation": "has_gotcha",
+        "from": "page:pages/OrdersPage.ts"
+      },
+      {
+        "relation": "has_gotcha",
+        "from": "page:pages/SpecialtiesPage.ts"
       }
     ],
     "data:test-data/addTempData.ts": [

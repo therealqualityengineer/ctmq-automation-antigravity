@@ -968,6 +968,46 @@ export class OrdersPage extends BasePage {
     return Object.fromEntries(rows.map((r) => [r.tbl, Number(r.cnt)]));
   }
 
+  async getCoreTableBaselineIdsFromDb(): Promise<Record<string, number>> {
+    const rows = await queryDb<{ tbl: string; min_id: number }>(`
+      SELECT 'users' AS tbl, MIN(id)::int AS min_id FROM users
+      UNION ALL SELECT 'temps', MIN(id)::int FROM temps
+      UNION ALL SELECT 'clients', MIN(id)::int FROM clients
+      UNION ALL SELECT 'certifications', MIN(id)::int FROM certifications
+      UNION ALL SELECT 'specialties', MIN(id)::int FROM specialties
+      UNION ALL SELECT 'status_options', MIN(id)::int FROM status_options
+      UNION ALL SELECT 'shift_options', MIN(id)::int FROM shift_options
+      UNION ALL SELECT 'order_types', MIN(id)::int FROM order_types
+    `);
+    return Object.fromEntries(rows.map((r) => [r.tbl, Number(r.min_id)]));
+  }
+
+  async verifyCoreTableBaselineIdsInDb(baselineIds: Record<string, number>): Promise<Record<string, boolean>> {
+    const rows = await queryDb<{ tbl: string; exists_flag: boolean }>(
+      `
+      SELECT 'users' AS tbl, EXISTS(SELECT 1 FROM users WHERE id = $1) AS exists_flag
+      UNION ALL SELECT 'temps', EXISTS(SELECT 1 FROM temps WHERE id = $2)
+      UNION ALL SELECT 'clients', EXISTS(SELECT 1 FROM clients WHERE id = $3)
+      UNION ALL SELECT 'certifications', EXISTS(SELECT 1 FROM certifications WHERE id = $4)
+      UNION ALL SELECT 'specialties', EXISTS(SELECT 1 FROM specialties WHERE id = $5)
+      UNION ALL SELECT 'status_options', EXISTS(SELECT 1 FROM status_options WHERE id = $6)
+      UNION ALL SELECT 'shift_options', EXISTS(SELECT 1 FROM shift_options WHERE id = $7)
+      UNION ALL SELECT 'order_types', EXISTS(SELECT 1 FROM order_types WHERE id = $8)
+      `,
+      [
+        baselineIds.users,
+        baselineIds.temps,
+        baselineIds.clients,
+        baselineIds.certifications,
+        baselineIds.specialties,
+        baselineIds.status_options,
+        baselineIds.shift_options,
+        baselineIds.order_types,
+      ]
+    );
+    return Object.fromEntries(rows.map((r) => [r.tbl, Boolean(r.exists_flag)]));
+  }
+
   // ---------------------------------------------------------------------------
   // Orders List, Search, Pagination & Edit Order Helpers (CTMQ-96)
   // ---------------------------------------------------------------------------

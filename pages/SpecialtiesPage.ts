@@ -103,9 +103,24 @@ export class SpecialtiesPage extends BasePage {
   }
 
   async search(query: string): Promise<void> {
-    const responsePromise = this.page.waitForResponse(
-      (resp) => resp.url().includes('/api/admin/specialties') && resp.request().method() === 'GET'
-    );
+    const trimmed = query.trim().toLowerCase();
+    const responsePromise = this.page.waitForResponse((resp) => {
+      if (!resp.url().includes('/api/admin/specialties') || resp.request().method() !== 'GET') {
+        return false;
+      }
+      if (!trimmed) {
+        return true;
+      }
+      try {
+        const parsed = new URL(resp.url());
+        for (const val of parsed.searchParams.values()) {
+          if (val.trim().toLowerCase() === trimmed) return true;
+        }
+      } catch {
+        return resp.url().toLowerCase().includes(encodeURIComponent(trimmed));
+      }
+      return false;
+    });
     await this.searchInput.fill(query);
     await this.searchButton.click();
     await responsePromise;
@@ -221,11 +236,7 @@ export class SpecialtiesPage extends BasePage {
   }
 
   async openEditSpecialtyModal(name: string): Promise<void> {
-    let row = this.getSpecialtyRow(name);
-    if (!(await row.isVisible())) {
-      await this.search(name);
-      row = this.getSpecialtyRow(name);
-    }
+    const row = await this.findSpecialtyRow(name);
     await row.locator('td').first().click();
     await this.modalDialog.waitFor({ state: 'visible' });
   }
@@ -266,12 +277,17 @@ export class SpecialtiesPage extends BasePage {
       .first();
   }
 
-  async getCertificationMappingLocatorFor(name: string): Promise<Locator> {
+  async findSpecialtyRow(name: string): Promise<Locator> {
     let row = this.getSpecialtyRow(name);
     if (!(await row.isVisible())) {
       await this.search(name);
       row = this.getSpecialtyRow(name);
     }
+    return row;
+  }
+
+  async getCertificationMappingLocatorFor(name: string): Promise<Locator> {
+    const row = await this.findSpecialtyRow(name);
     return row.locator('td').nth(1);
   }
 
@@ -281,11 +297,7 @@ export class SpecialtiesPage extends BasePage {
   }
 
   async getStatusPillFor(name: string): Promise<Locator> {
-    let row = this.getSpecialtyRow(name);
-    if (!(await row.isVisible())) {
-      await this.search(name);
-      row = this.getSpecialtyRow(name);
-    }
+    const row = await this.findSpecialtyRow(name);
     return row.locator('td').nth(2).locator('span');
   }
 

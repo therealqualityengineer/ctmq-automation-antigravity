@@ -103,9 +103,24 @@ export class CertificationsPage extends BasePage {
   }
 
   async search(query: string): Promise<void> {
-    const responsePromise = this.page.waitForResponse(
-      (resp) => resp.url().includes('/api/admin/certifications') && resp.request().method() === 'GET'
-    );
+    const trimmed = query.trim().toLowerCase();
+    const responsePromise = this.page.waitForResponse((resp) => {
+      if (!resp.url().includes('/api/admin/certifications') || resp.request().method() !== 'GET') {
+        return false;
+      }
+      if (!trimmed) {
+        return true;
+      }
+      try {
+        const parsed = new URL(resp.url());
+        for (const val of parsed.searchParams.values()) {
+          if (val.trim().toLowerCase() === trimmed) return true;
+        }
+      } catch {
+        return resp.url().toLowerCase().includes(encodeURIComponent(trimmed));
+      }
+      return false;
+    });
     await this.searchInput.fill(query);
     await this.searchButton.click();
     await responsePromise;
@@ -221,11 +236,7 @@ export class CertificationsPage extends BasePage {
   }
 
   async openEditCertModal(name: string): Promise<void> {
-    let row = this.getCertRow(name);
-    if (!(await row.isVisible())) {
-      await this.search(name);
-      row = this.getCertRow(name);
-    }
+    const row = await this.findCertRow(name);
     await row.locator('td').first().click();
     await this.modalDialog.waitFor({ state: 'visible' });
   }
@@ -266,12 +277,17 @@ export class CertificationsPage extends BasePage {
       .first();
   }
 
-  async getMappedSpecialtiesLocatorFor(name: string): Promise<Locator> {
+  async findCertRow(name: string): Promise<Locator> {
     let row = this.getCertRow(name);
     if (!(await row.isVisible())) {
       await this.search(name);
       row = this.getCertRow(name);
     }
+    return row;
+  }
+
+  async getMappedSpecialtiesLocatorFor(name: string): Promise<Locator> {
+    const row = await this.findCertRow(name);
     return row.locator('td').nth(1);
   }
 
@@ -281,11 +297,7 @@ export class CertificationsPage extends BasePage {
   }
 
   async getStatusPillFor(name: string): Promise<Locator> {
-    let row = this.getCertRow(name);
-    if (!(await row.isVisible())) {
-      await this.search(name);
-      row = this.getCertRow(name);
-    }
+    const row = await this.findCertRow(name);
     return row.locator('td').nth(2).locator('span');
   }
 

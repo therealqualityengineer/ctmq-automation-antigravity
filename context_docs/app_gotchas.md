@@ -215,7 +215,21 @@ This living register records practical DOM quirks, timing workarounds, locator p
 
 ---
 
-## 18. How to Add New Learnings Here
+## 18. Admin Table Pagination Past Page 1, Parallel DB Count Races, Interleaved Order IDs & Async ZIP Hydration (`Jenkins Build #6 Triage`)
+- **Symptom / Quirk**:
+  1. `/admin/certifications` and `/admin/specialties` paginate 20 rows/page alphabetically. Once staging accumulates >20 records (e.g., from FK-protected order master records), newly created records starting with later letters (`PALS-QA-...`, `Pediatrics-QA-...`, `Orthopedics-QA-...`, `Specialty-100-Char-...`) land on Page 2, causing direct `getCertRow(name)` / `getSpecialtyRow(name)` visibility assertions to time out.
+  2. Comparing global `COUNT(*)` before/after (`getCoreTableCountsFromDb()`) under parallel Playwright workers (`workers >= 2`) causes false-positive `Table <name> lost records` failures whenever a sibling worker's `cleanup` fixture deletes a transient test record mid-test.
+  3. Asserting exact contiguous top Order IDs (`rowIds[0]`, `.slice(0, 3)`) in `ordersList.spec.ts` flakes when another parallel worker creates an intervening Order ID between seeded/created orders.
+  4. `BaseTempFormPage.fillZip()` only waits a hardcoded `300ms`; immediately reading `getCountyOptionTexts()` can return `["None"]` before Render staging's ZIP lookup API responds.
+- **Solution**:
+  - Use `CertificationsPage.findCertRow(name)` and `SpecialtiesPage.findSpecialtyRow(name)` (which automatically fall back to query-matched `search(name)` when the row is not on Page 1), and match `search(query)` responses against `URL.searchParams` so reloads/refreshes cannot resolve `waitForResponse` prematurely.
+  - For parallel-safe read-only DB integrity checks, use `OrdersPage.getCoreTableBaselineIdsFromDb()` + `verifyCoreTableBaselineIdsInDb()` (verifying every core table is non-empty and its permanent `MIN(id)` baseline row persists) alongside direct `getOrderFromDb(id)` checks (coercing `pg` `BIGINT` strings with `Number(...)`).
+  - Assert strict descending order across all visible Order IDs AND filter `visibleIds` to the current test's own created IDs (`visibleIds.filter((id) => expectedIds.includes(id))`) to verify descending auto-refresh order safely under parallel workers.
+  - Use web-first `expect.poll(() => page.getCountyOptionTexts()).toContain(...)` when verifying async ZIP-to-County dropdown hydration.
+
+---
+
+## 19. How to Add New Learnings Here
 When you complete RCA on a failed test or discover an application quirk:
 1. Provide a clear **Symptom / Quirk** description.
 2. Provide the verified **Solution / Workaround** implemented in Page Objects or fixtures.

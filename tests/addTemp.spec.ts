@@ -59,9 +59,11 @@ test.describe('CTMQ-9 - Add Temp Details Form & Persistence Suite', { tag: ['@re
 
   test('TC-05 - Multi-match ZIP to County selection dropdown', async ({ authenticatedAddTempPage }) => {
     await authenticatedAddTempPage.fillZip(addTempData.zipLookups.singleMatchHampden.zip);
+    await expect
+      .poll(async () => authenticatedAddTempPage.getCountyOptionTexts())
+      .toContain(addTempData.zipLookups.singleMatchHampden.county);
     const options = await authenticatedAddTempPage.getCountyOptionTexts();
     expect(options.length).toBeGreaterThanOrEqual(1);
-    expect(options).toContain(addTempData.zipLookups.singleMatchHampden.county);
   });
 
   test('TC-06 - Standard 5-digit ZIP format acceptance and length constraint', async ({ authenticatedAddTempPage }) => {

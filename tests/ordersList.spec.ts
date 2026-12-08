@@ -55,13 +55,15 @@ test.describe('CTMQ-96 - Orders Paginated List, Descending Order ID, Search & Ed
     expect(layout.headers).toEqual([...ordersData.list.tableHeaders]);
     expect(layout.paginationText).toMatch(/^Page \d+ of \d+ \(\d+ total\)$/);
 
-    // Verify strictly descending unique numeric Order IDs with latest seeded orders on top
+    // Verify strictly descending unique numeric Order IDs with our seeded orders present in descending order
     expect(layout.rowIds.length).toBeGreaterThanOrEqual(2);
     for (let i = 1; i < layout.rowIds.length; i++) {
       expect(layout.rowIds[i - 1]).toBeGreaterThan(layout.rowIds[i]);
     }
-    expect(layout.rowIds[0]).toBe(openOrderId);
-    expect(layout.rowIds[1]).toBe(filledOrderId);
+    expect(layout.rowIds.filter((id) => id === openOrderId || id === filledOrderId)).toEqual([
+      openOrderId,
+      filledOrderId,
+    ]);
 
     // Verify clickable blue Order ID link styling
     expect(layout.firstOrderIdLink).not.toBeNull();
@@ -102,8 +104,12 @@ test.describe('CTMQ-96 - Orders Paginated List, Descending Order ID, Search & Ed
     await expect(authenticatedOrdersPage.modalDialog).toBeHidden();
     await expect(authenticatedOrdersPage.pageFeedbackBanner).toContainText(ordersData.messages.createdOnPage);
     await expect
-      .poll(async () => (await authenticatedOrdersPage.getVisibleOrderIds())[0])
-      .toBe(saveDoneId);
+      .poll(async () => authenticatedOrdersPage.getVisibleOrderIds())
+      .toContain(saveDoneId);
+    const afterSaveDoneIds = await authenticatedOrdersPage.getVisibleOrderIds();
+    for (let i = 1; i < afterSaveDoneIds.length; i++) {
+      expect(afterSaveDoneIds[i - 1]).toBeGreaterThan(afterSaveDoneIds[i]);
+    }
 
     // TC-02b: Auto-refresh after Save & New + Save & Clone followed by Close
     await authenticatedOrdersPage.openNewOrderModal();
@@ -134,9 +140,17 @@ test.describe('CTMQ-96 - Orders Paginated List, Descending Order ID, Search & Ed
     cleanup.trackOrder(saveCloneId);
 
     await authenticatedOrdersPage.closeModal();
+    const expectedIds = [saveCloneId, saveNewId, saveDoneId];
     await expect
-      .poll(async () => (await authenticatedOrdersPage.getVisibleOrderIds()).slice(0, 3))
-      .toEqual([saveCloneId, saveNewId, saveDoneId]);
+      .poll(async () => {
+        const visibleIds = await authenticatedOrdersPage.getVisibleOrderIds();
+        return visibleIds.filter((id) => expectedIds.includes(id));
+      })
+      .toEqual(expectedIds);
+    const afterCloneIds = await authenticatedOrdersPage.getVisibleOrderIds();
+    for (let i = 1; i < afterCloneIds.length; i++) {
+      expect(afterCloneIds[i - 1]).toBeGreaterThan(afterCloneIds[i]);
+    }
   });
 
   test('TC-03 - Verify clickable blue Order ID link opens pre-filled editable Order popup and persists edits in-place', { tag: '@smoke' }, async ({
@@ -431,7 +445,7 @@ test.describe('CTMQ-96 - Orders Paginated List, Descending Order ID, Search & Ed
     authenticatedOrdersPage,
     cleanup,
   }) => {
-    const baselineCounts = await authenticatedOrdersPage.getCoreTableCountsFromDb();
+    const baselineIds = await authenticatedOrdersPage.getCoreTableBaselineIdsFromDb();
 
     // 1. Unauthenticated GET /api/orders -> 401
     const unauthStatus = await authenticatedOrdersPage.listOrdersUnauthenticatedViaApi();
@@ -487,10 +501,18 @@ test.describe('CTMQ-96 - Orders Paginated List, Descending Order ID, Search & Ed
     expect(specialSearchRes.status).toBe(200);
     expect(specialSearchRes.data.items).toEqual([]);
 
-    // 4. Verify core DB tables preserved (no destructive data loss)
+    // 4. Verify core DB tables & permanent baseline records preserved (parallel-safe, no destructive data loss)
     const afterCounts = await authenticatedOrdersPage.getCoreTableCountsFromDb();
-    for (const [table, baseCount] of Object.entries(baselineCounts)) {
-      expect(afterCounts[table], `Table ${table} lost records`).toBeGreaterThanOrEqual(baseCount);
+    for (const [table, count] of Object.entries(afterCounts)) {
+      expect(count, `Table ${table} is unexpectedly empty`).toBeGreaterThan(0);
     }
+    const baselinePresent = await authenticatedOrdersPage.verifyCoreTableBaselineIdsInDb(baselineIds);
+    for (const [table, stillExists] of Object.entries(baselinePresent)) {
+      expect(stillExists, `Baseline record #${baselineIds[table]} missing from table ${table}`).toBe(true);
+    }
+    const persistedOrder = await authenticatedOrdersPage.getOrderFromDb(createdOrderId);
+    expect(persistedOrder).not.toBeNull();
+    expect(Number(persistedOrder?.client_id)).toBe(seed.activeClientId);
+    expect(Number(persistedOrder?.temp_id)).toBe(seed.activeTempId);
   });
 });
