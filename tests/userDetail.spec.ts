@@ -1,9 +1,9 @@
 import { test, expect } from '../fixtures/customFixtures';
 import { userDetailData } from '../test-data/userDetailData';
 
-test.describe('CTMQ-56 - Align User Profile page with Temp and Client View/Edit mode pattern', () => {
+test.describe('CTMQ-56 - Align User Profile page with Temp and Client View/Edit mode pattern', { tag: ['@regression', '@CTMQ-56'] }, () => {
 
-  test('TC-01 - Default View Mode Verification', async ({
+  test('TC-01 - Default View Mode Verification', { tag: '@smoke' }, async ({
     authenticatedUserDetailPage,
     page,
   }) => {
@@ -83,7 +83,7 @@ test.describe('CTMQ-56 - Align User Profile page with Temp and Client View/Edit 
     }
   });
 
-  test('TC-04 - Save User Changes with In-Page Feedback', async ({
+  test('TC-04 - Save User Changes with In-Page Feedback', { tag: '@smoke' }, async ({
     authenticatedUserDetailPage,
     page,
   }) => {

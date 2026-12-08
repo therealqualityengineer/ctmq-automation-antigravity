@@ -1,0 +1,1209 @@
+import { Page, Locator } from '@playwright/test';
+import { BasePage } from './BasePage';
+import { TestCleanup } from '../utils/testCleanup';
+import { queryDb, queryOne } from '../utils/dbClient';
+import { getStagingOrigin } from '../utils/envConfig';
+import { OrderSeedContext, ordersData } from '../test-data/ordersData';
+
+export type OrderSaveAction = 'Save & Done' | 'Save & New' | 'Save & Clone';
+
+export interface FillOrderInput {
+  clientSearchTerm: string;
+  clientFullName: string;
+  tempSearchTerm?: string;
+  tempFullName?: string;
+  jobDate: string;
+  orderTypeLabel?: string;
+  shiftLabel: string;
+  overrideStartTime?: string;
+  overrideEndTime?: string;
+  certification: string;
+  specialty: string;
+}
+
+export interface FillLongTermOrderInput extends Omit<FillOrderInput, 'jobDate'> {
+  startDate: string;
+  endDate: string;
+}
+
+export interface ModalCardLayoutSnapshot {
+  directChildCount: number;
+  headerBottom: number;
+  actionBarTop: number;
+  actionBarBottom: number;
+  bodyTop: number;
+  bodyOverflowY: string;
+  bodyPaddingBottomPx: number;
+  bodyBorderBottomWidthPx: number;
+  hasTrailingSiblingAfterBody: boolean;
+  topActionBarButtons: string[];
+  buttonCounts: Record<string, number>;
+}
+
+export interface PinnedScrollSnapshot {
+  cardHeight: number;
+  maxAllowedHeight: number;
+  fitsMaxH90vh: boolean;
+  headerPinned: boolean;
+  actionBarPinned: boolean;
+  scrolled: boolean;
+  bodyPaddingBottomPx: number;
+  hasTrailingSiblingAfterBody: boolean;
+}
+
+export interface SavingStateSubmitResult {
+  status: number;
+  body: any;
+  savingTextSeen: boolean;
+  allButtonsDisabledWhileSaving: boolean;
+}
+
+export interface OrderDbRow {
+  id: string;
+  client_id: string;
+  temp_id: string | null;
+  job_date: Date | string;
+  shift_option_id: string;
+  start_time: string;
+  end_time: string;
+  certification: string;
+  specialty: string;
+  order_type_id: string;
+}
+
+export interface OrdersListLayoutSnapshot {
+  asideCount: number;
+  tableWrapperHasOverflowXAuto: boolean;
+  headers: string[];
+  rowIds: number[];
+  paginationText: string;
+  firstOrderIdLink: {
+    tag: string;
+    className: string;
+    color: string;
+    cursor: string;
+  } | null;
+}
+
+export interface EditFormValuesSnapshot {
+  client: string;
+  temp: string;
+  jobDate: string;
+  shiftValue: string;
+  startTime: string;
+  endTime: string;
+  certificationText: string;
+  specialtyText: string;
+  orderTypeValue: string;
+  allFieldsEditable: boolean;
+}
+
+function to24HourTime(raw: string): string {
+  const trimmed = String(raw || '').trim();
+  const ampmMatch = /^(\d{1,2}):(\d{2})\s*(AM|PM)$/i.exec(trimmed);
+  if (ampmMatch) {
+    let hour = Number(ampmMatch[1]);
+    const minute = ampmMatch[2];
+    const period = ampmMatch[3].toUpperCase();
+    if (period === 'PM' && hour < 12) hour += 12;
+    if (period === 'AM' && hour === 12) hour = 0;
+    return `${String(hour).padStart(2, '0')}:${minute}`;
+  }
+  const hhmm = /^(\d{2}:\d{2})/.exec(trimmed);
+  return hhmm ? hhmm[1] : trimmed;
+}
+
+function escapeRegExp(text: string): string {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+export class OrdersPage extends BasePage {
+  readonly heading: Locator;
+  readonly newButton: Locator;
+  readonly pageFeedbackBanner: Locator;
+  readonly searchInput: Locator;
+  readonly listSearchButton: Locator;
+  readonly ordersTable: Locator;
+  readonly tableHeaders: Locator;
+  readonly tableBodyRows: Locator;
+  readonly tableErrorCell: Locator;
+  readonly previousPageButton: Locator;
+  readonly nextPageButton: Locator;
+
+  readonly modalDialog: Locator;
+  readonly modalTitle: Locator;
+  readonly modalCloseButton: Locator;
+  readonly modalFeedbackBanner: Locator;
+
+  readonly clientInput: Locator;
+  readonly clientSearchButton: Locator;
+  readonly clientBrowseButton: Locator;
+  readonly clientClearButton: Locator;
+
+  readonly tempInput: Locator;
+  readonly tempSearchButton: Locator;
+  readonly tempBrowseButton: Locator;
+  readonly tempClearButton: Locator;
+
+  readonly jobDateInput: Locator;
+  readonly startDateInput: Locator;
+  readonly endDateInput: Locator;
+  readonly orderTypeSelect: Locator;
+  readonly shiftSelect: Locator;
+  readonly startTimeInput: Locator;
+  readonly endTimeInput: Locator;
+  readonly certificationTrigger: Locator;
+  readonly specialtyTrigger: Locator;
+
+  constructor(page: Page) {
+    super(page);
+    this.heading = page.locator('main h1').first();
+    this.newButton = page.getByRole('button', { name: ordersData.buttons.newOrder, exact: true });
+    this.pageFeedbackBanner = page.locator('main [role="status"], main [role="alert"]').first();
+    this.searchInput = page.getByPlaceholder(ordersData.list.searchPlaceholder);
+    this.listSearchButton = page.locator('main form button[type="submit"]').first();
+    this.ordersTable = page.locator('main table').first();
+    this.tableHeaders = this.ordersTable.locator('thead th');
+    this.tableBodyRows = this.ordersTable.locator('tbody tr');
+    this.tableErrorCell = this.ordersTable.locator('tbody td.text-red-700').first();
+    this.previousPageButton = page.getByRole('button', { name: ordersData.buttons.previous, exact: true });
+    this.nextPageButton = page.getByRole('button', { name: ordersData.buttons.next, exact: true });
+
+    this.modalDialog = page.locator('[role="dialog"][aria-labelledby="order-form-modal-title"]');
+    this.modalTitle = this.modalDialog.locator('#order-form-modal-title');
+    this.modalCloseButton = this.modalDialog.locator('button[aria-label="Close"]');
+    this.modalFeedbackBanner = this.modalDialog.locator('[role="status"], [role="alert"]').first();
+
+    this.clientInput = this.modalDialog.locator('#order-client');
+    this.clientSearchButton = this.modalDialog.getByRole('button', { name: ordersData.buttons.search, exact: true }).nth(0);
+    this.clientBrowseButton = this.modalDialog.getByRole('button', { name: ordersData.buttons.browse, exact: true }).nth(0);
+    this.clientClearButton = this.modalDialog.getByRole('button', { name: ordersData.buttons.clear, exact: true }).nth(0);
+
+    this.tempInput = this.modalDialog.locator('#order-temp');
+    this.tempSearchButton = this.modalDialog.getByRole('button', { name: ordersData.buttons.search, exact: true }).nth(1);
+    this.tempBrowseButton = this.modalDialog.getByRole('button', { name: ordersData.buttons.browse, exact: true }).nth(1);
+    this.tempClearButton = this.modalDialog.getByRole('button', { name: ordersData.buttons.clear, exact: true }).nth(1);
+
+    this.jobDateInput = this.modalDialog.locator('#order-job-date');
+    this.startDateInput = this.modalDialog.locator('#order-start-date');
+    this.endDateInput = this.modalDialog.locator('#order-end-date');
+    this.orderTypeSelect = this.modalDialog.locator('#order-type');
+    this.shiftSelect = this.modalDialog.locator('#order-shift');
+    this.startTimeInput = this.modalDialog.locator('#order-start-time');
+    this.endTimeInput = this.modalDialog.locator('#order-end-time');
+    this.certificationTrigger = this.modalDialog.locator('#order-certification');
+    this.specialtyTrigger = this.modalDialog.locator('#order-specialty');
+  }
+
+  async gotoOrders(): Promise<void> {
+    await this.navigate(ordersData.route);
+    await this.heading.waitFor({ state: 'visible' });
+  }
+
+  async gotoLongTerm(): Promise<void> {
+    await this.navigate(ordersData.longTermRoute);
+    await this.heading.waitFor({ state: 'visible' });
+  }
+
+  async openNewOrderModal(): Promise<void> {
+    await this.newButton.click();
+    await this.modalDialog.waitFor({ state: 'visible' });
+    // Wait until dynamic Order Type & Shift options finish initial mount
+    await this.orderTypeSelect.locator('option').nth(1).waitFor({ state: 'attached', timeout: 10000 });
+  }
+
+  async openNewLongTermOrderModal(): Promise<void> {
+    await this.newButton.click();
+    await this.modalDialog.waitFor({ state: 'visible' });
+    await this.orderTypeSelect.locator('option').nth(1).waitFor({ state: 'attached', timeout: 10000 });
+  }
+
+  async openEditOrderModalById(orderId: number | string): Promise<void> {
+    const orderIdButton = this.page
+      .locator('tbody tr td:first-child')
+      .getByRole('button', { name: String(orderId), exact: true })
+      .first();
+    await orderIdButton.waitFor({ state: 'visible', timeout: 10000 });
+    await orderIdButton.click();
+    await this.modalDialog.waitFor({ state: 'visible' });
+    await this.orderTypeSelect.locator('option').nth(1).waitFor({ state: 'attached', timeout: 10000 });
+    await this.page.waitForFunction(
+      () => {
+        const dateEl = document.querySelector<HTMLInputElement>('#order-job-date');
+        const shiftEl = document.querySelector<HTMLSelectElement>('#order-shift');
+        return Boolean(dateEl && dateEl.value && shiftEl && shiftEl.value);
+      },
+      { timeout: 10000 }
+    );
+  }
+
+  async closeModal(): Promise<void> {
+    await this.modalCloseButton.click();
+    await this.modalDialog.waitFor({ state: 'hidden' });
+  }
+
+  getToolbarButton(label: string): Locator {
+    return this.modalDialog.getByRole('button', { name: label, exact: true }).first();
+  }
+
+  async getToolbarActionLayout(label: string): Promise<{ count: number; ys: number[] }> {
+    return this.modalDialog.evaluate((el, btnLabel) => {
+      const matches = Array.from(el.querySelectorAll('button')).filter(
+        (b) => b.textContent?.trim() === btnLabel
+      );
+      return {
+        count: matches.length,
+        ys: matches.map((b) => Math.round(b.getBoundingClientRect().y)),
+      };
+    }, label);
+  }
+
+  async getModalCardLayout(actionLabels: readonly string[]): Promise<ModalCardLayoutSnapshot> {
+    return this.modalDialog.evaluate((el, labels) => {
+      const card = el.firstElementChild || el;
+      const children = Array.from(card.children);
+      const header = children[0];
+      const actionBar = children[1];
+      const body = children[2];
+
+      const headerRect = header.getBoundingClientRect();
+      const actionBarRect = actionBar.getBoundingClientRect();
+      const bodyRect = body.getBoundingClientRect();
+      const bodyStyle = window.getComputedStyle(body);
+
+      const topActionBarButtons = Array.from(actionBar.querySelectorAll('button')).map((b) =>
+        (b.textContent || '').trim()
+      );
+      const buttonCounts: Record<string, number> = {};
+      const allButtons = Array.from(el.querySelectorAll('button'));
+      for (const label of labels) {
+        buttonCounts[label] = allButtons.filter((b) => (b.textContent || '').trim() === label).length;
+      }
+
+      return {
+        directChildCount: children.length,
+        headerBottom: Math.round(headerRect.bottom),
+        actionBarTop: Math.round(actionBarRect.top),
+        actionBarBottom: Math.round(actionBarRect.bottom),
+        bodyTop: Math.round(bodyRect.top),
+        bodyOverflowY: bodyStyle.overflowY,
+        bodyPaddingBottomPx: parseFloat(bodyStyle.paddingBottom) || 0,
+        bodyBorderBottomWidthPx: parseFloat(bodyStyle.borderBottomWidth) || 0,
+        hasTrailingSiblingAfterBody: body.nextElementSibling !== null,
+        topActionBarButtons,
+        buttonCounts,
+      };
+    }, [...actionLabels]);
+  }
+
+  async verifyPinnedHeaderAndActionBarOnScroll(): Promise<PinnedScrollSnapshot> {
+    return this.modalDialog.evaluate((el) => {
+      const card = el.firstElementChild || el;
+      const cardRect = card.getBoundingClientRect();
+      const maxAllowedHeight = Math.round(window.innerHeight * 0.9) + 2;
+      const heading = card.querySelector('h1, h2, h3');
+      const saveDoneBtn = Array.from(card.querySelectorAll('button')).find(
+        (b) => (b.textContent || '').trim() === 'Save & Done'
+      );
+      const scrollEl = Array.from(card.children).find((node) => {
+        const st = window.getComputedStyle(node);
+        return st.overflowY === 'auto' || st.overflowY === 'scroll';
+      });
+
+      const beforeHeaderTop = heading ? Math.round(heading.getBoundingClientRect().top) : -1;
+      const beforeBarTop = saveDoneBtn ? Math.round(saveDoneBtn.getBoundingClientRect().top) : -1;
+
+      let scrolled = false;
+      let bodyPaddingBottomPx = 0;
+      let hasTrailingSiblingAfterBody = true;
+      if (scrollEl) {
+        scrollEl.scrollTop = scrollEl.scrollHeight;
+        scrolled = scrollEl.scrollTop > 0;
+        bodyPaddingBottomPx = parseFloat(window.getComputedStyle(scrollEl).paddingBottom) || 0;
+        hasTrailingSiblingAfterBody = scrollEl.nextElementSibling !== null;
+      }
+
+      const afterHeaderTop = heading ? Math.round(heading.getBoundingClientRect().top) : -2;
+      const afterBarTop = saveDoneBtn ? Math.round(saveDoneBtn.getBoundingClientRect().top) : -2;
+
+      return {
+        cardHeight: Math.round(cardRect.height),
+        maxAllowedHeight,
+        fitsMaxH90vh: Math.round(cardRect.height) <= maxAllowedHeight,
+        headerPinned: beforeHeaderTop >= 0 && beforeHeaderTop === afterHeaderTop,
+        actionBarPinned: beforeBarTop >= 0 && beforeBarTop === afterBarTop,
+        scrolled,
+        bodyPaddingBottomPx,
+        hasTrailingSiblingAfterBody,
+      };
+    });
+  }
+
+  async getFieldLabelAsteriskState(htmlFor: string): Promise<{ text: string; hasRedAsterisk: boolean }> {
+    return this.modalDialog.evaluate((el, targetFor) => {
+      const label = el.querySelector(`label[for="${targetFor}"]`);
+      if (!label) return { text: '', hasRedAsterisk: false };
+      const star = label.querySelector('.text-red-500, .text-red-600');
+      return {
+        text: label.textContent?.trim() || '',
+        hasRedAsterisk: Boolean(star && star.textContent?.includes('*')),
+      };
+    }, htmlFor);
+  }
+
+  async findExcludedLegacyTerms(terms: string[]): Promise<string[]> {
+    return this.modalDialog.evaluate((el, forbidden) => {
+      const text = (el.textContent || '').toLowerCase();
+      return forbidden.filter((term) => text.includes(term.toLowerCase()));
+    }, terms);
+  }
+
+  // --- Client Lookup Actions ---
+  async browseClients(): Promise<void> {
+    await Promise.all([
+      this.page.waitForResponse((r) => r.url().includes('/api/clients') && r.request().method() === 'GET'),
+      this.clientBrowseButton.click(),
+    ]);
+    await this.modalDialog.getByText('Active Clients', { exact: true }).waitFor({ state: 'visible' });
+  }
+
+  async searchClient(query: string, viaEnter: boolean = false): Promise<void> {
+    await this.clientInput.fill(query);
+    await Promise.all([
+      this.page.waitForResponse((r) => r.url().includes('/api/clients') && r.request().method() === 'GET'),
+      viaEnter ? this.clientInput.press('Enter') : this.clientSearchButton.click(),
+    ]);
+    await this.modalDialog.getByText('Matching Active Clients', { exact: true }).waitFor({ state: 'visible' });
+  }
+
+  getClientMatchOption(clientName: string): Locator {
+    return this.modalDialog.getByRole('button', { name: new RegExp(escapeRegExp(clientName)) }).first();
+  }
+
+  async selectClientMatch(clientName: string): Promise<void> {
+    await this.getClientMatchOption(clientName).click();
+  }
+
+  async clearClient(): Promise<void> {
+    await this.clientClearButton.click();
+  }
+
+  async getModalText(): Promise<string> {
+    return (await this.modalDialog.innerText()) || '';
+  }
+
+  // --- Temp Lookup Actions ---
+  async browseTemps(): Promise<void> {
+    await Promise.all([
+      this.page.waitForResponse((r) => r.url().includes('/api/temps') && r.request().method() === 'GET'),
+      this.tempBrowseButton.click(),
+    ]);
+    await this.modalDialog.getByText('Active Temps', { exact: true }).waitFor({ state: 'visible' });
+  }
+
+  async searchTemp(query: string, viaEnter: boolean = false): Promise<void> {
+    await this.tempInput.fill(query);
+    await Promise.all([
+      this.page.waitForResponse((r) => r.url().includes('/api/temps') && r.request().method() === 'GET'),
+      viaEnter ? this.tempInput.press('Enter') : this.tempSearchButton.click(),
+    ]);
+    await this.modalDialog.getByText('Matching Active Temps', { exact: true }).waitFor({ state: 'visible' });
+  }
+
+  getTempMatchOption(tempName: string): Locator {
+    return this.modalDialog.getByRole('button', { name: new RegExp(escapeRegExp(tempName)) }).first();
+  }
+
+  async selectTempMatch(tempName: string): Promise<void> {
+    await this.getTempMatchOption(tempName).click();
+  }
+
+  async clearTemp(): Promise<void> {
+    await this.tempClearButton.click();
+  }
+
+  // --- Form Controls ---
+  async fillJobDate(dateIso: string): Promise<void> {
+    await this.jobDateInput.fill(dateIso);
+  }
+
+  async selectOrderTypeByLabel(label: string): Promise<void> {
+    await this.orderTypeSelect.selectOption({ label });
+  }
+
+  async getSelectedOrderTypeText(): Promise<string> {
+    return this.orderTypeSelect.evaluate(
+      (s: HTMLSelectElement) => s.options[s.selectedIndex]?.textContent?.trim() || ''
+    );
+  }
+
+  async getOrderTypeOptionTexts(): Promise<string[]> {
+    return this.getSelectOptionTexts(this.orderTypeSelect);
+  }
+
+  async selectShiftByLabel(label: string): Promise<void> {
+    await this.shiftSelect.selectOption({ label });
+  }
+
+  async fillStartAndEndTime(startTime: string, endTime: string): Promise<void> {
+    await this.startTimeInput.fill(startTime);
+    await this.endTimeInput.fill(endTime);
+  }
+
+  private async openSearchableListbox(triggerId: 'order-certification' | 'order-specialty'): Promise<Locator> {
+    const container = this.modalDialog.locator(`#${triggerId}`).locator('xpath=..');
+    const listbox = container.locator('[role="listbox"]');
+    if (!(await listbox.isVisible())) {
+      await this.modalDialog.locator(`#${triggerId}`).click();
+      await listbox.waitFor({ state: 'visible' });
+    }
+    return container;
+  }
+
+  async getCertificationDropdownOptions(): Promise<string[]> {
+    const container = await this.openSearchableListbox('order-certification');
+    const texts = await container.locator('[role="listbox"] li').allInnerTexts();
+    // Close dropdown cleanly by clicking trigger
+    await this.certificationTrigger.click();
+    return texts.map((t) => t.trim()).filter(Boolean);
+  }
+
+  async selectCertification(certName: string): Promise<void> {
+    const container = await this.openSearchableListbox('order-certification');
+    const exactRegex = new RegExp(`^${escapeRegExp(certName)}$`);
+    await container.locator('[role="listbox"] li').filter({ hasText: exactRegex }).first().click();
+  }
+
+  async getSpecialtyDropdownOptions(): Promise<string[]> {
+    const container = await this.openSearchableListbox('order-specialty');
+    const texts = await container.locator('[role="listbox"] li').allInnerTexts();
+    await this.specialtyTrigger.click();
+    return texts.map((t) => t.trim()).filter(Boolean);
+  }
+
+  async selectSpecialty(specName: string): Promise<void> {
+    const container = await this.openSearchableListbox('order-specialty');
+    const exactRegex = new RegExp(`^${escapeRegExp(specName)}$`);
+    await container.locator('[role="listbox"] li').filter({ hasText: exactRegex }).first().click();
+  }
+
+  async fillOrderForm(input: FillOrderInput): Promise<void> {
+    await this.searchClient(input.clientSearchTerm, false);
+    await this.selectClientMatch(input.clientFullName);
+
+    if (input.tempSearchTerm && input.tempFullName) {
+      await this.searchTemp(input.tempSearchTerm, false);
+      await this.selectTempMatch(input.tempFullName);
+    } else {
+      await this.clearTemp();
+    }
+
+    await this.fillJobDate(input.jobDate);
+    if (input.orderTypeLabel) {
+      await this.selectOrderTypeByLabel(input.orderTypeLabel);
+    }
+    await this.selectShiftByLabel(input.shiftLabel);
+    if (input.overrideStartTime && input.overrideEndTime) {
+      await this.fillStartAndEndTime(input.overrideStartTime, input.overrideEndTime);
+    }
+    await this.selectCertification(input.certification);
+    await this.selectSpecialty(input.specialty);
+  }
+
+  async fillLongTermOrderForm(input: FillLongTermOrderInput): Promise<void> {
+    await this.searchClient(input.clientSearchTerm, false);
+    await this.selectClientMatch(input.clientFullName);
+
+    if (input.tempSearchTerm && input.tempFullName) {
+      await this.searchTemp(input.tempSearchTerm, false);
+      await this.selectTempMatch(input.tempFullName);
+    } else {
+      await this.clearTemp();
+    }
+
+    await this.startDateInput.fill(input.startDate);
+    await this.endDateInput.fill(input.endDate);
+    if (input.orderTypeLabel) {
+      await this.selectOrderTypeByLabel(input.orderTypeLabel);
+    }
+    await this.selectShiftByLabel(input.shiftLabel);
+    if (input.overrideStartTime && input.overrideEndTime) {
+      await this.fillStartAndEndTime(input.overrideStartTime, input.overrideEndTime);
+    }
+    await this.selectCertification(input.certification);
+    await this.selectSpecialty(input.specialty);
+  }
+
+  async clickResetForm(): Promise<void> {
+    await this.getToolbarButton('Reset Form').click();
+  }
+
+  async clickSaveAction(action: OrderSaveAction): Promise<void> {
+    await this.getToolbarButton(action).click();
+  }
+
+  async countOrderPostsDuring(action: () => Promise<void>): Promise<number> {
+    let postCount = 0;
+    const listener = (req: { method: () => string; url: () => string }) => {
+      if (req.method() === 'POST' && req.url().includes('/api/orders')) {
+        postCount++;
+      }
+    };
+    this.page.on('request', listener);
+    try {
+      await action();
+    } finally {
+      this.page.off('request', listener);
+    }
+    return postCount;
+  }
+
+  async submitAndCaptureOrderResponse(
+    action: OrderSaveAction
+  ): Promise<{ status: number; body: any }> {
+    const [response] = await Promise.all([
+      this.page.waitForResponse(
+        (res) => res.url().includes('/api/orders') && res.request().method() === 'POST'
+      ),
+      this.getToolbarButton(action).click(),
+    ]);
+    let body: any = null;
+    try {
+      body = await response.json();
+    } catch {
+      body = await response.text();
+    }
+    return { status: response.status(), body };
+  }
+
+  async submitNewOrderAndObserveSavingState(): Promise<SavingStateSubmitResult> {
+    const routePattern = '**/api/orders';
+    const delayHandler = async (route: any) => {
+      if (route.request().method() === 'POST') {
+        await new Promise((r) => setTimeout(r, 450));
+      }
+      await route.continue();
+    };
+    await this.page.route(routePattern, delayHandler);
+
+    try {
+      const responsePromise = this.page.waitForResponse(
+        (res) => res.url().includes('/api/orders') && res.request().method() === 'POST'
+      );
+      await this.getToolbarButton('Save & Done').click();
+      await this.modalDialog
+        .getByRole('button', { name: ordersData.messages.savingIndicator, exact: true })
+        .waitFor({ state: 'visible', timeout: 5000 });
+
+      const inFlightButtons = await this.modalDialog.evaluate((el) =>
+        Array.from(el.querySelectorAll('button'))
+          .map((b) => ({ text: (b.textContent || '').trim(), disabled: (b as HTMLButtonElement).disabled }))
+          .filter((b) => /save|saving|reset/i.test(b.text))
+      );
+
+      const response = await responsePromise;
+      let body: any = null;
+      try {
+        body = await response.json();
+      } catch {
+        body = await response.text();
+      }
+
+      return {
+        status: response.status(),
+        body,
+        savingTextSeen: inFlightButtons.some((b) => b.text === ordersData.messages.savingIndicator),
+        allButtonsDisabledWhileSaving:
+          inFlightButtons.length === 4 && inFlightButtons.every((b) => b.disabled),
+      };
+    } finally {
+      await this.page.unroute(routePattern, delayHandler);
+    }
+  }
+
+  async submitEditOrderAndCaptureResponse(): Promise<{ status: number; body: any }> {
+    const [response] = await Promise.all([
+      this.page.waitForResponse(
+        (res) =>
+          /\/api\/orders\/\d+/.test(res.url()) &&
+          (res.request().method() === 'PUT' || res.request().method() === 'PATCH')
+      ),
+      this.getToolbarButton('Save & Done').click(),
+    ]);
+    let body: any = null;
+    try {
+      body = await response.json();
+    } catch {
+      body = await response.text();
+    }
+    return { status: response.status(), body };
+  }
+
+  async submitLongTermOrderAndCaptureResponse(
+    action: OrderSaveAction
+  ): Promise<{ status: number; body: any }> {
+    const [response] = await Promise.all([
+      this.page.waitForResponse(
+        (res) => res.url().includes('/api/long-term-orders') && res.request().method() === 'POST'
+      ),
+      this.getToolbarButton(action).click(),
+    ]);
+    let body: any = null;
+    try {
+      body = await response.json();
+    } catch {
+      body = await response.text();
+    }
+    return { status: response.status(), body };
+  }
+
+  async getInlineValidationErrors(): Promise<string[]> {
+    return this.modalDialog.evaluate((el) =>
+      Array.from(el.querySelectorAll('p.text-red-600, p.text-red-500'))
+        .map((n) => n.textContent?.trim() || '')
+        .filter((t) => Boolean(t) && t !== '*')
+    );
+  }
+
+  async areSaveButtonsEnabled(): Promise<boolean> {
+    for (const label of ['Save & Done', 'Save & New', 'Save & Clone']) {
+      const btn = this.modalDialog.getByRole('button', { name: label, exact: true });
+      if ((await btn.count()) !== 1) return false;
+      if (await btn.first().isDisabled()) return false;
+    }
+    return true;
+  }
+
+  // --- API & DB Helpers (Encapsulated in Page Object) ---
+  private async apiJson(method: string, path: string, body?: unknown): Promise<{ status: number; data: any }> {
+    return this.page.evaluate(
+      async ({ method, path, body }) => {
+        const res = await fetch(path, {
+          method,
+          headers: body !== undefined ? { 'Content-Type': 'application/json' } : undefined,
+          body: body !== undefined ? JSON.stringify(body) : undefined,
+        });
+        const text = await res.text();
+        let data: any = null;
+        try {
+          data = JSON.parse(text);
+        } catch {
+          data = text;
+        }
+        return { status: res.status, data };
+      },
+      { method, path, body }
+    );
+  }
+
+  async seedTestMasterDataViaApi(tag: string, cleanup: TestCleanup): Promise<OrderSeedContext> {
+    const extractItems = (payload: any): any[] =>
+      Array.isArray(payload) ? payload : payload?.items || payload?.data || [];
+
+    const isPermanentRecord = (name: string): boolean =>
+      !/^(Lkp|Dyn|Done|Rapid|Api|OrdQA|ManualQA)_/i.test(String(name || '').trim());
+
+    // 1. Discover existing permanent baseline Shift, Active Cert+Mapped Specialty, and Default PerDiem Order Type
+    const shifts = extractItems((await this.apiJson('GET', '/api/admin/shifts')).data);
+    const activeShift = shifts.find((s: any) => s.isDefault && isPermanentRecord(s.name)) || shifts[0];
+    if (!activeShift) throw new Error('[OrdersPage] No Shift configured in Admin General Settings.');
+
+    const activeCerts = extractItems((await this.apiJson('GET', '/api/admin/certifications?status=Active')).data);
+    const baseCert =
+      activeCerts.find(
+        (c: any) => isPermanentRecord(c.name) && String(c.mappedSpecialties || '').trim().length > 0
+      ) || activeCerts.find((c: any) => String(c.mappedSpecialties || '').trim().length > 0);
+    if (!baseCert) throw new Error('[OrdersPage] No Active Certification with mapped specialty found.');
+    const baseSpecName = String(baseCert.mappedSpecialties).split(',')[0].trim();
+
+    const perDiemTypes = extractItems((await this.apiJson('GET', '/api/admin/order-types?category=PerDiem')).data);
+    const defaultOT =
+      perDiemTypes.find((ot: any) => ot.status === 'Active' && ot.isDefault && isPermanentRecord(ot.name)) ||
+      perDiemTypes.find((ot: any) => ot.status === 'Active' && isPermanentRecord(ot.name)) ||
+      perDiemTypes[0];
+    if (!defaultOT) throw new Error('[OrdersPage] No Active PerDiem Order Type found.');
+
+    // 2. Clone existing permanent Client/Temp DTO shape for schema-safe seeding
+    const existingClients = extractItems((await this.apiJson('GET', '/api/clients')).data);
+    const permanentClient = existingClients.find((c: any) => isPermanentRecord(c.fullName)) || existingClients[0];
+    const sampleClient = permanentClient
+      ? (await this.apiJson('GET', `/api/clients/${permanentClient.id}`)).data
+      : { address: '100 Main St', city: 'Austin', state: 'TX', zip: '78701' };
+
+    const existingTemps = extractItems((await this.apiJson('GET', '/api/temps')).data);
+    const permanentTemp = existingTemps.find((t: any) => isPermanentRecord(t.firstName)) || existingTemps[0];
+    const sampleTemp = permanentTemp
+      ? (await this.apiJson('GET', `/api/temps/${permanentTemp.id}`)).data
+      : {
+          cellPhone: '555-234-5678',
+          address: '101 Oak St',
+          city: 'Austin',
+          state: 'TX',
+          zip: '78701',
+          certification: baseCert.name,
+          specialty: baseSpecName,
+        };
+
+    // 3. Seed Active & Inactive Clients
+    const activeClientName = `${tag}_ActClient`;
+    const inactiveClientName = `${tag}_InactClient`;
+    const actClientRes = await this.apiJson('POST', '/api/clients', {
+      ...sampleClient,
+      id: undefined,
+      createdAt: undefined,
+      updatedAt: undefined,
+      fullName: activeClientName,
+      email: `${tag.toLowerCase()}_actclient@example.com`,
+      status: 'Active',
+    });
+    if (actClientRes.status !== 201) {
+      throw new Error(`Failed to seed Active Client: ${actClientRes.status} ${JSON.stringify(actClientRes.data)}`);
+    }
+    cleanup.trackClient(actClientRes.data.id);
+
+    const inactClientRes = await this.apiJson('POST', '/api/clients', {
+      ...sampleClient,
+      id: undefined,
+      createdAt: undefined,
+      updatedAt: undefined,
+      fullName: inactiveClientName,
+      email: `${tag.toLowerCase()}_inactclient@example.com`,
+      status: 'Inactive',
+    });
+    if (inactClientRes.status !== 201) {
+      throw new Error(`Failed to seed Inactive Client: ${inactClientRes.status} ${JSON.stringify(inactClientRes.data)}`);
+    }
+    cleanup.trackClient(inactClientRes.data.id);
+
+    // 4. Seed Active & Inactive Temps
+    const activeTempFirstName = `${tag}Act`;
+    const inactiveTempFirstName = `${tag}Inact`;
+    const actTempRes = await this.apiJson('POST', '/api/temps', {
+      ...sampleTemp,
+      id: undefined,
+      createdAt: undefined,
+      updatedAt: undefined,
+      firstName: activeTempFirstName,
+      lastName: 'Worker',
+      email: `${tag.toLowerCase()}_acttemp@example.com`,
+      certification: baseCert.name,
+      specialty: baseSpecName,
+      status: 'Active',
+    });
+    if (actTempRes.status !== 201) {
+      throw new Error(`Failed to seed Active Temp: ${actTempRes.status} ${JSON.stringify(actTempRes.data)}`);
+    }
+    cleanup.trackTemp(actTempRes.data.id);
+
+    const inactTempRes = await this.apiJson('POST', '/api/temps', {
+      ...sampleTemp,
+      id: undefined,
+      createdAt: undefined,
+      updatedAt: undefined,
+      firstName: inactiveTempFirstName,
+      lastName: 'Worker',
+      email: `${tag.toLowerCase()}_inacttemp@example.com`,
+      certification: baseCert.name,
+      specialty: baseSpecName,
+      status: 'Inactive',
+    });
+    if (inactTempRes.status !== 201) {
+      throw new Error(`Failed to seed Inactive Temp: ${inactTempRes.status} ${JSON.stringify(inactTempRes.data)}`);
+    }
+    cleanup.trackTemp(inactTempRes.data.id);
+
+    // 5. Seed Secondary Active Cert + Mapped Active Specialty + Inactive Cert
+    const altCertName = `${tag}_CertB`;
+    const altSpecName = `${tag}_SpecB`;
+    const inactiveCertName = `${tag}_InactCert`;
+
+    const altCertRes = await this.apiJson('POST', '/api/admin/certifications', {
+      name: altCertName,
+      status: 'Active',
+    });
+    if (altCertRes.status !== 201) throw new Error(`Failed to seed altCert: ${altCertRes.status}`);
+    cleanup.trackCertification(altCertRes.data.id);
+
+    const altSpecRes = await this.apiJson('POST', '/api/admin/specialties', {
+      name: altSpecName,
+      certificationMapping: altCertName,
+      status: 'Active',
+    });
+    if (altSpecRes.status !== 201) throw new Error(`Failed to seed altSpec: ${altSpecRes.status}`);
+    cleanup.trackSpecialty(altSpecRes.data.id);
+
+    const inactCertRes = await this.apiJson('POST', '/api/admin/certifications', {
+      name: inactiveCertName,
+      status: 'Inactive',
+    });
+    if (inactCertRes.status !== 201) throw new Error(`Failed to seed inactiveCert: ${inactCertRes.status}`);
+    cleanup.trackCertification(inactCertRes.data.id);
+
+    // 6. Seed Secondary Active PerDiem (non-default), Hidden PerDiem, and LongTerm Order Types
+    const altOrderTypeName = `${tag}_AltPerDiem`;
+    const hiddenOrderTypeName = `${tag}_HiddenOT`;
+    const longTermOrderTypeName = `${tag}_LongTermOT`;
+
+    const altOTRes = await this.apiJson('POST', '/api/admin/order-types', {
+      category: 'PerDiem',
+      name: altOrderTypeName,
+      status: 'Active',
+      isDefault: false,
+    });
+    if (altOTRes.status !== 201) throw new Error(`Failed to seed altOrderType: ${altOTRes.status}`);
+    cleanup.trackOrderType(altOTRes.data.id);
+
+    const hiddenOTRes = await this.apiJson('POST', '/api/admin/order-types', {
+      category: 'PerDiem',
+      name: hiddenOrderTypeName,
+      status: 'Hidden',
+      isDefault: false,
+    });
+    if (hiddenOTRes.status !== 201) throw new Error(`Failed to seed hiddenOrderType: ${hiddenOTRes.status}`);
+    cleanup.trackOrderType(hiddenOTRes.data.id);
+
+    const ltOTRes = await this.apiJson('POST', '/api/admin/order-types', {
+      category: 'LongTerm',
+      name: longTermOrderTypeName,
+      status: 'Active',
+      isDefault: false,
+    });
+    if (ltOTRes.status !== 201) throw new Error(`Failed to seed longTermOrderType: ${ltOTRes.status}`);
+    cleanup.trackOrderType(ltOTRes.data.id);
+
+    return {
+      activeClientId: actClientRes.data.id,
+      activeClientName,
+      inactiveClientId: inactClientRes.data.id,
+      inactiveClientName,
+      activeTempId: actTempRes.data.id,
+      activeTempFirstName,
+      activeTempFullName: `${activeTempFirstName} Worker`,
+      inactiveTempId: inactTempRes.data.id,
+      inactiveTempFirstName,
+      shiftId: activeShift.id,
+      shiftName: activeShift.name,
+      shiftStart24h: to24HourTime(activeShift.startTime),
+      shiftEnd24h: to24HourTime(activeShift.endTime),
+      baseCertName: baseCert.name,
+      baseSpecName,
+      altCertName,
+      altSpecName,
+      inactiveCertName,
+      defaultOrderTypeId: defaultOT.id,
+      defaultOrderTypeName: defaultOT.name,
+      altOrderTypeId: altOTRes.data.id,
+      altOrderTypeName,
+      hiddenOrderTypeId: hiddenOTRes.data.id,
+      hiddenOrderTypeName,
+      longTermOrderTypeId: ltOTRes.data.id,
+      longTermOrderTypeName,
+    };
+  }
+
+  async createOrderViaApi(payload: Record<string, unknown>): Promise<{ status: number; data: any }> {
+    return this.apiJson('POST', '/api/orders', payload);
+  }
+
+  async createOrderUnauthenticatedViaApi(payload: Record<string, unknown>): Promise<number> {
+    const res = await fetch(`${getStagingOrigin()}/api/orders`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    return res.status;
+  }
+
+  async getActiveClientsViaApi(): Promise<Array<{ id: number; fullName: string; status: string }>> {
+    const res = await this.apiJson('GET', '/api/clients?status=Active&pageSize=500');
+    return Array.isArray(res.data) ? res.data : res.data?.items || [];
+  }
+
+  async getActiveTempsViaApi(): Promise<Array<{ id: number; firstName: string; lastName: string; status: string }>> {
+    const res = await this.apiJson('GET', '/api/temps?status=Active&pageSize=500');
+    return Array.isArray(res.data) ? res.data : res.data?.items || [];
+  }
+
+  async getOrderFromDb(id: number | string): Promise<OrderDbRow | null> {
+    return queryOne<OrderDbRow>(
+      `SELECT id, client_id, temp_id, to_char(job_date, 'YYYY-MM-DD') AS job_date,
+              shift_option_id, start_time, end_time, certification, specialty, order_type_id
+       FROM orders
+       WHERE id = $1`,
+      [id]
+    );
+  }
+
+  async getCoreTableCountsFromDb(): Promise<Record<string, number>> {
+    const rows = await queryDb<{ tbl: string; cnt: number }>(`
+      SELECT 'users' AS tbl, COUNT(*)::int AS cnt FROM users
+      UNION ALL SELECT 'temps', COUNT(*)::int FROM temps
+      UNION ALL SELECT 'clients', COUNT(*)::int FROM clients
+      UNION ALL SELECT 'certifications', COUNT(*)::int FROM certifications
+      UNION ALL SELECT 'specialties', COUNT(*)::int FROM specialties
+      UNION ALL SELECT 'status_options', COUNT(*)::int FROM status_options
+      UNION ALL SELECT 'shift_options', COUNT(*)::int FROM shift_options
+      UNION ALL SELECT 'order_types', COUNT(*)::int FROM order_types
+    `);
+    return Object.fromEntries(rows.map((r) => [r.tbl, Number(r.cnt)]));
+  }
+
+  // ---------------------------------------------------------------------------
+  // Orders List, Search, Pagination & Edit Order Helpers (CTMQ-96)
+  // ---------------------------------------------------------------------------
+
+  async waitForOrdersTableLoaded(): Promise<void> {
+    await this.ordersTable.waitFor({ state: 'visible', timeout: 10000 });
+    await this.page.waitForFunction(
+      (loadingText) => {
+        const tbody = document.querySelector('main table tbody');
+        if (!tbody) return false;
+        const text = (tbody.textContent || '').trim();
+        return text.length > 0 && text !== loadingText;
+      },
+      ordersData.messages.loadingOrders,
+      { timeout: 10000 }
+    );
+  }
+
+  async gotoOrdersAndWaitForList(): Promise<void> {
+    await this.gotoOrders();
+    await this.waitForOrdersTableLoaded();
+  }
+
+  async getOrdersListLayoutSnapshot(): Promise<OrdersListLayoutSnapshot> {
+    await this.waitForOrdersTableLoaded();
+    return this.page.evaluate(() => {
+      const asideCount = document.querySelectorAll('aside').length;
+      const table = document.querySelector('main table');
+      const wrapperClass = table?.parentElement?.className || '';
+      const headers = Array.from(document.querySelectorAll('main table thead th')).map((th) =>
+        (th.textContent || '').trim()
+      );
+      const idButtons = Array.from(
+        document.querySelectorAll<HTMLButtonElement>('main table tbody tr td:first-child button')
+      );
+      const rowIds = idButtons.map((btn) => Number((btn.textContent || '').trim())).filter((n) => !Number.isNaN(n));
+      const firstBtn = idButtons[0];
+      const firstStyle = firstBtn ? window.getComputedStyle(firstBtn) : null;
+      const mainText = document.querySelector('main')?.innerText || '';
+      const paginationMatch = mainText.match(/Page \d+ of \d+ \(\d+ total\)/);
+      return {
+        asideCount,
+        tableWrapperHasOverflowXAuto: wrapperClass.includes('overflow-x-auto'),
+        headers,
+        rowIds,
+        paginationText: paginationMatch ? paginationMatch[0] : '',
+        firstOrderIdLink: firstBtn
+          ? {
+              tag: firstBtn.tagName,
+              className: firstBtn.className,
+              color: firstStyle?.color || '',
+              cursor: firstStyle?.cursor || '',
+            }
+          : null,
+      };
+    });
+  }
+
+  async getVisibleOrderIds(): Promise<number[]> {
+    await this.waitForOrdersTableLoaded();
+    return this.ordersTable
+      .locator('tbody tr td:first-child button')
+      .evaluateAll((els) => els.map((e) => Number((e.textContent || '').trim())));
+  }
+
+  async getRowCellsByOrderId(orderId: number | string): Promise<string[]> {
+    const row = this.tableBodyRows.filter({
+      has: this.page.locator('td:first-child button', {
+        hasText: new RegExp(`^${escapeRegExp(String(orderId))}$`),
+      }),
+    });
+    await row.first().waitFor({ state: 'visible', timeout: 10000 });
+    const cells = await row.first().locator('td').allTextContents();
+    return cells.map((c) => c.trim());
+  }
+
+  async getPaginationFooterText(): Promise<string> {
+    const mainText = await this.page.locator('main').innerText();
+    const match = mainText.match(/Page \d+ of \d+ \(\d+ total\)/);
+    return match ? match[0] : '';
+  }
+
+  async searchOrders(query: string): Promise<void> {
+    await this.searchInput.fill(query);
+    await Promise.all([
+      this.page.waitForResponse(
+        (res) => res.url().includes('/api/orders') && res.request().method() === 'GET'
+      ),
+      this.listSearchButton.click(),
+    ]);
+    await this.waitForOrdersTableLoaded();
+  }
+
+  async goToNextPage(): Promise<void> {
+    await Promise.all([
+      this.page.waitForResponse(
+        (res) => res.url().includes('/api/orders') && res.request().method() === 'GET'
+      ),
+      this.nextPageButton.click(),
+    ]);
+    await this.waitForOrdersTableLoaded();
+  }
+
+  async goToPreviousPage(): Promise<void> {
+    await Promise.all([
+      this.page.waitForResponse(
+        (res) => res.url().includes('/api/orders') && res.request().method() === 'GET'
+      ),
+      this.previousPageButton.click(),
+    ]);
+    await this.waitForOrdersTableLoaded();
+  }
+
+  async getEditFormValuesSnapshot(): Promise<EditFormValuesSnapshot> {
+    return this.modalDialog.evaluate((el) => {
+      const clientEl = el.querySelector<HTMLInputElement>('#order-client');
+      const tempEl = el.querySelector<HTMLInputElement>('#order-temp');
+      const dateEl = el.querySelector<HTMLInputElement>('#order-job-date');
+      const shiftEl = el.querySelector<HTMLSelectElement>('#order-shift');
+      const startEl = el.querySelector<HTMLInputElement>('#order-start-time');
+      const endEl = el.querySelector<HTMLInputElement>('#order-end-time');
+      const certEl = el.querySelector<HTMLButtonElement>('#order-certification');
+      const specEl = el.querySelector<HTMLButtonElement>('#order-specialty');
+      const typeEl = el.querySelector<HTMLSelectElement>('#order-type');
+      const controls = [clientEl, tempEl, dateEl, shiftEl, startEl, endEl, certEl, specEl, typeEl];
+      return {
+        client: clientEl?.value || '',
+        temp: tempEl?.value || '',
+        jobDate: dateEl?.value || '',
+        shiftValue: shiftEl?.value || '',
+        startTime: startEl?.value || '',
+        endTime: endEl?.value || '',
+        certificationText: (certEl?.textContent || '').replace(/×/g, '').trim(),
+        specialtyText: (specEl?.textContent || '').replace(/×/g, '').trim(),
+        orderTypeValue: typeEl?.value || '',
+        allFieldsEditable: controls.every((c) => Boolean(c) && !c!.disabled),
+      };
+    });
+  }
+
+  async submitEditActionAndCaptureResponse(
+    action: OrderSaveAction
+  ): Promise<{ status: number; method: string; body: any }> {
+    const [response] = await Promise.all([
+      this.page.waitForResponse(
+        (res) =>
+          /\/api\/orders\/\d+/.test(res.url()) &&
+          (res.request().method() === 'PUT' || res.request().method() === 'PATCH')
+      ),
+      this.getToolbarButton(action).click(),
+    ]);
+    let body: any = null;
+    try {
+      body = await response.json();
+    } catch {
+      body = await response.text();
+    }
+    return { status: response.status(), method: response.request().method(), body };
+  }
+
+  async observeDelayedLoadingState(delayMs: number = 800): Promise<boolean> {
+    let sawLoading = false;
+    const handler = async (route: any) => {
+      await new Promise((r) => setTimeout(r, delayMs));
+      try {
+        await route.continue();
+      } catch {
+        // Ignore if route was already unrouted
+      }
+    };
+    await this.page.route('**/api/orders*', handler);
+    try {
+      const responsePromise = this.page.waitForResponse(
+        (res) => res.url().includes('/api/orders') && res.request().method() === 'GET'
+      );
+      await this.searchInput.fill('');
+      await this.listSearchButton.click();
+      await this.page.waitForTimeout(200);
+      const tbodyText = (await this.ordersTable.locator('tbody').innerText()).trim();
+      sawLoading = tbodyText.includes(ordersData.messages.loadingOrders);
+      await responsePromise;
+    } finally {
+      await this.page.unroute('**/api/orders*', handler);
+    }
+    await this.waitForOrdersTableLoaded();
+    return sawLoading;
+  }
+
+  async triggerOrdersFetchErrorAndGetText(): Promise<string> {
+    const handler = async (route: any) => {
+      await route.fulfill({
+        status: 500,
+        contentType: 'application/json',
+        body: JSON.stringify({ message: 'Simulated server error' }),
+      });
+    };
+    await this.page.route('**/api/orders*', handler);
+    try {
+      await this.searchInput.fill('ctmq96_err_check');
+      await this.listSearchButton.click();
+      await this.tableErrorCell.waitFor({ state: 'visible', timeout: 8000 });
+      return (await this.tableErrorCell.textContent())?.trim() || '';
+    } finally {
+      await this.page.unroute('**/api/orders*', handler);
+    }
+  }
+
+  async triggerOrdersFetch401AndWaitForLogin(): Promise<string> {
+    const handler = async (route: any) => {
+      await route.fulfill({
+        status: 401,
+        contentType: 'application/json',
+        body: JSON.stringify({ message: 'Unauthorized' }),
+      });
+    };
+    await this.page.route('**/api/orders*', handler);
+    try {
+      await this.searchInput.fill('ctmq96_unauth_check');
+      await this.listSearchButton.click();
+      await this.page.waitForURL('**/login', { timeout: 8000 });
+      return this.page.url();
+    } finally {
+      await this.page.unroute('**/api/orders*', handler);
+    }
+  }
+
+  async listOrdersViaApi(queryString: string = ''): Promise<{ status: number; data: any }> {
+    return this.apiJson('GET', `/api/orders${queryString}`);
+  }
+
+  async listOrdersUnauthenticatedViaApi(): Promise<number> {
+    const res = await fetch(`${getStagingOrigin()}/api/orders`, { method: 'GET' });
+    return res.status;
+  }
+
+  async createAdditionalActiveClientViaApi(
+    fullName: string,
+    email: string,
+    cleanup: TestCleanup
+  ): Promise<{ id: number; fullName: string }> {
+    const clientsList = await this.apiJson('GET', '/api/clients?page=1&pageSize=10');
+    const sampleId = clientsList.data?.items?.[0]?.id || 1;
+    const sample = (await this.apiJson('GET', `/api/clients/${sampleId}`)).data;
+    const res = await this.apiJson('POST', '/api/clients', {
+      ...sample,
+      id: undefined,
+      createdAt: undefined,
+      updatedAt: undefined,
+      fullName,
+      email,
+      status: 'Active',
+    });
+    if (res.status !== 201 || !res.data?.id) {
+      throw new Error(`Failed to create secondary Active client (${res.status}): ${JSON.stringify(res.data)}`);
+    }
+    cleanup.trackClient(res.data.id);
+    return { id: Number(res.data.id), fullName };
+  }
+}

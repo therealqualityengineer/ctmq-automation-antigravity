@@ -1,7 +1,7 @@
 import { test, expect } from '../fixtures/customFixtures';
 import { tempNavData } from '../test-data/tempNavData';
 
-test.describe('CTMQ-7 - Temp Navigation Tab Suite', () => {
+test.describe('CTMQ-7 - Temp Navigation Tab Suite', { tag: ['@regression', '@CTMQ-7'] }, () => {
 
   test('TC-01 - Primary navigation tab order and visibility', async ({ authenticatedNavigationPage }) => {
     await expect(authenticatedNavigationPage.homeLink).toBeVisible();
@@ -18,7 +18,7 @@ test.describe('CTMQ-7 - Temp Navigation Tab Suite', () => {
     expect(adminIndex).toBeGreaterThan(tempIndex);
   });
 
-  test('TC-02 - Temp tab navigation to minimal placeholder', async ({ authenticatedNavigationPage, page }) => {
+  test('TC-02 - Temp tab navigation to minimal placeholder', { tag: '@smoke' }, async ({ authenticatedNavigationPage, page }) => {
     await authenticatedNavigationPage.clickTemp();
 
     await expect(page).toHaveURL(new RegExp(tempNavData.urls.temp));

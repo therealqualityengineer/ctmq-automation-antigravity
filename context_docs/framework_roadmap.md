@@ -1,17 +1,17 @@
 # CTMQ Antigravity Automation Framework — Master Roadmap (v3.0)
 
-> **Current Status — Phase 5.1 Complete (Incremental Rollout):**
-> Phases **0–4** + **Phase 5.1 (Shared-Tokenizer BM25F Ranked Search)** are complete and operational. We are validating BM25F across multiple real CTMQ tickets before advancing one step at a time to **Phase 5.2 (3-Corpus Multi-Source Chunking: Jira + Test Plans + Docs)** and **Phase 5.3 (Local `int8` Vector Store)**.
+> **Current Status — Phase 6 Complete (6.1 + 6.2 + 6.3 ✅):**
+> Phases **0–6** are complete and operational: **Phase 5** (3-Corpus Chunking + Shared-Tokenizer BM25F + Local ONNX `Xenova/bge-small-en-v1.5` `int8` Vector Stores) and **Phase 6** (**Partitioned Knowledge Graph + `affected-specs.js` + 4-Tier RRF Hybrid RAG + Local ONNX Cross-Encoder Reranking `Xenova/ms-marco-MiniLM-L-6-v2` + Calibrated `ABSTAIN` Gate + Role-Scoped Wiring into `plan-agent`, `script-agent`, `qa-orchestrator-agent`**). Next up: **Phase 7 (Evals with Grounding Guard, `explorer-agent` & Fail-Closed Gates `ctx:gate`)**.
 
 ---
 
-## 1. Current Maturity Snapshot (Phases 0–4 + 5.1 ✅ Complete)
+## 1. Current Maturity Snapshot (Phases 0–6 ✅ Complete)
 
 | Layer | What Is Built Today | Live Metrics / Files |
 | :--- | :--- | :--- |
-| **Layer 1 — Playwright Automation** | Layered TypeScript POM, fixtures, test data, selective cleanup, custom telemetry reporter | `31` specs (`388` tests), `19` Page Objects (`408` methods), `27` test-data modules |
-| **Layer 2 — Agents & Skills** | Autonomous [`qa-orchestrator-agent`](../.agents/agents/qa-orchestrator-agent.md) + [`manual-qa-agent`](../.agents/agents/manual-qa-agent.md) + 4 skills (`git-agent`, `plan-agent`, `script-agent`, `jira-agent`) + [`GEMINI.md`](../.agents/rules/GEMINI.md) | Live Chrome manual QA + Atlassian MCP sync (`QA Testing Antigravity` sub-task + sibling audit + closure) |
-| **Layer 3 — Knowledge (v1.5 — BM25F)** | TypeScript AST Chunker + **Shared-Tokenizer BM25F Ranked Search** (`--explain` / `--compare`) + Continuous Learning Docs | `863` AST chunks in [`.context/code-corpus.json`](../.context/code-corpus.json), `2,756` terms in [`.context/bm25-code.json`](../.context/bm25-code.json), `32` test plans, [`application_knowledge.md`](./application_knowledge.md), [`app_gotchas.md`](./app_gotchas.md) |
+| **Layer 1 — Playwright Automation** | Layered TypeScript POM, fixtures, test data, selective cleanup, custom telemetry reporter | `32` specs (`394` tests), `20` Page Objects (`471` methods), `39` fixtures, `20` utils, `28` test-data modules |
+| **Layer 2 — Agents & Skills** | Autonomous [`qa-orchestrator-agent`](../.agents/agents/qa-orchestrator-agent.md) + [`manual-qa-agent`](../.agents/agents/manual-qa-agent.md) + 4 skills (`git-agent`, `plan-agent`, `script-agent`, `jira-agent`) + [`GEMINI.md`](../.agents/rules/GEMINI.md) | Role-scoped Hybrid RAG wired into `plan-agent` (`--scope planning`) & `script-agent` (`--scope automation`) + live Chrome manual QA + Atlassian MCP sync |
+| **Layer 3 — Knowledge (v3.0 — Role-Scoped Hybrid RAG + Knowledge Graph)** | 3-Corpus Chunker + Secret Redaction (`redact.js`) + Shared-Tokenizer BM25F + Local ONNX `bge-small-en-v1.5` `int8` Vectors + Partitioned Knowledge Graph (`graph-structural.json`, `graph-tickets.json`) + `affected-specs.js` + 4-Tier RRF Hybrid RAG (`rag-query.js`) + Local ONNX `ms-marco-MiniLM-L-6-v2` Cross-Encoder Reranker + Calibrated `ABSTAIN` Gate (`queryTimeNetworkCall: false`) | `1,578` total chunks (`557` Jira/Test Plans + `23` Docs + `998` Code), `1,578` `int8` vectors (`591.8 KB` binary), Graph: `166n/357e` structural + `214n/655e` tickets, `0.77s` offline incremental sync |
 | **Observability** | Real-time SSE **QA-SDLC Live Dashboard** (`http://127.0.0.1:5174`) | [`scripts/dashboard/server.js`](../scripts/dashboard/server.js), [`utils/telemetryReporter.ts`](../utils/telemetryReporter.ts) |
 
 ---
@@ -92,48 +92,45 @@ flowchart LR
 
 > **Working Principle:** Before implementing any phase below, always start with **Current Drawback → Why We Need It → Design → Build & Verify**, and never build two unvalidated layers at once.
 
-### Phase 5 — 3-Corpus Multi-Source Chunking (Jira + Docs + Code), BM25 & Local `int8` Vector Store
-**Why (Drawback Today):** Keyword search ([`query-corpus.js`](../scripts/context-engine/query-corpus.js)) only scans TypeScript code using substring matching. It cannot see **historical Jira tickets (500–2,000+)**, **existing test plans**, or **domain docs**, and misses synonyms (*"required"* vs. *"mandatory"*, *"long-term order"* vs. *"recurring shift assignment"*).
+### Phase 5 — ✅ Complete: 3-Corpus Multi-Source Chunking (Jira + Docs + Code), BM25F & Local `int8` Vector Store
+**Why (Solved):** Legacy keyword search only scanned TypeScript code via substring matching and missed historical Jira tickets, test plans, domain docs, and semantic synonyms.
 
-**Deliverables:**
-1. **Jira Ticket & Test-Plan Ingestion Pipeline (`scripts/context-engine/jira-chunker.js`)**:
-   - Pulls Jira tickets via Atlassian API/MCP (Summary, Description, Acceptance Criteria, Labels, Linked Issues, Status, Comments) with **incremental `--since` sync** so scaling to 500 → 2,000+ tickets takes seconds.
-   - Chunks every ticket and every `test-plans/CTMQ-*.md` scenario into structured chunks tagged with `ticketKey`, `module`, `issueType`, `status`, and `contentHash` (SHA-256).
-   - **Rule baked into every ticket chunk:** *"Ticket text is REQUIREMENT INPUT, not proven runtime behavior."*
-2. **Domain Docs & TS Code Chunker v2 (`ast-chunker.js` + `doc-chunker.js`)**:
-   - Keeps true TypeScript Compiler AST symbol chunking for `pages/`, `tests/`, `fixtures/`, `test-data/`, `utils/`.
-   - Adds Markdown `h1`/`h2` chunking for `context_docs/` (`application_knowledge.md`, `app_gotchas.md`) and future exploration reports with **Evidence Tiering** (`Active = 1.0`, `Observed: = 0.75`, `Needs Verification: = 0.60`, `Refuted: = 0.05`).
-   - Runs **index-time secret redaction** (`scripts/verify/redact.js`) across all 3 corpora.
+**Completed Deliverables:**
+1. **✅ Jira Ticket & Test-Plan Ingestion Pipeline (`scripts/context-engine/jira-chunker.js`) — *(Phase 5.2 Complete)***:
+   - Supports dual ingestion: Atlassian MCP snapshot import (`--import`) into `.context/jira-raw-cache.json` + optional direct Jira Cloud REST API v3 incremental `--since` sync, plus full local `test-plans/CTMQ-*.md` (overview + individual `TC-XX` rows) and `*-manual-report.md` chunking (`533` chunks).
+   - Tags every chunk with `ticketKey`, `module`, `issueType`, `status`, `contentHash` (SHA-256), and stamps *"Ticket text is REQUIREMENT INPUT, not proven runtime behavior."* on all Jira requirement chunks.
+2. **✅ Domain Docs & TS Code Chunker v2 (`ast-chunker.js` + `doc-chunker.js` + `scripts/verify/redact.js`) — *(Phase 5.2 Complete)***:
+   - Upgraded TypeScript AST symbol chunking across all 5 code directories (`pages/`, `tests/`, `fixtures/`, `test-data/`, `utils/` — `938` chunks).
+   - Added Markdown `h1`/`h2`/`h3` chunking for `context_docs/` (`application_knowledge.md`, `app_gotchas.md`, and future exploration reports — `21` chunks) with **Evidence Tiering** (`Active = 1.0`, `Observed: = 0.75`, `Needs Verification: = 0.60`, `Refuted: = 0.05`).
+   - Added **index-time secret redaction** (`scripts/verify/redact.js`) across all 3 corpora (catching & redacting passwords, DB URLs, tokens, and deploy hook keys before persistence).
 3. **✅ Shared-Tokenizer BM25F Index (`tokenizer.js`, `bm25-index.js`) — *(Phase 5.1 Complete)***:
-   - One exported `tokenize()` shared by index builder and query engine (preserving atomic Jira keys like `CTMQ-85`, route paths like `/api/temps`, hyphenated tokens, and splitting `camelCase`/`PascalCase` symbols) with per-field length-normalized Okapi BM25F (`k1 = 1.2, b = 0.75`), kind-balanced top-K selection, and `--explain` / `--compare` modes in `query-corpus.js`.
-   - Verified via `npm run corpus:verify`; auto-rebuilt on every `npm run build:corpus` into `.context/bm25-code.json`.
-4. **Local Embeddings + Zero-Server `int8` Binary Vector Store (`embeddings.js`, `vector-store.js`)**:
-   - Local ONNX model (`Xenova/bge-small-en-v1.5`, 384d, `queryTimeNetworkCall: false`) with BGE query-prefix separation (`embedQuery` vs `embedBatch`) and offline hashed-vector fallback.
-   - Quantized symmetric `int8` binary store (`.i8` + `.json` sidecar per corpus: `jira.i8`, `docs.i8`, `code.i8`) — **22× smaller** than JSON floats, zero external Vector DB required.
+   - Shared `tokenize()` with Okapi BM25F across all 3 corpora (`bm25-jira.json`, `bm25-docs.json`, `bm25-code.json`), evidence-tier weighting, kind-balanced top-K selection, and `--corpus code|jira|docs|all` + `--explain` / `--compare` in `query-corpus.js`.
+4. **✅ Local Embeddings + Zero-Server `int8` Binary Vector Store (`embeddings.js`, `vector-store.js`) — *(Phase 5.3 Complete)***:
+   - Local quantized ONNX **`Xenova/bge-small-en-v1.5`** (384d, `queryTimeNetworkCall: false`) with BGE query-prefix separation (`embedQuery` vs `embedBatch`), incremental `contentHash` reuse (`0.73s` sync when unchanged), and offline deterministic hashed-vector fallback.
+   - Symmetric `int8` binary stores (`.context/jira.i8`, `docs.i8`, `code.i8` + `.i8.json` sidecars — `559.5 KB` raw binary for `1,492` vectors, cosine delta `< 0.001` vs float32, `5–9ms` local search).
 
-**Commands:** `npm run index:jira`, `npm run index:build`, `npm run index:sync`
+**Commands:** `npm run index:jira`, `npm run index:build`, `npm run index:sync`, `npm run corpus:verify`, `npm run corpora:verify`, `npm run vectors:verify`
 
 ---
 
-### Phase 6 — Role-Scoped Hybrid RAG, Cross-Encoder Reranking, `ABSTAIN` Gate & Knowledge Graph
-**Why (Drawback Today):** Neither `plan-agent` nor `script-agent` has semantic cross-ticket awareness, duplicate-scenario scoring, or an *"I don't know"* safety brake.
+### Phase 6 — ✅ Complete: Role-Scoped Hybrid RAG, Cross-Encoder Reranking, `ABSTAIN` Gate & Knowledge Graph
+**Why (Solved):** Previously neither `plan-agent` nor `script-agent` fused BM25 + semantic vectors + graph links, had role-scoped isolation, flagged semantic duplicate scenarios, or had a safety brake when corpus evidence was absent.
 
-**Deliverables:**
-1. **Hybrid Multi-Tier RAG Engine (`rag-query.js`) with Role-Scoped Profiles**:
-   - Fuses **BM25** + **Anchor Exact Matches** + **Vector Cosine** + **Graph Tier** via **Reciprocal Rank Fusion (`k = 60`)**.
-   - Adds second-pass **Cross-Encoder Reranking** (`Xenova/ms-marco-MiniLM-L-6-v2`) for high-precision top-K context packets.
-   - **Profile A — `plan-agent` (`--scope planning`)**:
-     - Queries **Jira Ticket Corpus + Existing Test Plans + `application_knowledge.md`** only (strictly excludes `pages/` & `tests/` code).
-     - Surfaces related prior tickets, cross-module dependencies (e.g., how *Long-Term Orders* interact with *Shifts*, *Order Types*, *Temp Certifications*, *Clients*), historical bugs/edge cases, and already-written scenarios to avoid duplicate test cases.
-   - **Profile B — `script-agent` (`--scope automation`)**:
-     - Queries **TS Code Corpus + `app_gotchas.md` + Knowledge Graph + `affected-specs.js`**.
-     - Returns token-budgeted outlines with exact `[Lstart-end]` line ranges (enforcing *No Full-File Reads*) and flags duplicate specs (`similarity >= 0.85`).
-   - **Automatic Inheritance by `qa-orchestrator-agent`**:
-     - Phase 2 invokes `plan-agent` (`--scope planning`) → Phase 3 invokes `script-agent` (`--scope automation`) — end-to-end grounded execution with zero role bleeding.
-2. **Calibrated `ABSTAIN` Gate**:
-   - If corpus term coverage falls below the calibrated threshold, emits `## ABSTAIN - THIS PACKET IS NOT GROUNDED` so agents never invent requirements or selectors.
-3. **Partitioned Knowledge Graph & `affected-specs.js`**:
-   - Typed graph (`Ticket ↔ TestPlan ↔ Spec ↔ Fixture ↔ PageObject ↔ Locator/Route ↔ Gotcha`) partitioned into `graph-structural.json` + `graph-tickets.json` so scaling to 2,000+ tickets never slows down hot-path queries.
+**Completed Deliverables:**
+1. **✅ Partitioned Knowledge Graph & Impact Analyzer (`graph-builder.js`, `affected-specs.js`, `verify-graph.js`) — *(Phase 6.1 Complete)***:
+   - Partitioned into `.context/graph-structural.json` (`166` nodes, `357` edges — zero Jira bloat on hot-path code traversal) and `.context/graph-tickets.json` (`214` nodes, `655` edges — Ticket ↔ Subtask ↔ LinkedTicket ↔ TestPlan ↔ ManualReport ↔ Spec ↔ Module ↔ DomainDoc).
+   - `npm run graph:affected` resolves changed Page Objects, fixtures, test data, utils, Jira tickets, modules, or `--git-diff` into directly and transitively impacted Playwright specs + related gotchas (`9/9` checks passed).
+2. **✅ Local Cross-Encoder Reranker (`reranker.js`) + Role-Scoped Hybrid RAG Engine (`rag-query.js`, `verify-rag.js`) — *(Phase 6.2 Complete)***:
+   - **4-Tier Reciprocal Rank Fusion (`k = 60`)**: fuses Anchor Exact Matches (`1.5`) + BM25F (`1.0`) + Local `int8` Vectors (`1.0`) + Knowledge Graph Expansion (`0.7`), modulated by Evidence Tiering.
+   - **Second-Pass Cross-Encoder Reranking**: local quantized ONNX **`Xenova/ms-marco-MiniLM-L-6-v2`** (`queryTimeNetworkCall: false`) with deterministic offline fallback.
+   - **Profile A — `plan-agent` (`--scope planning`)**: Queries Jira Tickets + Test Plans + Manual Reports + `application_knowledge.md` + `graph-tickets.json` only — mechanically blocks all raw code & gotchas (`leaked = 0`).
+   - **Profile B — `script-agent` (`--scope automation`)**: Queries Code AST + `app_gotchas.md` + `graph-structural.json` + ticket-to-spec links, emits token-budgeted outlines with `[Lstart-end]` line ranges, flags semantic duplicates (`cosine >= 0.85`), and attaches affected specs.
+   - **Calibrated `ABSTAIN` Gate**: Emits `## ABSTAIN - THIS PACKET IS NOT GROUNDED` on out-of-domain queries (`3/3` OOD abstained, `0` false abstains on in-domain CTMQ queries, `10/10` verification checks passed).
+3. **✅ Full Agent & Pipeline Wiring — *(Phase 6.3 Complete)***:
+   - Wired `--scope planning` into `plan-agent/SKILL.md`, `--scope automation` + `graph:affected` into `script-agent/SKILL.md`, both into `qa-orchestrator-agent.md` & `GEMINI.md`, and `npm run index:sync` (3 corpora + BM25F + `int8` vectors + partitioned graph in `0.77s` offline).
+   - Hardened `embeddings.js` (local-cache-first offline loading) and `vector-store.js` (prevents silent fallback downgrade of real ONNX `.i8` stores).
+
+**Commands:** `npm run rag:query -- --scope <planning|automation> "<query>"`, `npm run graph:build`, `npm run graph:affected -- <target>`, `npm run graph:verify`, `npm run rag:verify`, `npm run index:sync`
 
 ---
 

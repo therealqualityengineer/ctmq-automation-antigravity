@@ -1,7 +1,7 @@
 import { test, expect } from '../fixtures/customFixtures';
 import { addUserData } from '../test-data/addUserData';
 
-test.describe('CTMQ-6 - Add User Functionality Suite', () => {
+test.describe('CTMQ-6 - Add User Functionality Suite', { tag: ['@regression', '@CTMQ-6'] }, () => {
 
   test('TC-01 - Navigation to Add User form via + Add User button', async ({ authenticatedUserManagerPage, page }) => {
     await authenticatedUserManagerPage.clickAddUserButton();
@@ -31,7 +31,7 @@ test.describe('CTMQ-6 - Add User Functionality Suite', () => {
     expect(defaultStatus).toBe(addUserData.statuses.active);
   });
 
-  test('TC-03 - Successful creation of active Staffing Admin account', async ({ authenticatedAddUserPage, userManagerPage, page, cleanup }) => {
+  test('TC-03 - Successful creation of active Staffing Admin account', { tag: '@smoke' }, async ({ authenticatedAddUserPage, userManagerPage, page, cleanup }) => {
     const newUser = addUserData.generateUser('act');
     await authenticatedAddUserPage.fillForm({
       ...newUser,

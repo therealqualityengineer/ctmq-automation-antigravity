@@ -1,7 +1,7 @@
 import { test, expect } from '../fixtures/customFixtures';
 import { clientNavData } from '../test-data/clientNavData';
 
-test.describe('CTMQ-17 - Client Navigation Tab & Add Client Button Suite', () => {
+test.describe('CTMQ-17 - Client Navigation Tab & Add Client Button Suite', { tag: ['@regression', '@CTMQ-17'] }, () => {
 
   test('TC-01 - Primary navigation tab order and visibility', async ({ authenticatedNavigationPage }) => {
     await expect(authenticatedNavigationPage.homeLink).toBeVisible();
@@ -21,7 +21,7 @@ test.describe('CTMQ-17 - Client Navigation Tab & Add Client Button Suite', () =>
     expect(adminIndex).toBeGreaterThan(clientIndex);
   });
 
-  test('TC-02 - Client tab navigation and active tab indicator', async ({ authenticatedNavigationPage, clientPage, page }) => {
+  test('TC-02 - Client tab navigation and active tab indicator', { tag: '@smoke' }, async ({ authenticatedNavigationPage, clientPage, page }) => {
     await authenticatedNavigationPage.clickClient();
 
     await expect(page).toHaveURL(new RegExp(clientNavData.urls.client));

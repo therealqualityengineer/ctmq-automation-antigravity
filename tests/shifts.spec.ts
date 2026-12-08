@@ -1,7 +1,7 @@
 import { test, expect } from '../fixtures/customFixtures';
 import { shiftsData } from '../test-data/shiftsData';
 
-test.describe('CTMQ-49 - Shifts Management under Admin General Settings', () => {
+test.describe('CTMQ-49 - Shifts Management under Admin General Settings', { tag: ['@regression', '@CTMQ-49'] }, () => {
   test('TC-01 - Verify navigation to Shifts page from Admin General Settings card', async ({
     authenticatedAdminPage,
   }) => {
@@ -97,7 +97,7 @@ test.describe('CTMQ-49 - Shifts Management under Admin General Settings', () => 
     await expect(authenticatedShiftsPage.modalDialog).toBeHidden();
   });
 
-  test('TC-07 - Verify successful creation of a new non-default Shift Option', async ({
+  test('TC-07 - Verify successful creation of a new non-default Shift Option', { tag: '@smoke' }, async ({
     authenticatedShiftsPage,
     cleanup,
   }) => {

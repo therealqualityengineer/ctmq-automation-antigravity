@@ -21,24 +21,26 @@ const { execSync } = require('child_process');
 
 const ROOT_DIR = path.resolve(__dirname, '../..');
 const TELEMETRY_DIR = path.join(ROOT_DIR, '.context', 'telemetry');
+const MAX_TELEMETRY_RUNS = 10;
 
 const STEP_LABELS = {
   'orchestrator-start': 'QA Orchestrator Agent Started',
   'orchestrator-halt': 'QA Orchestrator Agent Halted (Blocker/Bug)',
   'orchestrator-complete': 'QA Orchestrator Agent Completed E2E',
   'jira-fetch': 'Jira Fetch & Story Analysis',
-  'blueprint-read': 'Domain Blueprint Grounding',
+  'rag-plan-query': 'Hybrid RAG Query (--scope planning)',
+  'blueprint-read': 'Hybrid RAG (Planning) & Blueprint',
   'testcase-design': 'QA Test Case Design (EP/BVA)',
-  'subtask-sync': 'Sync "QA Testing Antigravity"',
+  'subtask-sync': 'Sync Sub-task & RAG Index',
   'branch-create': 'Safe Branch Creation (CB)',
   'manual-exec': 'Live Manual QA Verification (Browser)',
   'findings-sync': 'Save Live Ground-Truth Report',
-  'corpus-query': 'Code Corpus Query & Deduplication',
+  'corpus-query': 'Hybrid RAG Query (--scope automation)',
   'gotchas-check': 'Gotchas Memory Check',
   'code-author': 'Page Object & Spec Authoring',
   'playwright-run': 'Playwright Suite Execution',
   'rca-heal': 'RCA & Probe Auto-Fix',
-  'corpus-sync': 'AST Corpus & Gotchas Auto-Sync',
+  'corpus-sync': '3-Corpus + Vectors + Graph Sync',
   'raise-pr': 'Commit & Raise Pull Request',
   'jira-close': 'Complete Sub-task & Close Ticket (CL)'
 };
@@ -109,8 +111,11 @@ function sliceLatestRun(rawEvents) {
   let sliced = rawEvents.slice(startIdx);
 
   // 2. If a previous run finished (orchestrator-complete or jira-close passed) and
-  //    new events were appended afterward without orchestrator-start (e.g. standalone re-run),
+  //    new run events were appended afterward without orchestrator-start (e.g. standalone re-run),
   //    start the active run right after that completed closure event.
+  //    NOTE: Never split between `jira-close` and the immediately following `orchestrator-complete`
+  //    (they are the final two closure events of the SAME run!).
+  const CLOSURE_STEPS = new Set(['orchestrator-complete', 'orchestrator-halt', 'jira-close']);
   for (let i = sliced.length - 1; i >= 0; i--) {
     const e = sliced[i];
     if (
@@ -118,8 +123,12 @@ function sliceLatestRun(rawEvents) {
       e.status === 'passed' &&
       i < sliced.length - 1
     ) {
-      sliced = sliced.slice(i + 1);
-      break;
+      const trailingEvents = sliced.slice(i + 1);
+      const hasNonClosureTrailing = trailingEvents.some((te) => !CLOSURE_STEPS.has(te.step));
+      if (hasNonClosureTrailing) {
+        sliced = trailingEvents;
+        break;
+      }
     }
   }
 
@@ -228,6 +237,11 @@ function emitEvent(rawInput = {}) {
     testsPassed: rawInput.testsPassed !== undefined ? Number(rawInput.testsPassed) : undefined,
     testsFailed: rawInput.testsFailed !== undefined ? Number(rawInput.testsFailed) : undefined,
     rcaAttempt: rawInput.rcaAttempt !== undefined ? Number(rawInput.rcaAttempt) : undefined,
+    ragScope: rawInput.ragScope || undefined,
+    ragProviders: rawInput.ragProviders || undefined,
+    ragHits: rawInput.ragHits !== undefined ? Number(rawInput.ragHits) : undefined,
+    ragAbstain: rawInput.ragAbstain !== undefined ? Boolean(rawInput.ragAbstain) : undefined,
+    ragDuplicates: rawInput.ragDuplicates !== undefined ? Number(rawInput.ragDuplicates) : undefined,
     artifacts: rawInput.artifact
       ? String(rawInput.artifact)
           .split(',')
@@ -237,6 +251,9 @@ function emitEvent(rawInput = {}) {
   };
 
   fs.appendFileSync(ledgerFile, JSON.stringify(event) + '\n', 'utf8');
+
+  // Enforce rolling retention cap: keep only the last N ticket runs (including current active ticket)
+  pruneTelemetryHistory(MAX_TELEMETRY_RUNS, ticket);
 
   // Update active state pointer so dashboard knows the most recently active ticket
   const stateFile = path.join(TELEMETRY_DIR, 'active-state.json');
@@ -254,6 +271,66 @@ function emitEvent(rawInput = {}) {
   return event;
 }
 
+/**
+ * Returns the latest event timestamp (ms) recorded inside a ticket's .jsonl ledger.
+ */
+function getLedgerLatestTimestampMs(filePath) {
+  try {
+    const events = readExistingEvents(filePath);
+    for (let i = events.length - 1; i >= 0; i--) {
+      if (events[i]?.timestamp) {
+        const ms = new Date(events[i].timestamp).getTime();
+        if (!Number.isNaN(ms)) return ms;
+      }
+    }
+    return fs.statSync(filePath).mtimeMs;
+  } catch {
+    return 0;
+  }
+}
+
+/**
+ * Retains only the most recent `maxRuns` ticket telemetry `.jsonl` ledgers (including `keepTicket`).
+ * Deletes older `.jsonl` files automatically so dashboard history stays focused on the last N runs.
+ */
+function pruneTelemetryHistory(maxRuns = MAX_TELEMETRY_RUNS, keepTicket = null) {
+  if (!fs.existsSync(TELEMETRY_DIR)) return [];
+  const files = fs.readdirSync(TELEMETRY_DIR).filter((f) => f.endsWith('.jsonl'));
+  if (files.length <= maxRuns) return [];
+
+  const keepUpper = keepTicket ? String(keepTicket).trim().toUpperCase() : null;
+  const ranked = files.map((file) => {
+    const tId = file.replace(/\.jsonl$/, '').toUpperCase();
+    const fullPath = path.join(TELEMETRY_DIR, file);
+    return {
+      file,
+      ticket: tId,
+      fullPath,
+      latestMs: getLedgerLatestTimestampMs(fullPath),
+      pinned: keepUpper && tId === keepUpper
+    };
+  });
+
+  // Sort newest-first; always keep the active/pinned ticket at the top
+  ranked.sort((a, b) => {
+    if (a.pinned && !b.pinned) return -1;
+    if (!a.pinned && b.pinned) return 1;
+    return b.latestMs - a.latestMs;
+  });
+
+  const toDelete = ranked.slice(maxRuns);
+  const removed = [];
+  for (const item of toDelete) {
+    try {
+      fs.unlinkSync(item.fullPath);
+      removed.push(item.ticket);
+    } catch {
+      // ignore unlink errors
+    }
+  }
+  return removed;
+}
+
 if (require.main === module) {
   const args = parseArgs(process.argv);
   const emitted = emitEvent(args);
@@ -262,4 +339,12 @@ if (require.main === module) {
   );
 }
 
-module.exports = { emitEvent, sliceLatestRun, TELEMETRY_DIR, STEP_LABELS };
+module.exports = {
+  emitEvent,
+  sliceLatestRun,
+  pruneTelemetryHistory,
+  getLedgerLatestTimestampMs,
+  MAX_TELEMETRY_RUNS,
+  TELEMETRY_DIR,
+  STEP_LABELS
+};

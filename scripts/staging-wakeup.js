@@ -5,7 +5,7 @@
  */
 
 const path = require('path');
-require('dotenv').config({ path: path.resolve(__dirname, '../.env') });
+require('dotenv').config({ path: process.env.ENV_FILE || path.resolve(__dirname, '../.env') });
 const { Pool } = require('pg');
 
 const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '::1', '0.0.0.0']);
@@ -88,14 +88,21 @@ async function main() {
       connectionString: connStr,
       connectionTimeoutMillis: 30_000,
     });
+    const client = await pool.connect();
     try {
-      const res = await pool.query('SELECT current_database() AS database, NOW()::text AS server_time');
-      const tablesRes = await pool.query(
+      await client.query('BEGIN TRANSACTION READ ONLY');
+      const res = await client.query('SELECT current_database() AS database, NOW()::text AS server_time');
+      const tablesRes = await client.query(
         "SELECT table_name FROM information_schema.tables WHERE table_schema = 'public' ORDER BY table_name"
       );
-      console.log(`✅ Neon PostgreSQL connected — db: ${res.rows[0].database}, time: ${res.rows[0].server_time}`);
+      await client.query('COMMIT');
+      console.log(`✅ Neon PostgreSQL connected (READ-ONLY) — db: ${res.rows[0].database}, time: ${res.rows[0].server_time}`);
       console.log(`📋 Public tables (${tablesRes.rows.length}): ${tablesRes.rows.map((r) => r.table_name).join(', ')}`);
+    } catch (err) {
+      await client.query('ROLLBACK').catch(() => {});
+      throw err;
     } finally {
+      client.release();
       await pool.end();
     }
   }

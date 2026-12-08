@@ -1,7 +1,7 @@
 import { test, expect } from '../fixtures/customFixtures';
 import { addTempData } from '../test-data/addTempData';
 
-test.describe('CTMQ-12 - Improve Temp Save Feedback and Enforce Unique Email', () => {
+test.describe('CTMQ-12 - Improve Temp Save Feedback and Enforce Unique Email', { tag: ['@regression', '@CTMQ-12'] }, () => {
 
   test('TC-01 - Successful Temp save displays clear success message on the same details page without redirection', async ({ authenticatedAddTempPage, page, cleanup }) => {
     const validTemp = addTempData.generateTemp('tc01_save');

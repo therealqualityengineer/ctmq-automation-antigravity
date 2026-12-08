@@ -1,7 +1,7 @@
 import { test, expect } from '../fixtures/customFixtures';
 import { addTempData } from '../test-data/addTempData';
 
-test.describe('CTMQ-9 - Add Temp Details Form & Persistence Suite', () => {
+test.describe('CTMQ-9 - Add Temp Details Form & Persistence Suite', { tag: ['@regression', '@CTMQ-9'] }, () => {
 
   test('TC-01 - Navigation to Add Temp form via + Add Temp button', async ({ authenticatedTempPage, addTempPage, page }) => {
     await authenticatedTempPage.clickAddTemp();
@@ -85,7 +85,7 @@ test.describe('CTMQ-9 - Add Temp Details Form & Persistence Suite', () => {
     await expect(authenticatedAddTempPage.maritalStatusSelect).toHaveValue(addTempData.maritalStatuses.single);
   });
 
-  test('TC-08 - Successful Temp record creation and persistence', async ({ authenticatedAddTempPage, cleanup }) => {
+  test('TC-08 - Successful Temp record creation and persistence', { tag: '@smoke' }, async ({ authenticatedAddTempPage, cleanup }) => {
     const newTemp = addTempData.generateTemp('persist');
     await authenticatedAddTempPage.fillForm(newTemp);
 
@@ -143,7 +143,7 @@ test.describe('CTMQ-9 - Add Temp Details Form & Persistence Suite', () => {
     await expect(authenticatedAddTempPage.countySelect).toHaveValue('');
   });
 
-  test('TC-13 - County reset on ZIP change or clearance (CTMQ-25 regression prevention)', async ({ authenticatedAddTempPage }) => {
+  test('TC-13 - County reset on ZIP change or clearance (CTMQ-25 regression prevention)', { tag: '@CTMQ-25' }, async ({ authenticatedAddTempPage }) => {
     // 1. Enter valid ZIP
     await authenticatedAddTempPage.fillZip(addTempData.zipLookups.singleMatchHampden.zip);
     await expect(authenticatedAddTempPage.countySelect).toHaveValue(addTempData.zipLookups.singleMatchHampden.county);

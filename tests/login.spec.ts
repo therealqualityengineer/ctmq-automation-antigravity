@@ -1,8 +1,8 @@
 import { test, expect } from '../fixtures/customFixtures';
 import { authData } from '../test-data/authData';
 
-test.describe('CTMQ-3 - Login Page UI & Authentication Suite', () => {
-  test('TC-01 - Login page shows CTMQ logo in a centered card', async ({ loginPage }) => {
+test.describe('CTMQ-3 - Login Page UI & Authentication Suite', { tag: ['@regression', '@CTMQ-3'] }, () => {
+  test('TC-01 - Login page shows CTMQ logo in a centered card', { tag: '@smoke' }, async ({ loginPage }) => {
     await loginPage.gotoLoginPage();
 
     await expect(loginPage.loginCard).toBeVisible();
@@ -14,7 +14,7 @@ test.describe('CTMQ-3 - Login Page UI & Authentication Suite', () => {
     await expect(loginPage.loginButton).toBeVisible();
   });
 
-  test('TC-02 - Successful login with valid Staffing Admin credentials', async ({ loginPage, page }) => {
+  test('TC-02 - Successful login with valid Staffing Admin credentials', { tag: '@smoke' }, async ({ loginPage, page }) => {
     await loginPage.gotoLoginPage();
 
     const loginResponsePromise = page.waitForResponse(
@@ -28,7 +28,7 @@ test.describe('CTMQ-3 - Login Page UI & Authentication Suite', () => {
     await expect(page).toHaveURL(/\/(?!login).*/);
   });
 
-  test('TC-03 - Invalid password rejection', async ({ loginPage, page }) => {
+  test('TC-03 - Invalid password rejection', { tag: '@smoke' }, async ({ loginPage, page }) => {
     await loginPage.gotoLoginPage();
 
     await loginPage.login(authData.validUser.username, authData.invalidUser.password);

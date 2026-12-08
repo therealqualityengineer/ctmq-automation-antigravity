@@ -34,6 +34,30 @@
   --radius-sm: 7px;
 }
 
+.rag-step-chip {
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #5b21b6;
+  background: #f3e8ff;
+  border: 1px solid #d8b4fe;
+}
+
+.rag-step-chip.active {
+  color: #0f766e;
+  background: #ccfbf1;
+  border-color: #5eead4;
+}
+
+.step-card.rag-enabled-card {
+  border-left: 3px solid #7c3aed;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;

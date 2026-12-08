@@ -26,7 +26,7 @@ CTMQ is a healthcare staffing and facility management platform managing temps (h
 | :--- | :--- | :--- | :--- |
 | **Authentication** | `/login` | Username/password login, session cookie storage (`.auth_cookies.json`), redirect to dashboard | `LoginPage.ts` |
 | **Global Shell** | `/*` | Horizontal `PrimaryNav` (`Home \| Orders \| Long Term \| Temp \| Client \| Reports \| Admin`), top bar with CTMQ logo, user full name, logout, conditional `AdminSubNav` (only under `/admin`), full-width layout (no left sidebar), `select-none` chrome | `NavigationPage.ts`, `LayoutPage.ts` |
-| **Orders** | `/orders` | Authenticated minimal placeholder module (`OrdersPage`, standard heading `text-xl font-semibold text-slate-900`, no forms/tables/actions yet) | `NavigationPage.ts` |
+| **Orders** | `/orders` | Authenticated Orders page with **New** button launching **New Order** popup modal (`POST /api/orders`) supporting Active Client/Temp lookup, Job Date, Shift + Start/End auto-fill, Active Certification $\leftrightarrow$ Specialty cascade, Active `PerDiem` Order Type (with `isDefault`), and `Save & Done` / `Save & New` / `Save & Clone` / `Reset Form` actions | `NavigationPage.ts`, `OrdersPage.ts` |
 | **Long Term** | `/long-term` | Authenticated minimal placeholder module (`LongTermPage`, standard heading `text-xl font-semibold text-slate-900`, no forms/tables/actions yet) | `NavigationPage.ts` |
 | **Reports** | `/reports` | Authenticated minimal placeholder module (`ReportsPage`, standard heading `text-xl font-semibold text-slate-900`, no report filters/tables/charts/exports or backend APIs yet) | `NavigationPage.ts` |
 | **Temps (Workers)** | `/temps`<br>`/temps/add`<br>`/temps/:id` | Healthcare worker profiles, contact info, SSN/tax info, status tracking, active certifications, specialties | `TempPage.ts`<br>`AddTempPage.ts`<br>`TempDetailPage.ts`<br>`BaseTempFormPage.ts` |
@@ -47,6 +47,9 @@ CTMQ is a healthcare staffing and facility management platform managing temps (h
 - **Unique Constraints**: Email and SSN/Tax ID must be unique across all temps.
 - **Status Lifecycle**: `Applicant` $\rightarrow$ `Interviewing` $\rightarrow$ `Active` $\rightarrow$ `On Assignment` $\rightarrow$ `Inactive` $\rightarrow$ `Terminated`.
 - **Certifications & Specialties**: A temp cannot be assigned to specialized clinical shifts without active, non-expired certifications matching the shift requirements.
+- **Post-Create View Mode & Action Buttons (`CTMQ-90`)**:
+  - After a successful `POST /api/temps` on `/temp/new`, the app navigates directly to `/temp/:id` in read-only **View** mode displaying a one-shot `Temp created successfully.` banner (cleared from history state so page refresh and Back/Forward do not replay it).
+  - **Create** (`/temp/new`) and **Edit** (`/temp/:id` while editing) modes display **only** `Save` and `Cancel` buttons (`Delete` is hidden). **View** mode (`/temp/:id`) disables all inputs and displays **only** `Edit` and `Delete` buttons.
 
 ### B. Clients Lifecycle & Validation
 - **Required Fields (6 Mandatory Fields)**: `Full Name`, `Email`, `Address`, `City`, `State`, and `ZIP`.
@@ -54,6 +57,9 @@ CTMQ is a healthcare staffing and facility management platform managing temps (h
   - Non-marked fields (`County`, `Status`) do **not** display a red asterisk.
   - Both frontend forms (`AddClientPage` and `ClientEditPage`) and backend endpoints (`POST /api/clients`, `PUT /api/clients/{id}`) enforce required validation for all 6 fields (returning `400 Bad Request` when missing or whitespace-only).
 - **Client Status**: `Lead` $\rightarrow$ `Active Contract` $\rightarrow$ `On Hold` $\rightarrow$ `Terminated` (or dynamic active Admin Status Options for `Client`). Only `Active` / `Active Contract` clients can request shifts.
+- **Post-Create View Mode & Action Buttons (`CTMQ-90`)**:
+  - After a successful `POST /api/clients` on `/client/new`, the app navigates directly to `/client/:id` in read-only **View** mode displaying a one-shot `Client created successfully.` banner (cleared from history state so page refresh and Back/Forward do not replay it).
+  - **Create** (`/client/new`) and **Edit** (`/client/:id` while editing) modes display **only** `Save` and `Cancel` buttons (`Delete` is hidden). **View** mode (`/client/:id`) disables all inputs and displays **only** `Edit` and `Delete` buttons.
 
 ### C. Admin Master Configurations (Status Options, Certifications, Specialties, Shifts, Order Types)
 - **Status Options**: Can be tagged specifically for `Client` or `Temp`. Creating a duplicate status code/name within the same target type is blocked with a validation toast/error dialog. Baseline `Active` and `Inactive` status options are seeded for both `Temp` and `Client`.
@@ -89,12 +95,29 @@ CTMQ is a healthcare staffing and facility management platform managing temps (h
   - On Add User, mismatched **Password** and **Confirm Password** blocks submission and displays `"Password and Confirm Password must match."` in both the top `FeedbackBanner` and inline beneath `Confirm Password`; typing in either password field clears the mismatch error.
   - Duplicate `userName` or `email` returns `409 Conflict`; self-deactivation and self-deletion guards remain enforced.
 
+### E. Orders Lifecycle & Creation (`/orders`, `POST /api/orders`)
+- **Trigger & Modal Shell**: `/orders` displays a **New** button that opens the **New Order** popup modal (and clicking an existing order opens **Edit Order**), and `/long-term` opens the **New Long Term Order** popup modal via the shared `OrderFormModal` shell. Per **CTMQ-97**, the modal renders a **single top action bar** directly beneath the modal header containing the 4 action buttons (`Save & Done`, `Save & New`, `Save & Clone`, `Reset Form`) plus a Close control, with **no duplicate bottom action bar** or footer container below the `overflow-y-auto` form body inside `max-h-[90vh]`.
+- **Required Fields (8 Mandatory Fields with red `*`)**: `Client`, `Job Date`, `Shift`, `Start`, `End`, `Certification`, `Specialty`, and `Type` (`Order Type`). `Temp Name` is optional (no asterisk) to support open/unfilled orders (`temp_id = NULL`).
+- **Active-Only Lookups**: Client and Temp lookup controls support typing + `Enter` / `Search`, `Browse` (all Active), and `Clear`, backed by active-only filtering on `GET /api/clients?status=Active` and `GET /api/temps?status=Active`. Inactive clients/temps never appear and are rejected with `400 Bad Request` by `POST /api/orders`.
+- **Dynamic Master Integrations**:
+  - `Shift` loads from `GET /api/admin/shifts` and auto-populates editable `Start`/`End` times from the selected shift's `startTime`/`endTime`.
+  - `Certification` loads Active certifications (`GET /api/admin/certifications?status=Active`); `Specialty` dynamically filters to Active specialties mapped to the selected Certification and clears unmapped selections when Certification changes.
+  - `Type` loads Active `PerDiem` order types (`GET /api/admin/order-types?category=PerDiem`, excluding `Hidden` and `LongTerm`) and defaults to the `isDefault` active `PerDiem` option (restored on `Reset Form` / `Save & New`).
+- **Save Action Semantics**: `Save & Done` persists (`201 Created`) and closes modal; `Save & New` persists, keeps modal open, and resets to defaults; `Save & Clone` persists, keeps modal open with all entered values pre-filled; `Reset Form` restores defaults without saving or closing.
+- **Persistence & Auth**: `[Authorize]` `POST /api/orders` returns `401` when unauthenticated, `400` JSON on invalid/inactive/unmapped references, and persists to the `orders` table (`id`, `client_id`, `temp_id`, `job_date`, `shift_option_id`, `start_time`, `end_time`, `certification`, `specialty`, `order_type_id`, `created_at`, `updated_at`).
+- **Orders List, Search, Pagination & Edit Popup (`/orders`, `GET /api/orders`, CTMQ-96)**:
+  - `/orders` displays created Per Diem orders in a full-width list matching `/temps` and `/clients` (centered `FeedbackBanner`, `+ New` / `New` button, `Orders` heading, Search form, responsive table with columns `Order ID`, `Client`, `Temp`, `Job Date`, `Shift`, `Certification`, `Specialty`, `Order Type`, and pagination footer `Page X of Y (N total)` at `20` items/page).
+  - Orders are sorted strictly descending by unique numeric `orders.id` (`ORDER BY id DESC`), latest first. Unassigned orders (`tempId = null`) render cleanly in the `Temp` column.
+  - `GET /api/orders?search=&page=&pageSize=` (`[Authorize]`, `401` unauthenticated) supports trimmed case-insensitive search across `Order ID`, `Client`, `Temp`, `Certification`, and `Specialty`, clamps `page >= 1` and `pageSize` to `1..100` (default `20`), and resets to page 1 on search.
+  - Auto-refreshes the Orders table after creating orders via `Save & Done`, or closing the modal after `Save & New` / `Save & Clone`.
+  - **Clickable Blue Order ID Link**: Clicking an order's blue `Order ID` link opens the shared Order popup modal pre-filled with that order's existing data in editable mode with all standard action buttons (`Save & Done`, `Save & New`, `Save & Clone`, `Reset Form`, and `Close`). Order deletion and `/long-term` list view remain deferred to separate tickets.
+
 ---
 
 ## 4. Test Environment, Data & State Dependencies
 - **Target Environment (Staging Only)**: All QA testing runs against the deployed **Render (single-container SPA + ASP.NET Core API)** + **Neon PostgreSQL (`ctmq-qa` / `neondb`)** staging environment configured in `.env` (`URL` / `BASE_URL` and `DATABASE_URL`). Localhost is reserved for development and is blocked by `utils/envConfig.ts`.
 - **Render & Neon Cold Start**: Both Render free tier and Neon free compute spin down after ~10–15 minutes of inactivity. `utils/globalSetup.ts` wakes the staging URL prior to test execution.
-- **Database Verification**: Direct SQL table checks against Neon staging use `utils/dbClient.ts` (`DATABASE_URL` in gitignored `.env`).
+- **Database Verification (STRICTLY READ-ONLY — Permanent Policy)**: Direct SQL table checks against Neon staging use `utils/dbClient.ts` (`DATABASE_URL` in gitignored `.env`) strictly for **read-only `SELECT` verification** (`assertReadOnlySql` + `BEGIN TRANSACTION READ ONLY`). The automation framework and agents are permanently forbidden from executing `INSERT`, `UPDATE`, `DELETE`, `TRUNCATE`, `DROP`, `ALTER`, or any other DB mutation/DDL. All create, modify, and delete/cleanup operations MUST happen exclusively through the application UI or available official backend API endpoints.
 - **Authentication**: All authenticated tests use `.auth_cookies.json` seeded via custom fixtures (validated against the staging hostname) to bypass repetitive manual UI login.
 - **Shared Form Components**: Temp Creation (`AddTempPage`) and Temp Details (`TempDetailPage`) share core form controls inherited from `BaseTempFormPage`.
 - **Dynamic Entities**: Generated test entities (temps, clients, custom statuses) must use unique timestamped or random suffixes (`utils/`) to prevent conflict during parallel or consecutive test execution.

@@ -3,7 +3,7 @@ import { tempCertSpecialtyData } from '../test-data/tempCertSpecialtyData';
 import { addTempData } from '../test-data/addTempData';
 import { authData } from '../test-data/authData';
 
-test.describe('CTMQ-70 - Add Certification and Specialty fields in Temp page Suite', () => {
+test.describe('CTMQ-70 - Add Certification and Specialty fields in Temp page Suite', { tag: ['@regression', '@CTMQ-70'] }, () => {
 
   test.beforeAll(async ({ request }) => {
     // Authenticate API request context
@@ -141,7 +141,7 @@ test.describe('CTMQ-70 - Add Certification and Specialty fields in Temp page Sui
     expect(specOptions).toContain(tempCertSpecialtyData.placeholders.selectCertFirst);
   });
 
-  test('TC-07 - Verify successful creation of Temp record with both Certification and Specialty', async ({
+  test('TC-07 - Verify successful creation of Temp record with both Certification and Specialty', { tag: '@smoke' }, async ({
     authenticatedAddTempPage,
     cleanup,
   }) => {

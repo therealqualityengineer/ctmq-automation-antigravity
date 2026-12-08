@@ -3,7 +3,7 @@ import { statusOptionsData } from '../test-data/statusOptionsData';
 import { addTempData } from '../test-data/addTempData';
 import { clientData } from '../test-data/clientData';
 
-test.describe('CTMQ-75 - Dynamically populate Temp and Client Status dropdowns from active Admin Status Options', () => {
+test.describe('CTMQ-75 - Dynamically populate Temp and Client Status dropdowns from active Admin Status Options', { tag: ['@regression', '@CTMQ-75'] }, () => {
   test('TC-01 - API filters active Temp Status Options ordered by DisplayOrder then Name', async ({
     authenticatedStatusOptionsPage,
     cleanup,
@@ -182,7 +182,7 @@ test.describe('CTMQ-75 - Dynamically populate Temp and Client Status dropdowns f
     expect(isActiveNames).not.toContain(inactiveClientName);
   });
 
-  test('TC-03 - Create Temp page dynamically populates active Temp Status Options with "Active" default', async ({
+  test('TC-03 - Create Temp page dynamically populates active Temp Status Options with "Active" default', { tag: '@smoke' }, async ({
     authenticatedStatusOptionsPage,
     addTempPage,
     cleanup,

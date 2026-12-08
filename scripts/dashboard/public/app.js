@@ -103,9 +103,20 @@
       title: 'DEFINE (plan-agent)',
       steps: [
         { step: 'jira-fetch', label: 'Jira Fetch & Story', agent: 'plan-agent' },
-        { step: 'blueprint-read', label: 'Blueprint Grounding', agent: 'plan-agent' },
+        {
+          step: 'rag-plan-query',
+          fallbackStep: 'blueprint-read',
+          label: 'Hybrid RAG (Planning)',
+          agent: 'plan-agent',
+          ragBadge: '🧠 RAG • Jira + Docs + Graph'
+        },
         { step: 'testcase-design', label: 'Test Case Design', agent: 'plan-agent' },
-        { step: 'subtask-sync', label: 'Sub-task Sync', agent: 'plan-agent' }
+        {
+          step: 'subtask-sync',
+          label: 'Sub-task & RAG Sync',
+          agent: 'plan-agent',
+          ragBadge: '🔄 index:sync'
+        }
       ]
     },
     {
@@ -127,7 +138,12 @@
       stage: 'BUILD',
       title: 'BUILD (script-agent)',
       steps: [
-        { step: 'corpus-query', label: 'AST Corpus Query', agent: 'script-agent' },
+        {
+          step: 'corpus-query',
+          label: 'Hybrid RAG (Automation)',
+          agent: 'script-agent',
+          ragBadge: '🧠 RAG • Code + Graph + Dup'
+        },
         { step: 'gotchas-check', label: 'Gotchas Memory Check', agent: 'script-agent' },
         { step: 'code-author', label: 'PO & Spec Authoring', agent: 'script-agent' }
       ]
@@ -138,7 +154,12 @@
       steps: [
         { step: 'playwright-run', label: 'Playwright Suite', agent: 'script-agent' },
         { step: 'rca-heal', label: 'RCA & Probe Heal', agent: 'script-agent' },
-        { step: 'corpus-sync', label: 'Corpus & Gotchas Sync', agent: 'script-agent' }
+        {
+          step: 'corpus-sync',
+          label: 'RAG Index & Graph Sync',
+          agent: 'script-agent',
+          ragBadge: '🔄 3-Corpus + int8 Vectors'
+        }
       ]
     },
     {
@@ -150,6 +171,18 @@
       ]
     }
   ];
+
+  function resolveStepEvent(stepMap, sDef) {
+    if (stepMap[sDef.step]) return stepMap[sDef.step];
+    if (sDef.fallbackStep && stepMap[sDef.fallbackStep]) return stepMap[sDef.fallbackStep];
+    return null;
+  }
+
+  function resolveStepOrder(stepOrderMap, sDef) {
+    if (stepOrderMap[sDef.step]) return stepOrderMap[sDef.step];
+    if (sDef.fallbackStep && stepOrderMap[sDef.fallbackStep]) return stepOrderMap[sDef.fallbackStep];
+    return null;
+  }
 
   const AGENT_COLORS = {
     'plan-agent': '#7c3aed',
@@ -470,11 +503,11 @@
 
     // Compute per-swimlane status
     const anyLaneHasInProgress = baseSchema.some((lane) =>
-      lane.steps.some((s) => stepMap[s.step]?.status === 'in_progress')
+      lane.steps.some((s) => resolveStepEvent(stepMap, s)?.status === 'in_progress')
     );
 
     const laneStates = baseSchema.map((lane, idx) => {
-      const laneEvents = lane.steps.map((s) => stepMap[s.step]).filter(Boolean);
+      const laneEvents = lane.steps.map((s) => resolveStepEvent(stepMap, s)).filter(Boolean);
       const anyFailed = laneEvents.some((e) => e.status === 'failed');
       const anyInProgress = laneEvents.some((e) => e.status === 'in_progress');
       const allDone = laneEvents.length === lane.steps.length && !anyInProgress && !anyFailed;
@@ -483,7 +516,7 @@
       const standalonePartialPass =
         isStandalone &&
         someDone &&
-        lane.steps.some((s) => s.agent === execCtx.primaryAgent && stepMap[s.step]);
+        lane.steps.some((s) => s.agent === execCtx.primaryAgent && resolveStepEvent(stepMap, s));
       const stageStatus = anyFailed
         ? 'failed'
         : anyInProgress
@@ -536,12 +569,12 @@
       } else {
         const allNodes = [
           { label: 'git-agent (CB)', stage: 'BRANCH', status: laneByStage.BRANCH?.status || 'waiting' },
-          { label: 'plan-agent (Test Plan)', stage: 'DEFINE', status: laneByStage.DEFINE?.status || 'waiting' },
+          { label: 'plan-agent (Plan + RAG)', stage: 'DEFINE', status: laneByStage.DEFINE?.status || 'waiting' },
           ...(includeManualLane
             ? [{ label: 'manual-qa-agent (Live QA)', stage: 'MANUAL_QA', status: laneByStage.MANUAL_QA?.status || 'waiting' }]
             : []),
-          { label: 'script-agent (Build)', stage: 'BUILD', status: laneByStage.BUILD?.status || 'waiting' },
-          { label: 'script-agent (Verify/RCA)', stage: 'VERIFY', status: laneByStage.VERIFY?.status || 'waiting' },
+          { label: 'script-agent (RAG + Build)', stage: 'BUILD', status: laneByStage.BUILD?.status || 'waiting' },
+          { label: 'script-agent (Verify + Sync)', stage: 'VERIFY', status: laneByStage.VERIFY?.status || 'waiting' },
           { label: 'git & jira-agent (PR & Close)', stage: 'SHIP', status: laneByStage.SHIP?.status || 'waiting' }
         ];
         chainNodes =
@@ -705,9 +738,9 @@
 
       const cardsHtml = lane.steps
         .map((sDef, stepIdx) => {
-          const ev = stepMap[sDef.step];
+          const ev = resolveStepEvent(stepMap, sDef);
           const status = ev ? ev.status : 'waiting';
-          const execOrder = stepOrderMap[sDef.step];
+          const execOrder = resolveStepOrder(stepOrderMap, sDef);
           const orderPill = execOrder
             ? `<span class="step-order-pill status-${status}" title="Execution order #${execOrder}">#${execOrder}</span>`
             : `<span class="step-order-pill status-waiting">•</span>`;
@@ -735,6 +768,14 @@
               : status === 'passed' || status === 'repaired'
               ? 'completed'
               : 'waiting';
+
+          const ragChipText =
+            ev && ev.ragHits !== undefined
+              ? `🧠 RAG • ${ev.ragHits} hits${ev.ragAbstain ? ' (ABSTAIN)' : ''}`
+              : sDef.ragBadge || '';
+          const ragChip = ragChipText
+            ? `<div class="rag-step-chip ${status === 'passed' || status === 'in_progress' ? 'active' : ''}">${ragChipText}</div>`
+            : '';
 
           const repairChip =
             status === 'repaired'
@@ -766,7 +807,7 @@
           let nextConnectorHtml = '';
           if (stepIdx < lane.steps.length - 1) {
             const nextStepDef = lane.steps[stepIdx + 1];
-            const nextEv = stepMap[nextStepDef.step];
+            const nextEv = resolveStepEvent(stepMap, nextStepDef);
             const nextStatus = nextEv ? nextEv.status : 'waiting';
             const connStatus =
               nextStatus === 'in_progress'
@@ -785,7 +826,7 @@
           }
 
           return `
-            <div class="step-card status-${status}" data-step-payload="${payloadJson}">
+            <div class="step-card status-${status} ${sDef.ragBadge ? 'rag-enabled-card' : ''}" data-step-payload="${payloadJson}">
               <div class="step-top">
                 <div class="step-name-wrap">
                   ${orderPill}
@@ -797,6 +838,7 @@
                 <span>⚙ ${sDef.agent}</span>
                 <span>⏱ ${durText}</span>
               </div>
+              ${ragChip}
               ${repairChip}
             </div>
             ${nextConnectorHtml}
@@ -870,10 +912,10 @@
       ship: 0.8
     };
     const segments = [
-      { label: 'plan-agent • design', min: sm.plan, color: AGENT_COLORS['plan-agent'] },
+      { label: 'plan-agent • design + RAG', min: sm.plan, color: AGENT_COLORS['plan-agent'] },
       { label: 'git-agent • branch', min: sm.branch, color: AGENT_COLORS['git-agent'] },
       { label: 'manual-qa-agent • live browser', min: sm.manual || 0, color: AGENT_COLORS['manual-qa-agent'] },
-      { label: 'script-agent • corpus:query', min: sm.corpus, color: '#14b8a6' },
+      { label: 'script-agent • Hybrid RAG', min: sm.corpus, color: '#14b8a6' },
       { label: 'script-agent • code-author', min: sm.authoring, color: AGENT_COLORS['script-agent'] },
       { label: 'playwright • test-runner', min: sm.playwright, color: AGENT_COLORS['playwright-run'] },
       { label: 'script-agent • rca-probe', min: sm.rca, color: AGENT_COLORS['rca-heal'] },
@@ -1037,7 +1079,7 @@
         <div class="kpi-trend up">▲ Up from ${ev.baselineFirstPassPct}% baseline (Gotchas effect)</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">AST Corpus DRY Reuse Rate</div>
+        <div class="kpi-label">Hybrid RAG DRY Reuse Rate</div>
         <div class="kpi-value">${t.dryReusePct}%</div>
         <div class="kpi-trend up">▲ ${t.reusedMethods} existing PO methods reused</div>
       </div>
@@ -1048,14 +1090,15 @@
       </div>
     `;
 
-    // Ticket-by-Ticket Stacked Completion Time Chart
-    const maxMin = Math.max(...state.tickets.map((item) => item.totalAgentMin), 30);
+    // Ticket-by-Ticket Stacked Completion Time Chart (Last 10 Runs)
+    const maxMin = Math.max(...state.tickets.map((item) => item.totalAgentMin), 15);
     const chartEl = document.getElementById('ticketVelocityChart');
     chartEl.innerHTML =
       state.tickets
         .map((item) => {
           const sm = item.stageMinutes;
           const pPct = (((sm.plan + sm.branch) / maxMin) * 100).toFixed(1);
+          const mPct = (((sm.manual || 0) / maxMin) * 100).toFixed(1);
           const cPct = ((sm.corpus / maxMin) * 100).toFixed(1);
           const aPct = ((sm.authoring / maxMin) * 100).toFixed(1);
           const pwPct = ((sm.playwright / maxMin) * 100).toFixed(1);
@@ -1070,7 +1113,8 @@
               </div>
               <div class="t-bar-track">
                 <div class="t-bar-seg" style="width:${pPct}%;background:#7c3aed" title="Plan & Branch: ${(sm.plan + sm.branch).toFixed(1)}m"></div>
-                <div class="t-bar-seg" style="width:${cPct}%;background:#14b8a6" title="Corpus Discovery: ${sm.corpus}m"></div>
+                <div class="t-bar-seg" style="width:${mPct}%;background:#f97316" title="Live Manual QA: ${sm.manual || 0}m"></div>
+                <div class="t-bar-seg" style="width:${cPct}%;background:#14b8a6" title="Hybrid RAG Discovery: ${sm.corpus}m"></div>
                 <div class="t-bar-seg" style="width:${aPct}%;background:#10b981" title="Spec/PO Authoring: ${sm.authoring}m"></div>
                 <div class="t-bar-seg" style="width:${pwPct}%;background:#2563eb" title="Playwright Run: ${sm.playwright}m"></div>
                 <div class="t-bar-seg" style="width:${rcaPct}%;background:#f59e0b" title="RCA Self-Heal: ${sm.rca}m"></div>
@@ -1084,7 +1128,8 @@
       `
         <div class="handoff-legend" style="margin-top:8px;">
           <span class="legend-item"><span class="legend-dot" style="background:#7c3aed"></span>Plan & Branch</span>
-          <span class="legend-item"><span class="legend-dot" style="background:#14b8a6"></span>Corpus Query</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#f97316"></span>Manual QA</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#14b8a6"></span>Hybrid RAG</span>
           <span class="legend-item"><span class="legend-dot" style="background:#10b981"></span>Spec Authoring</span>
           <span class="legend-item"><span class="legend-dot" style="background:#2563eb"></span>Playwright</span>
           <span class="legend-item"><span class="legend-dot" style="background:#f59e0b"></span>RCA Auto-Fix</span>
@@ -1152,7 +1197,7 @@
     document.getElementById('evalSpeedupBadge').textContent = `⚡ ${speedup}x Faster Delivery`;
     document.getElementById('durationComparisonBars').innerHTML = `
       <div class="comp-row">
-        <span class="comp-label">Pre-Corpus Agent<br><small>(${earlyBaseline.ticket})</small></span>
+        <span class="comp-label">Window Baseline<br><small>(${earlyBaseline.ticket})</small></span>
         <div class="comp-track">
           <div class="comp-fill" style="width:${Math.min(100, (earlyBaseline.totalAgentMin / t.manualEstimateMin) * 100 * 3).toFixed(1)}%;background:#94a3b8;"></div>
         </div>
@@ -1189,11 +1234,12 @@
       </div>
     `;
 
-    // Stage Duration Breakdown Vertical Bars (Comparing Early Baseline vs Selected Ticket)
+    // Stage Duration Breakdown Vertical Bars (Comparing Window Baseline vs Selected Ticket)
     const stageKeys = [
-      { key: 'plan', label: 'Planning' },
+      { key: 'plan', label: 'Plan + RAG' },
       { key: 'branch', label: 'Branch (CB)' },
-      { key: 'corpus', label: 'Corpus Query' },
+      { key: 'manual', label: 'Manual QA' },
+      { key: 'corpus', label: 'Hybrid RAG' },
       { key: 'authoring', label: 'PO & Spec' },
       { key: 'playwright', label: 'Playwright' },
       { key: 'rca', label: 'RCA Heal' },
@@ -1288,8 +1334,8 @@
             <td><span class="step-badge ${arch.waitForTimeoutViolations === 0 ? 'passed' : 'repaired'}">${arch.waitForTimeoutViolations === 0 ? '✓ Pass' : '⚠ Check'}</span></td>
           </tr>
           <tr>
-            <td>AST Code Corpus Synchronized</td>
-            <td>${arch.corpusStats.pageObjectsCount} POs / ${arch.corpusStats.totalMethodsCount} methods</td>
+            <td>Hybrid RAG &amp; 3-Corpus Synced</td>
+            <td>${arch.corpusStats.pageObjectsCount} POs / ${arch.corpusStats.totalMethodsCount} methods / ${arch.ragStats?.totalChunks || 0} chunks</td>
             <td><span class="step-badge passed">✓ Synced</span></td>
           </tr>
           <tr>
@@ -1333,6 +1379,38 @@
         <div class="kpi-trend up">In context_docs/app_gotchas.md</div>
       </div>
     `;
+
+    const rag = arch.ragStats || {};
+    const ragEl = document.getElementById('ragReadinessCards');
+    if (ragEl) {
+      ragEl.innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-label">Hybrid RAG Total Chunks</div>
+          <div class="kpi-value">${rag.totalChunks || 0}</div>
+          <div class="kpi-trend up">Code ${rag.codeChunks || 0} • Jira ${rag.jiraChunks || 0} • Docs ${rag.docsChunks || 0}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Local ONNX Embeddings</div>
+          <div class="kpi-value" style="font-size:15px;">${rag.vectorProvider || 'bge-small-en-v1.5'}</div>
+          <div class="kpi-trend up">${rag.vectorDims || 384}d symmetric int8 • Offline</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Cross-Encoder Reranker</div>
+          <div class="kpi-value" style="font-size:14px;">${rag.rerankerModel || 'ms-marco-MiniLM-L-6-v2'}</div>
+          <div class="kpi-trend up">Local ONNX • ABSTAIN Gate Active</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Partitioned Knowledge Graph</div>
+          <div class="kpi-value" style="font-size:16px;">${rag.structuralNodes || 0}n / ${rag.ticketsNodes || 0}n</div>
+          <div class="kpi-trend up">Struct ${rag.structuralEdges || 0}e • Tickets ${rag.ticketsEdges || 0}e</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Cached Raw Jira Tickets</div>
+          <div class="kpi-value">${rag.cachedJiraIssues || 0}</div>
+          <div class="kpi-trend up">In .context/jira-raw-cache.json</div>
+        </div>
+      `;
+    }
 
     document.getElementById('corpusPageObjectsTable').innerHTML = `
       <table class="diag-table">

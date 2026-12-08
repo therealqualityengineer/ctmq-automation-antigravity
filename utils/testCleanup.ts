@@ -1,6 +1,8 @@
 import { Page, Route } from '@playwright/test';
 
 export type CleanupEntity =
+  | 'order'
+  | 'longTermOrder'
   | 'temp'
   | 'client'
   | 'user'
@@ -11,6 +13,8 @@ export type CleanupEntity =
   | 'statusOption';
 
 const ENTITY_ENDPOINTS: Record<CleanupEntity, string> = {
+  order: '/api/orders',
+  longTermOrder: '/api/long-term-orders',
   temp: '/api/temps',
   client: '/api/clients',
   user: '/api/admin/users',
@@ -32,11 +36,16 @@ interface RegisteredRoute {
 }
 
 /**
- * Opt-in, selective per-test cleanup tracker.
+ * Opt-in, selective per-test cleanup tracker (STRICTLY API-ONLY).
  *
  * Nothing is deleted automatically unless a specific test opts in via:
  * - Explicit ID tracking: `cleanup.trackTemp(id)`, `cleanup.trackCertification(id)`, etc.
  * - Scoped UI-creation tracking: `cleanup.trackCreated('temp', 'certification')`
+ *
+ * PERMANENT RULE: Cleanup runs EXCLUSIVELY via official backend REST `DELETE /api/.../:id`
+ * endpoints. Direct database deletes or mutations are permanently forbidden — the database
+ * connection in this framework is strictly read-only. If a `DELETE` endpoint is not yet
+ * implemented for an entity (`405 Method Not Allowed`), teardown skips it gracefully.
  *
  * UI-creation tracking uses Playwright request interception (`page.route`) on POST
  * creation calls so the created ID is captured BEFORE the browser processes the response,
@@ -86,6 +95,14 @@ export class TestCleanup {
     if (idx !== -1) {
       this.tracked.splice(idx, 1);
     }
+  }
+
+  trackOrder(id: number | string | null | undefined): void {
+    this.track('order', id);
+  }
+
+  trackLongTermOrder(id: number | string | null | undefined): void {
+    this.track('longTermOrder', id);
   }
 
   trackTemp(id: number | string | null | undefined): void {
@@ -219,8 +236,13 @@ export class TestCleanup {
 
           if (status >= 200 && status < 300) {
             deletedInPass++;
+          } else if (status === 405) {
+            // DELETE API endpoint not yet available for this entity; DB is strictly read-only so skip gracefully
+            console.warn(
+              `[TestCleanup] Skipped ${record.entity}#${record.id} — DELETE ${endpoint} returned 405 (API method not yet available; direct DB deletes are strictly forbidden)`
+            );
           } else if (status === 404) {
-            // Already deleted by the test itself
+            // Already deleted by the test itself (or endpoint not yet registered)
             deletedInPass++;
           } else if (status === 400 || status === 409) {
             // Possibly blocked by another record in this same test that hasn't been deleted yet

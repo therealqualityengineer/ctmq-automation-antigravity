@@ -121,7 +121,7 @@ This living register records practical DOM quirks, timing workarounds, locator p
   - `utils/envConfig.ts` normalizes `BASE_URL`/`URL` to origin and blocks `localhost`/`127.0.0.1` targets.
   - `fixtures/customFixtures.ts` verifies cookie domains against the staging hostname and uses an 8s header/redirect check + 30s login response timeout.
   - `utils/testCleanup.ts` uses a 15s `DELETE` timeout; `playwright.config.ts` sets `timeout: 60000`, `actionTimeout: 20000`, `navigationTimeout: 60000`.
-  - Use `utils/dbClient.ts` (`DATABASE_URL` in `.env`) for any direct Neon PostgreSQL verification steps.
+  - Use `utils/dbClient.ts` (`DATABASE_URL` in `.env`) strictly for **READ-ONLY** Neon PostgreSQL `SELECT` verification steps (enforced by `assertReadOnlySql` + `BEGIN TRANSACTION READ ONLY`). Never execute DB writes or deletes.
 
 ---
 
@@ -137,7 +137,73 @@ This living register records practical DOM quirks, timing workarounds, locator p
 
 ---
 
-## 12. How to Add New Learnings Here
+## 12. Orders New Order Modal Lookups, Searchable Listboxes & Order Cleanup (`CTMQ-86`)
+- **Symptom / Quirk**:
+  1. In the **New Order** modal (`[role="dialog"][aria-labelledby="order-form-modal-title"]`), clicking **Browse** opens a panel headed `"Active Clients"` / `"Active Temps"`, whereas clicking **Search** (or pressing `Enter`) opens a panel headed `"Matching Active Clients"` / `"Matching Active Temps"` with an async loading state (`"Searching active clients..."`) before rendering results or `"No matches found."`.
+  2. Open lookup panels render their own `"Close"` button inside `[role="dialog"]`, colliding with a generic `getByRole('button', { name: 'Close' })`.
+  3. `#order-certification` and `#order-specialty` are custom searchable `<button aria-haspopup="listbox">` triggers whose options render inside `<ul role="listbox"><li>...</li></ul>` (not native `<select>` or `<button>` items).
+  4. `GET /api/clients?status=Active` and `GET /api/temps?status=Active` return paginated objects `{ items, page, pageSize, totalCount }`, not top-level arrays.
+  5. When parallel Playwright workers seed temporary Active Certifications/Specialties, sorting can place a worker's transient cert alphabetically ahead of permanent `RN`, causing a sibling worker to attach its test Temp to the transient cert and trigger `409` cleanup skips.
+  6. `DELETE /api/orders/:id` is intentionally excluded from `CTMQ-86`.
+- **Solution**:
+  - In `OrdersPage.ts`, wrap `browseClients`, `searchClient`, `browseTemps`, and `searchTemp` with `Promise.all([page.waitForResponse(...), click/press])` and wait on the exact panel heading (`Active Clients` vs `Matching Active Clients`).
+  - Scope the modal close button strictly to `dialog.locator('button[aria-label="Close"]')`.
+  - Filter out worker-prefixed transient records (`Lkp_`, `Dyn_`, `Done_`, `Rapid_`, `Api_`, `OrdQA_`, `ManualQA_`) when discovering permanent baseline master records in `OrdersPage.seedTestMasterDataViaApi()`.
+  - `utils/testCleanup.ts` supports `cleanup.trackOrder(id)` / `cleanup.trackCreated('order')` strictly via official REST `DELETE /api/orders/:id`. Because database access is **permanently read-only**, whenever `DELETE /api/orders/:id` is not yet implemented (`405`), `TestCleanup` skips it cleanly instead of touching PostgreSQL directly.
+- **Reference Probe**: [scratch/probe-ctmq86-manual.mjs](file:///Users/arunramalingam/Documents/GitHub/ctmq-automation-antigravity/scratch/probe-ctmq86-manual.mjs)
+
+---
+
+## 13. Shared `OrderFormModal` Single Top Action Bar, Edit Order Trigger & `pg` `DATE` Timezone Trap (`CTMQ-97`)
+- **Symptom / Quirk**:
+  1. Per `CTMQ-97`, the shared `OrderFormModal` (`[role="dialog"][aria-labelledby="order-form-modal-title"]`) across **New Order** (`/orders`), **Edit Order #N** (`/orders`), and **New Long Term Order** (`/long-term`) renders **only** the single top action bar beneath the modal header (`card.children.length === 3`: Header, Top Action Bar, `overflow-y-auto` Form Body with `nextElementSibling === null`). Any legacy locator or test expecting `count === 2` or clicking `.nth(1)` (`'bottom'`) will fail.
+  2. On `/orders`, opening an existing order in **Edit Order** mode is triggered by clicking the **Order ID `<button>`** in the first cell of `tbody tr` (not by clicking the row background or a separate "Edit" button).
+  3. In `node-postgres` (`pg`), PostgreSQL `DATE` columns (e.g., `orders.job_date`) are deserialized as JavaScript `Date` objects at **local midnight** (`00:00:00` in machine timezone). Calling `.toISOString().slice(0, 10)` on machines east of UTC (e.g., `+05:30`) shifts the date back by 1 day (`2026-12-26` $\rightarrow$ `2026-12-25`).
+- **Solution**:
+  - Scope `OrdersPage.modalDialog` to `[role="dialog"][aria-labelledby="order-form-modal-title"]` so one shared Page Object handles New Order, Edit Order, and New Long Term Order cleanly, and assert `count === 1` for each toolbar action.
+  - Use `OrdersPage.openEditOrderModalById(orderId)` targeting the Order ID `<button>` inside `tbody tr`.
+  - Format PostgreSQL `DATE` columns directly in SQL (`to_char(job_date, 'YYYY-MM-DD') AS job_date`) inside `OrdersPage.getOrderFromDb()` so DB date assertions are 100% timezone-independent.
+  - Use `cleanup.trackLongTermOrder(id)` / `cleanup.trackCreated('longTermOrder')` in `utils/testCleanup.ts` for API-only LIFO teardown (skips gracefully with a warning if `DELETE /api/long-term-orders/:id` returns `405`; **never** delete directly in PostgreSQL).
+- **Reference Probe**: [scratch/probe-ctmq97-manual.mjs](file:///Users/arunramalingam/Documents/GitHub/ctmq-automation-antigravity/scratch/probe-ctmq97-manual.mjs)
+
+---
+
+## 14. Orders List Table Loading Row, Edit Modal Async Hydration, `500` Error Cell & Render WAF (`CTMQ-96`)
+- **Symptom / Quirk**:
+  1. Navigating to `/orders` initially renders a single `tbody tr` containing `"Loading…"` while `GET /api/orders` is in flight; generic `waitForSelector('table tbody tr')` resolves prematurely on the loading row.
+  2. Clicking a blue Order ID `<button>` (`text-blue-600`) opens `Edit Order #{id}` and asynchronously hydrates form inputs/master selects; typing edits immediately after dialog visibility can be overwritten when hydration finishes.
+  3. On `GET /api/orders` `500` failure, `/orders` renders the error inside a table cell (`<td class="px-4 py-6 text-center text-red-700">Could not load orders. Please try again.</td>`) with **no** `role="alert"` attribute.
+  4. Sending literal SQL-injection payloads (e.g., `' OR 1=1 --`) to `GET /api/orders?search=...` on Render staging is intercepted at the Cloudflare/Render WAF edge with `403 Forbidden` before reaching the backend.
+- **Solution**:
+  - Use `OrdersPage.waitForOrdersTableLoaded()` (waits until `tbody` text is non-empty and !== `"Loading…"`) before inspecting rows or Order IDs.
+  - `OrdersPage.openEditOrderModalById(orderId)` waits until both `#order-job-date` and `#order-shift` have non-empty hydrated values before returning.
+  - Assert `500` fetch errors via `OrdersPage.tableErrorCell` (`main table tbody td.text-red-700`).
+  - Test special-character search safety on staging with non-WAF strings such as `O'Connor & Co. #123` (`200 OK`).
+- **Reference Probe**: [scratch/probe-ctmq96-manual.mjs](file:///Users/arunramalingam/Documents/GitHub/ctmq-automation-antigravity/scratch/probe-ctmq96-manual.mjs)
+
+---
+
+## 15. Temp & Client Post-Create View Transition, `replace: true` History & Inline `409` Error (`CTMQ-90`)
+- **Symptom / Quirk**:
+  1. Direct navigation to `/temp/:id` or `/client/:id` renders a brief async loading state before `h1` (`View Temp` / `View Client`) and form inputs mount; calling `areAllFieldsDisabled()` immediately after `waitForURL` can inspect zero inputs.
+  2. Post-create navigation from `/temp/new` $\rightarrow$ `/temp/:id` and `/client/new` $\rightarrow$ `/client/:id` uses router `replace: true` and clears one-shot creation feedback state (`p[role="status"]` `"Temp created successfully."` / `"Client created successfully."`). Browser Back from `/:id` returns directly to `/temp` or `/client` (not `/new`), and Forward returns to `/:id` with no stale banner.
+  3. Duplicate email (`409 Conflict`) on both `/temp/new` and `/client/new` renders an inline `<p class="mt-1 text-xs text-red-700">That email address is already in use.</p>` rather than `[role="alert"]`.
+- **Solution**:
+  - Always wait for `expect(pageHeading).toHaveText('View Temp' | 'View Client')` (or `editButton` visible) before checking `areAllFieldsDisabled()`.
+  - Use `TempDetailPage.duplicateEmailError` and `ClientDetailPage.duplicateEmailError` (`getByText('That email address is already in use.')`) instead of `[role="alert"]` for `409` duplicate-email assertions.
+  - Assert `expect(deleteButton).toBeHidden()` in Create and Edit modes (`Delete` is strictly View-mode-only).
+
+---
+
+## 16. Strictly Read-Only Database Policy & UI/API-Only Cleanup (Permanent Rule)
+- **Rule / Guardrail**:
+  1. All database access from the automation framework, agents (`manual-qa-agent`, `script-agent`, `qa-orchestrator-agent`), and `scratch/` probe scripts is **permanently and strictly READ-ONLY**.
+  2. `utils/dbClient.ts` enforces dual-layer protection: `assertReadOnlySql()` rejects any mutating/DDL/DCL/locking/multi-statement SQL before hitting PostgreSQL, and every query runs inside `BEGIN TRANSACTION READ ONLY`.
+  3. Data creation, modification, and deletion/cleanup MUST happen **exclusively through the application UI or available official backend REST APIs**. Never add DB `DELETE` fallbacks or open raw writable `pg` pools in `utils/testCleanup.ts`, Page Objects, or `scratch/` scripts. If a `DELETE` API endpoint returns `405` (not yet implemented), skip cleanup gracefully and log it.
+
+---
+
+## 17. How to Add New Learnings Here
 When you complete RCA on a failed test or discover an application quirk:
 1. Provide a clear **Symptom / Quirk** description.
 2. Provide the verified **Solution / Workaround** implemented in Page Objects or fixtures.

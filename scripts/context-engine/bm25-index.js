@@ -28,7 +28,11 @@ function decodeFieldMask(mask) {
 }
 
 /**
- * Extracts structured searchable fields from an AST code chunk (or future Jira/Doc chunk).
+ * Extracts structured searchable fields from any chunk across all 3 corpora:
+ * - Corpus 1 (Jira + Test Plans + Manual Reports)
+ * - Corpus 2 (Domain Knowledge & Gotcha Docs + Exploration Reports)
+ * - Corpus 3 (TypeScript AST Code Chunks: classes, methods, data, tests, fixtures, utils)
+ *
  * Unlike the legacy keyword scorer, indexes the FULL chunk body with zero 300-char cutoff.
  */
 function extractChunkFields(chunk) {
@@ -37,15 +41,32 @@ function extractChunkFields(chunk) {
     : '';
 
   return {
-    name: [chunk.name || '', chunk.ticketKey || ''].join(' '),
-    signature: [chunk.signature || '', chunk.parent || '', chunk.file || ''].join(' '),
+    name: [
+      chunk.name || '',
+      chunk.ticketKey || '',
+      chunk.tcId || '',
+      chunk.heading || ''
+    ].filter(Boolean).join(' '),
+    signature: [
+      chunk.signature || '',
+      chunk.parent || '',
+      chunk.sectionPath || '',
+      chunk.module || '',
+      chunk.issueType || '',
+      chunk.docType || '',
+      chunk.file || ''
+    ].filter(Boolean).join(' '),
     symbols: [
       Array.isArray(chunk.properties) ? chunk.properties.join(' ') : '',
       Array.isArray(chunk.locatorsDefined) ? chunk.locatorsDefined.join(' ') : '',
       Array.isArray(chunk.locatorsUsed) ? chunk.locatorsUsed.join(' ') : '',
       Array.isArray(chunk.fixtures) ? chunk.fixtures.join(' ') : '',
+      Array.isArray(chunk.labels) ? chunk.labels.join(' ') : '',
+      Array.isArray(chunk.linkedIssues) ? chunk.linkedIssues.join(' ') : '',
+      chunk.status || '',
+      chunk.testType || '',
       methodsNames
-    ].join(' '),
+    ].filter(Boolean).join(' '),
     body: chunk.code || chunk.text || ''
   };
 }
@@ -55,7 +76,7 @@ function extractChunkFields(chunk) {
  */
 function computeCorpusHash(chunks, corpusGeneratedAt = '') {
   const hash = crypto.createHash('sha256');
-  hash.update('bm25f-v1.1|');
+  hash.update('bm25f-v1.2|');
   hash.update(String(corpusGeneratedAt || ''));
   hash.update('|');
   hash.update(String(chunks.length));
@@ -64,6 +85,10 @@ function computeCorpusHash(chunks, corpusGeneratedAt = '') {
     hash.update(c.id || '');
     hash.update(':');
     hash.update(String(c.endLine || 0));
+    if (c.contentHash) {
+      hash.update(':');
+      hash.update(String(c.contentHash));
+    }
   }
   return hash.digest('hex').slice(0, 16);
 }
@@ -155,15 +180,19 @@ function buildBm25Index(chunks, options = {}) {
     }
 
     totalDocLength += docLength;
-    docs.push({
+    const docEntry = {
       idx,
       id: chunk.id,
       kind: chunk.kind,
-      nameLower: (chunk.name || '').toLowerCase(),
+      nameLower: (chunk.name || chunk.ticketKey || '').toLowerCase(),
       dl: docLength,
       tf: compactTf,
       fm: fieldMask
-    });
+    };
+    if (typeof chunk.evidenceWeight === 'number' && chunk.evidenceWeight !== 1.0) {
+      docEntry.ew = chunk.evidenceWeight;
+    }
+    docs.push(docEntry);
   }
 
   const totalDocs = docs.length;
@@ -267,11 +296,17 @@ function searchBm25(index, query, options = {}) {
       score *= 1 + 0.25 * (nameMatchedCount / queryTokens.length);
     }
 
-    // Exact symbol / title match anchor boost
+    // Exact symbol / title / ticketKey match anchor boost
     let exactNameBoost = false;
     if (rawQueryLower && doc.nameLower === rawQueryLower) {
       score += 5.0;
       exactNameBoost = true;
+    }
+
+    // Apply Evidence Tier weighting (Active=1.0, Observed=0.75, Needs Verification=0.60, Refuted=0.05)
+    const evidenceWeight = typeof doc.ew === 'number' ? doc.ew : 1.0;
+    if (evidenceWeight !== 1.0) {
+      score *= evidenceWeight;
     }
 
     matchedTerms.sort((a, bTerm) => bTerm.contribution - a.contribution);
@@ -281,6 +316,7 @@ function searchBm25(index, query, options = {}) {
       id: doc.id,
       kind: doc.kind,
       score: Math.round(score * 100) / 100,
+      evidenceWeight,
       matchedCount: matchedTerms.length,
       totalQueryTerms: queryTokens.length,
       exactNameBoost,

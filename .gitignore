@@ -7,3 +7,5 @@ node_modules/
 *.log
 .DS_Store
 /scratch/
+.context/.model-cache/
+.context/telemetry/

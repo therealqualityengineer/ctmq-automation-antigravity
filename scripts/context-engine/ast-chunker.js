@@ -1,7 +1,9 @@
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 const ts = require('typescript');
 const { buildBm25Index, saveBm25Index } = require('./bm25-index');
+const { createRedactionStats, redactObject } = require('../verify/redact');
 
 const REPO_ROOT = path.resolve(__dirname, '../../');
 const OUTPUT_DIR = path.join(REPO_ROOT, '.context');
@@ -12,8 +14,27 @@ const TARGET_DIRECTORIES = [
   { dir: 'pages', kind: 'page_object' },
   { dir: 'tests', kind: 'test_spec' },
   { dir: 'fixtures', kind: 'fixture' },
-  { dir: 'test-data', kind: 'test_data' }
+  { dir: 'test-data', kind: 'test_data' },
+  { dir: 'utils', kind: 'utility' }
 ];
+
+function computeContentHash(chunk) {
+  const hash = crypto.createHash('sha256');
+  hash.update(String(chunk.id || ''));
+  hash.update('|');
+  hash.update(String(chunk.signature || ''));
+  hash.update('|');
+  hash.update(String(chunk.code || chunk.text || ''));
+  if (Array.isArray(chunk.properties) && chunk.properties.length > 0) {
+    hash.update('|props:');
+    hash.update(chunk.properties.join(','));
+  }
+  if (Array.isArray(chunk.methodsSummary) && chunk.methodsSummary.length > 0) {
+    hash.update('|methods:');
+    hash.update(chunk.methodsSummary.map(m => m.name || m.signature).join(','));
+  }
+  return hash.digest('hex').slice(0, 16);
+}
 
 /**
  * Extracts string literals and locator calls from an AST node
@@ -137,6 +158,194 @@ function parsePageObject(sourceFile, relPath) {
 }
 
 /**
+ * Parses Playwright custom fixture definitions (type aliases, baseTest.extend entries, helper functions)
+ */
+function parseFixtures(sourceFile, relPath) {
+  const chunks = [];
+  const fixtureTypes = Object.create(null);
+
+  sourceFile.statements.forEach(stmt => {
+    // Capture `type TestFixtures = { loginPage: LoginPage; ... }`
+    if (ts.isTypeAliasDeclaration(stmt) && stmt.name && ts.isTypeLiteralNode(stmt.type)) {
+      const typeName = stmt.name.text;
+      const startLine = sourceFile.getLineAndCharacterOfPosition(stmt.getStart(sourceFile)).line + 1;
+      const endLine = sourceFile.getLineAndCharacterOfPosition(stmt.getEnd()).line + 1;
+      const members = [];
+
+      stmt.type.members.forEach(m => {
+        if (ts.isPropertySignature(m) && m.name) {
+          const propName = m.name.getText(sourceFile);
+          const propType = m.type ? m.type.getText(sourceFile) : 'unknown';
+          members.push(propName);
+          fixtureTypes[propName] = propType;
+        }
+      });
+
+      chunks.push({
+        id: `${relPath}#${typeName}`,
+        file: relPath,
+        kind: 'fixture',
+        parent: 'TestFixturesType',
+        name: typeName,
+        startLine,
+        endLine,
+        properties: members,
+        fixtures: members,
+        signature: `type ${typeName} (${members.length} fixtures)`,
+        code: stmt.getText(sourceFile)
+      });
+    }
+
+    // Capture helper functions (e.g., ensureAuthenticated, cookiesMatchStagingHost)
+    if (ts.isFunctionDeclaration(stmt) && stmt.name) {
+      const fnName = stmt.name.text;
+      const startLine = sourceFile.getLineAndCharacterOfPosition(stmt.getStart(sourceFile)).line + 1;
+      const endLine = sourceFile.getLineAndCharacterOfPosition(stmt.getEnd()).line + 1;
+      const params = stmt.parameters.map(p => p.getText(sourceFile)).join(', ');
+      const isAsync = stmt.modifiers?.some(m => m.kind === ts.SyntaxKind.AsyncKeyword);
+      const sig = `${isAsync ? 'async ' : ''}function ${fnName}(${params})`;
+
+      chunks.push({
+        id: `${relPath}#${fnName}`,
+        file: relPath,
+        kind: 'fixture',
+        parent: 'FixtureHelper',
+        name: fnName,
+        startLine,
+        endLine,
+        signature: sig,
+        locatorsUsed: extractLocators(sourceFile, stmt),
+        code: stmt.getText(sourceFile)
+      });
+    }
+
+    // Capture `export const test = baseTest.extend<TestFixtures>({ fixtureName: async (...) => ... })`
+    if (ts.isVariableStatement(stmt)) {
+      stmt.declarationList.declarations.forEach(decl => {
+        if (
+          decl.initializer &&
+          ts.isCallExpression(decl.initializer) &&
+          decl.initializer.expression.getText(sourceFile).includes('.extend') &&
+          decl.initializer.arguments.length > 0 &&
+          ts.isObjectLiteralExpression(decl.initializer.arguments[0])
+        ) {
+          const objLit = decl.initializer.arguments[0];
+          objLit.properties.forEach(prop => {
+            if (ts.isPropertyAssignment(prop) && prop.name) {
+              const fixtureName = prop.name.getText(sourceFile);
+              const startLine = sourceFile.getLineAndCharacterOfPosition(prop.getStart(sourceFile)).line + 1;
+              const endLine = sourceFile.getLineAndCharacterOfPosition(prop.getEnd()).line + 1;
+              const returnType = fixtureTypes[fixtureName] || 'Fixture';
+
+              chunks.push({
+                id: `${relPath}#fixture.${fixtureName}`,
+                file: relPath,
+                kind: 'fixture',
+                parent: 'customFixtures',
+                name: fixtureName,
+                startLine,
+                endLine,
+                fixtures: [fixtureName],
+                signature: `fixture ${fixtureName}: ${returnType}`,
+                locatorsUsed: extractLocators(sourceFile, prop),
+                code: prop.getText(sourceFile)
+              });
+            }
+          });
+        }
+      });
+    }
+  });
+
+  return chunks;
+}
+
+/**
+ * Parses utility files (`utils/*.ts`) for classes, exported functions, interfaces, and helper constants
+ */
+function parseUtility(sourceFile, relPath) {
+  const chunks = [];
+  const baseName = path.basename(relPath, '.ts');
+
+  // Include classes & their methods via parsePageObject, tagged as utility class/method
+  const classChunks = parsePageObject(sourceFile, relPath);
+  for (const c of classChunks) {
+    if (c.kind === 'class') {
+      c.kind = 'util';
+      c.parent = c.parent || baseName;
+    }
+    chunks.push(c);
+  }
+
+  sourceFile.statements.forEach(stmt => {
+    if (ts.isFunctionDeclaration(stmt) && stmt.name) {
+      const fnName = stmt.name.text;
+      const startLine = sourceFile.getLineAndCharacterOfPosition(stmt.getStart(sourceFile)).line + 1;
+      const endLine = sourceFile.getLineAndCharacterOfPosition(stmt.getEnd()).line + 1;
+      const params = stmt.parameters.map(p => p.getText(sourceFile)).join(', ');
+      const isAsync = stmt.modifiers?.some(m => m.kind === ts.SyntaxKind.AsyncKeyword);
+      const isExported = stmt.modifiers?.some(m => m.kind === ts.SyntaxKind.ExportKeyword);
+      const sig = `${isExported ? 'export ' : ''}${isAsync ? 'async ' : ''}function ${fnName}(${params})`;
+
+      chunks.push({
+        id: `${relPath}#${fnName}`,
+        file: relPath,
+        kind: 'util',
+        parent: baseName,
+        name: fnName,
+        startLine,
+        endLine,
+        signature: sig,
+        code: stmt.getText(sourceFile)
+      });
+    } else if (ts.isInterfaceDeclaration(stmt) && stmt.name) {
+      const name = stmt.name.text;
+      const startLine = sourceFile.getLineAndCharacterOfPosition(stmt.getStart(sourceFile)).line + 1;
+      const endLine = sourceFile.getLineAndCharacterOfPosition(stmt.getEnd()).line + 1;
+      const fields = stmt.members
+        .filter(m => ts.isPropertySignature(m) && m.name)
+        .map(m => m.name.getText(sourceFile));
+
+      chunks.push({
+        id: `${relPath}#${name}`,
+        file: relPath,
+        kind: 'util',
+        parent: baseName,
+        name,
+        startLine,
+        endLine,
+        properties: fields,
+        signature: `interface ${name} { ${fields.join(', ')} }`,
+        code: stmt.getText(sourceFile)
+      });
+    } else if (ts.isVariableStatement(stmt)) {
+      const isExported = stmt.modifiers?.some(m => m.kind === ts.SyntaxKind.ExportKeyword);
+      if (!isExported) return;
+      stmt.declarationList.declarations.forEach(decl => {
+        if (ts.isIdentifier(decl.name) && decl.initializer) {
+          const name = decl.name.text;
+          const startLine = sourceFile.getLineAndCharacterOfPosition(stmt.getStart(sourceFile)).line + 1;
+          const endLine = sourceFile.getLineAndCharacterOfPosition(stmt.getEnd()).line + 1;
+          chunks.push({
+            id: `${relPath}#${name}`,
+            file: relPath,
+            kind: 'util',
+            parent: baseName,
+            name,
+            startLine,
+            endLine,
+            signature: `export const ${name}`,
+            code: stmt.getText(sourceFile)
+          });
+        }
+      });
+    }
+  });
+
+  return chunks;
+}
+
+/**
  * Parses test-data files for exported interfaces, types, and data objects
  */
 function parseTestData(sourceFile, relPath) {
@@ -224,7 +433,7 @@ function parseTestSpec(sourceFile, relPath) {
       ) {
         const titleArg = node.arguments[0];
         const title = ts.isStringLiteral(titleArg) ? titleArg.text : titleArg.getText(sourceFile).replace(/['"]/g, '');
-        
+
         const testStart = sourceFile.getLineAndCharacterOfPosition(node.getStart(sourceFile)).line + 1;
         const testEnd = sourceFile.getLineAndCharacterOfPosition(node.getEnd()).line + 1;
         const testLocators = extractLocators(sourceFile, node);
@@ -261,16 +470,21 @@ function parseTestSpec(sourceFile, relPath) {
 }
 
 /**
- * Main chunking coordinator
+ * Main chunking coordinator (Corpus 3: TypeScript Code Corpus v2)
  */
-function buildCodeCorpus() {
-  console.log('🚀 Starting AST Code Chunker...');
+function buildCodeCorpus(options = {}) {
+  const silent = Boolean(options.silent);
+  if (!silent) console.log('🚀 Starting AST Code Chunker v2 (Corpus 3)...');
+
   const allChunks = [];
+  const redactionStats = createRedactionStats();
   const stats = {
     pageObjects: 0,
     methods: 0,
     tests: 0,
     testData: 0,
+    fixtures: 0,
+    utils: 0,
     filesProcessed: 0
   };
 
@@ -301,18 +515,26 @@ function buildCodeCorpus() {
         fileChunks = parseTestSpec(sourceFile, relPath);
       } else if (kind === 'test_data') {
         fileChunks = parseTestData(sourceFile, relPath);
-      } else {
-        fileChunks = parsePageObject(sourceFile, relPath);
+      } else if (kind === 'fixture') {
+        fileChunks = parseFixtures(sourceFile, relPath);
+      } else if (kind === 'utility') {
+        fileChunks = parseUtility(sourceFile, relPath);
       }
 
-      fileChunks.forEach(chunk => {
+      fileChunks.forEach(rawChunk => {
+        const chunk = redactObject(rawChunk, redactionStats);
+        chunk.corpus = 'code';
+        chunk.contentHash = computeContentHash(chunk);
+
         if (chunk.kind === 'class') stats.pageObjects++;
         if (chunk.kind === 'method') stats.methods++;
         if (chunk.kind === 'test') stats.tests++;
         if (chunk.kind === 'data') stats.testData++;
-      });
+        if (chunk.kind === 'fixture') stats.fixtures++;
+        if (chunk.kind === 'util') stats.utils++;
 
-      allChunks.push(...fileChunks);
+        allChunks.push(chunk);
+      });
     });
   });
 
@@ -322,10 +544,12 @@ function buildCodeCorpus() {
 
   const corpus = {
     metadata: {
+      corpusName: 'code',
       generatedAt: new Date().toISOString(),
-      generator: 'AST Symbol Chunker v1.1',
+      generator: 'AST Symbol Chunker v2.0 (Phase 5.2)',
       totalFilesScanned: stats.filesProcessed,
       totalChunks: allChunks.length,
+      redactions: redactionStats.totalRedactions,
       stats
     },
     chunks: allChunks
@@ -341,18 +565,18 @@ function buildCodeCorpus() {
   saveBm25Index(bm25Index, BM25_OUTPUT_FILE);
   const bm25ElapsedMs = Date.now() - bm25Start;
 
-  console.log(`✅ Code Corpus successfully generated at: ${path.relative(REPO_ROOT, OUTPUT_FILE)}`);
-  console.log(`✅ BM25 Index successfully generated at: ${path.relative(REPO_ROOT, BM25_OUTPUT_FILE)} (${bm25ElapsedMs}ms)`);
-  console.log(`📊 Statistics:`);
-  console.log(`   - Files Processed: ${stats.filesProcessed}`);
-  console.log(`   - Page Object Classes: ${stats.pageObjects}`);
-  console.log(`   - Page Methods: ${stats.methods}`);
-  console.log(`   - Test Data Exports: ${stats.testData}`);
-  console.log(`   - Test Scenarios: ${stats.tests}`);
-  console.log(`   - Total Chunks: ${allChunks.length}`);
-  console.log(`   - BM25 Vocabulary: ${bm25Index.metadata.vocabSize} unique terms (avgDocLen: ${bm25Index.metadata.avgDocLength})`);
+  if (!silent) {
+    console.log(`✅ Code Corpus generated: ${path.relative(REPO_ROOT, OUTPUT_FILE)}`);
+    console.log(`✅ Code BM25F Index generated: ${path.relative(REPO_ROOT, BM25_OUTPUT_FILE)} (${bm25ElapsedMs}ms)`);
+    console.log(`📊 Code Corpus Statistics:`);
+    console.log(`   - Files Processed: ${stats.filesProcessed}`);
+    console.log(`   - Page Object Classes: ${stats.pageObjects} | Page Methods: ${stats.methods}`);
+    console.log(`   - Fixtures: ${stats.fixtures} | Utils: ${stats.utils} | Test Data: ${stats.testData} | Tests: ${stats.tests}`);
+    console.log(`   - Total Chunks: ${allChunks.length} | Redacted Secrets: ${redactionStats.totalRedactions}`);
+    console.log(`   - BM25 Vocabulary: ${bm25Index.metadata.vocabSize} unique terms (avgDocLen: ${bm25Index.metadata.avgDocLength})`);
+  }
 
-  return corpus;
+  return { corpus, bm25Index };
 }
 
 if (require.main === module) {

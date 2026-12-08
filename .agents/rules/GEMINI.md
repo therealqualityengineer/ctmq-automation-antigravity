@@ -2,6 +2,14 @@
 
 These rules govern how AI agents generate test plans and automation code in this repository.
 
+## 0. PERMANENT NON-NEGOTIABLE RULE — Strictly Read-Only Database Access
+- **STRICTLY READ-ONLY DB POLICY (IMMUTABLE — CANNOT BE ALTERED OR BYPASSED)**:
+  - The automation framework and **ALL** agents (`qa-orchestrator-agent`, `manual-qa-agent`, `script-agent`, `plan-agent`, `git-agent`, `jira-agent`, and any `scratch/` probe or helper script) have **STRICTLY READ-ONLY** access on the database side (Neon PostgreSQL / `DATABASE_URL`).
+  - **Permanently Forbidden on the DB Side**: Never execute `INSERT`, `UPDATE`, `DELETE`, `MERGE`, `UPSERT`, `TRUNCATE`, `DROP`, `ALTER`, `CREATE`, `GRANT`, `REVOKE`, `VACUUM`, `COPY`, `DO`, `CALL`, row-locking (`FOR UPDATE` / `FOR SHARE`), or any other SQL that modifies data, alters schema, or drops/removes rows or tables. Never bypass `utils/dbClient.ts` with raw writable `pg` pools or `psql` commands.
+  - **UI & API-Only Data Lifecycle**: All data creation, modification, and deletion/cleanup **MUST** happen **exclusively through the application UI or official backend API endpoints** (when specific API methods are available).
+  - **Missing Delete API Handling**: If a backend `DELETE` API endpoint does not yet exist for an entity (e.g., returns `405 Method Not Allowed` or `404`), skip cleanup gracefully — **NEVER** fall back to deleting rows directly from the database.
+  - **Runtime Guardrail**: `utils/dbClient.ts` enforces dual-layer read-only protection (`assertReadOnlySql` + PostgreSQL `BEGIN TRANSACTION READ ONLY`). Never weaken, disable, or bypass this guard.
+
 ## 1. Architecture Standards
 - All tests live under `tests/*.spec.ts`.
 - Every test must use custom fixtures from `fixtures/customFixtures.ts`.
@@ -16,10 +24,10 @@ These rules govern how AI agents generate test plans and automation code in this
     - **Bundle Visibility/Label Checks & Use Loops**: Never create a separate `test(...)` block for an individual label, visibility, field, or column check. Bundle related UI/visibility checks into one consolidated test (or embed them into the functional flow) and use parameterized loops (`for (const item of ...)`) over `test-data/` matrices whenever multiple scenarios share the same flow and vary only by parameters.
   - **Page Objects**: Never duplicate locators or action methods across multiple Page Objects. Global layout elements (header, nav links, logout) and generic browser interactions (`setViewport`, `pressTab`, validity checks) belong in `BasePage` or shared components. Shared forms (e.g. create vs edit) must inherit from a common base form class.
   - **Test Data**: Check `test-data/` to reuse existing interfaces, URLs, and data generators rather than duplicating data models.
-- **Selective Per-Test Data Cleanup (`cleanup` Fixture)**:
+- **Selective Per-Test Data Cleanup (`cleanup` Fixture — Strictly API-Only)**:
   - Use the opt-in `cleanup` fixture from `fixtures/customFixtures.ts` (`utils/testCleanup.ts`) inside individual tests that create standalone/deletable records (`Temp`, `Client`, `User`, `Certification`, `Specialty`, `Shift`, `OrderType`, `StatusOption`).
   - Call `cleanup.trackTemp(id)` / `cleanup.trackClient(id)` / `cleanup.trackUser(id)` / `cleanup.trackStatusOption(id)` etc. for API-seeded or intercepted IDs, or `cleanup.trackCreated('certification', 'specialty')` for UI-created records.
-  - Teardown runs automatically in **reverse dependency order (LIFO)** via `DELETE /api/.../:id` on both passed and failed tests.
+  - Teardown runs automatically in **reverse dependency order (LIFO)** **exclusively via official REST `DELETE /api/.../:id` endpoints** on both passed and failed tests. Never delete records directly in PostgreSQL; if a `DELETE` endpoint is not yet available (`405`), `TestCleanup` skips it cleanly.
   - **Never use blind global auto-delete**: entities linked to Orders, Long-Term Orders, or Temps are protected by business-rule dependency guards; tests verifying protected-delete behavior must only track records that are safe to delete (or delete child records first).
 
 ## 2. Assertion & Verification Principles
@@ -103,10 +111,12 @@ To ensure agents build compound intelligence between Ticket #1 and Ticket #100:
 - **Probe Workbench (`scratch/`)**:
   - `script-agent` reuses existing `scratch/probe-*.ts` scripts or creates new standalone probes for rapid DOM inspection and isolated RCA debugging.
   - Probes remain the executable testbench; distilled lessons must always be ported into `context_docs/app_gotchas.md`.
-- **Code Corpus Retrieval & Auto-Sync (`.context/code-corpus.json`)**:
-  - `script-agent` must query the code corpus in Phase 2 via `npm run corpus:query -- "<feature keywords>"` to retrieve reusable methods, locators, test-data exports, and existing test scenarios before inspecting files or writing code.
-  - **No Full-File Reads (`#L1-end`) After Corpus Query**: Because `corpus:query` outputs every matched Page Object's full property list, method signatures with `[Lstart-end]` line ranges, test-data keys, and fixture names, `script-agent` must **never** read entire Page Objects, Specs, or `customFixtures.ts` from line 1 to end. When inspecting a specific method or preparing an `edit_file` block, always pass targeted `StartLine` and `EndLine` bounds (e.g. a 15–25 line slice).
-  - `script-agent` must execute `npm run build:corpus` upon completing test authoring and verification to keep the repository's AST code catalog synchronized with all newly created Page Objects, methods, test-data, and specs.
+- **Role-Scoped Hybrid RAG, Partitioned Knowledge Graph & Auto-Sync (`.context/`)**:
+  - **`plan-agent` (`--scope planning`)**: Must run `npm run rag:query -- --scope planning --ticket <Ticket> "<summary & keywords>"` in Step 1 to ground test case design in related prior Jira tickets, test plans, manual reports, and `application_knowledge.md` while strictly excluding raw code (`pages/`, `tests/`, `fixtures/`).
+  - **`script-agent` (`--scope automation`)**: Must run `npm run rag:query -- --scope automation --ticket <Ticket> "<feature keywords>"` in Step 2 to retrieve reusable Page Objects, methods, locators, fixtures, `test-data/` exports, `app_gotchas.md`, semantic duplicate alerts (`>= 0.85`), and graph-linked affected specs (`npm run graph:affected`).
+  - **Calibrated `ABSTAIN` Safety Gate**: Whenever `rag:query` emits `## ABSTAIN - THIS PACKET IS NOT GROUNDED`, agents must never guess requirements or selectors; verify live via `manual-qa-agent` / probe script or ask the user.
+  - **No Full-File Reads (`#L1-end`) After Retrieval**: Because `rag:query` / `corpus:query` outputs every matched Page Object's full property list, method signatures with `[Lstart-end]` line ranges, test-data keys, and fixture names, `script-agent` must **never** read entire Page Objects, Specs, or `customFixtures.ts` from line 1 to end. When inspecting a specific method or preparing an `edit_file` block, always pass targeted `StartLine` and `EndLine` bounds (e.g. a 15–25 line slice).
+  - **Auto-Sync (`npm run index:sync`)**: Both `plan-agent` (after saving a test plan / updating domain docs) and `script-agent` (after passing Playwright tests) must execute `npm run index:sync` (~0.8s offline) to keep all 3 corpora, BM25F indexes, local `int8` vector stores, and Partitioned Knowledge Graph (`graph-structural.json`, `graph-tickets.json`) synchronized.
 
 ## 8. Transparent Execution & Milestone Updates
 To give clear visibility into ongoing work without forcing the user to expand collapsed tool pills:
@@ -128,7 +138,7 @@ To give clear visibility into ongoing work without forcing the user to expand co
 ## 9. Staging Environment (Render + Neon) & QA-SDLC Live Dashboard (`http://127.0.0.1:5174`)
 - **Staging-Only Target (No Localhost Testing)**: All manual, exploratory, probe, and Playwright automation tests run **exclusively** against the deployed **Render + Neon staging environment** configured via `URL` / `BASE_URL` in `.env` (single-container deployment serving both UI and `/api/*`). Never target `localhost` or `127.0.0.1` for application testing (`utils/envConfig.ts` enforces this guardrail).
 - **Render Cold-Start Warm-Up**: Render free tier spins down after ~15 minutes of inactivity (50s+ cold start) and Neon scales compute to zero when idle. `utils/globalSetup.ts` automatically runs before every Playwright test execution to check UI (`/login`) + API (`/api/temps`) readiness, spin up Render on idle, optionally trigger `RENDER_DEPLOY_HOOK_URL` if still down, and wake Neon PostgreSQL. You can also run `npm run staging:check` anytime before manual probes.
-- **Neon PostgreSQL DB Verification**: Direct database assertions use `utils/dbClient.ts` (`queryDb`, `queryOne`, `verifyDbConnection`, `closeDbPool`) backed by `DATABASE_URL` in gitignored `.env`. Never commit database credentials.
+- **Neon PostgreSQL DB Verification (STRICTLY READ-ONLY)**: Direct database assertions use `utils/dbClient.ts` (`queryDb`, `queryOne`, `verifyDbConnection`, `closeDbPool`) backed by `DATABASE_URL` in gitignored `.env`. `utils/dbClient.ts` permanently enforces read-only access (`assertReadOnlySql` + `BEGIN TRANSACTION READ ONLY`). Never execute `INSERT`/`UPDATE`/`DELETE`/`DROP`/`ALTER`/`TRUNCATE` against the DB and never commit database credentials.
 - **QA-SDLC Live Dashboard — Mandatory Startup Check & Link Announcement**:
   - The local observability dashboard runs on `http://127.0.0.1:5174` (`npm run dashboard`) or inside VS Code Simple Browser.
   - **Whenever ANY QA agent or skill starts** (`qa-orchestrator-agent`, `git-agent`, `plan-agent`, `manual-qa-agent`, `script-agent`, `jira-agent`):
