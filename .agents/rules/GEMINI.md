@@ -4,7 +4,7 @@ These rules govern how AI agents generate test plans and automation code in this
 
 ## 0. PERMANENT NON-NEGOTIABLE RULE — Strictly Read-Only Database Access
 - **STRICTLY READ-ONLY DB POLICY (IMMUTABLE — CANNOT BE ALTERED OR BYPASSED)**:
-  - The automation framework and **ALL** agents (`qa-orchestrator-agent`, `manual-qa-agent`, `script-agent`, `plan-agent`, `git-agent`, `jira-agent`, and any `scratch/` probe or helper script) have **STRICTLY READ-ONLY** access on the database side (Neon PostgreSQL / `DATABASE_URL`).
+  - The automation framework and **ALL** agents (`qa-orchestrator-agent`, `manual-qa-agent`, `script-agent`, `triage-agent`, `plan-agent`, `git-agent`, `jira-agent`, and any `scratch/` probe or helper script) have **STRICTLY READ-ONLY** access on the database side (Neon PostgreSQL / `DATABASE_URL`).
   - **Permanently Forbidden on the DB Side**: Never execute `INSERT`, `UPDATE`, `DELETE`, `MERGE`, `UPSERT`, `TRUNCATE`, `DROP`, `ALTER`, `CREATE`, `GRANT`, `REVOKE`, `VACUUM`, `COPY`, `DO`, `CALL`, row-locking (`FOR UPDATE` / `FOR SHARE`), or any other SQL that modifies data, alters schema, or drops/removes rows or tables. Never bypass `utils/dbClient.ts` with raw writable `pg` pools or `psql` commands.
   - **UI & API-Only Data Lifecycle**: All data creation, modification, and deletion/cleanup **MUST** happen **exclusively through the application UI or official backend API endpoints** (when specific API methods are available).
   - **Missing Delete API Handling**: If a backend `DELETE` API endpoint does not yet exist for an entity (e.g., returns `405 Method Not Allowed` or `404`), skip cleanup gracefully — **NEVER** fall back to deleting rows directly from the database.
@@ -52,6 +52,7 @@ These rules govern how AI agents generate test plans and automation code in this
 | **`plan-agent`** | Skill (`.agents/skills/plan-agent/`) | `Add Testcase {JiraTicket}` | `Add Testcase CTMQ-10` | Design QA test cases & update `"QA Testing Antigravity"` sub-task |
 | **`manual-qa-agent`** | **Agent / Sub-agent & Skill** (`.agents/agents/manual-qa-agent.md`, `.agents/skills/manual-qa-agent/`) | `Manual Test {JiraTicket}`<br>`Manual Test {scenarios}` | `Manual Test CTMQ-10`<br>`Manual Test login & add temp regression` | Human-like live browser testing against Render staging (invoked automatically as `script-agent`'s sub-agent AND callable standalone for ad-hoc/regression sweeps; never writes spec code) |
 | **`script-agent`** | Skill (`.agents/skills/script-agent/`) | `Write test {JiraTicket}` | `Write test CTMQ-10` | Invokes `manual-qa-agent` first, triages/segregates TCs, generates & runs lean Playwright tests, executes RCA / auto-fix |
+| **`triage-agent`** | **Agent / Sub-agent & Skill** (`.agents/agents/triage-agent.md`, `.agents/skills/triage-agent/`) | `Fix Failed Tests`<br>`Fix Failed Tests {report/path/Jenkins URL/spec}` | `Fix Failed Tests`<br>`Fix Failed Tests ~/Downloads/test-summary.md` | Post-execution failure RCA from local/Jenkins Monocart reports, live verification (plus optional `manual-qa-agent` bug check), auto-branch & self-heal automation bugs (waiting for `Raise PR`), and real app bug reporting + approval-gated Jira Bug creation |
 | **`git-agent`** | Skill (`.agents/skills/git-agent/`) | `CB {Branch Name/Ticket number}`<br>`Raise PR` | `CB CTMQ-10`<br>`Raise PR` | Safe branch creation from updated main & PR creation |
 | **`jira-agent`** | Skill (`.agents/skills/jira-agent/`) | `CL {JiraTicket}` | `CL CTMQ-10` | Self-assignment, complete QA sub-task, audit & close parent ticket |
 
@@ -81,6 +82,12 @@ These rules govern how AI agents generate test plans and automation code in this
   - Has full ownership over automation architecture, triage/segregation, deduplication, and loop-driven consolidation.
   - Actively audits `tests/` and `pages/` to prevent duplicate test scenarios, duplicate locators, and redundant helper methods.
   - Responsible for writing clean, layered Playwright TypeScript tests.
+- **`triage-agent` (Master of Failure RCA, Self-Healing & Bug Escalation)**:
+  - **Definition**: `.agents/agents/triage-agent.md` & `.agents/skills/triage-agent/SKILL.md`
+  - **Trigger Prompts**: `Fix Failed Tests` (auto-reads local `reports/test-summary.json` / `reports/test-summary.md`) or `Fix Failed Tests {attached report | file path | Jenkins Build URL | spec}`
+  - Verifies Render staging health (`npm run staging:check`), reproduces failing tests live via Playwright (and selectively invokes `manual-qa-agent` to confirm suspected real app bugs in Chrome), and classifies every failure into `AUTOMATION_ISSUE`, `FLAKY_TEST`, `REAL_APP_BUG`, or `ENV_INFRA`.
+  - For **automation/framework issues**: explains the root cause, automatically creates a `fix/<slug>` branch if on `main`, applies & verifies the fix (+ `npm run graph:affected` regression specs + `app_gotchas.md` + `npm run index:sync`), shows the diff, and waits for `Raise PR`.
+  - For **real application bugs**: leaves the test untouched (never weakens assertions), explains the scenario & evidence, and waits for explicit user approval (`create a bug ticket`) before creating the Jira Bug via Atlassian MCP (`createJiraIssue`).
 - **`git-agent` (Master of Git Workflow & Branch Safety)**:
   - **Trigger Prompts**:
     - `CB {Branch Name/Ticket number}` (e.g., `CB CTMQ-10`, `CB feat/login`) — Stashes changes, pulls latest `main`, and checks out a new branch.
@@ -141,14 +148,14 @@ To give clear visibility into ongoing work without forcing the user to expand co
 - **Neon PostgreSQL DB Verification (STRICTLY READ-ONLY)**: Direct database assertions use `utils/dbClient.ts` (`queryDb`, `queryOne`, `verifyDbConnection`, `closeDbPool`) backed by `DATABASE_URL` in gitignored `.env`. `utils/dbClient.ts` permanently enforces read-only access (`assertReadOnlySql` + `BEGIN TRANSACTION READ ONLY`). Never execute `INSERT`/`UPDATE`/`DELETE`/`DROP`/`ALTER`/`TRUNCATE` against the DB and never commit database credentials.
 - **QA-SDLC Live Dashboard — Mandatory Startup Check & Link Announcement**:
   - The local observability dashboard runs on `http://127.0.0.1:5174` (`npm run dashboard`) or inside VS Code Simple Browser.
-  - **Whenever ANY QA agent or skill starts** (`qa-orchestrator-agent`, `git-agent`, `plan-agent`, `manual-qa-agent`, `script-agent`, `jira-agent`):
+  - **Whenever ANY QA agent or skill starts** (`qa-orchestrator-agent`, `git-agent`, `plan-agent`, `manual-qa-agent`, `script-agent`, `triage-agent`, `jira-agent`):
     1. Check whether the dashboard server is already running via `npm run dashboard:status -- --ticket <Ticket>`.
     2. If `STOPPED`, start `npm run dashboard` in the background (`IsDaemon: true`) before proceeding.
     3. **Immediately announce in chat** that the live dashboard is running and provide the clickable direct verification URL so the user can watch execution in real time:
        > 📊 **QA-SDLC Live Dashboard is running**: http://127.0.0.1:5174/?ticket=<Ticket> *(open to watch live execution & verify)*
     4. Also include the verification link in the final summary upon completion (or halt).
 - **Live Telemetry Emission**:
-  - Each agent (`plan-agent`, `git-agent`, `manual-qa-agent`, `script-agent`, `jira-agent`) must emit structured telemetry events to `.context/telemetry/<JiraTicket>.jsonl` via `npm run telemetry:emit -- --ticket <Ticket> --agent <agent> --stage <DEFINE|BRANCH|MANUAL_QA|BUILD|VERIFY|SHIP> --step <step> --status <in_progress|passed|skipped|failed|repaired> --message "<detail>"` at major workflow transitions (including when a step is skipped or when RCA repairs a failure).
+  - Each agent (`plan-agent`, `git-agent`, `manual-qa-agent`, `script-agent`, `triage-agent`, `jira-agent`) must emit structured telemetry events to `.context/telemetry/<JiraTicket>.jsonl` via `npm run telemetry:emit -- --ticket <Ticket> --agent <agent> --stage <DEFINE|BRANCH|MANUAL_QA|BUILD|VERIFY|SHIP> --step <step> --status <in_progress|passed|skipped|failed|repaired> --message "<detail>"` at major workflow transitions (including when a step is skipped or when RCA repairs a failure).
   - Playwright test runs automatically stream test-level telemetry via `utils/telemetryReporter.ts` registered in `playwright.config.ts`.
 
 
