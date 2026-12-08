@@ -11,8 +11,8 @@ export const orderTypesData = {
     longTerm: 'Long Term Order Types',
   },
   tableHeaders: {
-    perDiem: ['#', 'Order Type Name', 'Status', 'Order Form Default'],
-    longTerm: ['#', 'Order Type Name', 'Shift Order Type Default', 'Status', 'LT Order Form Default'],
+    perDiem: ['#', 'Order Type Name', 'Status', 'Order Form Default', 'Actions'],
+    longTerm: ['#', 'Order Type Name', 'Shift Order Type Default', 'Status', 'LT Order Form Default', 'Actions'],
   },
   status: {
     active: 'Active',

@@ -9,7 +9,7 @@ export const statusOptionsData = {
     client: 'Client',
     temp: 'Temp',
   },
-  tableHeaders: ['#', 'STATUS NAME', 'STATUS DESCRIPTION', 'CURRENTLY ACTIVE'],
+  tableHeaders: ['#', 'STATUS NAME', 'STATUS DESCRIPTION', 'CURRENTLY ACTIVE', 'ACTIONS'],
   status: {
     active: 'Active',
     inactive: 'Inactive',

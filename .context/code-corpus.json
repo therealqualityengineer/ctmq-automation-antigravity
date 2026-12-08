@@ -1,19 +1,19 @@
 {
   "metadata": {
     "corpusName": "code",
-    "generatedAt": "2026-12-08T14:31:54.957Z",
+    "generatedAt": "2026-12-08T16:29:22.749Z",
     "generator": "AST Symbol Chunker v2.0 (Phase 5.2)",
-    "totalFilesScanned": 94,
-    "totalChunks": 1081,
+    "totalFilesScanned": 97,
+    "totalChunks": 1119,
     "redactions": 2,
     "stats": {
-      "pageObjects": 20,
-      "methods": 505,
-      "tests": 410,
-      "testData": 57,
+      "pageObjects": 21,
+      "methods": 534,
+      "tests": 417,
+      "testData": 58,
       "fixtures": 39,
       "utils": 50,
-      "filesProcessed": 94
+      "filesProcessed": 97
     }
   },
   "chunks": [
@@ -1175,6 +1175,608 @@
       "code": "async getLinkComputedStyle(name: string, property: string): Promise<string> {\n    const link = this.getGeneralSettingLink(name);\n    return await link.evaluate((el, prop) => window.getComputedStyle(el).getPropertyValue(prop), property);\n  }",
       "corpus": "code",
       "contentHash": "c2810a98ac31bf1f"
+    },
+    {
+      "id": "pages/BaseAdminLookupPage.ts#BaseAdminLookupPage",
+      "file": "pages/BaseAdminLookupPage.ts",
+      "kind": "class",
+      "parent": "BasePage",
+      "name": "BaseAdminLookupPage",
+      "startLine": 32,
+      "endLine": 538,
+      "properties": [
+        "confirmDeleteModal",
+        "confirmDeleteTitle",
+        "confirmDeleteCloseButton",
+        "confirmDeleteCancelButton",
+        "confirmDeleteButton",
+        "statusSuccessBanner",
+        "errorAlertBanner"
+      ],
+      "locatorsDefined": [
+        "page.locator('[role=\"dialog\"]').first()",
+        "page.locator('[role=\"dialog\"]')",
+        "this.confirmDeleteModal.locator('h1, h2, h3').first()",
+        "this.confirmDeleteModal.locator('h1, h2, h3')",
+        "this.confirmDeleteModal\n      .locator('button[aria-label*=\"close\" i], button:has-text(\"×\")')\n      .first()",
+        "this.confirmDeleteModal\n      .locator('button[aria-label*=\"close\" i], button:has-text(\"×\")')",
+        "this.confirmDeleteModal.getByRole('button', {\n      name: /^Cancel$/i,\n    })",
+        "this.confirmDeleteModal.getByRole('button', {\n      name: /^Delete$/i,\n    })",
+        "page.locator('[role=\"status\"]').first()",
+        "page.locator('[role=\"status\"]')",
+        "page.locator('[role=\"alert\"]').first()",
+        "page.locator('[role=\"alert\"]')"
+      ],
+      "methodsSummary": [
+        {
+          "name": "getRowDeleteButton",
+          "signature": "getRowDeleteButton(row: Locator)",
+          "startLine": 58,
+          "endLine": 60
+        },
+        {
+          "name": "getRowDeleteButtonByName",
+          "signature": "getRowDeleteButtonByName(name: string)",
+          "startLine": 62,
+          "endLine": 68
+        },
+        {
+          "name": "clickRowDelete",
+          "signature": "async clickRowDelete(name: string)",
+          "startLine": 70,
+          "endLine": 75
+        },
+        {
+          "name": "clickFirstRowDelete",
+          "signature": "async clickFirstRowDelete()",
+          "startLine": 77,
+          "endLine": 82
+        },
+        {
+          "name": "waitForTableDataLoaded",
+          "signature": "async waitForTableDataLoaded()",
+          "startLine": 84,
+          "endLine": 94
+        },
+        {
+          "name": "getHeaderTexts",
+          "signature": "async getHeaderTexts()",
+          "startLine": 96,
+          "endLine": 99
+        },
+        {
+          "name": "everyRowHasDeleteButton",
+          "signature": "async everyRowHasDeleteButton()",
+          "startLine": 101,
+          "endLine": 110
+        },
+        {
+          "name": "getOpenDialogCount",
+          "signature": "async getOpenDialogCount()",
+          "startLine": 112,
+          "endLine": 114
+        },
+        {
+          "name": "getConfirmDeleteModalText",
+          "signature": "async getConfirmDeleteModalText()",
+          "startLine": 116,
+          "endLine": 118
+        },
+        {
+          "name": "getEmptyStateColSpanInfo",
+          "signature": "async getEmptyStateColSpanInfo()",
+          "startLine": 120,
+          "endLine": 143
+        },
+        {
+          "name": "dismissDeleteModalViaCancel",
+          "signature": "async dismissDeleteModalViaCancel()",
+          "startLine": 145,
+          "endLine": 148
+        },
+        {
+          "name": "dismissDeleteModalViaCloseIcon",
+          "signature": "async dismissDeleteModalViaCloseIcon()",
+          "startLine": 150,
+          "endLine": 153
+        },
+        {
+          "name": "dismissDeleteModalViaEscape",
+          "signature": "async dismissDeleteModalViaEscape()",
+          "startLine": 155,
+          "endLine": 158
+        },
+        {
+          "name": "dismissDeleteModalViaBackdrop",
+          "signature": "async dismissDeleteModalViaBackdrop()",
+          "startLine": 160,
+          "endLine": 163
+        },
+        {
+          "name": "countDeleteRequestsDuring",
+          "signature": "async countDeleteRequestsDuring(apiPathPrefix: string, action: () => Promise<void>)",
+          "startLine": 165,
+          "endLine": 182
+        },
+        {
+          "name": "confirmDeleteAndIntercept",
+          "signature": "async confirmDeleteAndIntercept(apiPathPrefix: string)",
+          "startLine": 184,
+          "endLine": 201
+        },
+        {
+          "name": "confirmDeleteWithDelayAndObserveLoading",
+          "signature": "async confirmDeleteWithDelayAndObserveLoading(apiPathPrefix: string, delayMs: number = 900)",
+          "startLine": 203,
+          "endLine": 248
+        },
+        {
+          "name": "apiRequestJson",
+          "signature": "async apiRequestJson(method: 'GET' | 'POST' | 'DELETE', path: string, body?: Record<string, unknown>)",
+          "startLine": 250,
+          "endLine": 268
+        },
+        {
+          "name": "apiDeleteUnauthenticated",
+          "signature": "async apiDeleteUnauthenticated(path: string)",
+          "startLine": 270,
+          "endLine": 279
+        },
+        {
+          "name": "countRowsInReadOnlyDb",
+          "signature": "async countRowsInReadOnlyDb(table: 'shift_options' | 'order_types' | 'status_options', id: number | string)",
+          "startLine": 281,
+          "endLine": 292
+        },
+        {
+          "name": "findLinkedShiftInDb",
+          "signature": "async findLinkedShiftInDb()",
+          "startLine": 294,
+          "endLine": 305
+        },
+        {
+          "name": "findLinkedOrderTypeInDb",
+          "signature": "async findLinkedOrderTypeInDb(category: 'PerDiem' | 'LongTerm')",
+          "startLine": 307,
+          "endLine": 326
+        },
+        {
+          "name": "findLinkedStatusOptionInDb",
+          "signature": "async findLinkedStatusOptionInDb(entityType: 'Client' | 'Temp')",
+          "startLine": 328,
+          "endLine": 347
+        },
+        {
+          "name": "getFirstExistingClientAddressSample",
+          "signature": "async getFirstExistingClientAddressSample()",
+          "startLine": 349,
+          "endLine": 377
+        },
+        {
+          "name": "mockDeleteResponseAndConfirm",
+          "signature": "async mockDeleteResponseAndConfirm(urlPattern: string, status: number, body: Record<string, unknown>, expectRedirectToLogin: boolean = false)",
+          "startLine": 379,
+          "endLine": 408
+        },
+        {
+          "name": "runPaginationStepBackCheck",
+          "signature": "async runPaginationStepBackCheck(config: {\n    apiPattern: string;\n    route: string;\n    mockPage2Id: number;\n    mockPage2Name: string;\n    successMessage: string;\n  })",
+          "startLine": 410,
+          "endLine": 537
+        }
+      ],
+      "signature": "class BaseAdminLookupPage extends BasePage",
+      "code": "export class BaseAdminLookupPage extends BasePage {\n  readonly confirmDeleteModal: Locator;\n  readonly confirmDeleteTitle: Locator;\n  readonly confirmDeleteCloseButton: Locator;\n  readonly confirmDeleteCancelButton: Locator;\n  readonly confirmDeleteButton: Locator;\n  readonly statusSuccessBanner: Locator;\n  readonly errorAlertBanner: Locator;\n\n  constructor(page: Page) {\n    super(page);\n    this....",
+      "corpus": "code",
+      "contentHash": "0132b9290fda7c80"
+    },
+    {
+      "id": "pages/BaseAdminLookupPage.ts#BaseAdminLookupPage.getRowDeleteButton",
+      "file": "pages/BaseAdminLookupPage.ts",
+      "kind": "method",
+      "parent": "BaseAdminLookupPage",
+      "name": "getRowDeleteButton",
+      "startLine": 58,
+      "endLine": 60,
+      "signature": "getRowDeleteButton(row: Locator)",
+      "locatorsUsed": [
+        "row.getByRole('button', { name: /^Delete$/i })"
+      ],
+      "code": "getRowDeleteButton(row: Locator): Locator {\n    return row.getByRole('button', { name: /^Delete$/i });\n  }",
+      "corpus": "code",
+      "contentHash": "36f0c95ef1602a6c"
+    },
+    {
+      "id": "pages/BaseAdminLookupPage.ts#BaseAdminLookupPage.getRowDeleteButtonByName",
+      "file": "pages/BaseAdminLookupPage.ts",
+      "kind": "method",
+      "parent": "BaseAdminLookupPage",
+      "name": "getRowDeleteButtonByName",
+      "startLine": 62,
+      "endLine": 68,
+      "signature": "getRowDeleteButtonByName(name: string)",
+      "locatorsUsed": [
+        "this.page\n      .locator('table tbody tr')\n      .filter({ hasText: name })\n      .first()\n      .getByRole('button', { name: /^Delete$/i })",
+        "this.page\n      .locator('table tbody tr')\n      .filter({ hasText: name })\n      .first()",
+        "this.page\n      .locator('table tbody tr')\n      .filter({ hasText: name })",
+        "this.page\n      .locator('table tbody tr')"
+      ],
+      "code": "getRowDeleteButtonByName(name: string): Locator {\n    return this.page\n      .locator('table tbody tr')\n      .filter({ hasText: name })\n      .first()\n      .getByRole('button', { name: /^Delete$/i });\n  }",
+      "corpus": "code",
+      "contentHash": "f1826b1ff774d2ec"
+    },
+    {
+      "id": "pages/BaseAdminLookupPage.ts#BaseAdminLookupPage.clickRowDelete",
+      "file": "pages/BaseAdminLookupPage.ts",
+      "kind": "method",
+      "parent": "BaseAdminLookupPage",
+      "name": "clickRowDelete",
+      "startLine": 70,
+      "endLine": 75,
+      "signature": "async clickRowDelete(name: string)",
+      "locatorsUsed": [],
+      "code": "async clickRowDelete(name: string): Promise<void> {\n    const btn = this.getRowDeleteButtonByName(name);\n    await btn.waitFor({ state: 'visible', timeout: 10000 });\n    await btn.click();\n    await this.confirmDeleteModal.waitFor({ state: 'visible', timeout: 5000 });\n  }",
+      "corpus": "code",
+      "contentHash": "bd37b608425a9aa6"
+    },
+    {
+      "id": "pages/BaseAdminLookupPage.ts#BaseAdminLookupPage.clickFirstRowDelete",
+      "file": "pages/BaseAdminLookupPage.ts",
+      "kind": "method",
+      "parent": "BaseAdminLookupPage",
+      "name": "clickFirstRowDelete",
+      "startLine": 77,
+      "endLine": 82,
+      "signature": "async clickFirstRowDelete()",
+      "locatorsUsed": [
+        "this.page.locator('table tbody tr').first()",
+        "this.page.locator('table tbody tr')"
+      ],
+      "code": "async clickFirstRowDelete(): Promise<void> {\n    const firstRow = this.page.locator('table tbody tr').first();\n    await firstRow.waitFor({ state: 'visible', timeout: 10000 });\n    await this.getRowDeleteButton(firstRow).click();\n    await this.confirmDeleteModal.waitFor({ state: 'visible', timeout: 5000 });\n  }",
+      "corpus": "code",
+      "contentHash": "7e07110f91a6ce89"
+    },
+    {
+      "id": "pages/BaseAdminLookupPage.ts#BaseAdminLookupPage.waitForTableDataLoaded",
+      "file": "pages/BaseAdminLookupPage.ts",
+      "kind": "method",
+      "parent": "BaseAdminLookupPage",
+      "name": "waitForTableDataLoaded",
+      "startLine": 84,
+      "endLine": 94,
+      "signature": "async waitForTableDataLoaded()",
+      "locatorsUsed": [
+        "this.page\n      .locator('table tbody tr td', { hasText: /loading/i })\n      .waitFor({ state: 'hidden', timeout: 15000 })\n      .catch(() => {})",
+        "this.page\n      .locator('table tbody tr td', { hasText: /loading/i })\n      .waitFor({ state: 'hidden', timeout: 15000 })",
+        "this.page\n      .locator('table tbody tr td', { hasText: /loading/i })",
+        "this.page\n      .locator('table tbody tr')\n      .first()\n      .getByRole('button', { name: /^Delete$/i })\n      .waitFor({ state: 'visible', timeout: 15000 })",
+        "this.page\n      .locator('table tbody tr')\n      .first()\n      .getByRole('button', { name: /^Delete$/i })",
+        "this.page\n      .locator('table tbody tr')\n      .first()",
+        "this.page\n      .locator('table tbody tr')"
+      ],
+      "code": "async waitForTableDataLoaded(): Promise<void> {\n    await this.page\n      .locator('table tbody tr td', { hasText: /loading/i })\n      .waitFor({ state: 'hidden', timeout: 15000 })\n      .catch(() => {});\n    await this.page\n      .locator('table tbody tr')\n      .first()\n      .getByRole('button', { name: /^Delete$/i })\n      .waitFor({ state: 'visible', timeout: 15000 });\n  }",
+      "corpus": "code",
+      "contentHash": "7ceb4d2bf1e5f4f5"
+    },
+    {
+      "id": "pages/BaseAdminLookupPage.ts#BaseAdminLookupPage.getHeaderTexts",
+      "file": "pages/BaseAdminLookupPage.ts",
+      "kind": "method",
+      "parent": "BaseAdminLookupPage",
+      "name": "getHeaderTexts",
+      "startLine": 96,
+      "endLine": 99,
+      "signature": "async getHeaderTexts()",
+      "locatorsUsed": [
+        "this.page.locator('table thead th').allInnerTexts()",
+        "this.page.locator('table thead th')"
+      ],
+      "code": "async getHeaderTexts(): Promise<string[]> {\n    const headers = await this.page.locator('table thead th').allInnerTexts();\n    return headers.map((h) => h.trim());\n  }",
+      "corpus": "code",
+      "contentHash": "65ac6dcd93becc70"
+    },
+    {
+      "id": "pages/BaseAdminLookupPage.ts#BaseAdminLookupPage.everyRowHasDeleteButton",
+      "file": "pages/BaseAdminLookupPage.ts",
+      "kind": "method",
+      "parent": "BaseAdminLookupPage",
+      "name": "everyRowHasDeleteButton",
+      "startLine": 101,
+      "endLine": 110,
+      "signature": "async everyRowHasDeleteButton()",
+      "locatorsUsed": [
+        "this.page.locator('table tbody tr')"
+      ],
+      "code": "async everyRowHasDeleteButton(): Promise<boolean> {\n    const rows = this.page.locator('table tbody tr');\n    const count = await rows.count();\n    if (count === 0) return false;\n    for (let i = 0; i < count; i++) {\n      const visible = await this.getRowDeleteButton(rows.nth(i)).isVisible();\n      if (!visible) return false;\n    }\n    return true;\n  }",
+      "corpus": "code",
+      "contentHash": "2c441ae137f9eea6"
+    },
+    {
+      "id": "pages/BaseAdminLookupPage.ts#BaseAdminLookupPage.getOpenDialogCount",
+      "file": "pages/BaseAdminLookupPage.ts",
+      "kind": "method",
+      "parent": "BaseAdminLookupPage",
+      "name": "getOpenDialogCount",
+      "startLine": 112,
+      "endLine": 114,
+      "signature": "async getOpenDialogCount()",
+      "locatorsUsed": [
+        "this.page.locator('[role=\"dialog\"]').count()",
+        "this.page.locator('[role=\"dialog\"]')"
+      ],
+      "code": "async getOpenDialogCount(): Promise<number> {\n    return await this.page.locator('[role=\"dialog\"]').count();\n  }",
+      "corpus": "code",
+      "contentHash": "40ca13662703ebce"
+    },
+    {
+      "id": "pages/BaseAdminLookupPage.ts#BaseAdminLookupPage.getConfirmDeleteModalText",
+      "file": "pages/BaseAdminLookupPage.ts",
+      "kind": "method",
+      "parent": "BaseAdminLookupPage",
+      "name": "getConfirmDeleteModalText",
+      "startLine": 116,
+      "endLine": 118,
+      "signature": "async getConfirmDeleteModalText()",
+      "locatorsUsed": [],
+      "code": "async getConfirmDeleteModalText(): Promise<string> {\n    return ((await this.confirmDeleteModal.textContent()) || '').trim();\n  }",
+      "corpus": "code",
+      "contentHash": "5f8aabbc85d72d03"
+    },
+    {
+      "id": "pages/BaseAdminLookupPage.ts#BaseAdminLookupPage.getEmptyStateColSpanInfo",
+      "file": "pages/BaseAdminLookupPage.ts",
+      "kind": "method",
+      "parent": "BaseAdminLookupPage",
+      "name": "getEmptyStateColSpanInfo",
+      "startLine": 120,
+      "endLine": 143,
+      "signature": "async getEmptyStateColSpanInfo()",
+      "locatorsUsed": [
+        "this.page\n      .locator('table tbody tr td', { hasText: /loading/i })\n      .waitFor({ state: 'hidden', timeout: 15000 })\n      .catch(() => {})",
+        "this.page\n      .locator('table tbody tr td', { hasText: /loading/i })\n      .waitFor({ state: 'hidden', timeout: 15000 })",
+        "this.page\n      .locator('table tbody tr td', { hasText: /loading/i })",
+        "this.page\n      .locator('table tbody tr td[colspan]')\n      .first()\n      .waitFor({ state: 'visible', timeout: 10000 })",
+        "this.page\n      .locator('table tbody tr td[colspan]')\n      .first()",
+        "this.page\n      .locator('table tbody tr td[colspan]')"
+      ],
+      "code": "async getEmptyStateColSpanInfo(): Promise<{\n    headerCount: number;\n    colSpan: number | null;\n    text: string;\n  }> {\n    await this.page\n      .locator('table tbody tr td', { hasText: /loading/i })\n      .waitFor({ state: 'hidden', timeout: 15000 })\n      .catch(() => {});\n    await this.page\n      .locator('table tbody tr td[colspan]')\n      .first()\n      .waitFor({ state: 'visible', timeout: 10000 });\n    return await this.page.evaluate(() => {\n      const headerCount = document.querySelectorAll('table thead th').length;\n      const td = document.querySelector('table tbody tr td');\n      const colSpanAttr = td?.getAttribute('colspan');\n      return {\n        headerCount,\n        colSpan: colSpanAttr ? Number(colSpanAttr) : null,\n        text: (td?.textContent || '').trim(),\n      };\n    });\n  }",
+      "corpus": "code",
+      "contentHash": "ebba999eb74e24db"
+    },
+    {
+      "id": "pages/BaseAdminLookupPage.ts#BaseAdminLookupPage.dismissDeleteModalViaCancel",
+      "file": "pages/BaseAdminLookupPage.ts",
+      "kind": "method",
+      "parent": "BaseAdminLookupPage",
+      "name": "dismissDeleteModalViaCancel",
+      "startLine": 145,
+      "endLine": 148,
+      "signature": "async dismissDeleteModalViaCancel()",
+      "locatorsUsed": [],
+      "code": "async dismissDeleteModalViaCancel(): Promise<void> {\n    await this.confirmDeleteCancelButton.click();\n    await this.confirmDeleteModal.waitFor({ state: 'hidden', timeout: 5000 });\n  }",
+      "corpus": "code",
+      "contentHash": "14eaae612dc78287"
+    },
+    {
+      "id": "pages/BaseAdminLookupPage.ts#BaseAdminLookupPage.dismissDeleteModalViaCloseIcon",
+      "file": "pages/BaseAdminLookupPage.ts",
+      "kind": "method",
+      "parent": "BaseAdminLookupPage",
+      "name": "dismissDeleteModalViaCloseIcon",
+      "startLine": 150,
+      "endLine": 153,
+      "signature": "async dismissDeleteModalViaCloseIcon()",
+      "locatorsUsed": [],
+      "code": "async dismissDeleteModalViaCloseIcon(): Promise<void> {\n    await this.confirmDeleteCloseButton.click();\n    await this.confirmDeleteModal.waitFor({ state: 'hidden', timeout: 5000 });\n  }",
+      "corpus": "code",
+      "contentHash": "97f87d4e3c6a9237"
+    },
+    {
+      "id": "pages/BaseAdminLookupPage.ts#BaseAdminLookupPage.dismissDeleteModalViaEscape",
+      "file": "pages/BaseAdminLookupPage.ts",
+      "kind": "method",
+      "parent": "BaseAdminLookupPage",
+      "name": "dismissDeleteModalViaEscape",
+      "startLine": 155,
+      "endLine": 158,
+      "signature": "async dismissDeleteModalViaEscape()",
+      "locatorsUsed": [],
+      "code": "async dismissDeleteModalViaEscape(): Promise<void> {\n    await this.page.keyboard.press('Escape');\n    await this.confirmDeleteModal.waitFor({ state: 'hidden', timeout: 5000 });\n  }",
+      "corpus": "code",
+      "contentHash": "93e652c261940bdf"
+    },
+    {
+      "id": "pages/BaseAdminLookupPage.ts#BaseAdminLookupPage.dismissDeleteModalViaBackdrop",
+      "file": "pages/BaseAdminLookupPage.ts",
+      "kind": "method",
+      "parent": "BaseAdminLookupPage",
+      "name": "dismissDeleteModalViaBackdrop",
+      "startLine": 160,
+      "endLine": 163,
+      "signature": "async dismissDeleteModalViaBackdrop()",
+      "locatorsUsed": [],
+      "code": "async dismissDeleteModalViaBackdrop(): Promise<void> {\n    await this.page.mouse.click(20, 20);\n    await this.confirmDeleteModal.waitFor({ state: 'hidden', timeout: 5000 });\n  }",
+      "corpus": "code",
+      "contentHash": "819754ade44a5b16"
+    },
+    {
+      "id": "pages/BaseAdminLookupPage.ts#BaseAdminLookupPage.countDeleteRequestsDuring",
+      "file": "pages/BaseAdminLookupPage.ts",
+      "kind": "method",
+      "parent": "BaseAdminLookupPage",
+      "name": "countDeleteRequestsDuring",
+      "startLine": 165,
+      "endLine": 182,
+      "signature": "async countDeleteRequestsDuring(apiPathPrefix: string, action: () => Promise<void>)",
+      "locatorsUsed": [],
+      "code": "async countDeleteRequestsDuring(\n    apiPathPrefix: string,\n    action: () => Promise<void>\n  ): Promise<number> {\n    let deleteCount = 0;\n    const listener = (req: { method: () => string; url: () => string }) => {\n      if (req.method() === 'DELETE' && req.url().includes(apiPathPrefix)) {\n        deleteCount++;\n      }\n    };\n    this.page.on('request', listener);\n    try {\n      await action();\n    } finally {\n      this.page.off('request', listener);\n    }\n    return deleteCount;\n  }",
+      "corpus": "code",
+      "contentHash": "e3165c6c8f325e8c"
+    },
+    {
+      "id": "pages/BaseAdminLookupPage.ts#BaseAdminLookupPage.confirmDeleteAndIntercept",
+      "file": "pages/BaseAdminLookupPage.ts",
+      "kind": "method",
+      "parent": "BaseAdminLookupPage",
+      "name": "confirmDeleteAndIntercept",
+      "startLine": 184,
+      "endLine": 201,
+      "signature": "async confirmDeleteAndIntercept(apiPathPrefix: string)",
+      "locatorsUsed": [],
+      "code": "async confirmDeleteAndIntercept(\n    apiPathPrefix: string\n  ): Promise<{ status: number; body: any }> {\n    const responsePromise = this.page.waitForResponse(\n      (res) => res.request().method() === 'DELETE' && res.url().includes(apiPathPrefix)\n    );\n    await this.confirmDeleteButton.click();\n    const response = await responsePromise;\n    await this.confirmDeleteModal.waitFor({ state: 'hidden', timeout: 5000 });\n    await this.page.waitForLoadState('networkidle');\n    let body: any = {};\n    try {\n      body = await response.json();\n    } catch {\n      body = { rawText: await response.text() };\n    }\n    return { status: response.status(), body };\n  }",
+      "corpus": "code",
+      "contentHash": "a4171921993d49c4"
+    },
+    {
+      "id": "pages/BaseAdminLookupPage.ts#BaseAdminLookupPage.confirmDeleteWithDelayAndObserveLoading",
+      "file": "pages/BaseAdminLookupPage.ts",
+      "kind": "method",
+      "parent": "BaseAdminLookupPage",
+      "name": "confirmDeleteWithDelayAndObserveLoading",
+      "startLine": 203,
+      "endLine": 248,
+      "signature": "async confirmDeleteWithDelayAndObserveLoading(apiPathPrefix: string, delayMs: number = 900)",
+      "locatorsUsed": [
+        "this.confirmDeleteModal\n        .getByRole('button', { name: /deleting/i })\n        .waitFor({ state: 'visible', timeout: 4000 })",
+        "this.confirmDeleteModal\n        .getByRole('button', { name: /deleting/i })"
+      ],
+      "code": "async confirmDeleteWithDelayAndObserveLoading(\n    apiPathPrefix: string,\n    delayMs: number = 900\n  ): Promise<{\n    inFlightButtons: Array<{ text: string; disabled: boolean }>;\n    status: number;\n    body: any;\n  }> {\n    const pattern = `**${apiPathPrefix}*`;\n    await this.page.route(pattern, async (route) => {\n      if (route.request().method() === 'DELETE') {\n        await new Promise((r) => setTimeout(r, delayMs));\n      }\n      await route.continue();\n    });\n\n    try {\n      const responsePromise = this.page.waitForResponse(\n        (res) => res.request().method() === 'DELETE' && res.url().includes(apiPathPrefix)\n      );\n      await this.confirmDeleteButton.click();\n      await this.confirmDeleteModal\n        .getByRole('button', { name: /deleting/i })\n        .waitFor({ state: 'visible', timeout: 4000 });\n\n      const inFlightButtons = await this.confirmDeleteModal.evaluate((el) =>\n        Array.from(el.querySelectorAll('button')).map((b) => ({\n          text: (b.textContent || '').trim(),\n          disabled: b.disabled,\n        }))\n      );\n\n      const response = await responsePromise;\n      await this.confirmDeleteModal.waitFor({ state: 'hidden', timeout: 5000 });\n      await this.page.waitForLoadState('networkidle');\n      let body: any = {};\n      try {\n        body = await response.json();\n      } catch {\n        body = { rawText: await response.text() };\n      }\n      return { inFlightButtons, status: response.status(), body };\n    } finally {\n      await this.page.unroute(pattern);\n    }\n  }",
+      "corpus": "code",
+      "contentHash": "2bca9d3984fd49b3"
+    },
+    {
+      "id": "pages/BaseAdminLookupPage.ts#BaseAdminLookupPage.apiRequestJson",
+      "file": "pages/BaseAdminLookupPage.ts",
+      "kind": "method",
+      "parent": "BaseAdminLookupPage",
+      "name": "apiRequestJson",
+      "startLine": 250,
+      "endLine": 268,
+      "signature": "async apiRequestJson(method: 'GET' | 'POST' | 'DELETE', path: string, body?: Record<string, unknown>)",
+      "locatorsUsed": [],
+      "code": "async apiRequestJson(\n    method: 'GET' | 'POST' | 'DELETE',\n    path: string,\n    body?: Record<string, unknown>\n  ): Promise<{ status: number; body: any }> {\n    const response =\n      method === 'GET'\n        ? await this.page.request.get(path)\n        : method === 'POST'\n          ? await this.page.request.post(path, { data: body })\n          : await this.page.request.delete(path);\n    let parsed: any = {};\n    try {\n      parsed = await response.json();\n    } catch {\n      parsed = { rawText: await response.text() };\n    }\n    return { status: response.status(), body: parsed };\n  }",
+      "corpus": "code",
+      "contentHash": "ecb22bb30e963658"
+    },
+    {
+      "id": "pages/BaseAdminLookupPage.ts#BaseAdminLookupPage.apiDeleteUnauthenticated",
+      "file": "pages/BaseAdminLookupPage.ts",
+      "kind": "method",
+      "parent": "BaseAdminLookupPage",
+      "name": "apiDeleteUnauthenticated",
+      "startLine": 270,
+      "endLine": 279,
+      "signature": "async apiDeleteUnauthenticated(path: string)",
+      "locatorsUsed": [],
+      "code": "async apiDeleteUnauthenticated(path: string): Promise<number> {\n    const unauthContext = await this.page.context().browser()!.newContext();\n    try {\n      const baseOrigin = new URL(this.page.url()).origin;\n      const response = await unauthContext.request.delete(`${baseOrigin}${path}`);\n      return response.status();\n    } finally {\n      await unauthContext.close();\n    }\n  }",
+      "corpus": "code",
+      "contentHash": "7978177d4286bc5b"
+    },
+    {
+      "id": "pages/BaseAdminLookupPage.ts#BaseAdminLookupPage.countRowsInReadOnlyDb",
+      "file": "pages/BaseAdminLookupPage.ts",
+      "kind": "method",
+      "parent": "BaseAdminLookupPage",
+      "name": "countRowsInReadOnlyDb",
+      "startLine": 281,
+      "endLine": 292,
+      "signature": "async countRowsInReadOnlyDb(table: 'shift_options' | 'order_types' | 'status_options', id: number | string)",
+      "locatorsUsed": [],
+      "code": "async countRowsInReadOnlyDb(\n    table: 'shift_options' | 'order_types' | 'status_options',\n    id: number | string\n  ): Promise<number> {\n    const sqlByTable: Record<'shift_options' | 'order_types' | 'status_options', string> = {\n      shift_options: 'SELECT COUNT(*)::int AS cnt FROM shift_options WHERE id = $1',\n      order_types: 'SELECT COUNT(*)::int AS cnt FROM order_types WHERE id = $1',\n      status_options: 'SELECT COUNT(*)::int AS cnt FROM status_options WHERE id = $1',\n    };\n    const row = await queryOne<{ cnt: number }>(sqlByTable[table], [Number(id)]);\n    return row?.cnt ?? 0;\n  }",
+      "corpus": "code",
+      "contentHash": "19a653d02e6f62af"
+    },
+    {
+      "id": "pages/BaseAdminLookupPage.ts#BaseAdminLookupPage.findLinkedShiftInDb",
+      "file": "pages/BaseAdminLookupPage.ts",
+      "kind": "method",
+      "parent": "BaseAdminLookupPage",
+      "name": "findLinkedShiftInDb",
+      "startLine": 294,
+      "endLine": 305,
+      "signature": "async findLinkedShiftInDb()",
+      "locatorsUsed": [],
+      "code": "async findLinkedShiftInDb(): Promise<LinkedShiftRow | null> {\n    return await queryOne<LinkedShiftRow>(`\n      SELECT s.id::text AS id, s.name,\n        (SELECT COUNT(*) FROM orders o WHERE o.shift_option_id = s.id)::int AS order_cnt,\n        (SELECT COUNT(*) FROM long_term_orders l WHERE l.shift_option_id = s.id)::int AS lto_cnt\n      FROM shift_options s\n      WHERE EXISTS (SELECT 1 FROM orders o WHERE o.shift_option_id = s.id)\n         OR EXISTS (SELECT 1 FROM long_term_orders l WHERE l.shift_option_id = s.id)\n      ORDER BY 3 DESC, 4 DESC\n      LIMIT 1\n    `);\n  }",
+      "corpus": "code",
+      "contentHash": "ea369f90993c2a08"
+    },
+    {
+      "id": "pages/BaseAdminLookupPage.ts#BaseAdminLookupPage.findLinkedOrderTypeInDb",
+      "file": "pages/BaseAdminLookupPage.ts",
+      "kind": "method",
+      "parent": "BaseAdminLookupPage",
+      "name": "findLinkedOrderTypeInDb",
+      "startLine": 307,
+      "endLine": 326,
+      "signature": "async findLinkedOrderTypeInDb(category: 'PerDiem' | 'LongTerm')",
+      "locatorsUsed": [],
+      "code": "async findLinkedOrderTypeInDb(\n    category: 'PerDiem' | 'LongTerm'\n  ): Promise<LinkedOrderTypeRow | null> {\n    return await queryOne<LinkedOrderTypeRow>(\n      `\n      SELECT ot.id::text AS id, ot.name, ot.category,\n        (SELECT COUNT(*) FROM orders o WHERE o.order_type_id = ot.id)::int AS order_cnt,\n        (SELECT COUNT(*) FROM long_term_orders l WHERE l.order_type_id = ot.id)::int AS lto_cnt\n      FROM order_types ot\n      WHERE ot.category = $1\n        AND (\n          EXISTS (SELECT 1 FROM orders o WHERE o.order_type_id = ot.id)\n          OR EXISTS (SELECT 1 FROM long_term_orders l WHERE l.order_type_id = ot.id)\n        )\n      ORDER BY 4 DESC, 5 DESC\n      LIMIT 1\n      `,\n      [category]\n    );\n  }",
+      "corpus": "code",
+      "contentHash": "1d2b8a1bd17f87ab"
+    },
+    {
+      "id": "pages/BaseAdminLookupPage.ts#BaseAdminLookupPage.findLinkedStatusOptionInDb",
+      "file": "pages/BaseAdminLookupPage.ts",
+      "kind": "method",
+      "parent": "BaseAdminLookupPage",
+      "name": "findLinkedStatusOptionInDb",
+      "startLine": 328,
+      "endLine": 347,
+      "signature": "async findLinkedStatusOptionInDb(entityType: 'Client' | 'Temp')",
+      "locatorsUsed": [],
+      "code": "async findLinkedStatusOptionInDb(\n    entityType: 'Client' | 'Temp'\n  ): Promise<LinkedStatusOptionRow | null> {\n    if (entityType === 'Client') {\n      return await queryOne<LinkedStatusOptionRow>(`\n        SELECT so.id::text AS id, so.name, so.entity_type\n        FROM status_options so\n        WHERE so.entity_type = 'Client'\n          AND EXISTS (SELECT 1 FROM clients c WHERE LOWER(TRIM(c.status)) = LOWER(TRIM(so.name)))\n        LIMIT 1\n      `);\n    }\n    return await queryOne<LinkedStatusOptionRow>(`\n      SELECT so.id::text AS id, so.name, so.entity_type\n      FROM status_options so\n      WHERE so.entity_type = 'Temp'\n        AND EXISTS (SELECT 1 FROM temps t WHERE LOWER(TRIM(t.status)) = LOWER(TRIM(so.name)))\n      LIMIT 1\n    `);\n  }",
+      "corpus": "code",
+      "contentHash": "3b9535fe0cd04060"
+    },
+    {
+      "id": "pages/BaseAdminLookupPage.ts#BaseAdminLookupPage.getFirstExistingClientAddressSample",
+      "file": "pages/BaseAdminLookupPage.ts",
+      "kind": "method",
+      "parent": "BaseAdminLookupPage",
+      "name": "getFirstExistingClientAddressSample",
+      "startLine": 349,
+      "endLine": 377,
+      "signature": "async getFirstExistingClientAddressSample()",
+      "locatorsUsed": [],
+      "code": "async getFirstExistingClientAddressSample(): Promise<{\n    address: string;\n    city: string;\n    county: string;\n    state: string;\n    zip: string;\n  }> {\n    const listRes = await this.apiRequestJson('GET', '/api/clients?page=1&pageSize=1');\n    const firstId = listRes.body?.items?.[0]?.id;\n    if (firstId) {\n      const detail = await this.apiRequestJson('GET', `/api/clients/${firstId}`);\n      if (detail.body?.zip && detail.body?.county) {\n        return {\n          address: detail.body.address || '100 Main St',\n          city: detail.body.city || 'New York',\n          county: detail.body.county,\n          state: detail.body.state || 'NY',\n          zip: detail.body.zip,\n        };\n      }\n    }\n    return {\n      address: '100 Main St',\n      city: 'New York',\n      county: 'New York',\n      state: 'NY',\n      zip: '10001',\n    };\n  }",
+      "corpus": "code",
+      "contentHash": "700e3d8332250bf9"
+    },
+    {
+      "id": "pages/BaseAdminLookupPage.ts#BaseAdminLookupPage.mockDeleteResponseAndConfirm",
+      "file": "pages/BaseAdminLookupPage.ts",
+      "kind": "method",
+      "parent": "BaseAdminLookupPage",
+      "name": "mockDeleteResponseAndConfirm",
+      "startLine": 379,
+      "endLine": 408,
+      "signature": "async mockDeleteResponseAndConfirm(urlPattern: string, status: number, body: Record<string, unknown>, expectRedirectToLogin: boolean = false)",
+      "locatorsUsed": [],
+      "code": "async mockDeleteResponseAndConfirm(\n    urlPattern: string,\n    status: number,\n    body: Record<string, unknown>,\n    expectRedirectToLogin: boolean = false\n  ): Promise<void> {\n    await this.page.route(urlPattern, async (route) => {\n      if (route.request().method() === 'DELETE') {\n        await route.fulfill({\n          status,\n          contentType: 'application/json',\n          body: JSON.stringify(body),\n        });\n      } else {\n        await route.continue();\n      }\n    });\n\n    try {\n      await this.clickFirstRowDelete();\n      await this.confirmDeleteButton.click();\n      if (expectRedirectToLogin) {\n        await this.page.waitForURL(/\\/login/, { timeout: 10000 });\n      } else {\n        await this.confirmDeleteModal.waitFor({ state: 'hidden', timeout: 5000 });\n      }\n    } finally {\n      await this.page.unroute(urlPattern);\n    }\n  }",
+      "corpus": "code",
+      "contentHash": "045e9ecc929fc87d"
+    },
+    {
+      "id": "pages/BaseAdminLookupPage.ts#BaseAdminLookupPage.runPaginationStepBackCheck",
+      "file": "pages/BaseAdminLookupPage.ts",
+      "kind": "method",
+      "parent": "BaseAdminLookupPage",
+      "name": "runPaginationStepBackCheck",
+      "startLine": 410,
+      "endLine": 537,
+      "signature": "async runPaginationStepBackCheck(config: {\n    apiPattern: string;\n    route: string;\n    mockPage2Id: number;\n    mockPage2Name: string;\n    successMessage: string;\n  })",
+      "locatorsUsed": [
+        "this.page.getByRole('button', { name: /^Next$/i })",
+        "this.page.locator('table tbody tr').count()",
+        "this.page.locator('table tbody tr')",
+        "(\n        (await this.page.locator('text=/Page \\\\d+ of \\\\d+/i').first().textContent()) || ''\n      ).trim()",
+        "this.page.locator('text=/Page \\\\d+ of \\\\d+/i').first().textContent()",
+        "this.page.locator('text=/Page \\\\d+ of \\\\d+/i').first()",
+        "this.page.locator('text=/Page \\\\d+ of \\\\d+/i')"
+      ],
+      "code": "async runPaginationStepBackCheck(config: {\n    apiPattern: string;\n    route: string;\n    mockPage2Id: number;\n    mockPage2Name: string;\n    successMessage: string;\n  }): Promise<{\n    requestedPages: number[];\n    pageSize: number;\n    finalRowCount: number;\n    pageIndicator: string;\n    bannerText: string;\n  }> {\n    const requestedPages: number[] = [];\n    let observedPageSize = 20;\n    let deletedMockItem = false;\n\n    await this.page.route(config.apiPattern, async (route) => {\n      const url = new URL(route.request().url());\n      if (\n        route.request().method() === 'DELETE' &&\n        url.pathname.endsWith(`/${config.mockPage2Id}`)\n      ) {\n        deletedMockItem = true;\n        await route.fulfill({\n          status: 200,\n          contentType: 'application/json',\n          body: JSON.stringify({ message: config.successMessage }),\n        });\n        return;\n      }\n      if (route.request().method() === 'GET') {\n        const reqPage = Number(url.searchParams.get('page') || '1');\n        const reqPageSize = Number(url.searchParams.get('pageSize') || '20');\n        observedPageSize = reqPageSize;\n        requestedPages.push(reqPage);\n\n        const buildPage1Items = () =>\n          Array.from({ length: reqPageSize }, (_, i) => ({\n            id: 700000 + i,\n            name: `Mock Shift ${i + 1}`,\n            startTime: '08:00',\n            endTime: '16:00',\n            isActive: true,\n            isDefault: i === 0,\n          }));\n\n        if (!deletedMockItem) {\n          if (reqPage === 1) {\n            await route.fulfill({\n              status: 200,\n              contentType: 'application/json',\n              body: JSON.stringify({\n                items: buildPage1Items(),\n                page: 1,\n                pageSize: reqPageSize,\n                totalCount: reqPageSize + 1,\n              }),\n            });\n          } else {\n            await route.fulfill({\n              status: 200,\n              contentType: 'application/json',\n              body: JSON.stringify({\n                items: [\n                  {\n                    id: config.mockPage2Id,\n                    name: config.mockPage2Name,\n                    startTime: '09:00',\n                    endTime: '17:00',\n                    isActive: true,\n                    isDefault: false,\n                  },\n                ],\n                page: 2,\n                pageSize: reqPageSize,\n                totalCount: reqPageSize + 1,\n              }),\n            });\n          }\n        } else {\n          await route.fulfill({\n            status: 200,\n            contentType: 'application/json',\n            body: JSON.stringify({\n              items: buildPage1Items(),\n              page: 1,\n              pageSize: reqPageSize,\n              totalCount: reqPageSize,\n            }),\n          });\n        }\n        return;\n      }\n      await route.continue();\n    });\n\n    try {\n      await this.navigate(config.route);\n      await this.page.waitForLoadState('networkidle');\n      const nextBtn = this.page.getByRole('button', { name: /^Next$/i });\n      await nextBtn.waitFor({ state: 'visible', timeout: 8000 });\n      await nextBtn.click();\n      await this.page.waitForLoadState('networkidle');\n\n      await this.clickRowDelete(config.mockPage2Name);\n      await this.confirmDeleteButton.click();\n      await this.confirmDeleteModal.waitFor({ state: 'hidden', timeout: 5000 });\n      await this.statusSuccessBanner.waitFor({ state: 'visible', timeout: 8000 });\n      await this.page.waitForLoadState('networkidle');\n\n      const finalRowCount = await this.page.locator('table tbody tr').count();\n      const pageIndicator = (\n        (await this.page.locator('text=/Page \\\\d+ of \\\\d+/i').first().textContent()) || ''\n      ).trim();\n      const bannerText = ((await this.statusSuccessBanner.textContent()) || '').trim();\n\n      return {\n        requestedPages,\n        pageSize: observedPageSize,\n        finalRowCount,\n        pageIndicator,\n        bannerText,\n      };\n    } finally {\n      await this.page.unroute(config.apiPattern);\n    }\n  }",
+      "corpus": "code",
+      "contentHash": "4a7c7880c5e490bf"
     },
     {
       "id": "pages/BasePage.ts#BasePage",
@@ -5370,10 +5972,10 @@
       "id": "pages/OrderTypesPage.ts#OrderTypesPage",
       "file": "pages/OrderTypesPage.ts",
       "kind": "class",
-      "parent": "BasePage",
+      "parent": "BaseAdminLookupPage",
       "name": "OrderTypesPage",
       "startLine": 4,
-      "endLine": 294,
+      "endLine": 304,
       "properties": [
         "primaryNav",
         "adminLink",
@@ -5644,12 +6246,18 @@
           "signature": "async deleteOrderTypeViaApi(id: number | string)",
           "startLine": 290,
           "endLine": 293
+        },
+        {
+          "name": "openView",
+          "signature": "async openView(tab: 'PerDiem' | 'LongTerm' = 'PerDiem')",
+          "startLine": 295,
+          "endLine": 303
         }
       ],
-      "signature": "class OrderTypesPage extends BasePage",
-      "code": "export class OrderTypesPage extends BasePage {\n  // AppShell & Navigation\n  readonly primaryNav: Locator;\n  readonly adminLink: Locator;\n  readonly adminSubNav: Locator;\n\n  // Page Header & Controls\n  readonly heading: Locator;\n  readonly addOrderTypeButton: Locator;\n  readonly addOrderTypeButtonContainer: Locator;\n  readonly categoryTabsNav: Locator;\n  readonly perDiemTab: Locator;\n  readonly lon...",
+      "signature": "class OrderTypesPage extends BaseAdminLookupPage",
+      "code": "export class OrderTypesPage extends BaseAdminLookupPage {\n  // AppShell & Navigation\n  readonly primaryNav: Locator;\n  readonly adminLink: Locator;\n  readonly adminSubNav: Locator;\n\n  // Page Header & Controls\n  readonly heading: Locator;\n  readonly addOrderTypeButton: Locator;\n  readonly addOrderTypeButtonContainer: Locator;\n  readonly categoryTabsNav: Locator;\n  readonly perDiemTab: Locator;\n  r...",
       "corpus": "code",
-      "contentHash": "5b1c3ce2fc0682a7"
+      "contentHash": "c3e2ecb1eb7a2a42"
     },
     {
       "id": "pages/OrderTypesPage.ts#OrderTypesPage.gotoOrderTypes",
@@ -6091,6 +6699,20 @@
       "code": "async deleteOrderTypeViaApi(id: number | string): Promise<number> {\n    const response = await this.page.request.delete(`/api/admin/order-types/${id}`);\n    return response.status();\n  }",
       "corpus": "code",
       "contentHash": "3764c2020c9747a1"
+    },
+    {
+      "id": "pages/OrderTypesPage.ts#OrderTypesPage.openView",
+      "file": "pages/OrderTypesPage.ts",
+      "kind": "method",
+      "parent": "OrderTypesPage",
+      "name": "openView",
+      "startLine": 295,
+      "endLine": 303,
+      "signature": "async openView(tab: 'PerDiem' | 'LongTerm' = 'PerDiem')",
+      "locatorsUsed": [],
+      "code": "async openView(tab: 'PerDiem' | 'LongTerm' = 'PerDiem'): Promise<void> {\n    await this.gotoOrderTypes();\n    if (tab === 'LongTerm') {\n      await this.clickLongTermTab();\n    } else {\n      await this.clickPerDiemTab();\n    }\n    await this.waitForTableDataLoaded();\n  }",
+      "corpus": "code",
+      "contentHash": "80b130f7ebb569d2"
     },
     {
       "id": "pages/OrdersPage.ts#OrdersPage",
@@ -7704,10 +8326,10 @@
       "id": "pages/ShiftsPage.ts#ShiftsPage",
       "file": "pages/ShiftsPage.ts",
       "kind": "class",
-      "parent": "BasePage",
+      "parent": "BaseAdminLookupPage",
       "name": "ShiftsPage",
       "startLine": 16,
-      "endLine": 246,
+      "endLine": 251,
       "properties": [
         "primaryNav",
         "adminLink",
@@ -7946,12 +8568,18 @@
           "signature": "async deleteShiftViaApi(id: number | string)",
           "startLine": 242,
           "endLine": 245
+        },
+        {
+          "name": "openView",
+          "signature": "async openView()",
+          "startLine": 247,
+          "endLine": 250
         }
       ],
-      "signature": "class ShiftsPage extends BasePage",
-      "code": "export class ShiftsPage extends BasePage {\n  // AppShell & Navigation\n  readonly primaryNav: Locator;\n  readonly adminLink: Locator;\n  readonly adminSubNav: Locator;\n\n  // Page Header & Controls\n  readonly heading: Locator;\n  readonly addShiftButton: Locator;\n  readonly addShiftButtonContainer: Locator;\n  readonly searchInput: Locator;\n  readonly searchButton: Locator;\n\n  // Table & Pagination\n  r...",
+      "signature": "class ShiftsPage extends BaseAdminLookupPage",
+      "code": "export class ShiftsPage extends BaseAdminLookupPage {\n  // AppShell & Navigation\n  readonly primaryNav: Locator;\n  readonly adminLink: Locator;\n  readonly adminSubNav: Locator;\n\n  // Page Header & Controls\n  readonly heading: Locator;\n  readonly addShiftButton: Locator;\n  readonly addShiftButtonContainer: Locator;\n  readonly searchInput: Locator;\n  readonly searchButton: Locator;\n\n  // Table & Pag...",
       "corpus": "code",
-      "contentHash": "aca8fe8f3a020043"
+      "contentHash": "8261815e16c91343"
     },
     {
       "id": "pages/ShiftsPage.ts#ShiftsPage.gotoShifts",
@@ -8341,6 +8969,20 @@
       "code": "async deleteShiftViaApi(id: number | string): Promise<number> {\n    const response = await this.page.request.delete(`/api/admin/shifts/${id}`);\n    return response.status();\n  }",
       "corpus": "code",
       "contentHash": "5f0339e3460b6f8a"
+    },
+    {
+      "id": "pages/ShiftsPage.ts#ShiftsPage.openView",
+      "file": "pages/ShiftsPage.ts",
+      "kind": "method",
+      "parent": "ShiftsPage",
+      "name": "openView",
+      "startLine": 247,
+      "endLine": 250,
+      "signature": "async openView()",
+      "locatorsUsed": [],
+      "code": "async openView(): Promise<void> {\n    await this.gotoShifts();\n    await this.waitForTableDataLoaded();\n  }",
+      "corpus": "code",
+      "contentHash": "93a5b58e9ceff903"
     },
     {
       "id": "pages/SpecialtiesPage.ts#SpecialtiesPage",
@@ -9054,10 +9696,10 @@
       "id": "pages/StatusOptionsPage.ts#StatusOptionsPage",
       "file": "pages/StatusOptionsPage.ts",
       "kind": "class",
-      "parent": "BasePage",
+      "parent": "BaseAdminLookupPage",
       "name": "StatusOptionsPage",
       "startLine": 4,
-      "endLine": 372,
+      "endLine": 382,
       "properties": [
         "primaryNav",
         "adminLink",
@@ -9343,12 +9985,18 @@
           "signature": "async deleteStatusOptionViaApi(id: number | string)",
           "startLine": 368,
           "endLine": 371
+        },
+        {
+          "name": "openView",
+          "signature": "async openView(tab: 'Client' | 'Temp' = 'Client')",
+          "startLine": 373,
+          "endLine": 381
         }
       ],
-      "signature": "class StatusOptionsPage extends BasePage",
-      "code": "export class StatusOptionsPage extends BasePage {\n  // AppShell & Navigation\n  readonly primaryNav: Locator;\n  readonly adminLink: Locator;\n  readonly adminSubNav: Locator;\n\n  // Page Header & Controls\n  readonly heading: Locator;\n  readonly addStatusOptionButton: Locator;\n  readonly addStatusOptionButtonContainer: Locator;\n  readonly subTabsContainer: Locator;\n  readonly clientTabButton: Locator;...",
+      "signature": "class StatusOptionsPage extends BaseAdminLookupPage",
+      "code": "export class StatusOptionsPage extends BaseAdminLookupPage {\n  // AppShell & Navigation\n  readonly primaryNav: Locator;\n  readonly adminLink: Locator;\n  readonly adminSubNav: Locator;\n\n  // Page Header & Controls\n  readonly heading: Locator;\n  readonly addStatusOptionButton: Locator;\n  readonly addStatusOptionButtonContainer: Locator;\n  readonly subTabsContainer: Locator;\n  readonly clientTabButto...",
       "corpus": "code",
-      "contentHash": "ea37605464ad9ee0"
+      "contentHash": "64a528326e891a14"
     },
     {
       "id": "pages/StatusOptionsPage.ts#StatusOptionsPage.gotoStatusOptions",
@@ -9860,6 +10508,20 @@
       "code": "async deleteStatusOptionViaApi(id: number | string): Promise<number> {\n    const response = await this.page.request.delete(`/api/admin/status-options/${id}`);\n    return response.status();\n  }",
       "corpus": "code",
       "contentHash": "f8491161b8e4e7fb"
+    },
+    {
+      "id": "pages/StatusOptionsPage.ts#StatusOptionsPage.openView",
+      "file": "pages/StatusOptionsPage.ts",
+      "kind": "method",
+      "parent": "StatusOptionsPage",
+      "name": "openView",
+      "startLine": 373,
+      "endLine": 381,
+      "signature": "async openView(tab: 'Client' | 'Temp' = 'Client')",
+      "locatorsUsed": [],
+      "code": "async openView(tab: 'Client' | 'Temp' = 'Client'): Promise<void> {\n    await this.gotoStatusOptions();\n    if (tab === 'Temp') {\n      await this.switchToTempTab();\n    } else {\n      await this.switchToClientTab();\n    }\n    await this.waitForTableDataLoaded();\n  }",
+      "corpus": "code",
+      "contentHash": "62b04cbb48a84928"
     },
     {
       "id": "pages/TempDetailPage.ts#TempDetailPage",
@@ -11621,6 +12283,127 @@
       "code": "test('TC-10 - Verify toggling Default flag between Yes and No for Shifts and Order Types persists accurately', async ({\n    authenticatedShiftsPage,\n    authenticatedOrderTypesPage,\n    cleanup,\n  }) => {\n    cleanup.trackCreated('shift', 'orderType');\n    // 1. Shift: Toggle Default No -> Yes -> No\n    await authenticatedShiftsPage.gotoShifts();\n    const shiftName = `Toggle-Shift-${Date.now()}`;\n    await authenticatedShiftsPage.createShift(shiftName, '08:00 AM', '04:00 PM', false);\n    await authenticatedShiftsPage.search(shiftName);\n    const shiftRow = authenticatedShiftsPage.getShiftRow(shiftName);\n    await expect(shiftRow.locator('td').nth(4)).toHaveText('No');\n\n    // Toggle to Yes\n    await authenticatedShiftsPage.openEditShiftModal(shiftName);\n    await authenticatedShiftsPage.setDefaultShift(true);\n    await authenticatedShiftsPage.saveModal();\n    await expect(authenticatedShiftsPage.modalDialog).toBeHidden();\n    await expect(authenticatedShiftsPage.feedbackBanner).toBeVisible();\n    await expect(shiftRow.locator('td').nth(4)).toHaveText('Yes');\n\n    // Toggle back to No\n    await authenticatedShiftsPage.openEditShiftModal(shiftName);\n    await authenticatedShiftsPage.setDefaultShift(false);\n    await authenticatedShiftsPage.saveModal();\n    await expect(authenticatedShiftsPage.modalDialog).toBeHidden();\n    await expect(authenticatedShiftsPage.feedbackBanner).toBeVisible();\n    await expect(shiftRow.locator('td').nth(4)).toHaveText('No');\n\n    // 2. Order Type: Toggle Default No -> Yes -> No\n    await authenticatedOrderTypesPage.gotoOrderTypes();\n    const orderTypeName = `Toggle-OT-${Date.now()}`;\n    await authenticatedOrderTypesPage.createOrderType({ name: orderTypeName, isDefault: 'No' });\n    await authenticatedOrderTypesPage.search(orderTypeName);\n    const indicatorBefore = await authenticatedOrderTypesPage.getDefaultIndicatorFor(orderTypeName);\n    await expect(indicatorBefore).toHaveText('No');\n\n    // Toggle to Yes\n    await authenticatedOrderTypesPage.openEditOrderTypeModal(orderTypeName);\n    await authenticatedOrderTypesPage.selectDefault('Yes');\n    await authenticatedOrderTypesPage.saveModal();\n    await expect(authenticatedOrderTypesPage.modalDialog).toBeHidden();\n    await expect(authenticatedOrderTypesPage.feedbackBanner).toBeVisible();\n    const indicatorYes = await authenticatedOrderTypesPage.getDefaultIndicatorFor(orderTypeName);\n    await expect(indicatorYes).toHaveText('Yes');\n\n    // Toggle back to No\n    await authenticatedOrderTypesPage.openEditOrderTypeModal(orderTypeName);\n    await authenticatedOrderTypesPage.selectDefault('No');\n    await authenticatedOrderTypesPage.saveModal();\n    await expect(authenticatedOrderTypesPage.modalDialog).toBeHidden();\n    await expect(authenticatedOrderTypesPage.feedbackBanner).toBeVisible();\n    const indicatorNo = await authenticatedOrderTypesPage.getDefaultIndicatorFor(orderTypeName);\n    await expect(indicatorNo).toHaveText('No');\n  })",
       "corpus": "code",
       "contentHash": "0bcac06056705b33"
+    },
+    {
+      "id": "tests/admin/adminLookupDelete.spec.ts#TC-01_-_Verify_Actions_column__individual_row_Dele",
+      "file": "tests/admin/adminLookupDelete.spec.ts",
+      "kind": "test",
+      "parent": "CTMQ-91 - Admin Lookup Delete with Confirmation Modal & Link Protection",
+      "name": "TC-01 - Verify Actions column, individual row Delete buttons, stopPropagation, and empty-state colSpan across Shifts, Order Types, and Status Options",
+      "startLine": 5,
+      "endLine": 56,
+      "fixtures": [
+        "authenticatedShiftsPage",
+        "orderTypesPage",
+        "statusOptionsPage"
+      ],
+      "locatorsUsed": [],
+      "code": "test('TC-01 - Verify Actions column, individual row Delete buttons, stopPropagation, and empty-state colSpan across Shifts, Order Types, and Status Options', async ({\n    authenticatedShiftsPage,\n    orderTypesPage,\n    statusOptionsPage,\n  }) => {\n    const unmatchedQuery = adminLookupDeleteData.unmatchedSearchQuery(Date.now().toString().slice(-5));\n\n    for (const view of adminLookupDeleteData.uiViews) {\n      const targetPage =\n        view.key === 'shifts'\n          ? authenticatedShiftsPage\n          : view.key.startsWith('orderTypes')\n            ? orderTypesPage\n            : statusOptionsPage;\n\n      if (view.key === 'shifts') {\n        await authenticatedShiftsPage.openView();\n      } else if (view.key === 'orderTypes_PerDiem') {\n        await orderTypesPage.openView('PerDiem');\n      } else if (view.key === 'orderTypes_LongTerm') {\n        await orderTypesPage.openView('LongTerm');\n      } else if (view.key === 'statusOptions_Client') {\n        await statusOptionsPage.openView('Client');\n      } else {\n        await statusOptionsPage.openView('Temp');\n      }\n\n      // Verify rightmost Actions column and expected header structure\n      const headers = await targetPage.getHeaderTexts();\n      expect(headers.map((h) => h.toUpperCase())).toEqual(\n        view.expectedHeaders.map((h) => h.toUpperCase())\n      );\n      expect(headers.length).toBe(view.expectedColCount);\n\n      // Verify every table row has an individual Delete button\n      expect(await targetPage.everyRowHasDeleteButton()).toBe(true);\n\n      // Verify clicking Delete opens ONLY ConfirmDeleteModal (stopPropagation blocks Edit modal)\n      await targetPage.clickFirstRowDelete();\n      expect(await targetPage.getOpenDialogCount()).toBe(1);\n      await expect(targetPage.confirmDeleteTitle).toHaveText(view.deleteModalTitle);\n      await targetPage.dismissDeleteModalViaCancel();\n\n      // Verify empty-state colSpan spans all columns including Actions cleanly\n      await targetPage.search(unmatchedQuery);\n      const emptyState = await targetPage.getEmptyStateColSpanInfo();\n      expect(emptyState.colSpan).toBe(view.expectedColCount);\n      expect(emptyState.colSpan).toBe(emptyState.headerCount);\n      expect(emptyState.text).toBe(view.emptyStateText);\n      await targetPage.clearSearch();\n    }\n  })",
+      "corpus": "code",
+      "contentHash": "a27cc9ae15f17adf"
+    },
+    {
+      "id": "tests/admin/adminLookupDelete.spec.ts#TC-02_-_Verify_ConfirmDeleteModal_prompt__all_4_di",
+      "file": "tests/admin/adminLookupDelete.spec.ts",
+      "kind": "test",
+      "parent": "CTMQ-91 - Admin Lookup Delete with Confirmation Modal & Link Protection",
+      "name": "TC-02 - Verify ConfirmDeleteModal prompt, all 4 dismissal paths without API calls, and in-flight Deleting… disabled state",
+      "startLine": 58,
+      "endLine": 127,
+      "fixtures": [
+        "authenticatedShiftsPage",
+        "cleanup"
+      ],
+      "locatorsUsed": [],
+      "code": "test('TC-02 - Verify ConfirmDeleteModal prompt, all 4 dismissal paths without API calls, and in-flight Deleting… disabled state', async ({\n    authenticatedShiftsPage,\n    cleanup,\n  }) => {\n    const tag = Date.now().toString().slice(-6);\n    const shiftPayload = adminLookupDeleteData.happyPathCases[0].buildPayload(tag);\n    const created = await authenticatedShiftsPage.apiRequestJson(\n      'POST',\n      adminLookupDeleteData.happyPathCases[0].apiEndpoint,\n      shiftPayload\n    );\n    expect(created.status).toBe(201);\n    const shiftId = created.body.id;\n    cleanup.trackShift(shiftId);\n\n    await authenticatedShiftsPage.openView();\n    await authenticatedShiftsPage.search(shiftPayload.name);\n    await expect(authenticatedShiftsPage.getShiftRow(shiftPayload.name)).toBeVisible();\n\n    // Verify all 4 dismissal paths trigger zero DELETE API requests\n    const deleteRequestsDuringDismissals =\n      await authenticatedShiftsPage.countDeleteRequestsDuring(\n        `/api/admin/shifts/${shiftId}`,\n        async () => {\n          await authenticatedShiftsPage.clickRowDelete(shiftPayload.name);\n          await expect(authenticatedShiftsPage.confirmDeleteTitle).toHaveText(\n            adminLookupDeleteData.uiViews[0].deleteModalTitle\n          );\n          const modalText = await authenticatedShiftsPage.getConfirmDeleteModalText();\n          expect(modalText).toContain(\n            adminLookupDeleteData.confirmModal.expectedPrompt(shiftPayload.name)\n          );\n          await expect(authenticatedShiftsPage.confirmDeleteCancelButton).toBeVisible();\n          await expect(authenticatedShiftsPage.confirmDeleteButton).toBeVisible();\n          await authenticatedShiftsPage.dismissDeleteModalViaCancel();\n\n          await authenticatedShiftsPage.clickRowDelete(shiftPayload.name);\n          await authenticatedShiftsPage.dismissDeleteModalViaCloseIcon();\n\n          await authenticatedShiftsPage.clickRowDelete(shiftPayload.name);\n          await authenticatedShiftsPage.dismissDeleteModalViaEscape();\n\n          await authenticatedShiftsPage.clickRowDelete(shiftPayload.name);\n          await authenticatedShiftsPage.dismissDeleteModalViaBackdrop();\n        }\n      );\n\n    expect(deleteRequestsDuringDismissals).toBe(0);\n    await expect(authenticatedShiftsPage.getShiftRow(shiftPayload.name)).toBeVisible();\n\n    // Verify in-flight Deleting… label and disabled state across all modal buttons\n    await authenticatedShiftsPage.clickRowDelete(shiftPayload.name);\n    const delayedResult = await authenticatedShiftsPage.confirmDeleteWithDelayAndObserveLoading(\n      `/api/admin/shifts/${shiftId}`\n    );\n\n    expect(delayedResult.status).toBe(200);\n    expect(delayedResult.body.message).toBe(\n      adminLookupDeleteData.happyPathCases[0].expectedSuccessMessage\n    );\n    expect(delayedResult.inFlightButtons.every((b) => b.disabled)).toBe(true);\n    expect(\n      delayedResult.inFlightButtons.some((b) =>\n        adminLookupDeleteData.confirmModal.deletingButtonPattern.test(b.text)\n      )\n    ).toBe(true);\n    await expect(authenticatedShiftsPage.statusSuccessBanner).toContainText(\n      adminLookupDeleteData.happyPathCases[0].expectedSuccessMessage\n    );\n  })",
+      "corpus": "code",
+      "contentHash": "c8b49da4bc19deff"
+    },
+    {
+      "id": "tests/admin/adminLookupDelete.spec.ts#TC-03_04_05_-_Verify_deleting_unlinked_Shifts__Ord",
+      "file": "tests/admin/adminLookupDelete.spec.ts",
+      "kind": "test",
+      "parent": "CTMQ-91 - Admin Lookup Delete with Confirmation Modal & Link Protection",
+      "name": "TC-03/04/05 - Verify deleting unlinked Shifts, Order Types (Per Diem & Long Term), and Status Options (Client & Temp) removes records permanently with green feedback",
+      "startLine": 129,
+      "endLine": 181,
+      "fixtures": [
+        "authenticatedShiftsPage",
+        "orderTypesPage",
+        "statusOptionsPage",
+        "cleanup"
+      ],
+      "locatorsUsed": [],
+      "code": "test('TC-03/04/05 - Verify deleting unlinked Shifts, Order Types (Per Diem & Long Term), and Status Options (Client & Temp) removes records permanently with green feedback', async ({\n    authenticatedShiftsPage,\n    orderTypesPage,\n    statusOptionsPage,\n    cleanup,\n  }) => {\n    const tag = Date.now().toString().slice(-6);\n\n    for (const scenario of adminLookupDeleteData.happyPathCases) {\n      const targetPage =\n        scenario.key === 'shifts'\n          ? authenticatedShiftsPage\n          : scenario.key.startsWith('orderTypes')\n            ? orderTypesPage\n            : statusOptionsPage;\n\n      const payload = scenario.buildPayload(tag);\n      const created = await targetPage.apiRequestJson('POST', scenario.apiEndpoint, payload);\n      expect(created.status).toBe(201);\n      const recordId = created.body.id;\n\n      if (scenario.key === 'shifts') {\n        cleanup.trackShift(recordId);\n        await authenticatedShiftsPage.openView();\n      } else if (scenario.key === 'orderTypes_PerDiem') {\n        cleanup.trackOrderType(recordId);\n        await orderTypesPage.openView('PerDiem');\n      } else if (scenario.key === 'orderTypes_LongTerm') {\n        cleanup.trackOrderType(recordId);\n        await orderTypesPage.openView('LongTerm');\n      } else if (scenario.key === 'statusOptions_Client') {\n        cleanup.trackStatusOption(recordId);\n        await statusOptionsPage.openView('Client');\n      } else {\n        cleanup.trackStatusOption(recordId);\n        await statusOptionsPage.openView('Temp');\n      }\n\n      await targetPage.search(payload.name);\n      await targetPage.clickRowDelete(payload.name);\n      const deleted = await targetPage.confirmDeleteAndIntercept(`${scenario.apiEndpoint}/${recordId}`);\n\n      expect(deleted.status).toBe(200);\n      expect(deleted.body.message).toBe(scenario.expectedSuccessMessage);\n      await expect(targetPage.confirmDeleteModal).toBeHidden();\n      await expect(targetPage.statusSuccessBanner).toContainText(scenario.expectedSuccessMessage);\n      await expect(targetPage.getRowDeleteButtonByName(payload.name)).toBeHidden();\n\n      // Strictly read-only DB verification confirms permanent deletion\n      const remainingCount = await targetPage.countRowsInReadOnlyDb(scenario.dbTable, recordId);\n      expect(remainingCount).toBe(0);\n    }\n  })",
+      "corpus": "code",
+      "contentHash": "711bbd4b512046fa"
+    },
+    {
+      "id": "tests/admin/adminLookupDelete.spec.ts#TC-06_07_08_-_Verify_409_Conflict_link-protection_",
+      "file": "tests/admin/adminLookupDelete.spec.ts",
+      "kind": "test",
+      "parent": "CTMQ-91 - Admin Lookup Delete with Confirmation Modal & Link Protection",
+      "name": "TC-06/07/08 - Verify 409 Conflict link-protection across Shifts, Order Types (Per Diem & Long Term), and Status Options (Client & Temp) displays red FeedbackBanner and preserves records",
+      "startLine": 183,
+      "endLine": 234,
+      "fixtures": [
+        "authenticatedShiftsPage",
+        "orderTypesPage",
+        "statusOptionsPage"
+      ],
+      "locatorsUsed": [],
+      "code": "test('TC-06/07/08 - Verify 409 Conflict link-protection across Shifts, Order Types (Per Diem & Long Term), and Status Options (Client & Temp) displays red FeedbackBanner and preserves records', async ({\n    authenticatedShiftsPage,\n    orderTypesPage,\n    statusOptionsPage,\n  }) => {\n    for (const scenario of adminLookupDeleteData.linkProtectionCases) {\n      let targetRecord: { id: string; name: string } | null = null;\n      const targetPage =\n        scenario.key === 'shifts'\n          ? authenticatedShiftsPage\n          : scenario.key.startsWith('orderTypes')\n            ? orderTypesPage\n            : statusOptionsPage;\n\n      if (scenario.key === 'shifts') {\n        targetRecord = await authenticatedShiftsPage.findLinkedShiftInDb();\n        await authenticatedShiftsPage.openView();\n      } else if (scenario.key === 'orderTypes_PerDiem') {\n        targetRecord = await orderTypesPage.findLinkedOrderTypeInDb('PerDiem');\n        await orderTypesPage.openView('PerDiem');\n      } else if (scenario.key === 'orderTypes_LongTerm') {\n        targetRecord = await orderTypesPage.findLinkedOrderTypeInDb('LongTerm');\n        await orderTypesPage.openView('LongTerm');\n      } else if (scenario.key === 'statusOptions_Client') {\n        targetRecord = await statusOptionsPage.findLinkedStatusOptionInDb('Client');\n        await statusOptionsPage.openView('Client');\n      } else {\n        targetRecord = await statusOptionsPage.findLinkedStatusOptionInDb('Temp');\n        await statusOptionsPage.openView('Temp');\n      }\n\n      expect(targetRecord).not.toBeNull();\n      const linked = targetRecord!;\n\n      await targetPage.search(linked.name);\n      await targetPage.clickRowDelete(linked.name);\n      const conflict = await targetPage.confirmDeleteAndIntercept(`${scenario.apiEndpoint}/${linked.id}`);\n\n      expect(conflict.status).toBe(409);\n      expect(conflict.body.message).toContain(scenario.expectedEntityPrefix);\n      expect(conflict.body.message).toContain(linked.name);\n      expect(conflict.body.message).toMatch(scenario.expectedLinkedKeywordPattern);\n\n      await expect(targetPage.confirmDeleteModal).toBeHidden();\n      await expect(targetPage.errorAlertBanner).toBeVisible();\n      await expect(targetPage.errorAlertBanner).toContainText(conflict.body.message);\n\n      // Strictly read-only DB check confirms linked record remains intact\n      const remainingCount = await targetPage.countRowsInReadOnlyDb(scenario.dbTable, linked.id);\n      expect(remainingCount).toBe(1);\n    }\n  })",
+      "corpus": "code",
+      "contentHash": "4d5ee6d4deb88d59"
+    },
+    {
+      "id": "tests/admin/adminLookupDelete.spec.ts#TC-08b_-_Verify_Status_Option_cross-entity_isolati",
+      "file": "tests/admin/adminLookupDelete.spec.ts",
+      "kind": "test",
+      "parent": "CTMQ-91 - Admin Lookup Delete with Confirmation Modal & Link Protection",
+      "name": "TC-08b - Verify Status Option cross-entity isolation: Client-linked option returns 409 while same-name Temp option deletes cleanly",
+      "startLine": 236,
+      "endLine": 306,
+      "fixtures": [
+        "authenticatedStatusOptionsPage",
+        "cleanup"
+      ],
+      "locatorsUsed": [],
+      "code": "test('TC-08b - Verify Status Option cross-entity isolation: Client-linked option returns 409 while same-name Temp option deletes cleanly', async ({\n    authenticatedStatusOptionsPage,\n    cleanup,\n  }) => {\n    const tag = Date.now().toString().slice(-6);\n    const sharedStatusName = adminLookupDeleteData.crossEntityStatusIsolation.buildStatusName(tag);\n\n    const clientStatusRes = await authenticatedStatusOptionsPage.apiRequestJson(\n      'POST',\n      '/api/admin/status-options',\n      { entityType: 'Client', name: sharedStatusName, isActive: true, displayOrder: 98 }\n    );\n    expect(clientStatusRes.status).toBe(201);\n    const clientStatusId = clientStatusRes.body.id;\n    cleanup.trackStatusOption(clientStatusId);\n\n    const tempStatusRes = await authenticatedStatusOptionsPage.apiRequestJson(\n      'POST',\n      '/api/admin/status-options',\n      { entityType: 'Temp', name: sharedStatusName, isActive: true, displayOrder: 98 }\n    );\n    expect(tempStatusRes.status).toBe(201);\n    const tempStatusId = tempStatusRes.body.id;\n    cleanup.trackStatusOption(tempStatusId);\n\n    // Seed a temporary Client assigned to sharedStatusName (tracked LAST so LIFO deletes Client first)\n    const sampleAddr = await authenticatedStatusOptionsPage.getFirstExistingClientAddressSample();\n    const clientRes = await authenticatedStatusOptionsPage.apiRequestJson('POST', '/api/clients', {\n      fullName: adminLookupDeleteData.crossEntityStatusIsolation.buildClientName(tag),\n      status: sharedStatusName,\n      address: sampleAddr.address,\n      city: sampleAddr.city,\n      county: sampleAddr.county,\n      state: sampleAddr.state,\n      zip: sampleAddr.zip,\n      phone: adminLookupDeleteData.crossEntityStatusIsolation.phone,\n      email: adminLookupDeleteData.crossEntityStatusIsolation.buildClientEmail(tag),\n    });\n    expect(clientRes.status).toBe(201);\n    cleanup.trackClient(clientRes.body.id);\n\n    // Client tab deletion must fail with 409 Conflict\n    await authenticatedStatusOptionsPage.openView('Client');\n    await authenticatedStatusOptionsPage.search(sharedStatusName);\n    await authenticatedStatusOptionsPage.clickRowDelete(sharedStatusName);\n    const clientConflict = await authenticatedStatusOptionsPage.confirmDeleteAndIntercept(\n      `/api/admin/status-options/${clientStatusId}`\n    );\n    expect(clientConflict.status).toBe(409);\n    expect(clientConflict.body.message).toBe(\n      adminLookupDeleteData.crossEntityStatusIsolation.expectedClient409Message(sharedStatusName)\n    );\n    await expect(authenticatedStatusOptionsPage.errorAlertBanner).toContainText(\n      clientConflict.body.message\n    );\n\n    // Same-name Temp Status Option is unlinked to any Temp and must delete with 200 OK\n    await authenticatedStatusOptionsPage.openView('Temp');\n    await authenticatedStatusOptionsPage.search(sharedStatusName);\n    await authenticatedStatusOptionsPage.clickRowDelete(sharedStatusName);\n    const tempDeleted = await authenticatedStatusOptionsPage.confirmDeleteAndIntercept(\n      `/api/admin/status-options/${tempStatusId}`\n    );\n    expect(tempDeleted.status).toBe(200);\n    expect(tempDeleted.body.message).toBe(\n      adminLookupDeleteData.crossEntityStatusIsolation.expectedDeleteSuccess\n    );\n    await expect(authenticatedStatusOptionsPage.statusSuccessBanner).toContainText(\n      adminLookupDeleteData.crossEntityStatusIsolation.expectedDeleteSuccess\n    );\n  })",
+      "corpus": "code",
+      "contentHash": "b7f5a407b8b5ab2a"
+    },
+    {
+      "id": "tests/admin/adminLookupDelete.spec.ts#TC-09_-_Verify_API_401_404_guardrails_across_all_3",
+      "file": "tests/admin/adminLookupDelete.spec.ts",
+      "kind": "test",
+      "parent": "CTMQ-91 - Admin Lookup Delete with Confirmation Modal & Link Protection",
+      "name": "TC-09 - Verify API 401/404 guardrails across all 3 DELETE endpoints plus UI 500 error banner and 401 login redirect",
+      "startLine": 308,
+      "endLine": 345,
+      "fixtures": [
+        "authenticatedShiftsPage"
+      ],
+      "locatorsUsed": [],
+      "code": "test('TC-09 - Verify API 401/404 guardrails across all 3 DELETE endpoints plus UI 500 error banner and 401 login redirect', async ({\n    authenticatedShiftsPage,\n  }) => {\n    await authenticatedShiftsPage.openView();\n\n    // Verify 401 Unauthorized (unauthenticated) and 404 Not Found (nonexistent ID) on all 3 endpoints\n    for (const endpoint of adminLookupDeleteData.errorHandling.endpoints) {\n      const unauthStatus = await authenticatedShiftsPage.apiDeleteUnauthenticated(endpoint.path);\n      expect(unauthStatus).toBe(401);\n\n      const notFoundRes = await authenticatedShiftsPage.apiRequestJson('DELETE', endpoint.path);\n      expect(notFoundRes.status).toBe(404);\n      expect(notFoundRes.body.message).toBe(endpoint.expected404Message);\n    }\n\n    // Verify UI 500 handling: closes modal and displays error in FeedbackBanner\n    await authenticatedShiftsPage.mockDeleteResponseAndConfirm(\n      adminLookupDeleteData.errorHandling.ui500Pattern,\n      500,\n      { message: adminLookupDeleteData.errorHandling.ui500Message },\n      false\n    );\n    await expect(authenticatedShiftsPage.confirmDeleteModal).toBeHidden();\n    await expect(authenticatedShiftsPage.errorAlertBanner).toContainText(\n      adminLookupDeleteData.errorHandling.ui500Message\n    );\n\n    // Verify UI 401 handling: redirects cleanly to /login\n    await authenticatedShiftsPage.mockDeleteResponseAndConfirm(\n      adminLookupDeleteData.errorHandling.ui500Pattern,\n      401,\n      { message: adminLookupDeleteData.errorHandling.ui401Message },\n      true\n    );\n    await expect(authenticatedShiftsPage.page).toHaveURL(\n      adminLookupDeleteData.errorHandling.loginUrlPattern\n    );\n  })",
+      "corpus": "code",
+      "contentHash": "66c1151869b543d4"
+    },
+    {
+      "id": "tests/admin/adminLookupDelete.spec.ts#TC-10_-_Verify_deleting_the_sole_remaining_record_",
+      "file": "tests/admin/adminLookupDelete.spec.ts",
+      "kind": "test",
+      "parent": "CTMQ-91 - Admin Lookup Delete with Confirmation Modal & Link Protection",
+      "name": "TC-10 - Verify deleting the sole remaining record on page > 1 automatically steps pagination back one page",
+      "startLine": 347,
+      "endLine": 361,
+      "fixtures": [
+        "authenticatedShiftsPage"
+      ],
+      "locatorsUsed": [],
+      "code": "test('TC-10 - Verify deleting the sole remaining record on page > 1 automatically steps pagination back one page', async ({\n    authenticatedShiftsPage,\n  }) => {\n    const result = await authenticatedShiftsPage.runPaginationStepBackCheck(\n      adminLookupDeleteData.paginationStepBack\n    );\n\n    expect(result.requestedPages).toContain(2);\n    expect(result.requestedPages[result.requestedPages.length - 1]).toBe(1);\n    expect(result.finalRowCount).toBe(result.pageSize);\n    expect(result.pageIndicator).toMatch(\n      adminLookupDeleteData.paginationStepBack.expectedPage1IndicatorPattern\n    );\n    expect(result.bannerText).toContain(adminLookupDeleteData.paginationStepBack.successMessage);\n  })",
+      "corpus": "code",
+      "contentHash": "0939483dc99fb831"
     },
     {
       "id": "tests/admin/adminModalSubmitReset.spec.ts#TC-01_-_Verify_Shifts_modal_submit_button_resets_t",
@@ -19010,6 +19793,29 @@
       "contentHash": "2a6368cc8b0f7aad"
     },
     {
+      "id": "test-data/adminLookupDeleteData.ts#adminLookupDeleteData",
+      "file": "test-data/adminLookupDeleteData.ts",
+      "kind": "data",
+      "parent": "const",
+      "name": "adminLookupDeleteData",
+      "startLine": 8,
+      "endLine": 229,
+      "properties": [
+        "uiViews",
+        "unmatchedSearchQuery",
+        "confirmModal",
+        "happyPathCases",
+        "linkProtectionCases",
+        "crossEntityStatusIsolation",
+        "errorHandling",
+        "paginationStepBack"
+      ],
+      "signature": "const adminLookupDeleteData (uiViews, unmatchedSearchQuery, confirmModal, happyPathCases, linkProtectionCases, crossEntityStatusIsolation, errorHandling, paginationStepBack)",
+      "code": "export const adminLookupDeleteData = {\n  uiViews: [\n    {\n      key: 'shifts' as LookupViewKey,\n      label: 'Shifts',\n      expectedHeaders: ['#', 'Shift Name', 'Start Time', 'End Time', 'Default Shift', 'Actions'],\n      expectedColCount: 6,\n      deleteModalTitle: 'Delete Shift',\n      emptyStateText: 'No shift options found.',\n    },\n    {\n      key: 'orderTypes_PerDiem' as LookupViewKey,\n    ",
+      "corpus": "code",
+      "contentHash": "078ba78ae4cc14c6"
+    },
+    {
       "id": "test-data/adminModalSubmitResetData.ts#adminModalSubmitResetData",
       "file": "test-data/adminModalSubmitResetData.ts",
       "kind": "data",
@@ -19320,9 +20126,9 @@
         "viewports"
       ],
       "signature": "const orderTypesData (routes, pageHeading, addButtonText, tabs, tableHeaders, status, defaultIndicators, modal, validationMessages, testPayloads, viewports)",
-      "code": "export const orderTypesData = {\n  routes: {\n    orderTypes: '/admin/order-types',\n    admin: '/admin',\n    login: '/login',\n  },\n  pageHeading: 'Order Types',\n  addButtonText: 'Add Order Type',\n  tabs: {\n    perDiem: 'Per Diem Order Types',\n    longTerm: 'Long Term Order Types',\n  },\n  tableHeaders: {\n    perDiem: ['#', 'Order Type Name', 'Status', 'Order Form Default'],\n    longTerm: ['#', 'Order",
+      "code": "export const orderTypesData = {\n  routes: {\n    orderTypes: '/admin/order-types',\n    admin: '/admin',\n    login: '/login',\n  },\n  pageHeading: 'Order Types',\n  addButtonText: 'Add Order Type',\n  tabs: {\n    perDiem: 'Per Diem Order Types',\n    longTerm: 'Long Term Order Types',\n  },\n  tableHeaders: {\n    perDiem: ['#', 'Order Type Name', 'Status', 'Order Form Default', 'Actions'],\n    longTerm: [",
       "corpus": "code",
-      "contentHash": "8680ac674ec9aaa0"
+      "contentHash": "0e2c1d2e8a7103bc"
     },
     {
       "id": "test-data/orderTypesData.ts#prefix",
@@ -19602,9 +20408,9 @@
         "viewports"
       ],
       "signature": "const shiftsData (routes, pageHeading, addButtonText, tableHeaders, defaultShiftOptions, validationMessages, modal, defaultShifts, testPayloads, viewports)",
-      "code": "export const shiftsData = {\n  routes: {\n    shifts: '/admin/shifts',\n    admin: '/admin',\n    login: '/login',\n  },\n  pageHeading: 'Shifts',\n  addButtonText: 'Add Shift Option',\n  tableHeaders: ['#', 'Shift Name', 'Start Time', 'End Time', 'Default Shift'],\n  defaultShiftOptions: {\n    yes: 'Yes',\n    no: 'No',\n  },\n  validationMessages: {\n    nameRequired: 'Shift Name is required.',\n    startTime",
+      "code": "export const shiftsData = {\n  routes: {\n    shifts: '/admin/shifts',\n    admin: '/admin',\n    login: '/login',\n  },\n  pageHeading: 'Shifts',\n  addButtonText: 'Add Shift Option',\n  tableHeaders: ['#', 'Shift Name', 'Start Time', 'End Time', 'Default Shift', 'Actions'],\n  defaultShiftOptions: {\n    yes: 'Yes',\n    no: 'No',\n  },\n  validationMessages: {\n    nameRequired: 'Shift Name is required.',\n  ",
       "corpus": "code",
-      "contentHash": "ee346521e1b9b344"
+      "contentHash": "028780d353c843c2"
     },
     {
       "id": "test-data/shiftsData.ts#prefix",
@@ -19699,9 +20505,9 @@
         "dynamicDropdowns"
       ],
       "signature": "const statusOptionsData (routes, addButtonText, tabs, tableHeaders, status, validationMessages, modal, defaultStatusOptions, testPayloads, viewports, dynamicDropdowns)",
-      "code": "export const statusOptionsData = {\n  routes: {\n    statusOptions: '/admin/status-options',\n    admin: '/admin',\n    login: '/login',\n  },\n  addButtonText: 'Add Status Option',\n  tabs: {\n    client: 'Client',\n    temp: 'Temp',\n  },\n  tableHeaders: ['#', 'STATUS NAME', 'STATUS DESCRIPTION', 'CURRENTLY ACTIVE'],\n  status: {\n    active: 'Active',\n    inactive: 'Inactive',\n    activeDisplay: 'Yes',\n   ",
+      "code": "export const statusOptionsData = {\n  routes: {\n    statusOptions: '/admin/status-options',\n    admin: '/admin',\n    login: '/login',\n  },\n  addButtonText: 'Add Status Option',\n  tabs: {\n    client: 'Client',\n    temp: 'Temp',\n  },\n  tableHeaders: ['#', 'STATUS NAME', 'STATUS DESCRIPTION', 'CURRENTLY ACTIVE', 'ACTIONS'],\n  status: {\n    active: 'Active',\n    inactive: 'Inactive',\n    activeDisplay:",
       "corpus": "code",
-      "contentHash": "b5a96c6510033814"
+      "contentHash": "78ca219f98cc6c6d"
     },
     {
       "id": "test-data/statusOptionsData.ts#prefix",

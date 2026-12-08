@@ -239,7 +239,20 @@ This living register records practical DOM quirks, timing workarounds, locator p
 
 ---
 
-## 20. How to Add New Learnings Here
+## 20. Admin Lookup Tables Async `"Loading ..."` Row & Tab vs Row-Name Button Collision (`CTMQ-91`)
+- **Symptom / Quirk**:
+  1. Navigating to `/admin/shifts`, `/admin/order-types`, or `/admin/status-options` mounts the `<table>` immediately with a single placeholder row `<tr><td colspan="N">Loading shift options...</td></tr>` while the API list fetch is in flight. Waiting only for `table tbody tr` to be visible resolves on the loading placeholder row before real data rows and their `Delete` buttons hydrate.
+  2. On `/admin/order-types`, the `Per Diem` Order Type row renders its name `"Per Diem"` as a clickable `<button>` inside `<tbody>` (which opens the Edit modal). An unscoped `getByRole('button', { name: /^Per Diem$/i })` matches the row button instead of the category tab and unintentionally opens the Edit modal.
+  3. On `POST /api/clients`, `clients.status` enforces a 16-character max length (`StringLength(16)`) and requires `zip` + `county` matching `zip_counties`.
+- **Solution**:
+  - Inherit `BaseAdminLookupPage` and call `waitForTableDataLoaded()` (which waits for any `Loading` cell to hide and the first row's `Delete` button to become visible) and wait for `Loading` to hide before asserting `td[colspan]` empty states.
+  - Always scope Order Types and Status Options tab switches via `OrderTypesPage.clickPerDiemTab()` / `clickLongTermTab()` and `StatusOptionsPage.switchToClientTab()` / `switchToTempTab()` (scoped to `role="tab"` / non-table tab containers).
+  - Keep ephemeral Client Status Option names `<= 16` characters when testing cross-entity status assignment on Clients.
+- **Reference Probe**: [scratch/probe-ctmq91-manual.mjs](file:///Users/arunramalingam/Documents/GitHub/ctmq-automation-antigravity/scratch/probe-ctmq91-manual.mjs)
+
+---
+
+## 21. How to Add New Learnings Here
 When you complete RCA on a failed test or discover an application quirk:
 1. Provide a clear **Symptom / Quirk** description.
 2. Provide the verified **Solution / Workaround** implemented in Page Objects or fixtures.

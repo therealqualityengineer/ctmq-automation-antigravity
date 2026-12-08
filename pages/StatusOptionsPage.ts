@@ -1,7 +1,7 @@
 import { Page, Locator } from '@playwright/test';
-import { BasePage } from './BasePage';
+import { BaseAdminLookupPage } from './BaseAdminLookupPage';
 
-export class StatusOptionsPage extends BasePage {
+export class StatusOptionsPage extends BaseAdminLookupPage {
   // AppShell & Navigation
   readonly primaryNav: Locator;
   readonly adminLink: Locator;
@@ -368,5 +368,15 @@ export class StatusOptionsPage extends BasePage {
   async deleteStatusOptionViaApi(id: number | string): Promise<number> {
     const response = await this.page.request.delete(`/api/admin/status-options/${id}`);
     return response.status();
+  }
+
+  async openView(tab: 'Client' | 'Temp' = 'Client'): Promise<void> {
+    await this.gotoStatusOptions();
+    if (tab === 'Temp') {
+      await this.switchToTempTab();
+    } else {
+      await this.switchToClientTab();
+    }
+    await this.waitForTableDataLoaded();
   }
 }
