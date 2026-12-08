@@ -229,7 +229,17 @@ This living register records practical DOM quirks, timing workarounds, locator p
 
 ---
 
-## 19. How to Add New Learnings Here
+## 19. User Manager Async `"Loading…"` Row Race Condition (`CTMQ-5` / `TC-09`)
+- **Symptom / Quirk**:
+  - Navigating to `/admin/users` mounts `<table>` and `<thead>` immediately while `GET /api/admin/users?page=1&pageSize=20` is still in flight, rendering a single non-interactive placeholder row `<tr><td colspan="7">Loading…</td></tr>` inside `<tbody>`.
+  - A generic `tbody tr` locator (`tableRows`) counts the `"Loading…"` row as `rowCount === 1`, causing `clickUserRow(0)` to click the non-interactive loading placeholder before real `<tr tabindex="0">` user rows hydrate, leaving the page on `/admin/users` instead of navigating to `/admin/users/:id`.
+- **Solution**:
+  - Scope `UserManagerPage.tableRows` strictly to interactive user rows (`page.locator('tbody tr[tabindex="0"]')`), add `UserManagerPage.waitForUserTableLoaded()` (waiting until `tbody` text is non-empty and not matching `/^Loading/i`), and call `waitForUserTableLoaded()` before counting/clicking rows in `clickUserRow()` and `userManagerAddUserButton.spec.ts` (`TC-09`).
+- **Reference Probe**: [scratch/probe-user-table-row.mjs](file:///Users/arunramalingam/Documents/GitHub/ctmq-automation-antigravity/scratch/probe-user-table-row.mjs)
+
+---
+
+## 20. How to Add New Learnings Here
 When you complete RCA on a failed test or discover an application quirk:
 1. Provide a clear **Symptom / Quirk** description.
 2. Provide the verified **Solution / Workaround** implemented in Page Objects or fixtures.

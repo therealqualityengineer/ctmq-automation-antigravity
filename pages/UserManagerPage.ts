@@ -40,7 +40,7 @@ export class UserManagerPage extends BasePage {
     this.userCreatedBanner = page.getByText('User created successfully.');
     this.userTable = page.getByRole('table');
     this.tableHeaderColumns = page.locator('thead th');
-    this.tableRows = page.locator('tbody tr');
+    this.tableRows = page.locator('tbody tr[tabindex="0"]');
     this.noUsersFoundRow = page.getByText('No users found.');
     this.paginationFooter = page.locator('footer, div:has-text("Page ")').last();
     this.previousPageButton = page.getByRole('button', { name: 'Previous' });
@@ -69,7 +69,22 @@ export class UserManagerPage extends BasePage {
     await this.searchButton.click();
   }
 
+  async waitForUserTableLoaded(): Promise<void> {
+    await this.userTable.waitFor({ state: 'visible', timeout: 10000 });
+    await this.page.waitForFunction(
+      () => {
+        const tbody = document.querySelector('table tbody');
+        if (!tbody) return false;
+        const text = (tbody.textContent || '').trim();
+        return text.length > 0 && !/^Loading/i.test(text);
+      },
+      undefined,
+      { timeout: 15000 }
+    );
+  }
+
   async clickUserRow(index: number = 0): Promise<void> {
+    await this.waitForUserTableLoaded();
     await this.tableRows.nth(index).click();
   }
 

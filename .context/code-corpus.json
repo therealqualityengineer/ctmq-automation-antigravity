@@ -1,14 +1,14 @@
 {
   "metadata": {
     "corpusName": "code",
-    "generatedAt": "2026-12-08T08:27:42.136Z",
+    "generatedAt": "2026-12-08T12:01:27.817Z",
     "generator": "AST Symbol Chunker v2.0 (Phase 5.2)",
     "totalFilesScanned": 94,
-    "totalChunks": 1080,
+    "totalChunks": 1081,
     "redactions": 2,
     "stats": {
       "pageObjects": 20,
-      "methods": 504,
+      "methods": 505,
       "tests": 410,
       "testData": 57,
       "fixtures": 39,
@@ -10968,7 +10968,7 @@
       "parent": "BasePage",
       "name": "UserManagerPage",
       "startLine": 4,
-      "endLine": 110,
+      "endLine": 125,
       "properties": [
         "addUserButton",
         "addUserPlusIcon",
@@ -11009,7 +11009,7 @@
         "page.getByText('User created successfully.')",
         "page.getByRole('table')",
         "page.locator('thead th')",
-        "page.locator('tbody tr')",
+        "page.locator('tbody tr[tabindex=\"0\"]')",
         "page.getByText('No users found.')",
         "page.locator('footer, div:has-text(\"Page \")').last()",
         "page.locator('footer, div:has-text(\"Page \")')",
@@ -11048,46 +11048,52 @@
           "endLine": 70
         },
         {
+          "name": "waitForUserTableLoaded",
+          "signature": "async waitForUserTableLoaded()",
+          "startLine": 72,
+          "endLine": 84
+        },
+        {
           "name": "clickUserRow",
           "signature": "async clickUserRow(index: number = 0)",
-          "startLine": 72,
-          "endLine": 74
+          "startLine": 86,
+          "endLine": 89
         },
         {
           "name": "getUserRowByUsername",
           "signature": "getUserRowByUsername(username: string)",
-          "startLine": 76,
-          "endLine": 78
+          "startLine": 91,
+          "endLine": 93
         },
         {
           "name": "isButtonAboveHeading",
           "signature": "async isButtonAboveHeading()",
-          "startLine": 80,
-          "endLine": 85
+          "startLine": 95,
+          "endLine": 100
         },
         {
           "name": "isButtonCentered",
           "signature": "async isButtonCentered()",
-          "startLine": 87,
-          "endLine": 96
+          "startLine": 102,
+          "endLine": 111
         },
         {
           "name": "getButtonComputedStyle",
           "signature": "async getButtonComputedStyle(property: string)",
-          "startLine": 98,
-          "endLine": 103
+          "startLine": 113,
+          "endLine": 118
         },
         {
           "name": "hasHorizontalScrollBar",
           "signature": "async hasHorizontalScrollBar()",
-          "startLine": 105,
-          "endLine": 109
+          "startLine": 120,
+          "endLine": 124
         }
       ],
       "signature": "class UserManagerPage extends BasePage",
       "code": "export class UserManagerPage extends BasePage {\n  readonly addUserButton: Locator;\n  readonly addUserPlusIcon: Locator;\n  readonly pageHeading: Locator;\n  readonly searchInput: Locator;\n  readonly searchButton: Locator;\n  readonly primaryNav: Locator;\n  readonly homeNavLink: Locator;\n  readonly adminNavLink: Locator;\n  readonly userManagerNavLink: Locator;\n  readonly headerLogo: Locator;\n  readonl...",
       "corpus": "code",
-      "contentHash": "c7f3b75e8f0784f2"
+      "contentHash": "be2066ee432255c7"
     },
     {
       "id": "pages/UserManagerPage.ts#UserManagerPage.gotoUserManager",
@@ -11160,18 +11166,32 @@
       "contentHash": "d3bf512b539ecb2a"
     },
     {
+      "id": "pages/UserManagerPage.ts#UserManagerPage.waitForUserTableLoaded",
+      "file": "pages/UserManagerPage.ts",
+      "kind": "method",
+      "parent": "UserManagerPage",
+      "name": "waitForUserTableLoaded",
+      "startLine": 72,
+      "endLine": 84,
+      "signature": "async waitForUserTableLoaded()",
+      "locatorsUsed": [],
+      "code": "async waitForUserTableLoaded(): Promise<void> {\n    await this.userTable.waitFor({ state: 'visible', timeout: 10000 });\n    await this.page.waitForFunction(\n      () => {\n        const tbody = document.querySelector('table tbody');\n        if (!tbody) return false;\n        const text = (tbody.textContent || '').trim();\n        return text.length > 0 && !/^Loading/i.test(text);\n      },\n      undefined,\n      { timeout: 15000 }\n    );\n  }",
+      "corpus": "code",
+      "contentHash": "6a58f2e6ebacad61"
+    },
+    {
       "id": "pages/UserManagerPage.ts#UserManagerPage.clickUserRow",
       "file": "pages/UserManagerPage.ts",
       "kind": "method",
       "parent": "UserManagerPage",
       "name": "clickUserRow",
-      "startLine": 72,
-      "endLine": 74,
+      "startLine": 86,
+      "endLine": 89,
       "signature": "async clickUserRow(index: number = 0)",
       "locatorsUsed": [],
-      "code": "async clickUserRow(index: number = 0): Promise<void> {\n    await this.tableRows.nth(index).click();\n  }",
+      "code": "async clickUserRow(index: number = 0): Promise<void> {\n    await this.waitForUserTableLoaded();\n    await this.tableRows.nth(index).click();\n  }",
       "corpus": "code",
-      "contentHash": "45f47b017c084d33"
+      "contentHash": "e5a64afcc050cde0"
     },
     {
       "id": "pages/UserManagerPage.ts#UserManagerPage.getUserRowByUsername",
@@ -11179,8 +11199,8 @@
       "kind": "method",
       "parent": "UserManagerPage",
       "name": "getUserRowByUsername",
-      "startLine": 76,
-      "endLine": 78,
+      "startLine": 91,
+      "endLine": 93,
       "signature": "getUserRowByUsername(username: string)",
       "locatorsUsed": [
         "this.userTable.locator('tbody tr').filter({ hasText: username })",
@@ -11196,8 +11216,8 @@
       "kind": "method",
       "parent": "UserManagerPage",
       "name": "isButtonAboveHeading",
-      "startLine": 80,
-      "endLine": 85,
+      "startLine": 95,
+      "endLine": 100,
       "signature": "async isButtonAboveHeading()",
       "locatorsUsed": [],
       "code": "async isButtonAboveHeading(): Promise<boolean> {\n    const buttonBox = await this.addUserButton.boundingBox();\n    const headingBox = await this.pageHeading.boundingBox();\n    if (!buttonBox || !headingBox) return false;\n    return buttonBox.y + buttonBox.height <= headingBox.y;\n  }",
@@ -11210,8 +11230,8 @@
       "kind": "method",
       "parent": "UserManagerPage",
       "name": "isButtonCentered",
-      "startLine": 87,
-      "endLine": 96,
+      "startLine": 102,
+      "endLine": 111,
       "signature": "async isButtonCentered()",
       "locatorsUsed": [],
       "code": "async isButtonCentered(): Promise<boolean> {\n    const buttonBox = await this.addUserButton.boundingBox();\n    if (!buttonBox) return false;\n    const viewportSize = this.page.viewportSize();\n    if (!viewportSize) return false;\n    const buttonCenterX = buttonBox.x + buttonBox.width / 2;\n    const viewportCenterX = viewportSize.width / 2;\n    // Check if button center is roughly within 25px tolerance of page center\n    return Math.abs(buttonCenterX - viewportCenterX) < 25;\n  }",
@@ -11224,8 +11244,8 @@
       "kind": "method",
       "parent": "UserManagerPage",
       "name": "getButtonComputedStyle",
-      "startLine": 98,
-      "endLine": 103,
+      "startLine": 113,
+      "endLine": 118,
       "signature": "async getButtonComputedStyle(property: string)",
       "locatorsUsed": [],
       "code": "async getButtonComputedStyle(property: string): Promise<string> {\n    return await this.addUserButton.evaluate(\n      (element, prop) => window.getComputedStyle(element).getPropertyValue(prop),\n      property\n    );\n  }",
@@ -11238,8 +11258,8 @@
       "kind": "method",
       "parent": "UserManagerPage",
       "name": "hasHorizontalScrollBar",
-      "startLine": 105,
-      "endLine": 109,
+      "startLine": 120,
+      "endLine": 124,
       "signature": "async hasHorizontalScrollBar()",
       "locatorsUsed": [],
       "code": "async hasHorizontalScrollBar(): Promise<boolean> {\n    return await this.page.evaluate(() => {\n      return document.documentElement.scrollWidth > window.innerWidth;\n    });\n  }",
@@ -17857,15 +17877,15 @@
       "parent": "CTMQ-5 - User Manager + Add User Button Suite",
       "name": "TC-09 - Non-regression: User table, row navigation & pagination",
       "startLine": 117,
-      "endLine": 135,
+      "endLine": 136,
       "fixtures": [
         "authenticatedUserManagerPage",
         "page"
       ],
       "locatorsUsed": [],
-      "code": "test('TC-09 - Non-regression: User table, row navigation & pagination', async ({\n    authenticatedUserManagerPage,\n    page,\n  }) => {\n    await expect(authenticatedUserManagerPage.userTable).toBeVisible();\n\n    const headerCount = await authenticatedUserManagerPage.tableHeaderColumns.count();\n    expect(headerCount).toBeGreaterThanOrEqual(userManagerData.table.columns.length);\n\n    for (const columnTitle of userManagerData.table.columns) {\n      await expect(authenticatedUserManagerPage.userTable).toContainText(columnTitle);\n    }\n\n    const rowCount = await authenticatedUserManagerPage.tableRows.count();\n    if (rowCount > 0) {\n      await authenticatedUserManagerPage.clickUserRow(0);\n      await expect(page).toHaveURL(new RegExp(userManagerData.urls.adminUserDetailPrefix));\n    }\n  })",
+      "code": "test('TC-09 - Non-regression: User table, row navigation & pagination', async ({\n    authenticatedUserManagerPage,\n    page,\n  }) => {\n    await expect(authenticatedUserManagerPage.userTable).toBeVisible();\n    await authenticatedUserManagerPage.waitForUserTableLoaded();\n\n    const headerCount = await authenticatedUserManagerPage.tableHeaderColumns.count();\n    expect(headerCount).toBeGreaterThanOrEqual(userManagerData.table.columns.length);\n\n    for (const columnTitle of userManagerData.table.columns) {\n      await expect(authenticatedUserManagerPage.userTable).toContainText(columnTitle);\n    }\n\n    const rowCount = await authenticatedUserManagerPage.tableRows.count();\n    expect(rowCount).toBeGreaterThan(0);\n\n    await authenticatedUserManagerPage.clickUserRow(0);\n    await expect(page).toHaveURL(new RegExp(userManagerData.urls.adminUserDetailPrefix));\n  })",
       "corpus": "code",
-      "contentHash": "5a10e9fedfad96eb"
+      "contentHash": "d5ce18b5a35b04ff"
     },
     {
       "id": "tests/userManagerAddUserButton.spec.ts#TC-10_-_Non-regression__Search_with_no_matching_us",
@@ -17873,8 +17893,8 @@
       "kind": "test",
       "parent": "CTMQ-5 - User Manager + Add User Button Suite",
       "name": "TC-10 - Non-regression: Search with no matching users",
-      "startLine": 137,
-      "endLine": 150,
+      "startLine": 138,
+      "endLine": 151,
       "fixtures": [
         "authenticatedUserManagerPage"
       ],
@@ -17889,8 +17909,8 @@
       "kind": "test",
       "parent": "CTMQ-5 - User Manager + Add User Button Suite",
       "name": "TC-11 - Responsive layout at tablet viewport (768px width)",
-      "startLine": 152,
-      "endLine": 168,
+      "startLine": 153,
+      "endLine": 169,
       "fixtures": [
         "authenticatedUserManagerPage"
       ],
@@ -17905,8 +17925,8 @@
       "kind": "test",
       "parent": "CTMQ-5 - User Manager + Add User Button Suite",
       "name": "TC-12 - Responsive layout at mobile viewport (375px width)",
-      "startLine": 170,
-      "endLine": 183,
+      "startLine": 171,
+      "endLine": 184,
       "fixtures": [
         "authenticatedUserManagerPage"
       ],
@@ -17921,8 +17941,8 @@
       "kind": "test",
       "parent": "CTMQ-5 - User Manager + Add User Button Suite",
       "name": "TC-13 - Layout coexistence with feedback banner",
-      "startLine": 185,
-      "endLine": 208,
+      "startLine": 186,
+      "endLine": 209,
       "fixtures": [
         "authenticatedUserManagerPage",
         "page"
@@ -17940,8 +17960,8 @@
       "kind": "test",
       "parent": "CTMQ-5 - User Manager + Add User Button Suite",
       "name": "TC-14 - Button behavior boundary isolation (no unintended mutations)",
-      "startLine": 210,
-      "endLine": 223,
+      "startLine": 211,
+      "endLine": 224,
       "fixtures": [
         "authenticatedUserManagerPage",
         "page"

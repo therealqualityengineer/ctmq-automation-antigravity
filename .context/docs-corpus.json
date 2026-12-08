@@ -1,10 +1,10 @@
 {
   "metadata": {
     "corpusName": "docs",
-    "generatedAt": "2026-12-08T08:27:41.963Z",
+    "generatedAt": "2026-12-08T12:01:27.667Z",
     "generator": "Domain & Evidence Doc Chunker v1.0 (Phase 5.2)",
     "totalFilesScanned": 2,
-    "totalChunks": 29,
+    "totalChunks": 30,
     "redactions": 1,
     "redactionByRule": {
       "inline_slash_credentials": 1
@@ -18,10 +18,10 @@
     "stats": {
       "filesProcessed": 2,
       "domainDocs": 10,
-      "gotchas": 19,
+      "gotchas": 20,
       "explorations": 0,
       "byEvidenceTier": {
-        "Active": 29
+        "Active": 30
       }
     }
   },
@@ -559,23 +559,42 @@
       "contentHash": "0084fb6b996dfcbb"
     },
     {
-      "id": "context_docs/app_gotchas.md#19_how_to_add_new_learnings_here",
+      "id": "context_docs/app_gotchas.md#19_user_manager_async_loading_row_race_condition_ctmq_5_tc_0",
       "corpus": "docs",
       "file": "context_docs/app_gotchas.md",
       "kind": "gotcha",
       "docType": "gotcha",
       "parent": "Application Quirks, Timing & RCA Gotchas Memory Bank",
-      "name": "19. How to Add New Learnings Here",
-      "heading": "19. How to Add New Learnings Here",
-      "sectionPath": "Application Quirks, Timing & RCA Gotchas Memory Bank > 19. How to Add New Learnings Here",
-      "module": "general",
+      "name": "19. User Manager Async `\"Loading…\"` Row Race Condition (`CTMQ-5` / `TC-09`)",
+      "heading": "19. User Manager Async `\"Loading…\"` Row Race Condition (`CTMQ-5` / `TC-09`)",
+      "sectionPath": "Application Quirks, Timing & RCA Gotchas Memory Bank > 19. User Manager Async `\"Loading…\"` Row Race Condition (`CTMQ-5` / `TC-09`)",
+      "module": "users",
       "evidenceTier": "Active",
       "evidenceWeight": 1,
       "startLine": 232,
-      "endLine": 237,
-      "signature": "[Active] Application Quirks, Timing & RCA Gotchas Memory Bank > 19. How to Add New Learnings Here",
-      "text": "## 19. How to Add New Learnings Here\nWhen you complete RCA on a failed test or discover an application quirk:\n1. Provide a clear **Symptom / Quirk** description.\n2. Provide the verified **Solution / Workaround** implemented in Page Objects or fixtures.\n3. Link the diagnostic script in `scratch/` (e.g. `[scratch/probe-<feature>.ts](file:///...)`).",
-      "contentHash": "7705b6e3ffd3a0bf"
+      "endLine": 241,
+      "signature": "[Active] Application Quirks, Timing & RCA Gotchas Memory Bank > 19. User Manager Async `\"Loading…\"` Row Race Condition (`CTMQ-5` / `TC-09`)",
+      "text": "## 19. User Manager Async `\"Loading…\"` Row Race Condition (`CTMQ-5` / `TC-09`)\n- **Symptom / Quirk**:\n  - Navigating to `/admin/users` mounts `<table>` and `<thead>` immediately while `GET /api/admin/users?page=1&pageSize=20` is still in flight, rendering a single non-interactive placeholder row `<tr><td colspan=\"7\">Loading…</td></tr>` inside `<tbody>`.\n  - A generic `tbody tr` locator (`tableRows`) counts the `\"Loading…\"` row as `rowCount === 1`, causing `clickUserRow(0)` to click the non-interactive loading placeholder before real `<tr tabindex=\"0\">` user rows hydrate, leaving the page on `/admin/users` instead of navigating to `/admin/users/:id`.\n- **Solution**:\n  - Scope `UserManagerPage.tableRows` strictly to interactive user rows (`page.locator('tbody tr[tabindex=\"0\"]')`), add `UserManagerPage.waitForUserTableLoaded()` (waiting until `tbody` text is non-empty and not matching `/^Loading/i`), and call `waitForUserTableLoaded()` before counting/clicking rows in `clickUserRow()` and `userManagerAddUserButton.spec.ts` (`TC-09`).\n- **Reference Probe**: [scratch/probe-user-table-row.mjs](file:///Users/arunramalingam/Documents/GitHub/ctmq-automation-antigravity/scratch/probe-user-table-row.mjs)\n\n---",
+      "contentHash": "dabab10e317510a1"
+    },
+    {
+      "id": "context_docs/app_gotchas.md#20_how_to_add_new_learnings_here",
+      "corpus": "docs",
+      "file": "context_docs/app_gotchas.md",
+      "kind": "gotcha",
+      "docType": "gotcha",
+      "parent": "Application Quirks, Timing & RCA Gotchas Memory Bank",
+      "name": "20. How to Add New Learnings Here",
+      "heading": "20. How to Add New Learnings Here",
+      "sectionPath": "Application Quirks, Timing & RCA Gotchas Memory Bank > 20. How to Add New Learnings Here",
+      "module": "general",
+      "evidenceTier": "Active",
+      "evidenceWeight": 1,
+      "startLine": 242,
+      "endLine": 247,
+      "signature": "[Active] Application Quirks, Timing & RCA Gotchas Memory Bank > 20. How to Add New Learnings Here",
+      "text": "## 20. How to Add New Learnings Here\nWhen you complete RCA on a failed test or discover an application quirk:\n1. Provide a clear **Symptom / Quirk** description.\n2. Provide the verified **Solution / Workaround** implemented in Page Objects or fixtures.\n3. Link the diagnostic script in `scratch/` (e.g. `[scratch/probe-<feature>.ts](file:///...)`).",
+      "contentHash": "ab2cc3e2f5cd35f0"
     }
   ]
 }

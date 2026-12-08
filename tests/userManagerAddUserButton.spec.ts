@@ -119,6 +119,7 @@ test.describe('CTMQ-5 - User Manager + Add User Button Suite', { tag: ['@regress
     page,
   }) => {
     await expect(authenticatedUserManagerPage.userTable).toBeVisible();
+    await authenticatedUserManagerPage.waitForUserTableLoaded();
 
     const headerCount = await authenticatedUserManagerPage.tableHeaderColumns.count();
     expect(headerCount).toBeGreaterThanOrEqual(userManagerData.table.columns.length);
@@ -128,10 +129,10 @@ test.describe('CTMQ-5 - User Manager + Add User Button Suite', { tag: ['@regress
     }
 
     const rowCount = await authenticatedUserManagerPage.tableRows.count();
-    if (rowCount > 0) {
-      await authenticatedUserManagerPage.clickUserRow(0);
-      await expect(page).toHaveURL(new RegExp(userManagerData.urls.adminUserDetailPrefix));
-    }
+    expect(rowCount).toBeGreaterThan(0);
+
+    await authenticatedUserManagerPage.clickUserRow(0);
+    await expect(page).toHaveURL(new RegExp(userManagerData.urls.adminUserDetailPrefix));
   });
 
   test('TC-10 - Non-regression: Search with no matching users', async ({
