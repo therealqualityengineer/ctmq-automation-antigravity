@@ -77,7 +77,7 @@ async function run() {
     r => r.chunk.kind === 'class' && r.chunk.name === 'OrdersPage'
   );
   const hasOrdersSpec = autoOrders.results.some(
-    r => r.chunk.kind === 'test' && r.chunk.file === 'tests/ordersNewModal.spec.ts'
+    r => r.chunk.kind === 'test' && r.chunk.file === 'tests/orders/ordersNewModal.spec.ts'
   );
   const hasOrdersGotcha = autoOrders.results.some(
     r => r.chunk.kind === 'gotcha' && /orders/i.test(r.chunk.name || '')
@@ -90,7 +90,7 @@ async function run() {
 
   check(
     'Automation scope attaches graph-linked impacted specs (affected-specs)',
-    Boolean(autoOrders.impactedSpecs?.allSpecs?.includes('tests/ordersNewModal.spec.ts')),
+    Boolean(autoOrders.impactedSpecs?.allSpecs?.includes('tests/orders/ordersNewModal.spec.ts')),
     `impacted=[${(autoOrders.impactedSpecs?.allSpecs || []).join(', ')}]`
   );
 

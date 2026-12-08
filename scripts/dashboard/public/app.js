@@ -1371,7 +1371,7 @@
       <div class="kpi-card">
         <div class="kpi-label">Automated Spec Suites</div>
         <div class="kpi-value">${cs.specsCount}</div>
-        <div class="kpi-trend up">Under tests/*.spec.ts</div>
+        <div class="kpi-trend up">Under tests/**/*.spec.ts</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Recorded DOM Gotchas</div>

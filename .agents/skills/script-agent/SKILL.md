@@ -169,7 +169,7 @@ Once the test spec, page objects, fixtures, and test data are written:
 1. **Execute Completed Tests**:
    - Run the newly authored or modified test spec:
      ```bash
-     npx playwright test tests/{feature}.spec.ts
+     npx playwright test tests/{module}/{feature}.spec.ts
      ```
 2. **Verify All Tests Pass**:
    - Confirm all scenarios pass completely.
@@ -215,10 +215,11 @@ Only after tests pass successfully (or after explicit user resolution):
 
 ## Standard Code Examples
 
-### 1. Spec (`tests/profile.spec.ts`)
+### 1. Spec (`tests/{module}/{feature}.spec.ts`, e.g. `tests/users/profile.spec.ts`)
+> Always place new specs inside the matching domain folder under `tests/` (`auth`, `temps`, `clients`, `orders`, `long-term-orders`, `reports`, `users`, `certifications`, `admin`, `common`) — never directly in `tests/` root.
 ```typescript
-import { test, expect } from '../fixtures/customFixtures';
-import { profileData } from '../test-data/profileData';
+import { test, expect } from '../../fixtures/customFixtures';
+import { profileData } from '../../test-data/profileData';
 
 test.describe('User Profile - PROJ-123', () => {
   // Login is handled automatically by the fixture

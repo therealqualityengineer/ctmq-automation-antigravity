@@ -11,13 +11,23 @@ These rules govern how AI agents generate test plans and automation code in this
   - **Runtime Guardrail**: `utils/dbClient.ts` enforces dual-layer read-only protection (`assertReadOnlySql` + PostgreSQL `BEGIN TRANSACTION READ ONLY`). Never weaken, disable, or bypass this guard.
 
 ## 1. Architecture Standards
-- All tests live under `tests/*.spec.ts`.
-- Every test must use custom fixtures from `fixtures/customFixtures.ts`.
+- All tests live in domain-organized subfolders under `tests/<module>/*.spec.ts` (never flat in `tests/` root):
+  - `tests/auth/` — Login & authentication
+  - `tests/temps/` — Temps lifecycle, navigation, details, mandatory fields, county/ZIP sync, certifications/specialties on Temp
+  - `tests/clients/` — Clients management, navigation, mandatory fields
+  - `tests/orders/` — Orders list, New Order modal, modal action bar
+  - `tests/long-term-orders/` — Long-Term Orders navigation & workflows
+  - `tests/reports/` — Reports navigation & workflows
+  - `tests/users/` — User Manager, Add User, User Detail, mandatory fields
+  - `tests/certifications/` — Certifications, Specialties, edits, and bidirectional mapping
+  - `tests/admin/` — Admin navigation, General Settings, headings, modal submit reset, Shifts, Order Types, Status Options, dynamic status options
+  - `tests/common/` — Cross-cutting / multi-module specs (layout, delete confirmation feedback, post-create view mode)
+- Every test must use custom fixtures from `fixtures/customFixtures.ts` (imported via `../../fixtures/customFixtures` from `tests/<module>/`).
 - Page interactions must be encapsulated in Page Object classes under `pages/` extending `BasePage`.
-- Test data must never be hardcoded in test specs; import from `test-data/`.
+- Test data must never be hardcoded in test specs; import from `test-data/` (via `../../test-data/...`).
 - Utility functions must live in `utils/`.
 - **Deduplication & DRY Principles**:
-  - **Specs**: Scan existing `tests/*.spec.ts` (via `npm run corpus:query`) before creating new test files. Never duplicate test scenarios that are already covered by existing specs. Augment existing tests or skip redundant scenarios instead of creating duplicate tests.
+  - **Specs**: Scan existing `tests/**/*.spec.ts` (via `npm run corpus:query`) before creating new test files. Never duplicate test scenarios that are already covered by existing specs. Augment existing tests or skip redundant scenarios instead of creating duplicate tests.
   - **Lean, High-Signal Test Suite (Anti-Bloat Standard)**:
     - **Mandatory Triage & Segregation Gate (`script-agent`)**: `plan-agent` designs full QA coverage (including manual, visual, and regression-overlap checks). `script-agent` must **never** blindly automate every `plan-agent` test case 1-to-1. Before writing code, `script-agent` must classify every Jira TC into **Automate (Standalone)**, **Bundle / Parameterized Loop**, **Skip (Already Automated)**, or **Skip (Manual / One-Time Check)** and conclude on the minimum sufficient automated test set.
     - Automate **only** what is required by the ticket's acceptance criteria and real business risk — never pad tickets with repetitive boilerplate (e.g., repeated unauthenticated redirect checks, responsive viewport checks, page reload stability, or modal Cancel/X checks) unless the ticket specifically introduces or changes that behavior.
