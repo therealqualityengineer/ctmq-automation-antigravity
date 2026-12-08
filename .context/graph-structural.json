@@ -2,16 +2,16 @@
   "metadata": {
     "version": "1.0.0",
     "partition": "structural",
-    "generatedAt": "2026-12-07T13:28:02.216Z",
-    "totalNodes": 175,
-    "totalEdges": 378,
+    "generatedAt": "2026-12-08T02:36:32.111Z",
+    "totalNodes": 178,
+    "totalEdges": 377,
     "nodeCountsByType": {
       "page_object": 20,
-      "route": 29,
-      "test_data": 29,
+      "route": 30,
+      "test_data": 30,
       "util": 6,
       "fixture": 39,
-      "spec": 35,
+      "spec": 36,
       "gotcha": 17
     }
   },
@@ -124,7 +124,7 @@
       "module": "navigation",
       "chunkId": "pages/NavigationPage.ts#NavigationPage",
       "startLine": 4,
-      "endLine": 128
+      "endLine": 142
     },
     "page:pages/OrderTypesPage.ts": {
       "id": "page:pages/OrderTypesPage.ts",
@@ -321,6 +321,12 @@
       "type": "route",
       "name": "/orders",
       "module": "orders"
+    },
+    "route:/reports": {
+      "id": "route:/reports",
+      "type": "route",
+      "name": "/reports",
+      "module": "general"
     },
     "route:/admin/order-types": {
       "id": "route:/admin/order-types",
@@ -546,6 +552,14 @@
       "file": "test-data/postCreateViewModeData.ts",
       "module": "general",
       "chunkId": "test-data/postCreateViewModeData.ts#postCreateViewModeData"
+    },
+    "data:test-data/reportsNavData.ts": {
+      "id": "data:test-data/reportsNavData.ts",
+      "type": "test_data",
+      "name": "reportsNavData",
+      "file": "test-data/reportsNavData.ts",
+      "module": "navigation",
+      "chunkId": "test-data/reportsNavData.ts#reportsNavData"
     },
     "data:test-data/shiftsData.ts": {
       "id": "data:test-data/shiftsData.ts",
@@ -1550,6 +1564,23 @@
         "tests/postCreateViewMode.spec.ts#TC-06___TC-07_-_Reload_and_browser_Back_Forward_on"
       ]
     },
+    "spec:tests/reportsNavigation.spec.ts": {
+      "id": "spec:tests/reportsNavigation.spec.ts",
+      "type": "spec",
+      "name": "reportsNavigation.spec.ts",
+      "file": "tests/reportsNavigation.spec.ts",
+      "module": "navigation",
+      "testCount": 4,
+      "describes": [
+        "CTMQ-88 - Reports Primary Navigation Tab"
+      ],
+      "chunkIds": [
+        "tests/reportsNavigation.spec.ts#TC-01_-_Reports_tab_placement_next_to_Client__styl",
+        "tests/reportsNavigation.spec.ts#TC-02___TC-05_-_Clicking_Reports_navigates_to__rep",
+        "tests/reportsNavigation.spec.ts#TC-03_-_Direct__reports_URL_navigation__page_reloa",
+        "tests/reportsNavigation.spec.ts#TC-04_-_Unauthenticated_direct_access_to__reports_"
+      ]
+    },
     "spec:tests/shifts.spec.ts": {
       "id": "spec:tests/shifts.spec.ts",
       "type": "spec",
@@ -1990,13 +2021,13 @@
     "gotcha:context_docs/app_gotchas.md#11_primary_navigation_evolution_adminsubnav_dom_structure_ct": {
       "id": "gotcha:context_docs/app_gotchas.md#11_primary_navigation_evolution_adminsubnav_dom_structure_ct",
       "type": "gotcha",
-      "name": "11. Primary Navigation Evolution & `AdminSubNav` DOM Structure (`CTMQ-85`)",
+      "name": "11. Primary Navigation Evolution & `AdminSubNav` DOM Structure (`CTMQ-85` & `CTMQ-88`)",
       "file": "context_docs/app_gotchas.md",
       "module": "navigation",
       "chunkId": "context_docs/app_gotchas.md#11_primary_navigation_evolution_adminsubnav_dom_structure_ct",
       "evidenceTier": "Active",
       "startLine": 128,
-      "endLine": 138
+      "endLine": 139
     },
     "gotcha:context_docs/app_gotchas.md#12_orders_new_order_modal_lookups_searchable_listboxes_order": {
       "id": "gotcha:context_docs/app_gotchas.md#12_orders_new_order_modal_lookups_searchable_listboxes_order",
@@ -2006,8 +2037,8 @@
       "module": "orders",
       "chunkId": "context_docs/app_gotchas.md#12_orders_new_order_modal_lookups_searchable_listboxes_order",
       "evidenceTier": "Active",
-      "startLine": 139,
-      "endLine": 155
+      "startLine": 140,
+      "endLine": 156
     },
     "gotcha:context_docs/app_gotchas.md#13_shared_orderformmodal_single_top_action_bar_edit_order_tr": {
       "id": "gotcha:context_docs/app_gotchas.md#13_shared_orderformmodal_single_top_action_bar_edit_order_tr",
@@ -2017,8 +2048,8 @@
       "module": "orders",
       "chunkId": "context_docs/app_gotchas.md#13_shared_orderformmodal_single_top_action_bar_edit_order_tr",
       "evidenceTier": "Active",
-      "startLine": 156,
-      "endLine": 169
+      "startLine": 157,
+      "endLine": 170
     },
     "gotcha:context_docs/app_gotchas.md#14_orders_list_table_loading_row_edit_modal_async_hydration_": {
       "id": "gotcha:context_docs/app_gotchas.md#14_orders_list_table_loading_row_edit_modal_async_hydration_",
@@ -2028,8 +2059,8 @@
       "module": "orders",
       "chunkId": "context_docs/app_gotchas.md#14_orders_list_table_loading_row_edit_modal_async_hydration_",
       "evidenceTier": "Active",
-      "startLine": 170,
-      "endLine": 184
+      "startLine": 171,
+      "endLine": 185
     },
     "gotcha:context_docs/app_gotchas.md#15_temp_client_post_create_view_transition_replace_true_hist": {
       "id": "gotcha:context_docs/app_gotchas.md#15_temp_client_post_create_view_transition_replace_true_hist",
@@ -2039,8 +2070,8 @@
       "module": "temps",
       "chunkId": "context_docs/app_gotchas.md#15_temp_client_post_create_view_transition_replace_true_hist",
       "evidenceTier": "Active",
-      "startLine": 185,
-      "endLine": 196
+      "startLine": 186,
+      "endLine": 197
     },
     "gotcha:context_docs/app_gotchas.md#16_strictly_read_only_database_policy_ui_api_only_cleanup_pe": {
       "id": "gotcha:context_docs/app_gotchas.md#16_strictly_read_only_database_policy_ui_api_only_cleanup_pe",
@@ -2050,8 +2081,8 @@
       "module": "general",
       "chunkId": "context_docs/app_gotchas.md#16_strictly_read_only_database_policy_ui_api_only_cleanup_pe",
       "evidenceTier": "Active",
-      "startLine": 197,
-      "endLine": 204
+      "startLine": 198,
+      "endLine": 205
     },
     "gotcha:context_docs/app_gotchas.md#17_how_to_add_new_learnings_here": {
       "id": "gotcha:context_docs/app_gotchas.md#17_how_to_add_new_learnings_here",
@@ -2061,8 +2092,8 @@
       "module": "general",
       "chunkId": "context_docs/app_gotchas.md#17_how_to_add_new_learnings_here",
       "evidenceTier": "Active",
-      "startLine": 205,
-      "endLine": 210
+      "startLine": 206,
+      "endLine": 211
     }
   },
   "edges": [
@@ -2679,6 +2710,11 @@
     {
       "from": "page:pages/NavigationPage.ts",
       "relation": "navigates_route",
+      "to": "route:/reports"
+    },
+    {
+      "from": "page:pages/NavigationPage.ts",
+      "relation": "navigates_route",
       "to": "route:/temp"
     },
     {
@@ -3209,11 +3245,6 @@
     {
       "from": "spec:tests/adminNavigation.spec.ts",
       "relation": "uses_fixture",
-      "to": "fixture:authenticatedNavigationPage"
-    },
-    {
-      "from": "spec:tests/adminNavigation.spec.ts",
-      "relation": "uses_fixture",
       "to": "fixture:navigationPage"
     },
     {
@@ -3414,27 +3445,12 @@
     {
       "from": "spec:tests/deleteConfirmationFeedback.spec.ts",
       "relation": "uses_fixture",
-      "to": "fixture:authenticatedClientPage"
-    },
-    {
-      "from": "spec:tests/deleteConfirmationFeedback.spec.ts",
-      "relation": "uses_fixture",
       "to": "fixture:authenticatedTempDetailPage"
     },
     {
       "from": "spec:tests/deleteConfirmationFeedback.spec.ts",
       "relation": "uses_fixture",
-      "to": "fixture:authenticatedTempPage"
-    },
-    {
-      "from": "spec:tests/deleteConfirmationFeedback.spec.ts",
-      "relation": "uses_fixture",
       "to": "fixture:authenticatedUserDetailPage"
-    },
-    {
-      "from": "spec:tests/deleteConfirmationFeedback.spec.ts",
-      "relation": "uses_fixture",
-      "to": "fixture:authenticatedUserManagerPage"
     },
     {
       "from": "spec:tests/dynamicStatusOptions.spec.ts",
@@ -3539,11 +3555,6 @@
     {
       "from": "spec:tests/ordersLongTermNavigation.spec.ts",
       "relation": "uses_fixture",
-      "to": "fixture:adminPage"
-    },
-    {
-      "from": "spec:tests/ordersLongTermNavigation.spec.ts",
-      "relation": "uses_fixture",
       "to": "fixture:authenticatedNavigationPage"
     },
     {
@@ -3614,11 +3625,6 @@
     {
       "from": "spec:tests/postCreateViewMode.spec.ts",
       "relation": "uses_fixture",
-      "to": "fixture:authenticatedClientDetailPage"
-    },
-    {
-      "from": "spec:tests/postCreateViewMode.spec.ts",
-      "relation": "uses_fixture",
       "to": "fixture:authenticatedTempDetailPage"
     },
     {
@@ -3650,6 +3656,26 @@
       "from": "spec:tests/postCreateViewMode.spec.ts",
       "relation": "uses_fixture",
       "to": "fixture:tempDetailPage"
+    },
+    {
+      "from": "spec:tests/reportsNavigation.spec.ts",
+      "relation": "imports_data",
+      "to": "data:test-data/reportsNavData.ts"
+    },
+    {
+      "from": "spec:tests/reportsNavigation.spec.ts",
+      "relation": "uses_fixture",
+      "to": "fixture:adminPage"
+    },
+    {
+      "from": "spec:tests/reportsNavigation.spec.ts",
+      "relation": "uses_fixture",
+      "to": "fixture:authenticatedNavigationPage"
+    },
+    {
+      "from": "spec:tests/reportsNavigation.spec.ts",
+      "relation": "uses_fixture",
+      "to": "fixture:navigationPage"
     },
     {
       "from": "spec:tests/shifts.spec.ts",
@@ -4545,6 +4571,10 @@
       },
       {
         "relation": "navigates_route",
+        "to": "route:/reports"
+      },
+      {
+        "relation": "navigates_route",
         "to": "route:/temp"
       }
     ],
@@ -5005,10 +5035,6 @@
       },
       {
         "relation": "uses_fixture",
-        "to": "fixture:authenticatedNavigationPage"
-      },
-      {
-        "relation": "uses_fixture",
         "to": "fixture:navigationPage"
       },
       {
@@ -5181,23 +5207,11 @@
       },
       {
         "relation": "uses_fixture",
-        "to": "fixture:authenticatedClientPage"
-      },
-      {
-        "relation": "uses_fixture",
         "to": "fixture:authenticatedTempDetailPage"
       },
       {
         "relation": "uses_fixture",
-        "to": "fixture:authenticatedTempPage"
-      },
-      {
-        "relation": "uses_fixture",
         "to": "fixture:authenticatedUserDetailPage"
-      },
-      {
-        "relation": "uses_fixture",
-        "to": "fixture:authenticatedUserManagerPage"
       }
     ],
     "spec:tests/dynamicStatusOptions.spec.ts": [
@@ -5291,10 +5305,6 @@
       },
       {
         "relation": "uses_fixture",
-        "to": "fixture:adminPage"
-      },
-      {
-        "relation": "uses_fixture",
         "to": "fixture:authenticatedNavigationPage"
       },
       {
@@ -5359,10 +5369,6 @@
       },
       {
         "relation": "uses_fixture",
-        "to": "fixture:authenticatedClientDetailPage"
-      },
-      {
-        "relation": "uses_fixture",
         "to": "fixture:authenticatedTempDetailPage"
       },
       {
@@ -5388,6 +5394,24 @@
       {
         "relation": "uses_fixture",
         "to": "fixture:tempDetailPage"
+      }
+    ],
+    "spec:tests/reportsNavigation.spec.ts": [
+      {
+        "relation": "imports_data",
+        "to": "data:test-data/reportsNavData.ts"
+      },
+      {
+        "relation": "uses_fixture",
+        "to": "fixture:adminPage"
+      },
+      {
+        "relation": "uses_fixture",
+        "to": "fixture:authenticatedNavigationPage"
+      },
+      {
+        "relation": "uses_fixture",
+        "to": "fixture:navigationPage"
       }
     ],
     "spec:tests/shifts.spec.ts": [
@@ -6510,6 +6534,12 @@
         "from": "page:pages/NavigationPage.ts"
       }
     ],
+    "route:/reports": [
+      {
+        "relation": "navigates_route",
+        "from": "page:pages/NavigationPage.ts"
+      }
+    ],
     "gotcha:context_docs/app_gotchas.md#12_orders_new_order_modal_lookups_searchable_listboxes_order": [
       {
         "relation": "has_gotcha",
@@ -6695,10 +6725,6 @@
       },
       {
         "relation": "uses_fixture",
-        "from": "spec:tests/deleteConfirmationFeedback.spec.ts"
-      },
-      {
-        "relation": "uses_fixture",
         "from": "spec:tests/postCreateViewMode.spec.ts"
       },
       {
@@ -6833,10 +6859,6 @@
       },
       {
         "relation": "uses_fixture",
-        "from": "spec:tests/deleteConfirmationFeedback.spec.ts"
-      },
-      {
-        "relation": "uses_fixture",
         "from": "spec:tests/userManagerAddUserButton.spec.ts"
       }
     ],
@@ -6953,7 +6975,7 @@
       },
       {
         "relation": "uses_fixture",
-        "from": "spec:tests/ordersLongTermNavigation.spec.ts"
+        "from": "spec:tests/reportsNavigation.spec.ts"
       }
     ],
     "fixture:authenticatedAdminPage": [
@@ -7062,24 +7084,6 @@
         "from": "spec:tests/adminNavigation.spec.ts"
       }
     ],
-    "fixture:authenticatedNavigationPage": [
-      {
-        "relation": "uses_fixture",
-        "from": "spec:tests/adminNavigation.spec.ts"
-      },
-      {
-        "relation": "uses_fixture",
-        "from": "spec:tests/clientNavigation.spec.ts"
-      },
-      {
-        "relation": "uses_fixture",
-        "from": "spec:tests/ordersLongTermNavigation.spec.ts"
-      },
-      {
-        "relation": "uses_fixture",
-        "from": "spec:tests/tempNavigation.spec.ts"
-      }
-    ],
     "fixture:navigationPage": [
       {
         "relation": "uses_fixture",
@@ -7096,6 +7100,10 @@
       {
         "relation": "uses_fixture",
         "from": "spec:tests/postCreateViewMode.spec.ts"
+      },
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/reportsNavigation.spec.ts"
       },
       {
         "relation": "uses_fixture",
@@ -7156,10 +7164,6 @@
       {
         "relation": "uses_fixture",
         "from": "spec:tests/deleteConfirmationFeedback.spec.ts"
-      },
-      {
-        "relation": "uses_fixture",
-        "from": "spec:tests/postCreateViewMode.spec.ts"
       }
     ],
     "fixture:authenticatedClientPage": [
@@ -7170,10 +7174,6 @@
       {
         "relation": "uses_fixture",
         "from": "spec:tests/clientNavigation.spec.ts"
-      },
-      {
-        "relation": "uses_fixture",
-        "from": "spec:tests/deleteConfirmationFeedback.spec.ts"
       }
     ],
     "fixture:clientDetailPage": [
@@ -7208,6 +7208,24 @@
       {
         "relation": "imports_data",
         "from": "spec:tests/clientNavigation.spec.ts"
+      }
+    ],
+    "fixture:authenticatedNavigationPage": [
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/clientNavigation.spec.ts"
+      },
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/ordersLongTermNavigation.spec.ts"
+      },
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/reportsNavigation.spec.ts"
+      },
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/tempNavigation.spec.ts"
       }
     ],
     "data:test-data/deleteConfirmationData.ts": [
@@ -7368,6 +7386,12 @@
       {
         "relation": "imports_data",
         "from": "spec:tests/postCreateViewMode.spec.ts"
+      }
+    ],
+    "data:test-data/reportsNavData.ts": [
+      {
+        "relation": "imports_data",
+        "from": "spec:tests/reportsNavigation.spec.ts"
       }
     ],
     "data:test-data/shiftsData.ts": [

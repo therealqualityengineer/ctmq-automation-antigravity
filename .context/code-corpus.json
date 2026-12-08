@@ -1,19 +1,19 @@
 {
   "metadata": {
     "corpusName": "code",
-    "generatedAt": "2026-12-07T13:28:01.119Z",
+    "generatedAt": "2026-12-08T02:35:53.422Z",
     "generator": "AST Symbol Chunker v2.0 (Phase 5.2)",
-    "totalFilesScanned": 91,
-    "totalChunks": 1041,
+    "totalFilesScanned": 93,
+    "totalChunks": 1048,
     "redactions": 2,
     "stats": {
       "pageObjects": 20,
-      "methods": 498,
-      "tests": 406,
-      "testData": 56,
+      "methods": 500,
+      "tests": 410,
+      "testData": 57,
       "fixtures": 39,
       "utils": 22,
-      "filesProcessed": 91
+      "filesProcessed": 93
     }
   },
   "chunks": [
@@ -4827,7 +4827,7 @@
       "parent": "BasePage",
       "name": "NavigationPage",
       "startLine": 4,
-      "endLine": 128,
+      "endLine": 142,
       "properties": [
         "navContainer",
         "appShellRoot",
@@ -4836,11 +4836,14 @@
         "longTermLink",
         "tempLink",
         "clientLink",
+        "reportsLink",
         "adminLink",
         "headerLogo",
         "logoutButton",
         "userIdentity",
         "pageHeading",
+        "mainContent",
+        "mainReportWidgets",
         "leftSidebar"
       ],
       "locatorsDefined": [
@@ -4853,6 +4856,7 @@
         "page.getByRole('link', { name: 'Long Term', exact: true })",
         "page.getByRole('link', { name: 'Temp', exact: true })",
         "page.getByRole('link', { name: 'Client', exact: true })",
+        "page.getByRole('link', { name: 'Reports', exact: true })",
         "page.getByRole('link', { name: 'Admin', exact: true })",
         "page.getByAltText('CTMQ — Contractor & Talent Management')",
         "page.getByRole('button', { name: /Logout/i })",
@@ -4860,140 +4864,155 @@
         "page.locator('header span')",
         "page.locator('h1').first()",
         "page.locator('h1')",
+        "page.locator('main').first()",
+        "page.locator('main')",
+        "page.locator('main table, main form, main input, main select, main canvas')",
         "page.locator('aside, [role=\"navigation\"].sidebar')"
       ],
       "methodsSummary": [
         {
           "name": "gotoHome",
           "signature": "async gotoHome()",
-          "startLine": 36,
-          "endLine": 38
+          "startLine": 42,
+          "endLine": 44
         },
         {
           "name": "gotoOrders",
           "signature": "async gotoOrders()",
-          "startLine": 40,
-          "endLine": 42
+          "startLine": 46,
+          "endLine": 48
         },
         {
           "name": "gotoLongTerm",
           "signature": "async gotoLongTerm()",
-          "startLine": 44,
-          "endLine": 46
+          "startLine": 50,
+          "endLine": 52
         },
         {
           "name": "gotoTemp",
           "signature": "async gotoTemp()",
-          "startLine": 48,
-          "endLine": 50
+          "startLine": 54,
+          "endLine": 56
         },
         {
           "name": "gotoClient",
           "signature": "async gotoClient()",
-          "startLine": 52,
-          "endLine": 54
+          "startLine": 58,
+          "endLine": 60
+        },
+        {
+          "name": "gotoReports",
+          "signature": "async gotoReports()",
+          "startLine": 62,
+          "endLine": 64
         },
         {
           "name": "gotoAdmin",
           "signature": "async gotoAdmin()",
-          "startLine": 56,
-          "endLine": 58
+          "startLine": 66,
+          "endLine": 68
         },
         {
           "name": "gotoAdminUsers",
           "signature": "async gotoAdminUsers()",
-          "startLine": 60,
-          "endLine": 62
+          "startLine": 70,
+          "endLine": 72
         },
         {
           "name": "clickHome",
           "signature": "async clickHome()",
-          "startLine": 64,
-          "endLine": 66
+          "startLine": 74,
+          "endLine": 76
         },
         {
           "name": "clickOrders",
           "signature": "async clickOrders()",
-          "startLine": 68,
-          "endLine": 70
+          "startLine": 78,
+          "endLine": 80
         },
         {
           "name": "clickLongTerm",
           "signature": "async clickLongTerm()",
-          "startLine": 72,
-          "endLine": 74
+          "startLine": 82,
+          "endLine": 84
         },
         {
           "name": "getPrimaryTabLink",
           "signature": "getPrimaryTabLink(name: string)",
-          "startLine": 76,
-          "endLine": 78
+          "startLine": 86,
+          "endLine": 88
         },
         {
           "name": "clickPrimaryTab",
           "signature": "async clickPrimaryTab(name: string)",
-          "startLine": 80,
-          "endLine": 82
+          "startLine": 90,
+          "endLine": 92
         },
         {
           "name": "clickTemp",
           "signature": "async clickTemp()",
-          "startLine": 84,
-          "endLine": 86
+          "startLine": 94,
+          "endLine": 96
         },
         {
           "name": "clickClient",
           "signature": "async clickClient()",
-          "startLine": 88,
-          "endLine": 90
+          "startLine": 98,
+          "endLine": 100
+        },
+        {
+          "name": "clickReports",
+          "signature": "async clickReports()",
+          "startLine": 102,
+          "endLine": 104
         },
         {
           "name": "clickAdmin",
           "signature": "async clickAdmin()",
-          "startLine": 92,
-          "endLine": 94
+          "startLine": 106,
+          "endLine": 108
         },
         {
           "name": "clickLogout",
           "signature": "async clickLogout()",
-          "startLine": 96,
-          "endLine": 98
+          "startLine": 110,
+          "endLine": 112
         },
         {
           "name": "getPrimaryTabNames",
           "signature": "async getPrimaryTabNames()",
-          "startLine": 100,
-          "endLine": 109
+          "startLine": 114,
+          "endLine": 123
         },
         {
           "name": "isTabActive",
           "signature": "async isTabActive(tabLocator: Locator)",
-          "startLine": 111,
-          "endLine": 115
+          "startLine": 125,
+          "endLine": 129
         },
         {
           "name": "reloadPage",
           "signature": "async reloadPage()",
-          "startLine": 117,
-          "endLine": 119
+          "startLine": 131,
+          "endLine": 133
         },
         {
           "name": "goBack",
           "signature": "async goBack()",
-          "startLine": 121,
-          "endLine": 123
+          "startLine": 135,
+          "endLine": 137
         },
         {
           "name": "goForward",
           "signature": "async goForward()",
-          "startLine": 125,
-          "endLine": 127
+          "startLine": 139,
+          "endLine": 141
         }
       ],
       "signature": "class NavigationPage extends BasePage",
-      "code": "export class NavigationPage extends BasePage {\n  readonly navContainer: Locator;\n  readonly appShellRoot: Locator;\n  readonly homeLink: Locator;\n  readonly ordersLink: Locator;\n  readonly longTermLink: Locator;\n  readonly tempLink: Locator;\n  readonly clientLink: Locator;\n  readonly adminLink: Locator;\n  readonly headerLogo: Locator;\n  readonly logoutButton: Locator;\n  readonly userIdentity: Locat...",
+      "code": "export class NavigationPage extends BasePage {\n  readonly navContainer: Locator;\n  readonly appShellRoot: Locator;\n  readonly homeLink: Locator;\n  readonly ordersLink: Locator;\n  readonly longTermLink: Locator;\n  readonly tempLink: Locator;\n  readonly clientLink: Locator;\n  readonly reportsLink: Locator;\n  readonly adminLink: Locator;\n  readonly headerLogo: Locator;\n  readonly logoutButton: Locato...",
       "corpus": "code",
-      "contentHash": "01a77a40925b67cb"
+      "contentHash": "ee55e5d38a2bb1e1"
     },
     {
       "id": "pages/NavigationPage.ts#NavigationPage.gotoHome",
@@ -5001,8 +5020,8 @@
       "kind": "method",
       "parent": "NavigationPage",
       "name": "gotoHome",
-      "startLine": 36,
-      "endLine": 38,
+      "startLine": 42,
+      "endLine": 44,
       "signature": "async gotoHome()",
       "locatorsUsed": [],
       "code": "async gotoHome(): Promise<void> {\n    await this.navigate('/');\n  }",
@@ -5015,8 +5034,8 @@
       "kind": "method",
       "parent": "NavigationPage",
       "name": "gotoOrders",
-      "startLine": 40,
-      "endLine": 42,
+      "startLine": 46,
+      "endLine": 48,
       "signature": "async gotoOrders()",
       "locatorsUsed": [],
       "code": "async gotoOrders(): Promise<void> {\n    await this.navigate('/orders');\n  }",
@@ -5029,8 +5048,8 @@
       "kind": "method",
       "parent": "NavigationPage",
       "name": "gotoLongTerm",
-      "startLine": 44,
-      "endLine": 46,
+      "startLine": 50,
+      "endLine": 52,
       "signature": "async gotoLongTerm()",
       "locatorsUsed": [],
       "code": "async gotoLongTerm(): Promise<void> {\n    await this.navigate('/long-term');\n  }",
@@ -5043,8 +5062,8 @@
       "kind": "method",
       "parent": "NavigationPage",
       "name": "gotoTemp",
-      "startLine": 48,
-      "endLine": 50,
+      "startLine": 54,
+      "endLine": 56,
       "signature": "async gotoTemp()",
       "locatorsUsed": [],
       "code": "async gotoTemp(): Promise<void> {\n    await this.navigate('/temp');\n  }",
@@ -5057,8 +5076,8 @@
       "kind": "method",
       "parent": "NavigationPage",
       "name": "gotoClient",
-      "startLine": 52,
-      "endLine": 54,
+      "startLine": 58,
+      "endLine": 60,
       "signature": "async gotoClient()",
       "locatorsUsed": [],
       "code": "async gotoClient(): Promise<void> {\n    await this.navigate('/client');\n  }",
@@ -5066,13 +5085,27 @@
       "contentHash": "306edb2db6409bd9"
     },
     {
+      "id": "pages/NavigationPage.ts#NavigationPage.gotoReports",
+      "file": "pages/NavigationPage.ts",
+      "kind": "method",
+      "parent": "NavigationPage",
+      "name": "gotoReports",
+      "startLine": 62,
+      "endLine": 64,
+      "signature": "async gotoReports()",
+      "locatorsUsed": [],
+      "code": "async gotoReports(): Promise<void> {\n    await this.navigate('/reports');\n  }",
+      "corpus": "code",
+      "contentHash": "4e814c4033ed8319"
+    },
+    {
       "id": "pages/NavigationPage.ts#NavigationPage.gotoAdmin",
       "file": "pages/NavigationPage.ts",
       "kind": "method",
       "parent": "NavigationPage",
       "name": "gotoAdmin",
-      "startLine": 56,
-      "endLine": 58,
+      "startLine": 66,
+      "endLine": 68,
       "signature": "async gotoAdmin()",
       "locatorsUsed": [],
       "code": "async gotoAdmin(): Promise<void> {\n    await this.navigate('/admin');\n  }",
@@ -5085,8 +5118,8 @@
       "kind": "method",
       "parent": "NavigationPage",
       "name": "gotoAdminUsers",
-      "startLine": 60,
-      "endLine": 62,
+      "startLine": 70,
+      "endLine": 72,
       "signature": "async gotoAdminUsers()",
       "locatorsUsed": [],
       "code": "async gotoAdminUsers(): Promise<void> {\n    await this.navigate('/admin/users');\n  }",
@@ -5099,8 +5132,8 @@
       "kind": "method",
       "parent": "NavigationPage",
       "name": "clickHome",
-      "startLine": 64,
-      "endLine": 66,
+      "startLine": 74,
+      "endLine": 76,
       "signature": "async clickHome()",
       "locatorsUsed": [],
       "code": "async clickHome(): Promise<void> {\n    await this.homeLink.click();\n  }",
@@ -5113,8 +5146,8 @@
       "kind": "method",
       "parent": "NavigationPage",
       "name": "clickOrders",
-      "startLine": 68,
-      "endLine": 70,
+      "startLine": 78,
+      "endLine": 80,
       "signature": "async clickOrders()",
       "locatorsUsed": [],
       "code": "async clickOrders(): Promise<void> {\n    await this.ordersLink.click();\n  }",
@@ -5127,8 +5160,8 @@
       "kind": "method",
       "parent": "NavigationPage",
       "name": "clickLongTerm",
-      "startLine": 72,
-      "endLine": 74,
+      "startLine": 82,
+      "endLine": 84,
       "signature": "async clickLongTerm()",
       "locatorsUsed": [],
       "code": "async clickLongTerm(): Promise<void> {\n    await this.longTermLink.click();\n  }",
@@ -5141,8 +5174,8 @@
       "kind": "method",
       "parent": "NavigationPage",
       "name": "getPrimaryTabLink",
-      "startLine": 76,
-      "endLine": 78,
+      "startLine": 86,
+      "endLine": 88,
       "signature": "getPrimaryTabLink(name: string)",
       "locatorsUsed": [
         "this.page.getByRole('link', { name, exact: true })"
@@ -5157,8 +5190,8 @@
       "kind": "method",
       "parent": "NavigationPage",
       "name": "clickPrimaryTab",
-      "startLine": 80,
-      "endLine": 82,
+      "startLine": 90,
+      "endLine": 92,
       "signature": "async clickPrimaryTab(name: string)",
       "locatorsUsed": [],
       "code": "async clickPrimaryTab(name: string): Promise<void> {\n    await this.getPrimaryTabLink(name).click();\n  }",
@@ -5171,8 +5204,8 @@
       "kind": "method",
       "parent": "NavigationPage",
       "name": "clickTemp",
-      "startLine": 84,
-      "endLine": 86,
+      "startLine": 94,
+      "endLine": 96,
       "signature": "async clickTemp()",
       "locatorsUsed": [],
       "code": "async clickTemp(): Promise<void> {\n    await this.tempLink.click();\n  }",
@@ -5185,8 +5218,8 @@
       "kind": "method",
       "parent": "NavigationPage",
       "name": "clickClient",
-      "startLine": 88,
-      "endLine": 90,
+      "startLine": 98,
+      "endLine": 100,
       "signature": "async clickClient()",
       "locatorsUsed": [],
       "code": "async clickClient(): Promise<void> {\n    await this.clientLink.click();\n  }",
@@ -5194,13 +5227,27 @@
       "contentHash": "7e3164ce2010f16f"
     },
     {
+      "id": "pages/NavigationPage.ts#NavigationPage.clickReports",
+      "file": "pages/NavigationPage.ts",
+      "kind": "method",
+      "parent": "NavigationPage",
+      "name": "clickReports",
+      "startLine": 102,
+      "endLine": 104,
+      "signature": "async clickReports()",
+      "locatorsUsed": [],
+      "code": "async clickReports(): Promise<void> {\n    await this.reportsLink.click();\n  }",
+      "corpus": "code",
+      "contentHash": "40910a940df7a138"
+    },
+    {
       "id": "pages/NavigationPage.ts#NavigationPage.clickAdmin",
       "file": "pages/NavigationPage.ts",
       "kind": "method",
       "parent": "NavigationPage",
       "name": "clickAdmin",
-      "startLine": 92,
-      "endLine": 94,
+      "startLine": 106,
+      "endLine": 108,
       "signature": "async clickAdmin()",
       "locatorsUsed": [],
       "code": "async clickAdmin(): Promise<void> {\n    await this.adminLink.click();\n  }",
@@ -5213,8 +5260,8 @@
       "kind": "method",
       "parent": "NavigationPage",
       "name": "clickLogout",
-      "startLine": 96,
-      "endLine": 98,
+      "startLine": 110,
+      "endLine": 112,
       "signature": "async clickLogout()",
       "locatorsUsed": [],
       "code": "async clickLogout(): Promise<void> {\n    await this.logoutButton.click();\n  }",
@@ -5227,8 +5274,8 @@
       "kind": "method",
       "parent": "NavigationPage",
       "name": "getPrimaryTabNames",
-      "startLine": 100,
-      "endLine": 109,
+      "startLine": 114,
+      "endLine": 123,
       "signature": "async getPrimaryTabNames()",
       "locatorsUsed": [
         "this.navContainer.locator('a')"
@@ -5243,8 +5290,8 @@
       "kind": "method",
       "parent": "NavigationPage",
       "name": "isTabActive",
-      "startLine": 111,
-      "endLine": 115,
+      "startLine": 125,
+      "endLine": 129,
       "signature": "async isTabActive(tabLocator: Locator)",
       "locatorsUsed": [],
       "code": "async isTabActive(tabLocator: Locator): Promise<boolean> {\n    const ariaCurrent = await tabLocator.getAttribute('aria-current');\n    const className = await tabLocator.getAttribute('class');\n    return ariaCurrent === 'page' || (className ? className.includes('border-blue-900') : false);\n  }",
@@ -5257,8 +5304,8 @@
       "kind": "method",
       "parent": "NavigationPage",
       "name": "reloadPage",
-      "startLine": 117,
-      "endLine": 119,
+      "startLine": 131,
+      "endLine": 133,
       "signature": "async reloadPage()",
       "locatorsUsed": [],
       "code": "async reloadPage(): Promise<void> {\n    await this.page.reload({ waitUntil: 'domcontentloaded' });\n  }",
@@ -5271,8 +5318,8 @@
       "kind": "method",
       "parent": "NavigationPage",
       "name": "goBack",
-      "startLine": 121,
-      "endLine": 123,
+      "startLine": 135,
+      "endLine": 137,
       "signature": "async goBack()",
       "locatorsUsed": [],
       "code": "async goBack(): Promise<void> {\n    await this.page.goBack();\n  }",
@@ -5285,8 +5332,8 @@
       "kind": "method",
       "parent": "NavigationPage",
       "name": "goForward",
-      "startLine": 125,
-      "endLine": 127,
+      "startLine": 139,
+      "endLine": 141,
       "signature": "async goForward()",
       "locatorsUsed": [],
       "code": "async goForward(): Promise<void> {\n    await this.page.goForward();\n  }",
@@ -11229,14 +11276,11 @@
       "name": "TC-08 - Successful Temp record creation and persistence",
       "startLine": 88,
       "endLine": 102,
-      "fixtures": [
-        "authenticatedAddTempPage",
-        "cleanup"
-      ],
+      "fixtures": [],
       "locatorsUsed": [],
-      "code": "test('TC-08 - Successful Temp record creation and persistence', async ({ authenticatedAddTempPage, cleanup }) => {\n    const newTemp = addTempData.generateTemp('persist');\n    await authenticatedAddTempPage.fillForm(newTemp);\n\n    const { status, body } = await authenticatedAddTempPage.saveAndInterceptApiResponse();\n    cleanup.trackTemp(body?.id);\n    expect(status).toBe(201);\n    expect(body.firstName).toBe(newTemp.firstName);\n    expect(body.lastName).toBe(newTemp.lastName);\n    expect(body.email).toBe(newTemp.email);\n    expect(body.zip).toBe(newTemp.zip);\n    expect(body.county).toBe(newTemp.county);\n\n    await expect(authenticatedAddTempPage.successBanner).toBeVisible();\n  })",
+      "code": "test('TC-08 - Successful Temp record creation and persistence', { tag: '@smoke' }, async ({ authenticatedAddTempPage, cleanup }) => {\n    const newTemp = addTempData.generateTemp('persist');\n    await authenticatedAddTempPage.fillForm(newTemp);\n\n    const { status, body } = await authenticatedAddTempPage.saveAndInterceptApiResponse();\n    cleanup.trackTemp(body?.id);\n    expect(status).toBe(201);\n    expect(body.firstName).toBe(newTemp.firstName);\n    expect(body.lastName).toBe(newTemp.lastName);\n    expect(body.email).toBe(newTemp.email);\n    expect(body.zip).toBe(newTemp.zip);\n    expect(body.county).toBe(newTemp.county);\n\n    await expect(authenticatedAddTempPage.successBanner).toBeVisible();\n  })",
       "corpus": "code",
-      "contentHash": "4120ab5413c21710"
+      "contentHash": "399b5931dfb2a1a7"
     },
     {
       "id": "tests/addTemp.spec.ts#TC-09_-_Cancel_button_discards_input_and_redirects",
@@ -11311,13 +11355,11 @@
       "name": "TC-13 - County reset on ZIP change or clearance (CTMQ-25 regression prevention)",
       "startLine": 146,
       "endLine": 163,
-      "fixtures": [
-        "authenticatedAddTempPage"
-      ],
+      "fixtures": [],
       "locatorsUsed": [],
-      "code": "test('TC-13 - County reset on ZIP change or clearance (CTMQ-25 regression prevention)', async ({ authenticatedAddTempPage }) => {\n    // 1. Enter valid ZIP\n    await authenticatedAddTempPage.fillZip(addTempData.zipLookups.singleMatchHampden.zip);\n    await expect(authenticatedAddTempPage.countySelect).toHaveValue(addTempData.zipLookups.singleMatchHampden.county);\n\n    // 2. Clear ZIP -> County must reset immediately\n    await authenticatedAddTempPage.clearZip();\n    await expect(authenticatedAddTempPage.countySelect).toHaveValue('');\n\n    // 3. Enter valid ZIP again\n    await authenticatedAddTempPage.fillZip(addTempData.zipLookups.singleMatchBeverlyHills.zip);\n    await expect(authenticatedAddTempPage.countySelect).toHaveValue(addTempData.zipLookups.singleMatchBeverlyHills.county);\n\n    // 4. Change to unknown ZIP -> County must not retain previous county\n    await authenticatedAddTempPage.fillZip(addTempData.zipLookups.unknownZip);\n    await expect(authenticatedAddTempPage.countySelect).toHaveValue('');\n    await expect(authenticatedAddTempPage.noCountyFoundMessage).toBeVisible();\n  })",
+      "code": "test('TC-13 - County reset on ZIP change or clearance (CTMQ-25 regression prevention)', { tag: '@CTMQ-25' }, async ({ authenticatedAddTempPage }) => {\n    // 1. Enter valid ZIP\n    await authenticatedAddTempPage.fillZip(addTempData.zipLookups.singleMatchHampden.zip);\n    await expect(authenticatedAddTempPage.countySelect).toHaveValue(addTempData.zipLookups.singleMatchHampden.county);\n\n    // 2. Clear ZIP -> County must reset immediately\n    await authenticatedAddTempPage.clearZip();\n    await expect(authenticatedAddTempPage.countySelect).toHaveValue('');\n\n    // 3. Enter valid ZIP again\n    await authenticatedAddTempPage.fillZip(addTempData.zipLookups.singleMatchBeverlyHills.zip);\n    await expect(authenticatedAddTempPage.countySelect).toHaveValue(addTempData.zipLookups.singleMatchBeverlyHills.county);\n\n    // 4. Change to unknown ZIP -> County must not retain previous county\n    await authenticatedAddTempPage.fillZip(addTempData.zipLookups.unknownZip);\n    await expect(authenticatedAddTempPage.countySelect).toHaveValue('');\n    await expect(authenticatedAddTempPage.noCountyFoundMessage).toBeVisible();\n  })",
       "corpus": "code",
-      "contentHash": "83571d2008535862"
+      "contentHash": "293815401ae1a7b6"
     },
     {
       "id": "tests/addTemp.spec.ts#TC-14_-_Route_protection_for_unauthenticated_acces",
@@ -11495,16 +11537,11 @@
       "name": "TC-03 - Successful creation of active Staffing Admin account",
       "startLine": 34,
       "endLine": 49,
-      "fixtures": [
-        "authenticatedAddUserPage",
-        "userManagerPage",
-        "page",
-        "cleanup"
-      ],
+      "fixtures": [],
       "locatorsUsed": [],
-      "code": "test('TC-03 - Successful creation of active Staffing Admin account', async ({ authenticatedAddUserPage, userManagerPage, page, cleanup }) => {\n    const newUser = addUserData.generateUser('act');\n    await authenticatedAddUserPage.fillForm({\n      ...newUser,\n      status: addUserData.statuses.active,\n    });\n\n    const { status, body } = await authenticatedAddUserPage.saveAndInterceptApiResponse();\n    cleanup.trackUser(body?.id);\n    expect(status).toBe(201);\n    expect(body.username).toBe(newUser.username);\n    expect(body.isActive).toBe(true);\n\n    await expect(page).toHaveURL(new RegExp(addUserData.urls.userManager));\n    await expect(userManagerPage.userCreatedBanner).toBeVisible();\n  })",
+      "code": "test('TC-03 - Successful creation of active Staffing Admin account', { tag: '@smoke' }, async ({ authenticatedAddUserPage, userManagerPage, page, cleanup }) => {\n    const newUser = addUserData.generateUser('act');\n    await authenticatedAddUserPage.fillForm({\n      ...newUser,\n      status: addUserData.statuses.active,\n    });\n\n    const { status, body } = await authenticatedAddUserPage.saveAndInterceptApiResponse();\n    cleanup.trackUser(body?.id);\n    expect(status).toBe(201);\n    expect(body.username).toBe(newUser.username);\n    expect(body.isActive).toBe(true);\n\n    await expect(page).toHaveURL(new RegExp(addUserData.urls.userManager));\n    await expect(userManagerPage.userCreatedBanner).toBeVisible();\n  })",
       "corpus": "code",
-      "contentHash": "bc5caa7a9d1a44af"
+      "contentHash": "098caabec1a03b74"
     },
     {
       "id": "tests/addUser.spec.ts#TC-04_-_Successful_creation_of_inactive_Staffing_A",
@@ -12088,13 +12125,11 @@
       "name": "TC-04 - Verify vertical sequence and text of all 5 setting items",
       "startLine": 28,
       "endLine": 33,
-      "fixtures": [
-        "authenticatedAdminPage"
-      ],
+      "fixtures": [],
       "locatorsUsed": [],
-      "code": "test('TC-04 - Verify vertical sequence and text of all 5 setting items', async ({ authenticatedAdminPage }) => {\n    await expect(authenticatedAdminPage.generalSettingItems).toHaveCount(adminGeneralSettingsData.settingItems.length);\n\n    const displayedItems = await authenticatedAdminPage.getGeneralSettingItemTexts();\n    expect(displayedItems).toEqual(adminGeneralSettingsData.settingItems);\n  })",
+      "code": "test('TC-04 - Verify vertical sequence and text of all 5 setting items', { tag: '@smoke' }, async ({ authenticatedAdminPage }) => {\n    await expect(authenticatedAdminPage.generalSettingItems).toHaveCount(adminGeneralSettingsData.settingItems.length);\n\n    const displayedItems = await authenticatedAdminPage.getGeneralSettingItemTexts();\n    expect(displayedItems).toEqual(adminGeneralSettingsData.settingItems);\n  })",
       "corpus": "code",
-      "contentHash": "11092684f8a02cf3"
+      "contentHash": "e27304d0c16a01d9"
     },
     {
       "id": "tests/adminGeneralSettings.spec.ts#TC-05_-_Verify_link_aesthetics_and_interactive_sty",
@@ -12532,14 +12567,11 @@
       "name": "TC-01 - Verify top-level Admin primary nav navigates to /admin landing page",
       "startLine": 6,
       "endLine": 11,
-      "fixtures": [
-        "authenticatedNavigationPage",
-        "page"
-      ],
+      "fixtures": [],
       "locatorsUsed": [],
-      "code": "test('TC-01 - Verify top-level Admin primary nav navigates to /admin landing page', async ({ authenticatedNavigationPage, page }) => {\n    await authenticatedNavigationPage.clickAdmin();\n\n    await expect(page).toHaveURL(/\\/admin$/);\n    await expect(authenticatedNavigationPage.adminLink).toHaveAttribute('aria-current', 'page');\n  })",
+      "code": "test('TC-01 - Verify top-level Admin primary nav navigates to /admin landing page', { tag: '@smoke' }, async ({ authenticatedNavigationPage, page }) => {\n    await authenticatedNavigationPage.clickAdmin();\n\n    await expect(page).toHaveURL(/\\/admin$/);\n    await expect(authenticatedNavigationPage.adminLink).toHaveAttribute('aria-current', 'page');\n  })",
       "corpus": "code",
-      "contentHash": "bb250d30625a454a"
+      "contentHash": "bdccbe8531ab182c"
     },
     {
       "id": "tests/adminNavigation.spec.ts#TC-02_-_Verify_Admin_landing_page_shell_and_conten",
@@ -12582,15 +12614,11 @@
       "name": "TC-04 - Verify clicking User Manager sub-tab navigates to /admin/users",
       "startLine": 39,
       "endLine": 47,
-      "fixtures": [
-        "authenticatedAdminPage",
-        "userManagerPage",
-        "page"
-      ],
+      "fixtures": [],
       "locatorsUsed": [],
-      "code": "test('TC-04 - Verify clicking User Manager sub-tab navigates to /admin/users', async ({ authenticatedAdminPage, userManagerPage, page }) => {\n    await authenticatedAdminPage.gotoAdmin();\n    await authenticatedAdminPage.clickUserManagerSubTab();\n\n    await expect(page).toHaveURL(new RegExp(adminNavData.urls.adminUsers));\n    await expect(userManagerPage.pageHeading).toBeVisible();\n    await expect(userManagerPage.searchInput).toBeVisible();\n    await expect(userManagerPage.addUserButton).toBeVisible();\n  })",
+      "code": "test('TC-04 - Verify clicking User Manager sub-tab navigates to /admin/users', { tag: '@smoke' }, async ({ authenticatedAdminPage, userManagerPage, page }) => {\n    await authenticatedAdminPage.gotoAdmin();\n    await authenticatedAdminPage.clickUserManagerSubTab();\n\n    await expect(page).toHaveURL(new RegExp(adminNavData.urls.adminUsers));\n    await expect(userManagerPage.pageHeading).toBeVisible();\n    await expect(userManagerPage.searchInput).toBeVisible();\n    await expect(userManagerPage.addUserButton).toBeVisible();\n  })",
       "corpus": "code",
-      "contentHash": "7252b77afe030ab9"
+      "contentHash": "e83d8fb8235910ba"
     },
     {
       "id": "tests/adminNavigation.spec.ts#TC-05_-_Verify_active_styling_on_top-level_Admin_t",
@@ -13014,14 +13042,11 @@
       "name": "TC-08 - Verify successful creation of a new Certification with mapped specialties and active status",
       "startLine": 121,
       "endLine": 156,
-      "fixtures": [
-        "authenticatedCertificationsPage",
-        "cleanup"
-      ],
+      "fixtures": [],
       "locatorsUsed": [],
-      "code": "test('TC-08 - Verify successful creation of a new Certification with mapped specialties and active status', async ({\n    authenticatedCertificationsPage,\n    cleanup,\n  }) => {\n    cleanup.trackCreated('certification');\n    const certName = `${certificationsData.testPayloads.validWithMapping.namePrefix}${Date.now()}`;\n    const specialties = certificationsData.testPayloads.validWithMapping.specialties;\n\n    await authenticatedCertificationsPage.createCertification(\n      certName,\n      specialties,\n      certificationsData.testPayloads.validWithMapping.status\n    );\n\n    // Modal closes\n    await expect(authenticatedCertificationsPage.modalDialog).toBeHidden();\n\n    // Success banner appears\n    await expect(authenticatedCertificationsPage.feedbackBanner).toBeVisible();\n    await expect(authenticatedCertificationsPage.feedbackBanner).toContainText(\n      certificationsData.validationMessages.createSuccess\n    );\n\n    // Verify row in table\n    const certRow = authenticatedCertificationsPage.getCertRow(certName);\n    await expect(certRow).toBeVisible();\n\n    // Verify mapped specialties text and active status pill\n    const mappingText = await authenticatedCertificationsPage.getMappedSpecialtiesFor(certName);\n    for (const spec of specialties) {\n      expect(mappingText).toContain(spec);\n    }\n\n    const statusPill = await authenticatedCertificationsPage.getStatusPillFor(certName);\n    await expect(statusPill).toHaveText(certificationsData.status.active);\n  })",
+      "code": "test('TC-08 - Verify successful creation of a new Certification with mapped specialties and active status', { tag: '@smoke' }, async ({\n    authenticatedCertificationsPage,\n    cleanup,\n  }) => {\n    cleanup.trackCreated('certification');\n    const certName = `${certificationsData.testPayloads.validWithMapping.namePrefix}${Date.now()}`;\n    const specialties = certificationsData.testPayloads.validWithMapping.specialties;\n\n    await authenticatedCertificationsPage.createCertification(\n      certName,\n      specialties,\n      certificationsData.testPayloads.validWithMapping.status\n    );\n\n    // Modal closes\n    await expect(authenticatedCertificationsPage.modalDialog).toBeHidden();\n\n    // Success banner appears\n    await expect(authenticatedCertificationsPage.feedbackBanner).toBeVisible();\n    await expect(authenticatedCertificationsPage.feedbackBanner).toContainText(\n      certificationsData.validationMessages.createSuccess\n    );\n\n    // Verify row in table\n    const certRow = authenticatedCertificationsPage.getCertRow(certName);\n    await expect(certRow).toBeVisible();\n\n    // Verify mapped specialties text and active status pill\n    const mappingText = await authenticatedCertificationsPage.getMappedSpecialtiesFor(certName);\n    for (const spec of specialties) {\n      expect(mappingText).toContain(spec);\n    }\n\n    const statusPill = await authenticatedCertificationsPage.getStatusPillFor(certName);\n    await expect(statusPill).toHaveText(certificationsData.status.active);\n  })",
       "corpus": "code",
-      "contentHash": "ee266bc1e2599ee2"
+      "contentHash": "3549a6441f920768"
     },
     {
       "id": "tests/certifications.spec.ts#TC-09_-_Verify_creation_of_Certification_without_m",
@@ -13148,14 +13173,11 @@
       "name": "TC-02 - Successful Client creation and persistence",
       "startLine": 37,
       "endLine": 54,
-      "fixtures": [
-        "authenticatedClientDetailPage",
-        "cleanup"
-      ],
+      "fixtures": [],
       "locatorsUsed": [],
-      "code": "test('TC-02 - Successful Client creation and persistence', async ({ authenticatedClientDetailPage, cleanup }) => {\n    await authenticatedClientDetailPage.gotoAddClient();\n\n    const newClient = clientData.generateClient('create');\n    await authenticatedClientDetailPage.fillForm(newClient);\n\n    const { status, body } = await authenticatedClientDetailPage.saveAndInterceptPostResponse();\n    cleanup.trackClient(body?.id);\n    expect(status).toBe(201);\n    expect(body.fullName).toBe(newClient.fullName);\n    expect(body.email).toBe(newClient.email);\n    expect(body.city).toBe(newClient.city);\n    expect(body.state).toBe(newClient.state);\n    expect(body.zip).toBe(newClient.zip);\n    expect(body.status).toBe(newClient.status);\n\n    await expect(authenticatedClientDetailPage.createSuccessBanner).toBeVisible();\n  })",
+      "code": "test('TC-02 - Successful Client creation and persistence', { tag: '@smoke' }, async ({ authenticatedClientDetailPage, cleanup }) => {\n    await authenticatedClientDetailPage.gotoAddClient();\n\n    const newClient = clientData.generateClient('create');\n    await authenticatedClientDetailPage.fillForm(newClient);\n\n    const { status, body } = await authenticatedClientDetailPage.saveAndInterceptPostResponse();\n    cleanup.trackClient(body?.id);\n    expect(status).toBe(201);\n    expect(body.fullName).toBe(newClient.fullName);\n    expect(body.email).toBe(newClient.email);\n    expect(body.city).toBe(newClient.city);\n    expect(body.state).toBe(newClient.state);\n    expect(body.zip).toBe(newClient.zip);\n    expect(body.status).toBe(newClient.status);\n\n    await expect(authenticatedClientDetailPage.createSuccessBanner).toBeVisible();\n  })",
       "corpus": "code",
-      "contentHash": "88859c063a854eb8"
+      "contentHash": "677bcee7cdc24092"
     },
     {
       "id": "tests/clientManagement.spec.ts#TC-03_-_Client_listing_displays_persisted_records_",
@@ -13165,13 +13187,11 @@
       "name": "TC-03 - Client listing displays persisted records in correct column order",
       "startLine": 56,
       "endLine": 64,
-      "fixtures": [
-        "authenticatedClientPage"
-      ],
+      "fixtures": [],
       "locatorsUsed": [],
-      "code": "test('TC-03 - Client listing displays persisted records in correct column order', async ({ authenticatedClientPage }) => {\n    await authenticatedClientPage.gotoClient();\n\n    const headers = await authenticatedClientPage.getTableHeaders();\n    expect(headers).toEqual(clientData.tableHeaders);\n\n    const rowCount = await authenticatedClientPage.getRowCount();\n    expect(rowCount).toBeGreaterThanOrEqual(1);\n  })",
+      "code": "test('TC-03 - Client listing displays persisted records in correct column order', { tag: '@smoke' }, async ({ authenticatedClientPage }) => {\n    await authenticatedClientPage.gotoClient();\n\n    const headers = await authenticatedClientPage.getTableHeaders();\n    expect(headers).toEqual(clientData.tableHeaders);\n\n    const rowCount = await authenticatedClientPage.getRowCount();\n    expect(rowCount).toBeGreaterThanOrEqual(1);\n  })",
       "corpus": "code",
-      "contentHash": "6536d46a5a4153ed"
+      "contentHash": "87d5fd2806f4b3cd"
     },
     {
       "id": "tests/clientManagement.spec.ts#TC-04_-_Open_existing_Client_in_read-only_View_mod",
@@ -13199,14 +13219,11 @@
       "name": "TC-05 - Edit existing Client and save changes",
       "startLine": 78,
       "endLine": 98,
-      "fixtures": [
-        "authenticatedClientPage",
-        "clientDetailPage"
-      ],
+      "fixtures": [],
       "locatorsUsed": [],
-      "code": "test('TC-05 - Edit existing Client and save changes', async ({ authenticatedClientPage, clientDetailPage }) => {\n    await authenticatedClientPage.gotoClient();\n    await authenticatedClientPage.clickFirstRow();\n\n    await clientDetailPage.clickEdit();\n    const allEnabled = await clientDetailPage.areAllFieldsEnabled();\n    expect(allEnabled).toBe(true);\n\n    const updatedName = `Updated Client ${Date.now()}`;\n    await clientDetailPage.fullNameInput.fill(updatedName);\n\n    const { status, body } = await clientDetailPage.saveAndInterceptPutResponse();\n    expect(status).toBe(200);\n    expect(body.fullName).toBe(updatedName);\n\n    await expect(clientDetailPage.saveSuccessBanner).toBeVisible();\n    await expect(clientDetailPage.pageHeading).toHaveText(clientData.headings.viewClient);\n\n    const allDisabledAfterSave = await clientDetailPage.areAllFieldsDisabled();\n    expect(allDisabledAfterSave).toBe(true);\n  })",
+      "code": "test('TC-05 - Edit existing Client and save changes', { tag: '@smoke' }, async ({ authenticatedClientPage, clientDetailPage }) => {\n    await authenticatedClientPage.gotoClient();\n    await authenticatedClientPage.clickFirstRow();\n\n    await clientDetailPage.clickEdit();\n    const allEnabled = await clientDetailPage.areAllFieldsEnabled();\n    expect(allEnabled).toBe(true);\n\n    const updatedName = `Updated Client ${Date.now()}`;\n    await clientDetailPage.fullNameInput.fill(updatedName);\n\n    const { status, body } = await clientDetailPage.saveAndInterceptPutResponse();\n    expect(status).toBe(200);\n    expect(body.fullName).toBe(updatedName);\n\n    await expect(clientDetailPage.saveSuccessBanner).toBeVisible();\n    await expect(clientDetailPage.pageHeading).toHaveText(clientData.headings.viewClient);\n\n    const allDisabledAfterSave = await clientDetailPage.areAllFieldsDisabled();\n    expect(allDisabledAfterSave).toBe(true);\n  })",
       "corpus": "code",
-      "contentHash": "3d06a5d8df2b395e"
+      "contentHash": "9bc996a34321f3c4"
     },
     {
       "id": "tests/clientManagement.spec.ts#TC-06_-_Cancel_in_Edit_mode_discards_unsaved_chang",
@@ -13557,15 +13574,11 @@
       "name": "TC-02 - Client tab navigation and active tab indicator",
       "startLine": 24,
       "endLine": 35,
-      "fixtures": [
-        "authenticatedNavigationPage",
-        "clientPage",
-        "page"
-      ],
+      "fixtures": [],
       "locatorsUsed": [],
-      "code": "test('TC-02 - Client tab navigation and active tab indicator', async ({ authenticatedNavigationPage, clientPage, page }) => {\n    await authenticatedNavigationPage.clickClient();\n\n    await expect(page).toHaveURL(new RegExp(clientNavData.urls.client));\n    await expect(clientPage.pageHeading).toHaveText(clientNavData.headings.client);\n\n    await expect(authenticatedNavigationPage.clientLink).toHaveAttribute('aria-current', 'page');\n    await expect(authenticatedNavigationPage.clientLink).toHaveClass(clientNavData.styles.activeClassPattern);\n\n    await expect(authenticatedNavigationPage.tempLink).not.toHaveAttribute('aria-current', 'page');\n    await expect(authenticatedNavigationPage.tempLink).toHaveClass(clientNavData.styles.inactiveClassPattern);\n  })",
+      "code": "test('TC-02 - Client tab navigation and active tab indicator', { tag: '@smoke' }, async ({ authenticatedNavigationPage, clientPage, page }) => {\n    await authenticatedNavigationPage.clickClient();\n\n    await expect(page).toHaveURL(new RegExp(clientNavData.urls.client));\n    await expect(clientPage.pageHeading).toHaveText(clientNavData.headings.client);\n\n    await expect(authenticatedNavigationPage.clientLink).toHaveAttribute('aria-current', 'page');\n    await expect(authenticatedNavigationPage.clientLink).toHaveClass(clientNavData.styles.activeClassPattern);\n\n    await expect(authenticatedNavigationPage.tempLink).not.toHaveAttribute('aria-current', 'page');\n    await expect(authenticatedNavigationPage.tempLink).toHaveClass(clientNavData.styles.inactiveClassPattern);\n  })",
       "corpus": "code",
-      "contentHash": "d75543e0ffda4e5e"
+      "contentHash": "c83964543d0682df"
     },
     {
       "id": "tests/clientNavigation.spec.ts#TC-03_-___Add_Client_button_presence_and_visual_st",
@@ -13749,15 +13762,11 @@
       "name": "TC-05 - Verify confirming Delete for Temp record deletes record, redirects to /temp, and shows banner",
       "startLine": 184,
       "endLine": 211,
-      "fixtures": [
-        "authenticatedTempDetailPage",
-        "authenticatedTempPage",
-        "page"
-      ],
+      "fixtures": [],
       "locatorsUsed": [],
-      "code": "test('TC-05 - Verify confirming Delete for Temp record deletes record, redirects to /temp, and shows banner', async ({\n    authenticatedTempDetailPage,\n    authenticatedTempPage,\n    page,\n  }) => {\n    const seedTemp = await authenticatedTempDetailPage.createTempViaApi(\n      deleteConfirmationData.generateTemp('tc05')\n    );\n\n    await authenticatedTempDetailPage.gotoTempDetail(seedTemp.id);\n    await authenticatedTempDetailPage.clickDelete();\n\n    await expect(authenticatedTempDetailPage.deleteModal).toBeVisible();\n    await expect(authenticatedTempDetailPage.modalPrompt).toHaveText(deleteConfirmationData.modal.prompt);\n\n    const { status } = await authenticatedTempDetailPage.deleteAndInterceptResponse();\n    expect(status).toBe(200);\n\n    await expect(page).toHaveURL(new RegExp(deleteConfirmationData.urls.tempList));\n    await expect(authenticatedTempDetailPage.deleteSuccessBanner).toBeVisible();\n\n    // Verify deleted record no longer appears in listing\n    await authenticatedTempPage.searchInput.fill(seedTemp.email);\n    await authenticatedTempPage.searchButton.click();\n    await page.waitForTimeout(300);\n    const rowCount = await authenticatedTempPage.getRowCount();\n    expect(rowCount).toBe(0);\n  })",
+      "code": "test('TC-05 - Verify confirming Delete for Temp record deletes record, redirects to /temp, and shows banner', { tag: '@smoke' }, async ({\n    authenticatedTempDetailPage,\n    authenticatedTempPage,\n    page,\n  }) => {\n    const seedTemp = await authenticatedTempDetailPage.createTempViaApi(\n      deleteConfirmationData.generateTemp('tc05')\n    );\n\n    await authenticatedTempDetailPage.gotoTempDetail(seedTemp.id);\n    await authenticatedTempDetailPage.clickDelete();\n\n    await expect(authenticatedTempDetailPage.deleteModal).toBeVisible();\n    await expect(authenticatedTempDetailPage.modalPrompt).toHaveText(deleteConfirmationData.modal.prompt);\n\n    const { status } = await authenticatedTempDetailPage.deleteAndInterceptResponse();\n    expect(status).toBe(200);\n\n    await expect(page).toHaveURL(new RegExp(deleteConfirmationData.urls.tempList));\n    await expect(authenticatedTempDetailPage.deleteSuccessBanner).toBeVisible();\n\n    // Verify deleted record no longer appears in listing\n    await authenticatedTempPage.searchInput.fill(seedTemp.email);\n    await authenticatedTempPage.searchButton.click();\n    await page.waitForTimeout(300);\n    const rowCount = await authenticatedTempPage.getRowCount();\n    expect(rowCount).toBe(0);\n  })",
       "corpus": "code",
-      "contentHash": "55d5c934a1d234e1"
+      "contentHash": "8d72966b41fba66f"
     },
     {
       "id": "tests/deleteConfirmationFeedback.spec.ts#TC-06_-_Verify_confirming_Delete_for_Client_record",
@@ -13767,15 +13776,11 @@
       "name": "TC-06 - Verify confirming Delete for Client record deletes record, redirects to /client, and shows banner",
       "startLine": 213,
       "endLine": 238,
-      "fixtures": [
-        "authenticatedClientDetailPage",
-        "authenticatedClientPage",
-        "page"
-      ],
+      "fixtures": [],
       "locatorsUsed": [],
-      "code": "test('TC-06 - Verify confirming Delete for Client record deletes record, redirects to /client, and shows banner', async ({\n    authenticatedClientDetailPage,\n    authenticatedClientPage,\n    page,\n  }) => {\n    const seedClient = await authenticatedClientDetailPage.createClientViaApi(\n      deleteConfirmationData.generateClient('tc06')\n    );\n\n    await authenticatedClientDetailPage.gotoClientDetail(seedClient.id);\n    await authenticatedClientDetailPage.clickDelete();\n\n    await expect(authenticatedClientDetailPage.deleteModal).toBeVisible();\n    await expect(authenticatedClientDetailPage.modalPrompt).toHaveText(deleteConfirmationData.modal.prompt);\n\n    const { status } = await authenticatedClientDetailPage.deleteAndInterceptResponse();\n    expect(status).toBe(200);\n\n    await expect(page).toHaveURL(new RegExp(deleteConfirmationData.urls.clientList));\n    await expect(authenticatedClientDetailPage.deleteSuccessBanner).toBeVisible();\n\n    // Verify deleted record no longer appears in listing\n    await authenticatedClientPage.search(seedClient.fullName);\n    const rowCount = await authenticatedClientPage.getRowCount();\n    expect(rowCount).toBe(0);\n  })",
+      "code": "test('TC-06 - Verify confirming Delete for Client record deletes record, redirects to /client, and shows banner', { tag: '@smoke' }, async ({\n    authenticatedClientDetailPage,\n    authenticatedClientPage,\n    page,\n  }) => {\n    const seedClient = await authenticatedClientDetailPage.createClientViaApi(\n      deleteConfirmationData.generateClient('tc06')\n    );\n\n    await authenticatedClientDetailPage.gotoClientDetail(seedClient.id);\n    await authenticatedClientDetailPage.clickDelete();\n\n    await expect(authenticatedClientDetailPage.deleteModal).toBeVisible();\n    await expect(authenticatedClientDetailPage.modalPrompt).toHaveText(deleteConfirmationData.modal.prompt);\n\n    const { status } = await authenticatedClientDetailPage.deleteAndInterceptResponse();\n    expect(status).toBe(200);\n\n    await expect(page).toHaveURL(new RegExp(deleteConfirmationData.urls.clientList));\n    await expect(authenticatedClientDetailPage.deleteSuccessBanner).toBeVisible();\n\n    // Verify deleted record no longer appears in listing\n    await authenticatedClientPage.search(seedClient.fullName);\n    const rowCount = await authenticatedClientPage.getRowCount();\n    expect(rowCount).toBe(0);\n  })",
       "corpus": "code",
-      "contentHash": "d387aead0c46dc12"
+      "contentHash": "e195b0496a300ca2"
     },
     {
       "id": "tests/deleteConfirmationFeedback.spec.ts#TC-07_-_Verify_confirming_Delete_for_User_record_d",
@@ -13785,15 +13790,11 @@
       "name": "TC-07 - Verify confirming Delete for User record deletes record, redirects to /admin/users, and shows banner",
       "startLine": 240,
       "endLine": 264,
-      "fixtures": [
-        "authenticatedUserDetailPage",
-        "authenticatedUserManagerPage",
-        "page"
-      ],
+      "fixtures": [],
       "locatorsUsed": [],
-      "code": "test('TC-07 - Verify confirming Delete for User record deletes record, redirects to /admin/users, and shows banner', async ({\n    authenticatedUserDetailPage,\n    authenticatedUserManagerPage,\n    page,\n  }) => {\n    const seedUser = await authenticatedUserDetailPage.createUserViaApi(\n      deleteConfirmationData.generateUser('tc07')\n    );\n\n    await authenticatedUserDetailPage.gotoUserDetail(seedUser.id);\n    await authenticatedUserDetailPage.clickDelete();\n\n    await expect(authenticatedUserDetailPage.deleteModal).toBeVisible();\n    await expect(authenticatedUserDetailPage.modalPrompt).toHaveText(deleteConfirmationData.modal.prompt);\n\n    const { status } = await authenticatedUserDetailPage.deleteAndInterceptResponse();\n    expect(status).toBe(200);\n\n    await expect(page).toHaveURL(new RegExp(deleteConfirmationData.urls.userManager));\n    await expect(authenticatedUserDetailPage.deleteSuccessBanner).toBeVisible();\n\n    // Verify deleted user no longer appears in User Manager list\n    await authenticatedUserManagerPage.searchUser(seedUser.username);\n    await expect(authenticatedUserManagerPage.noUsersFoundRow).toBeVisible();\n  })",
+      "code": "test('TC-07 - Verify confirming Delete for User record deletes record, redirects to /admin/users, and shows banner', { tag: '@smoke' }, async ({\n    authenticatedUserDetailPage,\n    authenticatedUserManagerPage,\n    page,\n  }) => {\n    const seedUser = await authenticatedUserDetailPage.createUserViaApi(\n      deleteConfirmationData.generateUser('tc07')\n    );\n\n    await authenticatedUserDetailPage.gotoUserDetail(seedUser.id);\n    await authenticatedUserDetailPage.clickDelete();\n\n    await expect(authenticatedUserDetailPage.deleteModal).toBeVisible();\n    await expect(authenticatedUserDetailPage.modalPrompt).toHaveText(deleteConfirmationData.modal.prompt);\n\n    const { status } = await authenticatedUserDetailPage.deleteAndInterceptResponse();\n    expect(status).toBe(200);\n\n    await expect(page).toHaveURL(new RegExp(deleteConfirmationData.urls.userManager));\n    await expect(authenticatedUserDetailPage.deleteSuccessBanner).toBeVisible();\n\n    // Verify deleted user no longer appears in User Manager list\n    await authenticatedUserManagerPage.searchUser(seedUser.username);\n    await expect(authenticatedUserManagerPage.noUsersFoundRow).toBeVisible();\n  })",
       "corpus": "code",
-      "contentHash": "e579abd175ef2bae"
+      "contentHash": "9762f1a3eba2cf77"
     },
     {
       "id": "tests/deleteConfirmationFeedback.spec.ts#TC-08_-_Verify_self-deletion_prevention_guard__400",
@@ -13972,15 +13973,11 @@
       "name": "TC-03 - Create Temp page dynamically populates active Temp Status Options with \"Active\" default",
       "startLine": 185,
       "endLine": 212,
-      "fixtures": [
-        "authenticatedStatusOptionsPage",
-        "addTempPage",
-        "cleanup"
-      ],
+      "fixtures": [],
       "locatorsUsed": [],
-      "code": "test('TC-03 - Create Temp page dynamically populates active Temp Status Options with \"Active\" default', async ({\n    authenticatedStatusOptionsPage,\n    addTempPage,\n    cleanup,\n  }) => {\n    cleanup.trackCreated('statusOption');\n    const customTempStatus = statusOptionsData.dynamicDropdowns.generateShortStatus('Onb');\n\n    await authenticatedStatusOptionsPage.switchToTempTab();\n    await authenticatedStatusOptionsPage.createStatusOption(\n      customTempStatus,\n      statusOptionsData.testPayloads.tempOption.description,\n      statusOptionsData.status.active as 'Active'\n    );\n    await expect(authenticatedStatusOptionsPage.modalDialog).toBeHidden();\n\n    await addTempPage.gotoAddTemp();\n    await expect(addTempPage.pageHeading).toBeVisible();\n\n    const options = await addTempPage.getStatusOptionTexts();\n    for (const baseline of statusOptionsData.dynamicDropdowns.baselineStatuses) {\n      expect(options).toContain(baseline);\n    }\n    expect(options).toContain(customTempStatus);\n\n    const defaultSelected = await addTempPage.getSelectedStatus();\n    expect(defaultSelected).toBe(statusOptionsData.dynamicDropdowns.defaultStatus);\n  })",
+      "code": "test('TC-03 - Create Temp page dynamically populates active Temp Status Options with \"Active\" default', { tag: '@smoke' }, async ({\n    authenticatedStatusOptionsPage,\n    addTempPage,\n    cleanup,\n  }) => {\n    cleanup.trackCreated('statusOption');\n    const customTempStatus = statusOptionsData.dynamicDropdowns.generateShortStatus('Onb');\n\n    await authenticatedStatusOptionsPage.switchToTempTab();\n    await authenticatedStatusOptionsPage.createStatusOption(\n      customTempStatus,\n      statusOptionsData.testPayloads.tempOption.description,\n      statusOptionsData.status.active as 'Active'\n    );\n    await expect(authenticatedStatusOptionsPage.modalDialog).toBeHidden();\n\n    await addTempPage.gotoAddTemp();\n    await expect(addTempPage.pageHeading).toBeVisible();\n\n    const options = await addTempPage.getStatusOptionTexts();\n    for (const baseline of statusOptionsData.dynamicDropdowns.baselineStatuses) {\n      expect(options).toContain(baseline);\n    }\n    expect(options).toContain(customTempStatus);\n\n    const defaultSelected = await addTempPage.getSelectedStatus();\n    expect(defaultSelected).toBe(statusOptionsData.dynamicDropdowns.defaultStatus);\n  })",
       "corpus": "code",
-      "contentHash": "5755fb911df3b540"
+      "contentHash": "e31c1b189a600fdb"
     },
     {
       "id": "tests/dynamicStatusOptions.spec.ts#TC-04_-_Create_Client_page_dynamically_populates_a",
@@ -14302,14 +14299,11 @@
       "name": "TC-10 - User logout execution from full-width header",
       "startLine": 117,
       "endLine": 125,
-      "fixtures": [
-        "authenticatedLayoutPage",
-        "page"
-      ],
+      "fixtures": [],
       "locatorsUsed": [],
-      "code": "test('TC-10 - User logout execution from full-width header', async ({ authenticatedLayoutPage, page }) => {\n    await authenticatedLayoutPage.gotoHome();\n    await authenticatedLayoutPage.clickLogout();\n\n    await expect(page).toHaveURL(new RegExp(layoutData.urls.login));\n    await expect(authenticatedLayoutPage.header).not.toBeVisible();\n    await expect(authenticatedLayoutPage.logoutButton).not.toBeVisible();\n    await expect(authenticatedLayoutPage.headerLogo).not.toBeVisible();\n  })",
+      "code": "test('TC-10 - User logout execution from full-width header', { tag: '@smoke' }, async ({ authenticatedLayoutPage, page }) => {\n    await authenticatedLayoutPage.gotoHome();\n    await authenticatedLayoutPage.clickLogout();\n\n    await expect(page).toHaveURL(new RegExp(layoutData.urls.login));\n    await expect(authenticatedLayoutPage.header).not.toBeVisible();\n    await expect(authenticatedLayoutPage.logoutButton).not.toBeVisible();\n    await expect(authenticatedLayoutPage.headerLogo).not.toBeVisible();\n  })",
       "corpus": "code",
-      "contentHash": "d45b8d422ba64ba6"
+      "contentHash": "8d0efdd1e77d4c7d"
     },
     {
       "id": "tests/layoutFullWidth.spec.ts#TC-11_-_Absence_of_hardcoded_max-width_constraint_",
@@ -14448,13 +14442,11 @@
       "name": "TC-01 - Login page shows CTMQ logo in a centered card",
       "startLine": 5,
       "endLine": 15,
-      "fixtures": [
-        "loginPage"
-      ],
+      "fixtures": [],
       "locatorsUsed": [],
-      "code": "test('TC-01 - Login page shows CTMQ logo in a centered card', async ({ loginPage }) => {\n    await loginPage.gotoLoginPage();\n\n    await expect(loginPage.loginCard).toBeVisible();\n    await expect(loginPage.logo).toBeVisible();\n    await expect(loginPage.logo).toHaveAttribute('alt', authData.branding.logoAlt);\n    await expect(loginPage.logo).toHaveAttribute('src', new RegExp(authData.branding.logoSrcSubpath));\n    await expect(loginPage.usernameInput).toBeVisible();\n    await expect(loginPage.passwordInput).toBeVisible();\n    await expect(loginPage.loginButton).toBeVisible();\n  })",
+      "code": "test('TC-01 - Login page shows CTMQ logo in a centered card', { tag: '@smoke' }, async ({ loginPage }) => {\n    await loginPage.gotoLoginPage();\n\n    await expect(loginPage.loginCard).toBeVisible();\n    await expect(loginPage.logo).toBeVisible();\n    await expect(loginPage.logo).toHaveAttribute('alt', authData.branding.logoAlt);\n    await expect(loginPage.logo).toHaveAttribute('src', new RegExp(authData.branding.logoSrcSubpath));\n    await expect(loginPage.usernameInput).toBeVisible();\n    await expect(loginPage.passwordInput).toBeVisible();\n    await expect(loginPage.loginButton).toBeVisible();\n  })",
       "corpus": "code",
-      "contentHash": "32808d8f0cd03e4b"
+      "contentHash": "76fecea21b181011"
     },
     {
       "id": "tests/login.spec.ts#TC-02_-_Successful_login_with_valid_Staffing_Admin",
@@ -14464,14 +14456,11 @@
       "name": "TC-02 - Successful login with valid Staffing Admin credentials",
       "startLine": 17,
       "endLine": 29,
-      "fixtures": [
-        "loginPage",
-        "page"
-      ],
+      "fixtures": [],
       "locatorsUsed": [],
-      "code": "test('TC-02 - Successful login with valid Staffing Admin credentials', async ({ loginPage, page }) => {\n    await loginPage.gotoLoginPage();\n\n    const loginResponsePromise = page.waitForResponse(\n      (response) => response.url().includes('/api/auth/login') && response.request().method() === 'POST'\n    );\n\n    await loginPage.login(authData.validUser.username, authData.validUser.password);\n\n    const loginResponse = await loginResponsePromise;\n    expect(loginResponse.status()).toBe(200);\n    await expect(page).toHaveURL(/\\/(?!login).*/);\n  })",
+      "code": "test('TC-02 - Successful login with valid Staffing Admin credentials', { tag: '@smoke' }, async ({ loginPage, page }) => {\n    await loginPage.gotoLoginPage();\n\n    const loginResponsePromise = page.waitForResponse(\n      (response) => response.url().includes('/api/auth/login') && response.request().method() === 'POST'\n    );\n\n    await loginPage.login(authData.validUser.username, authData.validUser.password);\n\n    const loginResponse = await loginResponsePromise;\n    expect(loginResponse.status()).toBe(200);\n    await expect(page).toHaveURL(/\\/(?!login).*/);\n  })",
       "corpus": "code",
-      "contentHash": "78ac01c655f8e3c4"
+      "contentHash": "1d0641e745dd3002"
     },
     {
       "id": "tests/login.spec.ts#TC-03_-_Invalid_password_rejection",
@@ -14481,14 +14470,11 @@
       "name": "TC-03 - Invalid password rejection",
       "startLine": 31,
       "endLine": 40,
-      "fixtures": [
-        "loginPage",
-        "page"
-      ],
+      "fixtures": [],
       "locatorsUsed": [],
-      "code": "test('TC-03 - Invalid password rejection', async ({ loginPage, page }) => {\n    await loginPage.gotoLoginPage();\n\n    await loginPage.login(authData.validUser.username, authData.invalidUser.password);\n\n    await expect(loginPage.errorMessage).toBeVisible();\n    await expect(loginPage.errorMessage).toContainText(authData.messages.invalidCredentials);\n    await expect(loginPage.loginButton).toBeEnabled();\n    await expect(page).toHaveURL(/.*login.*/);\n  })",
+      "code": "test('TC-03 - Invalid password rejection', { tag: '@smoke' }, async ({ loginPage, page }) => {\n    await loginPage.gotoLoginPage();\n\n    await loginPage.login(authData.validUser.username, authData.invalidUser.password);\n\n    await expect(loginPage.errorMessage).toBeVisible();\n    await expect(loginPage.errorMessage).toContainText(authData.messages.invalidCredentials);\n    await expect(loginPage.loginButton).toBeEnabled();\n    await expect(page).toHaveURL(/.*login.*/);\n  })",
       "corpus": "code",
-      "contentHash": "cf9eef5072d2d4da"
+      "contentHash": "dc76c83ed87c28c8"
     },
     {
       "id": "tests/login.spec.ts#TC-04_-_Unknown_or_non-existent_username_rejection",
@@ -14838,14 +14824,11 @@
       "name": "TC-10 - Verify successful creation of Per Diem Order Type with default settings",
       "startLine": 152,
       "endLine": 175,
-      "fixtures": [
-        "authenticatedOrderTypesPage",
-        "cleanup"
-      ],
+      "fixtures": [],
       "locatorsUsed": [],
-      "code": "test('TC-10 - Verify successful creation of Per Diem Order Type with default settings', async ({\n    authenticatedOrderTypesPage,\n    cleanup,\n  }) => {\n    cleanup.trackCreated('orderType');\n    await authenticatedOrderTypesPage.clickPerDiemTab();\n    const uniqueName = `${orderTypesData.testPayloads.perDiemValidDefault.namePrefix}${Date.now()}`;\n\n    await authenticatedOrderTypesPage.createOrderType({\n      name: uniqueName,\n      status: orderTypesData.testPayloads.perDiemValidDefault.status,\n      isDefault: orderTypesData.testPayloads.perDiemValidDefault.isDefault,\n    });\n\n    await expect(authenticatedOrderTypesPage.modalDialog).toBeHidden();\n    await expect(authenticatedOrderTypesPage.feedbackBanner).toBeVisible();\n\n    await authenticatedOrderTypesPage.search(uniqueName);\n    const createdRow = authenticatedOrderTypesPage.getOrderTypeRow(uniqueName);\n    await expect(createdRow).toBeVisible();\n\n    const statusPill = await authenticatedOrderTypesPage.getStatusPillFor(uniqueName);\n    await expect(statusPill).toHaveText(orderTypesData.status.active);\n  })",
+      "code": "test('TC-10 - Verify successful creation of Per Diem Order Type with default settings', { tag: '@smoke' }, async ({\n    authenticatedOrderTypesPage,\n    cleanup,\n  }) => {\n    cleanup.trackCreated('orderType');\n    await authenticatedOrderTypesPage.clickPerDiemTab();\n    const uniqueName = `${orderTypesData.testPayloads.perDiemValidDefault.namePrefix}${Date.now()}`;\n\n    await authenticatedOrderTypesPage.createOrderType({\n      name: uniqueName,\n      status: orderTypesData.testPayloads.perDiemValidDefault.status,\n      isDefault: orderTypesData.testPayloads.perDiemValidDefault.isDefault,\n    });\n\n    await expect(authenticatedOrderTypesPage.modalDialog).toBeHidden();\n    await expect(authenticatedOrderTypesPage.feedbackBanner).toBeVisible();\n\n    await authenticatedOrderTypesPage.search(uniqueName);\n    const createdRow = authenticatedOrderTypesPage.getOrderTypeRow(uniqueName);\n    await expect(createdRow).toBeVisible();\n\n    const statusPill = await authenticatedOrderTypesPage.getStatusPillFor(uniqueName);\n    await expect(statusPill).toHaveText(orderTypesData.status.active);\n  })",
       "corpus": "code",
-      "contentHash": "81715d4724fcbbf1"
+      "contentHash": "43b1fbcd1960dc90"
     },
     {
       "id": "tests/orderTypes.spec.ts#TC-11_-_Verify_successful_creation_of_Per_Diem_Ord",
@@ -14962,14 +14945,11 @@
       "name": "TC-01/TC-02 - Verify Orders list layout, columns, clickable blue Order ID links, descending sort, unassigned Temp & auto-refresh after Save & Done / Save & New / Save & Clone",
       "startLine": 7,
       "endLine": 140,
-      "fixtures": [
-        "authenticatedOrdersPage",
-        "cleanup"
-      ],
+      "fixtures": [],
       "locatorsUsed": [],
-      "code": "test('TC-01/TC-02 - Verify Orders list layout, columns, clickable blue Order ID links, descending sort, unassigned Temp & auto-refresh after Save & Done / Save & New / Save & Clone', async ({\n    authenticatedOrdersPage,\n    cleanup,\n  }) => {\n    const tag = ordersData.generateRunTag('OrdQA');\n    const seed = await authenticatedOrdersPage.seedTestMasterDataViaApi(tag, cleanup);\n\n    // Seed 1 filled order (assigned Temp) and 1 open order (unassigned Temp = null)\n    const filledOrderRes = await authenticatedOrdersPage.createOrderViaApi({\n      clientId: seed.activeClientId,\n      tempId: seed.activeTempId,\n      jobDate: ordersData.sampleDates.filledOrder,\n      shiftOptionId: seed.shiftId,\n      startTime: seed.shiftStart24h,\n      endTime: seed.shiftEnd24h,\n      certification: seed.baseCertName,\n      specialty: seed.baseSpecName,\n      orderTypeId: seed.defaultOrderTypeId,\n    });\n    expect(filledOrderRes.status).toBe(201);\n    const filledOrderId = Number(filledOrderRes.data.id);\n    cleanup.trackOrder(filledOrderId);\n\n    const openOrderRes = await authenticatedOrdersPage.createOrderViaApi({\n      clientId: seed.activeClientId,\n      tempId: null,\n      jobDate: ordersData.sampleDates.openOrder,\n      shiftOptionId: seed.shiftId,\n      startTime: seed.shiftStart24h,\n      endTime: seed.shiftEnd24h,\n      certification: seed.altCertName,\n      specialty: seed.altSpecName,\n      orderTypeId: seed.defaultOrderTypeId,\n    });\n    expect(openOrderRes.status).toBe(201);\n    const openOrderId = Number(openOrderRes.data.id);\n    cleanup.trackOrder(openOrderId);\n\n    // TC-01: Navigate to /orders and verify layout, headers, blue Order ID button, descending order, unassigned Temp\n    await authenticatedOrdersPage.gotoOrdersAndWaitForList();\n    await expect(authenticatedOrdersPage.heading).toHaveText(ordersData.headings.page);\n    await expect(authenticatedOrdersPage.newButton).toBeVisible();\n    await expect(authenticatedOrdersPage.searchInput).toBeVisible();\n    await expect(authenticatedOrdersPage.listSearchButton).toBeVisible();\n\n    const layout = await authenticatedOrdersPage.getOrdersListLayoutSnapshot();\n    expect(layout.asideCount).toBe(0);\n    expect(layout.tableWrapperHasOverflowXAuto).toBe(true);\n    expect(layout.headers).toEqual([...ordersData.list.tableHeaders]);\n    expect(layout.paginationText).toMatch(/^Page \\d+ of \\d+ \\(\\d+ total\\)$/);\n\n    // Verify strictly descending unique numeric Order IDs with latest seeded orders on top\n    expect(layout.rowIds.length).toBeGreaterThanOrEqual(2);\n    for (let i = 1; i < layout.rowIds.length; i++) {\n      expect(layout.rowIds[i - 1]).toBeGreaterThan(layout.rowIds[i]);\n    }\n    expect(layout.rowIds[0]).toBe(openOrderId);\n    expect(layout.rowIds[1]).toBe(filledOrderId);\n\n    // Verify clickable blue Order ID link styling\n    expect(layout.firstOrderIdLink).not.toBeNull();\n    expect(layout.firstOrderIdLink!.tag).toBe('BUTTON');\n    expect(layout.firstOrderIdLink!.className).toContain('text-blue-600');\n    expect(layout.firstOrderIdLink!.cursor).toBe('pointer');\n\n    // Verify unassigned (open) and assigned rows render cleanly across all 8 columns\n    const openRowCells = await authenticatedOrdersPage.getRowCellsByOrderId(openOrderId);\n    expect(openRowCells[0]).toBe(String(openOrderId));\n    expect(openRowCells[1]).toBe(seed.activeClientName);\n    expect(openRowCells[2]).toBe(ordersData.list.unassignedTempDisplay);\n    expect(openRowCells[4]).toContain(seed.shiftName);\n    expect(openRowCells[5]).toBe(seed.altCertName);\n    expect(openRowCells[6]).toBe(seed.altSpecName);\n    expect(openRowCells[7]).toBe(seed.defaultOrderTypeName);\n\n    const filledRowCells = await authenticatedOrdersPage.getRowCellsByOrderId(filledOrderId);\n    expect(filledRowCells[2]).toBe(seed.activeTempFullName);\n\n    // TC-02a: Auto-refresh immediately after Save & Done\n    await authenticatedOrdersPage.openNewOrderModal();\n    await authenticatedOrdersPage.fillOrderForm({\n      clientSearchTerm: seed.activeClientName,\n      clientFullName: seed.activeClientName,\n      tempSearchTerm: seed.activeTempFirstName,\n      tempFullName: seed.activeTempFullName,\n      jobDate: ordersData.list.editDates.initial,\n      shiftLabel: seed.shiftName,\n      certification: seed.altCertName,\n      specialty: seed.altSpecName,\n    });\n    const saveDoneRes = await authenticatedOrdersPage.submitAndCaptureOrderResponse('Save & Done');\n    expect(saveDoneRes.status).toBe(201);\n    const saveDoneId = Number(saveDoneRes.body.id);\n    cleanup.trackOrder(saveDoneId);\n\n    await expect(authenticatedOrdersPage.modalDialog).toBeHidden();\n    await expect(authenticatedOrdersPage.pageFeedbackBanner).toContainText(ordersData.messages.createdOnPage);\n    await expect\n      .poll(async () => (await authenticatedOrdersPage.getVisibleOrderIds())[0])\n      .toBe(saveDoneId);\n\n    // TC-02b: Auto-refresh after Save & New + Save & Clone followed by Close\n    await authenticatedOrdersPage.openNewOrderModal();\n    await authenticatedOrdersPage.fillOrderForm({\n      clientSearchTerm: seed.activeClientName,\n      clientFullName: seed.activeClientName,\n      jobDate: ordersData.sampleDates.saveAndNew,\n      shiftLabel: seed.shiftName,\n      certification: seed.altCertName,\n      specialty: seed.altSpecName,\n    });\n    const saveNewRes = await authenticatedOrdersPage.submitAndCaptureOrderResponse('Save & New');\n    expect(saveNewRes.status).toBe(201);\n    const saveNewId = Number(saveNewRes.body.id);\n    cleanup.trackOrder(saveNewId);\n\n    await authenticatedOrdersPage.fillOrderForm({\n      clientSearchTerm: seed.activeClientName,\n      clientFullName: seed.activeClientName,\n      jobDate: ordersData.sampleDates.saveAndCloneInitial,\n      shiftLabel: seed.shiftName,\n      certification: seed.altCertName,\n      specialty: seed.altSpecName,\n    });\n    const saveCloneRes = await authenticatedOrdersPage.submitAndCaptureOrderResponse('Save & Clone');\n    expect(saveCloneRes.status).toBe(201);\n    const saveCloneId = Number(saveCloneRes.body.id);\n    cleanup.trackOrder(saveCloneId);\n\n    await authenticatedOrdersPage.closeModal();\n    await expect\n      .poll(async () => (await authenticatedOrdersPage.getVisibleOrderIds()).slice(0, 3))\n      .toEqual([saveCloneId, saveNewId, saveDoneId]);\n  })",
+      "code": "test('TC-01/TC-02 - Verify Orders list layout, columns, clickable blue Order ID links, descending sort, unassigned Temp & auto-refresh after Save & Done / Save & New / Save & Clone', { tag: '@smoke' }, async ({\n    authenticatedOrdersPage,\n    cleanup,\n  }) => {\n    const tag = ordersData.generateRunTag('OrdQA');\n    const seed = await authenticatedOrdersPage.seedTestMasterDataViaApi(tag, cleanup);\n\n    // Seed 1 filled order (assigned Temp) and 1 open order (unassigned Temp = null)\n    const filledOrderRes = await authenticatedOrdersPage.createOrderViaApi({\n      clientId: seed.activeClientId,\n      tempId: seed.activeTempId,\n      jobDate: ordersData.sampleDates.filledOrder,\n      shiftOptionId: seed.shiftId,\n      startTime: seed.shiftStart24h,\n      endTime: seed.shiftEnd24h,\n      certification: seed.baseCertName,\n      specialty: seed.baseSpecName,\n      orderTypeId: seed.defaultOrderTypeId,\n    });\n    expect(filledOrderRes.status).toBe(201);\n    const filledOrderId = Number(filledOrderRes.data.id);\n    cleanup.trackOrder(filledOrderId);\n\n    const openOrderRes = await authenticatedOrdersPage.createOrderViaApi({\n      clientId: seed.activeClientId,\n      tempId: null,\n      jobDate: ordersData.sampleDates.openOrder,\n      shiftOptionId: seed.shiftId,\n      startTime: seed.shiftStart24h,\n      endTime: seed.shiftEnd24h,\n      certification: seed.altCertName,\n      specialty: seed.altSpecName,\n      orderTypeId: seed.defaultOrderTypeId,\n    });\n    expect(openOrderRes.status).toBe(201);\n    const openOrderId = Number(openOrderRes.data.id);\n    cleanup.trackOrder(openOrderId);\n\n    // TC-01: Navigate to /orders and verify layout, headers, blue Order ID button, descending order, unassigned Temp\n    await authenticatedOrdersPage.gotoOrdersAndWaitForList();\n    await expect(authenticatedOrdersPage.heading).toHaveText(ordersData.headings.page);\n    await expect(authenticatedOrdersPage.newButton).toBeVisible();\n    await expect(authenticatedOrdersPage.searchInput).toBeVisible();\n    await expect(authenticatedOrdersPage.listSearchButton).toBeVisible();\n\n    const layout = await authenticatedOrdersPage.getOrdersListLayoutSnapshot();\n    expect(layout.asideCount).toBe(0);\n    expect(layout.tableWrapperHasOverflowXAuto).toBe(true);\n    expect(layout.headers).toEqual([...ordersData.list.tableHeaders]);\n    expect(layout.paginationText).toMatch(/^Page \\d+ of \\d+ \\(\\d+ total\\)$/);\n\n    // Verify strictly descending unique numeric Order IDs with latest seeded orders on top\n    expect(layout.rowIds.length).toBeGreaterThanOrEqual(2);\n    for (let i = 1; i < layout.rowIds.length; i++) {\n      expect(layout.rowIds[i - 1]).toBeGreaterThan(layout.rowIds[i]);\n    }\n    expect(layout.rowIds[0]).toBe(openOrderId);\n    expect(layout.rowIds[1]).toBe(filledOrderId);\n\n    // Verify clickable blue Order ID link styling\n    expect(layout.firstOrderIdLink).not.toBeNull();\n    expect(layout.firstOrderIdLink!.tag).toBe('BUTTON');\n    expect(layout.firstOrderIdLink!.className).toContain('text-blue-600');\n    expect(layout.firstOrderIdLink!.cursor).toBe('pointer');\n\n    // Verify unassigned (open) and assigned rows render cleanly across all 8 columns\n    const openRowCells = await authenticatedOrdersPage.getRowCellsByOrderId(openOrderId);\n    expect(openRowCells[0]).toBe(String(openOrderId));\n    expect(openRowCells[1]).toBe(seed.activeClientName);\n    expect(openRowCells[2]).toBe(ordersData.list.unassignedTempDisplay);\n    expect(openRowCells[4]).toContain(seed.shiftName);\n    expect(openRowCells[5]).toBe(seed.altCertName);\n    expect(openRowCells[6]).toBe(seed.altSpecName);\n    expect(openRowCells[7]).toBe(seed.defaultOrderTypeName);\n\n    const filledRowCells = await authenticatedOrdersPage.getRowCellsByOrderId(filledOrderId);\n    expect(filledRowCells[2]).toBe(seed.activeTempFullName);\n\n    // TC-02a: Auto-refresh immediately after Save & Done\n    await authenticatedOrdersPage.openNewOrderModal();\n    await authenticatedOrdersPage.fillOrderForm({\n      clientSearchTerm: seed.activeClientName,\n      clientFullName: seed.activeClientName,\n      tempSearchTerm: seed.activeTempFirstName,\n      tempFullName: seed.activeTempFullName,\n      jobDate: ordersData.list.editDates.initial,\n      shiftLabel: seed.shiftName,\n      certification: seed.altCertName,\n      specialty: seed.altSpecName,\n    });\n    const saveDoneRes = await authenticatedOrdersPage.submitAndCaptureOrderResponse('Save & Done');\n    expect(saveDoneRes.status).toBe(201);\n    const saveDoneId = Number(saveDoneRes.body.id);\n    cleanup.trackOrder(saveDoneId);\n\n    await expect(authenticatedOrdersPage.modalDialog).toBeHidden();\n    await expect(authenticatedOrdersPage.pageFeedbackBanner).toContainText(ordersData.messages.createdOnPage);\n    await expect\n      .poll(async () => (await authenticatedOrdersPage.getVisibleOrderIds())[0])\n      .toBe(saveDoneId);\n\n    // TC-02b: Auto-refresh after Save & New + Save & Clone followed by Close\n    await authenticatedOrdersPage.openNewOrderModal();\n    await authenticatedOrdersPage.fillOrderForm({\n      clientSearchTerm: seed.activeClientName,\n      clientFullName: seed.activeClientName,\n      jobDate: ordersData.sampleDates.saveAndNew,\n      shiftLabel: seed.shiftName,\n      certification: seed.altCertName,\n      specialty: seed.altSpecName,\n    });\n    const saveNewRes = await authenticatedOrdersPage.submitAndCaptureOrderResponse('Save & New');\n    expect(saveNewRes.status).toBe(201);\n    const saveNewId = Number(saveNewRes.body.id);\n    cleanup.trackOrder(saveNewId);\n\n    await authenticatedOrdersPage.fillOrderForm({\n      clientSearchTerm: seed.activeClientName,\n      clientFullName: seed.activeClientName,\n      jobDate: ordersData.sampleDates.saveAndCloneInitial,\n      shiftLabel: seed.shiftName,\n      certification: seed.altCertName,\n      specialty: seed.altSpecName,\n    });\n    const saveCloneRes = await authenticatedOrdersPage.submitAndCaptureOrderResponse('Save & Clone');\n    expect(saveCloneRes.status).toBe(201);\n    const saveCloneId = Number(saveCloneRes.body.id);\n    cleanup.trackOrder(saveCloneId);\n\n    await authenticatedOrdersPage.closeModal();\n    await expect\n      .poll(async () => (await authenticatedOrdersPage.getVisibleOrderIds()).slice(0, 3))\n      .toEqual([saveCloneId, saveNewId, saveDoneId]);\n  })",
       "corpus": "code",
-      "contentHash": "da22db07118da6e3"
+      "contentHash": "68131776619ac16e"
     },
     {
       "id": "tests/ordersList.spec.ts#TC-03_-_Verify_clickable_blue_Order_ID_link_opens_",
@@ -14979,17 +14959,14 @@
       "name": "TC-03 - Verify clickable blue Order ID link opens pre-filled editable Order popup and persists edits in-place",
       "startLine": 142,
       "endLine": 278,
-      "fixtures": [
-        "authenticatedOrdersPage",
-        "cleanup"
-      ],
+      "fixtures": [],
       "locatorsUsed": [
         "expect(authenticatedOrdersPage.modalDialog.getByRole('button', { name: actionLabel, exact: true })).toHaveCount(1)",
         "authenticatedOrdersPage.modalDialog.getByRole('button', { name: actionLabel, exact: true })"
       ],
-      "code": "test('TC-03 - Verify clickable blue Order ID link opens pre-filled editable Order popup and persists edits in-place', async ({\n    authenticatedOrdersPage,\n    cleanup,\n  }) => {\n    const tag = ordersData.generateRunTag('OrdQA');\n    const seed = await authenticatedOrdersPage.seedTestMasterDataViaApi(tag, cleanup);\n\n    const filledOrderRes = await authenticatedOrdersPage.createOrderViaApi({\n      clientId: seed.activeClientId,\n      tempId: seed.activeTempId,\n      jobDate: ordersData.list.editDates.initial,\n      shiftOptionId: seed.shiftId,\n      startTime: seed.shiftStart24h,\n      endTime: seed.shiftEnd24h,\n      certification: seed.altCertName,\n      specialty: seed.altSpecName,\n      orderTypeId: seed.defaultOrderTypeId,\n    });\n    expect(filledOrderRes.status).toBe(201);\n    const orderId = Number(filledOrderRes.data.id);\n    cleanup.trackOrder(orderId);\n\n    const openOrderRes = await authenticatedOrdersPage.createOrderViaApi({\n      clientId: seed.activeClientId,\n      tempId: null,\n      jobDate: ordersData.sampleDates.openOrder,\n      shiftOptionId: seed.shiftId,\n      startTime: seed.shiftStart24h,\n      endTime: seed.shiftEnd24h,\n      certification: seed.altCertName,\n      specialty: seed.altSpecName,\n      orderTypeId: seed.defaultOrderTypeId,\n    });\n    expect(openOrderRes.status).toBe(201);\n    const openOrderId = Number(openOrderRes.data.id);\n    cleanup.trackOrder(openOrderId);\n\n    await authenticatedOrdersPage.gotoOrdersAndWaitForList();\n    const listBeforeEdit = await authenticatedOrdersPage.listOrdersViaApi('?page=1&pageSize=20');\n    const totalBeforeEdit = Number(listBeforeEdit.data.totalCount);\n\n    // 1. Open filled order by clicking its blue Order ID button and verify all 9 fields pre-filled & editable\n    await authenticatedOrdersPage.openEditOrderModalById(orderId);\n    await expect(authenticatedOrdersPage.modalTitle).toHaveText(`${ordersData.headings.editOrderModalPrefix}${orderId}`);\n\n    for (const actionLabel of ordersData.buttons.toolbarActions) {\n      await expect(authenticatedOrdersPage.modalDialog.getByRole('button', { name: actionLabel, exact: true })).toHaveCount(1);\n    }\n    await expect(authenticatedOrdersPage.modalCloseButton).toBeVisible();\n\n    const prefilled = await authenticatedOrdersPage.getEditFormValuesSnapshot();\n    expect(prefilled.allFieldsEditable).toBe(true);\n    expect(prefilled.client).toBe(seed.activeClientName);\n    expect(prefilled.temp).toBe(seed.activeTempFullName);\n    expect(prefilled.jobDate).toBe(ordersData.list.editDates.initial);\n    expect(prefilled.shiftValue).toBe(String(seed.shiftId));\n    expect(prefilled.startTime).toBe(seed.shiftStart24h);\n    expect(prefilled.endTime).toBe(seed.shiftEnd24h);\n    expect(prefilled.certificationText).toBe(seed.altCertName);\n    expect(prefilled.specialtyText).toBe(seed.altSpecName);\n    expect(prefilled.orderTypeValue).toBe(String(seed.defaultOrderTypeId));\n\n    // 2. Verify Reset Form reverts unsaved edits back to original order values without saving\n    await authenticatedOrdersPage.fillJobDate(ordersData.list.editDates.resetCandidate);\n    await authenticatedOrdersPage.clickResetForm();\n    await expect(authenticatedOrdersPage.jobDateInput).toHaveValue(ordersData.list.editDates.initial);\n\n    // 3. Edit Job Date & Start/End times and Save & Done -> verify PUT in-place update & no duplicate row\n    await authenticatedOrdersPage.fillJobDate(ordersData.list.editDates.saved);\n    await authenticatedOrdersPage.fillStartAndEndTime(\n      ordersData.customTimes.editStart,\n      ordersData.customTimes.editEnd\n    );\n    const editSaveRes = await authenticatedOrdersPage.submitEditActionAndCaptureResponse('Save & Done');\n    expect(editSaveRes.method).toBe('PUT');\n    expect(editSaveRes.status).toBe(200);\n    expect(Number(editSaveRes.body.id)).toBe(orderId);\n\n    await expect(authenticatedOrdersPage.modalDialog).toBeHidden();\n    await expect(authenticatedOrdersPage.pageFeedbackBanner).toContainText(\n      ordersData.messages.orderUpdatedOnPage(orderId)\n    );\n\n    const listAfterEdit = await authenticatedOrdersPage.listOrdersViaApi('?page=1&pageSize=20');\n    expect(Number(listAfterEdit.data.totalCount)).toBe(totalBeforeEdit);\n\n    const updatedCells = await authenticatedOrdersPage.getRowCellsByOrderId(orderId);\n    expect(updatedCells[3]).toBe(ordersData.list.editDates.savedDisplay);\n    expect(updatedCells[4]).toContain('08:15 AM - 04:15 PM');\n\n    // Verify DB persistence\n    const dbRow = await authenticatedOrdersPage.getOrderFromDb(orderId);\n    expect(dbRow).not.toBeNull();\n    expect(String(dbRow!.job_date)).toBe(ordersData.list.editDates.saved);\n\n    // 4. Re-open, verify persisted edits, modify date and Close -> verify unsaved changes are discarded\n    await authenticatedOrdersPage.openEditOrderModalById(orderId);\n    await expect(authenticatedOrdersPage.jobDateInput).toHaveValue(ordersData.list.editDates.saved);\n    await expect(authenticatedOrdersPage.startTimeInput).toHaveValue(ordersData.customTimes.editStart);\n    await expect(authenticatedOrdersPage.endTimeInput).toHaveValue(ordersData.customTimes.editEnd);\n\n    await authenticatedOrdersPage.fillJobDate(ordersData.list.editDates.cancelCandidate);\n    await authenticatedOrdersPage.closeModal();\n\n    const rowAfterClose = await authenticatedOrdersPage.getRowCellsByOrderId(orderId);\n    expect(rowAfterClose[3]).toBe(ordersData.list.editDates.savedDisplay);\n\n    // 5. Open unassigned order via its blue Order ID link -> verify Temp input is blank\n    await authenticatedOrdersPage.openEditOrderModalById(openOrderId);\n    await expect(authenticatedOrdersPage.modalTitle).toHaveText(\n      `${ordersData.headings.editOrderModalPrefix}${openOrderId}`\n    );\n    await expect(authenticatedOrdersPage.tempInput).toHaveValue('');\n    await authenticatedOrdersPage.closeModal();\n\n    // 6. Verify Save & Clone and Save & New transitions from Edit mode\n    await authenticatedOrdersPage.openEditOrderModalById(orderId);\n    await authenticatedOrdersPage.fillJobDate(ordersData.list.editDates.cloneSaved);\n    const editCloneRes = await authenticatedOrdersPage.submitEditActionAndCaptureResponse('Save & Clone');\n    expect(editCloneRes.status).toBe(200);\n    await expect(authenticatedOrdersPage.modalTitle).toHaveText(ordersData.headings.modal);\n    await expect(authenticatedOrdersPage.modalFeedbackBanner).toContainText(\n      ordersData.messages.orderUpdatedSaveClone(orderId)\n    );\n    await expect(authenticatedOrdersPage.clientInput).toHaveValue(seed.activeClientName);\n    await authenticatedOrdersPage.closeModal();\n\n    await authenticatedOrdersPage.openEditOrderModalById(orderId);\n    const editNewRes = await authenticatedOrdersPage.submitEditActionAndCaptureResponse('Save & New');\n    expect(editNewRes.status).toBe(200);\n    await expect(authenticatedOrdersPage.modalTitle).toHaveText(ordersData.headings.modal);\n    await expect(authenticatedOrdersPage.modalFeedbackBanner).toContainText(\n      ordersData.messages.orderUpdatedSaveNew(orderId)\n    );\n    await expect(authenticatedOrdersPage.clientInput).toHaveValue('');\n    await authenticatedOrdersPage.closeModal();\n  })",
+      "code": "test('TC-03 - Verify clickable blue Order ID link opens pre-filled editable Order popup and persists edits in-place', { tag: '@smoke' }, async ({\n    authenticatedOrdersPage,\n    cleanup,\n  }) => {\n    const tag = ordersData.generateRunTag('OrdQA');\n    const seed = await authenticatedOrdersPage.seedTestMasterDataViaApi(tag, cleanup);\n\n    const filledOrderRes = await authenticatedOrdersPage.createOrderViaApi({\n      clientId: seed.activeClientId,\n      tempId: seed.activeTempId,\n      jobDate: ordersData.list.editDates.initial,\n      shiftOptionId: seed.shiftId,\n      startTime: seed.shiftStart24h,\n      endTime: seed.shiftEnd24h,\n      certification: seed.altCertName,\n      specialty: seed.altSpecName,\n      orderTypeId: seed.defaultOrderTypeId,\n    });\n    expect(filledOrderRes.status).toBe(201);\n    const orderId = Number(filledOrderRes.data.id);\n    cleanup.trackOrder(orderId);\n\n    const openOrderRes = await authenticatedOrdersPage.createOrderViaApi({\n      clientId: seed.activeClientId,\n      tempId: null,\n      jobDate: ordersData.sampleDates.openOrder,\n      shiftOptionId: seed.shiftId,\n      startTime: seed.shiftStart24h,\n      endTime: seed.shiftEnd24h,\n      certification: seed.altCertName,\n      specialty: seed.altSpecName,\n      orderTypeId: seed.defaultOrderTypeId,\n    });\n    expect(openOrderRes.status).toBe(201);\n    const openOrderId = Number(openOrderRes.data.id);\n    cleanup.trackOrder(openOrderId);\n\n    await authenticatedOrdersPage.gotoOrdersAndWaitForList();\n    const listBeforeEdit = await authenticatedOrdersPage.listOrdersViaApi('?page=1&pageSize=20');\n    const totalBeforeEdit = Number(listBeforeEdit.data.totalCount);\n\n    // 1. Open filled order by clicking its blue Order ID button and verify all 9 fields pre-filled & editable\n    await authenticatedOrdersPage.openEditOrderModalById(orderId);\n    await expect(authenticatedOrdersPage.modalTitle).toHaveText(`${ordersData.headings.editOrderModalPrefix}${orderId}`);\n\n    for (const actionLabel of ordersData.buttons.toolbarActions) {\n      await expect(authenticatedOrdersPage.modalDialog.getByRole('button', { name: actionLabel, exact: true })).toHaveCount(1);\n    }\n    await expect(authenticatedOrdersPage.modalCloseButton).toBeVisible();\n\n    const prefilled = await authenticatedOrdersPage.getEditFormValuesSnapshot();\n    expect(prefilled.allFieldsEditable).toBe(true);\n    expect(prefilled.client).toBe(seed.activeClientName);\n    expect(prefilled.temp).toBe(seed.activeTempFullName);\n    expect(prefilled.jobDate).toBe(ordersData.list.editDates.initial);\n    expect(prefilled.shiftValue).toBe(String(seed.shiftId));\n    expect(prefilled.startTime).toBe(seed.shiftStart24h);\n    expect(prefilled.endTime).toBe(seed.shiftEnd24h);\n    expect(prefilled.certificationText).toBe(seed.altCertName);\n    expect(prefilled.specialtyText).toBe(seed.altSpecName);\n    expect(prefilled.orderTypeValue).toBe(String(seed.defaultOrderTypeId));\n\n    // 2. Verify Reset Form reverts unsaved edits back to original order values without saving\n    await authenticatedOrdersPage.fillJobDate(ordersData.list.editDates.resetCandidate);\n    await authenticatedOrdersPage.clickResetForm();\n    await expect(authenticatedOrdersPage.jobDateInput).toHaveValue(ordersData.list.editDates.initial);\n\n    // 3. Edit Job Date & Start/End times and Save & Done -> verify PUT in-place update & no duplicate row\n    await authenticatedOrdersPage.fillJobDate(ordersData.list.editDates.saved);\n    await authenticatedOrdersPage.fillStartAndEndTime(\n      ordersData.customTimes.editStart,\n      ordersData.customTimes.editEnd\n    );\n    const editSaveRes = await authenticatedOrdersPage.submitEditActionAndCaptureResponse('Save & Done');\n    expect(editSaveRes.method).toBe('PUT');\n    expect(editSaveRes.status).toBe(200);\n    expect(Number(editSaveRes.body.id)).toBe(orderId);\n\n    await expect(authenticatedOrdersPage.modalDialog).toBeHidden();\n    await expect(authenticatedOrdersPage.pageFeedbackBanner).toContainText(\n      ordersData.messages.orderUpdatedOnPage(orderId)\n    );\n\n    const listAfterEdit = await authenticatedOrdersPage.listOrdersViaApi('?page=1&pageSize=20');\n    expect(Number(listAfterEdit.data.totalCount)).toBe(totalBeforeEdit);\n\n    const updatedCells = await authenticatedOrdersPage.getRowCellsByOrderId(orderId);\n    expect(updatedCells[3]).toBe(ordersData.list.editDates.savedDisplay);\n    expect(updatedCells[4]).toContain('08:15 AM - 04:15 PM');\n\n    // Verify DB persistence\n    const dbRow = await authenticatedOrdersPage.getOrderFromDb(orderId);\n    expect(dbRow).not.toBeNull();\n    expect(String(dbRow!.job_date)).toBe(ordersData.list.editDates.saved);\n\n    // 4. Re-open, verify persisted edits, modify date and Close -> verify unsaved changes are discarded\n    await authenticatedOrdersPage.openEditOrderModalById(orderId);\n    await expect(authenticatedOrdersPage.jobDateInput).toHaveValue(ordersData.list.editDates.saved);\n    await expect(authenticatedOrdersPage.startTimeInput).toHaveValue(ordersData.customTimes.editStart);\n    await expect(authenticatedOrdersPage.endTimeInput).toHaveValue(ordersData.customTimes.editEnd);\n\n    await authenticatedOrdersPage.fillJobDate(ordersData.list.editDates.cancelCandidate);\n    await authenticatedOrdersPage.closeModal();\n\n    const rowAfterClose = await authenticatedOrdersPage.getRowCellsByOrderId(orderId);\n    expect(rowAfterClose[3]).toBe(ordersData.list.editDates.savedDisplay);\n\n    // 5. Open unassigned order via its blue Order ID link -> verify Temp input is blank\n    await authenticatedOrdersPage.openEditOrderModalById(openOrderId);\n    await expect(authenticatedOrdersPage.modalTitle).toHaveText(\n      `${ordersData.headings.editOrderModalPrefix}${openOrderId}`\n    );\n    await expect(authenticatedOrdersPage.tempInput).toHaveValue('');\n    await authenticatedOrdersPage.closeModal();\n\n    // 6. Verify Save & Clone and Save & New transitions from Edit mode\n    await authenticatedOrdersPage.openEditOrderModalById(orderId);\n    await authenticatedOrdersPage.fillJobDate(ordersData.list.editDates.cloneSaved);\n    const editCloneRes = await authenticatedOrdersPage.submitEditActionAndCaptureResponse('Save & Clone');\n    expect(editCloneRes.status).toBe(200);\n    await expect(authenticatedOrdersPage.modalTitle).toHaveText(ordersData.headings.modal);\n    await expect(authenticatedOrdersPage.modalFeedbackBanner).toContainText(\n      ordersData.messages.orderUpdatedSaveClone(orderId)\n    );\n    await expect(authenticatedOrdersPage.clientInput).toHaveValue(seed.activeClientName);\n    await authenticatedOrdersPage.closeModal();\n\n    await authenticatedOrdersPage.openEditOrderModalById(orderId);\n    const editNewRes = await authenticatedOrdersPage.submitEditActionAndCaptureResponse('Save & New');\n    expect(editNewRes.status).toBe(200);\n    await expect(authenticatedOrdersPage.modalTitle).toHaveText(ordersData.headings.modal);\n    await expect(authenticatedOrdersPage.modalFeedbackBanner).toContainText(\n      ordersData.messages.orderUpdatedSaveNew(orderId)\n    );\n    await expect(authenticatedOrdersPage.clientInput).toHaveValue('');\n    await authenticatedOrdersPage.closeModal();\n  })",
       "corpus": "code",
-      "contentHash": "622df63c2ea96b1d"
+      "contentHash": "8caacfccce8ecf75"
     },
     {
       "id": "tests/ordersList.spec.ts#TC-04_TC-05_-_Verify_20_page_pagination__Page_1_re",
@@ -15049,13 +15026,11 @@
       "name": "TC-01 - Primary navigation tab order, styling parity, and global chrome preservation",
       "startLine": 5,
       "endLine": 61,
-      "fixtures": [
-        "authenticatedNavigationPage"
-      ],
+      "fixtures": [],
       "locatorsUsed": [],
-      "code": "test('TC-01 - Primary navigation tab order, styling parity, and global chrome preservation', async ({\n    authenticatedNavigationPage,\n  }) => {\n    await expect(authenticatedNavigationPage.homeLink).toBeVisible();\n    await expect(authenticatedNavigationPage.ordersLink).toBeVisible();\n    await expect(authenticatedNavigationPage.longTermLink).toBeVisible();\n    await expect(authenticatedNavigationPage.tempLink).toBeVisible();\n    await expect(authenticatedNavigationPage.clientLink).toBeVisible();\n    await expect(authenticatedNavigationPage.adminLink).toBeVisible();\n\n    const tabNames = await authenticatedNavigationPage.getPrimaryTabNames();\n    const homeIdx = tabNames.indexOf(ordersNavData.tabs.home);\n    const ordersIdx = tabNames.indexOf(ordersNavData.tabs.orders);\n    const longTermIdx = tabNames.indexOf(ordersNavData.tabs.longTerm);\n    const tempIdx = tabNames.indexOf(ordersNavData.tabs.temp);\n    const clientIdx = tabNames.indexOf(ordersNavData.tabs.client);\n    const adminIdx = tabNames.indexOf(ordersNavData.tabs.admin);\n\n    // Orders immediately after Home, Long Term immediately after Orders, followed by Temp, Client, ..., Admin\n    expect(homeIdx).toBe(0);\n    expect(ordersIdx).toBe(homeIdx + 1);\n    expect(longTermIdx).toBe(ordersIdx + 1);\n    expect(tempIdx).toBe(longTermIdx + 1);\n    expect(clientIdx).toBe(tempIdx + 1);\n    expect(adminIdx).toBeGreaterThan(clientIdx);\n\n    // Verify styling parity of new inactive tabs against existing Temp tab\n    const tempStyles = await authenticatedNavigationPage.getElementComputedStyles(\n      authenticatedNavigationPage.tempLink,\n      ['fontSize', 'fontWeight', 'paddingLeft', 'paddingRight', 'borderBottomWidth']\n    );\n    for (const tabCase of ordersNavData.newTabs) {\n      const tabLink = authenticatedNavigationPage.getPrimaryTabLink(tabCase.name);\n      const tabClasses = await authenticatedNavigationPage.getElementClassName(tabLink);\n      for (const cls of ordersNavData.styles.inactiveHoverClasses) {\n        expect(tabClasses).toContain(cls);\n      }\n      const tabStyles = await authenticatedNavigationPage.getElementComputedStyles(tabLink, [\n        'fontSize',\n        'fontWeight',\n        'paddingLeft',\n        'paddingRight',\n        'borderBottomWidth',\n      ]);\n      expect(tabStyles).toEqual(tempStyles);\n    }\n\n    // Verify global header chrome, select-none shell behavior, and absence of left sidebar\n    await expect(authenticatedNavigationPage.headerLogo).toBeVisible();\n    await expect(authenticatedNavigationPage.userIdentity).toBeVisible();\n    await expect(authenticatedNavigationPage.logoutButton).toBeVisible();\n    await expect(authenticatedNavigationPage.leftSidebar).toHaveCount(0);\n    const shellClass = await authenticatedNavigationPage.getElementClassName(\n      authenticatedNavigationPage.appShellRoot\n    );\n    expect(shellClass).toContain(ordersNavData.styles.selectNoneClass);\n  })",
+      "code": "test('TC-01 - Primary navigation tab order, styling parity, and global chrome preservation', { tag: '@smoke' }, async ({\n    authenticatedNavigationPage,\n  }) => {\n    await expect(authenticatedNavigationPage.homeLink).toBeVisible();\n    await expect(authenticatedNavigationPage.ordersLink).toBeVisible();\n    await expect(authenticatedNavigationPage.longTermLink).toBeVisible();\n    await expect(authenticatedNavigationPage.tempLink).toBeVisible();\n    await expect(authenticatedNavigationPage.clientLink).toBeVisible();\n    await expect(authenticatedNavigationPage.adminLink).toBeVisible();\n\n    const tabNames = await authenticatedNavigationPage.getPrimaryTabNames();\n    const homeIdx = tabNames.indexOf(ordersNavData.tabs.home);\n    const ordersIdx = tabNames.indexOf(ordersNavData.tabs.orders);\n    const longTermIdx = tabNames.indexOf(ordersNavData.tabs.longTerm);\n    const tempIdx = tabNames.indexOf(ordersNavData.tabs.temp);\n    const clientIdx = tabNames.indexOf(ordersNavData.tabs.client);\n    const adminIdx = tabNames.indexOf(ordersNavData.tabs.admin);\n\n    // Orders immediately after Home, Long Term immediately after Orders, followed by Temp, Client, ..., Admin\n    expect(homeIdx).toBe(0);\n    expect(ordersIdx).toBe(homeIdx + 1);\n    expect(longTermIdx).toBe(ordersIdx + 1);\n    expect(tempIdx).toBe(longTermIdx + 1);\n    expect(clientIdx).toBe(tempIdx + 1);\n    expect(adminIdx).toBeGreaterThan(clientIdx);\n\n    // Verify styling parity of new inactive tabs against existing Temp tab\n    const tempStyles = await authenticatedNavigationPage.getElementComputedStyles(\n      authenticatedNavigationPage.tempLink,\n      ['fontSize', 'fontWeight', 'paddingLeft', 'paddingRight', 'borderBottomWidth']\n    );\n    for (const tabCase of ordersNavData.newTabs) {\n      const tabLink = authenticatedNavigationPage.getPrimaryTabLink(tabCase.name);\n      const tabClasses = await authenticatedNavigationPage.getElementClassName(tabLink);\n      for (const cls of ordersNavData.styles.inactiveHoverClasses) {\n        expect(tabClasses).toContain(cls);\n      }\n      const tabStyles = await authenticatedNavigationPage.getElementComputedStyles(tabLink, [\n        'fontSize',\n        'fontWeight',\n        'paddingLeft',\n        'paddingRight',\n        'borderBottomWidth',\n      ]);\n      expect(tabStyles).toEqual(tempStyles);\n    }\n\n    // Verify global header chrome, select-none shell behavior, and absence of left sidebar\n    await expect(authenticatedNavigationPage.headerLogo).toBeVisible();\n    await expect(authenticatedNavigationPage.userIdentity).toBeVisible();\n    await expect(authenticatedNavigationPage.logoutButton).toBeVisible();\n    await expect(authenticatedNavigationPage.leftSidebar).toHaveCount(0);\n    const shellClass = await authenticatedNavigationPage.getElementClassName(\n      authenticatedNavigationPage.appShellRoot\n    );\n    expect(shellClass).toContain(ordersNavData.styles.selectNoneClass);\n  })",
       "corpus": "code",
-      "contentHash": "f2c2e76cdf1fec3a"
+      "contentHash": "121e14c8ada0a740"
     },
     {
       "id": "tests/ordersLongTermNavigation.spec.ts#TC-02___TC-05_-_Orders_and_Long_Term_navigation__e",
@@ -15065,15 +15040,11 @@
       "name": "TC-02 & TC-05 - Orders and Long Term navigation, exclusive active styling, headings, and AdminSubNav isolation",
       "startLine": 63,
       "endLine": 101,
-      "fixtures": [
-        "authenticatedNavigationPage",
-        "adminPage",
-        "page"
-      ],
+      "fixtures": [],
       "locatorsUsed": [],
-      "code": "test('TC-02 & TC-05 - Orders and Long Term navigation, exclusive active styling, headings, and AdminSubNav isolation', async ({\n    authenticatedNavigationPage,\n    adminPage,\n    page,\n  }) => {\n    // Confirm AdminSubNav appears on /admin before switching to Orders & Long Term\n    await authenticatedNavigationPage.clickAdmin();\n    await expect(adminPage.adminSubNav).toBeVisible();\n\n    for (const tabCase of ordersNavData.newTabs) {\n      const targetTab = authenticatedNavigationPage.getPrimaryTabLink(tabCase.name);\n      await authenticatedNavigationPage.clickPrimaryTab(tabCase.name);\n      await expect(page).toHaveURL(tabCase.urlPattern);\n\n      // Verify standard page heading inside AppShell\n      await expect(authenticatedNavigationPage.pageHeading).toBeVisible();\n      await expect(authenticatedNavigationPage.pageHeading).toHaveText(tabCase.expectedHeading);\n      const headingClasses = await authenticatedNavigationPage.getElementClassName(\n        authenticatedNavigationPage.pageHeading\n      );\n      for (const cls of ordersNavData.styles.headingClasses) {\n        expect(headingClasses).toContain(cls);\n      }\n\n      // Verify active tab highlight classes and exclusivity\n      expect(await authenticatedNavigationPage.isTabActive(targetTab)).toBe(true);\n      const activeClasses = await authenticatedNavigationPage.getElementClassName(targetTab);\n      for (const cls of ordersNavData.styles.activeClasses) {\n        expect(activeClasses).toContain(cls);\n      }\n      for (const siblingName of Object.values(ordersNavData.tabs).filter((n) => n !== tabCase.name)) {\n        const siblingTab = authenticatedNavigationPage.getPrimaryTabLink(siblingName);\n        expect(await authenticatedNavigationPage.isTabActive(siblingTab)).toBe(false);\n      }\n\n      // Verify AdminSubNav remains hidden on /orders and /long-term\n      await expect(adminPage.adminSubNav).toBeHidden();\n    }\n  })",
+      "code": "test('TC-02 & TC-05 - Orders and Long Term navigation, exclusive active styling, headings, and AdminSubNav isolation', { tag: '@smoke' }, async ({\n    authenticatedNavigationPage,\n    adminPage,\n    page,\n  }) => {\n    // Confirm AdminSubNav appears on /admin before switching to Orders & Long Term\n    await authenticatedNavigationPage.clickAdmin();\n    await expect(adminPage.adminSubNav).toBeVisible();\n\n    for (const tabCase of ordersNavData.newTabs) {\n      const targetTab = authenticatedNavigationPage.getPrimaryTabLink(tabCase.name);\n      await authenticatedNavigationPage.clickPrimaryTab(tabCase.name);\n      await expect(page).toHaveURL(tabCase.urlPattern);\n\n      // Verify standard page heading inside AppShell\n      await expect(authenticatedNavigationPage.pageHeading).toBeVisible();\n      await expect(authenticatedNavigationPage.pageHeading).toHaveText(tabCase.expectedHeading);\n      const headingClasses = await authenticatedNavigationPage.getElementClassName(\n        authenticatedNavigationPage.pageHeading\n      );\n      for (const cls of ordersNavData.styles.headingClasses) {\n        expect(headingClasses).toContain(cls);\n      }\n\n      // Verify active tab highlight classes and exclusivity\n      expect(await authenticatedNavigationPage.isTabActive(targetTab)).toBe(true);\n      const activeClasses = await authenticatedNavigationPage.getElementClassName(targetTab);\n      for (const cls of ordersNavData.styles.activeClasses) {\n        expect(activeClasses).toContain(cls);\n      }\n      for (const siblingName of Object.values(ordersNavData.tabs).filter((n) => n !== tabCase.name)) {\n        const siblingTab = authenticatedNavigationPage.getPrimaryTabLink(siblingName);\n        expect(await authenticatedNavigationPage.isTabActive(siblingTab)).toBe(false);\n      }\n\n      // Verify AdminSubNav remains hidden on /orders and /long-term\n      await expect(adminPage.adminSubNav).toBeHidden();\n    }\n  })",
       "corpus": "code",
-      "contentHash": "b17262049cca52a1"
+      "contentHash": "20b10ad87a680e04"
     },
     {
       "id": "tests/ordersLongTermNavigation.spec.ts#TC-03_-_Direct_URL_navigation__page_reload__and_br",
@@ -15117,14 +15088,11 @@
       "name": "TC-01/TC-05 - Verify single top action bar, zero bottom footer/divider & pinned max-h-[90vh] scroll across New Order, Edit Order & New Long Term Order modals",
       "startLine": 5,
       "endLine": 122,
-      "fixtures": [
-        "authenticatedOrdersPage",
-        "cleanup"
-      ],
+      "fixtures": [],
       "locatorsUsed": [],
-      "code": "test('TC-01/TC-05 - Verify single top action bar, zero bottom footer/divider & pinned max-h-[90vh] scroll across New Order, Edit Order & New Long Term Order modals', async ({\n    authenticatedOrdersPage,\n    cleanup,\n  }) => {\n    const seed = await authenticatedOrdersPage.seedTestMasterDataViaApi(\n      ordersData.generateRunTag('BarLayout'),\n      cleanup\n    );\n\n    // Seed an existing order via API so Edit Order mode is deterministically testable\n    const seededOrder = await authenticatedOrdersPage.createOrderViaApi({\n      clientId: seed.activeClientId,\n      tempId: null,\n      jobDate: ordersData.sampleDates.openOrder,\n      shiftOptionId: seed.shiftId,\n      startTime: seed.shiftStart24h,\n      endTime: seed.shiftEnd24h,\n      certification: seed.baseCertName,\n      specialty: seed.baseSpecName,\n      orderTypeId: seed.defaultOrderTypeId,\n    });\n    expect(seededOrder.status).toBe(201);\n    const seededOrderId = seededOrder.data?.id;\n    cleanup.trackOrder(seededOrderId);\n\n    // Reload /orders so the seeded order appears in the Orders table\n    await authenticatedOrdersPage.gotoOrders();\n\n    // 1. New Order modal (/orders) — layout + pinned header/action bar on scroll\n    await authenticatedOrdersPage.openNewOrderModal();\n    await expect(authenticatedOrdersPage.modalTitle).toHaveText(ordersData.headings.modal);\n\n    const newOrderLayout = await authenticatedOrdersPage.getModalCardLayout(\n      ordersData.buttons.toolbarActions\n    );\n    expect(newOrderLayout.directChildCount).toBe(3);\n    expect(newOrderLayout.actionBarTop).toBeGreaterThanOrEqual(newOrderLayout.headerBottom - 2);\n    expect(newOrderLayout.bodyTop).toBeGreaterThanOrEqual(newOrderLayout.actionBarBottom - 2);\n    expect(newOrderLayout.topActionBarButtons).toEqual([...ordersData.buttons.toolbarActions]);\n    for (const label of ordersData.buttons.toolbarActions) {\n      expect(newOrderLayout.buttonCounts[label], `New Order: ${label} count should be 1`).toBe(1);\n    }\n    expect(newOrderLayout.bodyOverflowY).toBe('auto');\n    expect(newOrderLayout.bodyPaddingBottomPx).toBeGreaterThan(0);\n    expect(newOrderLayout.bodyBorderBottomWidthPx).toBe(0);\n    expect(newOrderLayout.hasTrailingSiblingAfterBody).toBe(false);\n\n    await authenticatedOrdersPage.setViewport(\n      ordersData.constrainedViewport.width,\n      ordersData.constrainedViewport.height\n    );\n    const newOrderScroll = await authenticatedOrdersPage.verifyPinnedHeaderAndActionBarOnScroll();\n    expect(newOrderScroll.fitsMaxH90vh).toBe(true);\n    expect(newOrderScroll.headerPinned).toBe(true);\n    expect(newOrderScroll.actionBarPinned).toBe(true);\n    expect(newOrderScroll.scrolled).toBe(true);\n    expect(newOrderScroll.bodyPaddingBottomPx).toBeGreaterThan(0);\n    expect(newOrderScroll.hasTrailingSiblingAfterBody).toBe(false);\n\n    await authenticatedOrdersPage.closeModal();\n    await authenticatedOrdersPage.setViewport(1440, 900);\n\n    // 2. Edit Order modal (/orders) — single top action bar, zero bottom bar/footer\n    await authenticatedOrdersPage.openEditOrderModalById(seededOrderId);\n    await expect(authenticatedOrdersPage.modalTitle).toHaveText(\n      `${ordersData.headings.editOrderModalPrefix}${seededOrderId}`\n    );\n\n    const editOrderLayout = await authenticatedOrdersPage.getModalCardLayout(\n      ordersData.buttons.toolbarActions\n    );\n    expect(editOrderLayout.directChildCount).toBe(3);\n    expect(editOrderLayout.actionBarTop).toBeGreaterThanOrEqual(editOrderLayout.headerBottom - 2);\n    expect(editOrderLayout.bodyTop).toBeGreaterThanOrEqual(editOrderLayout.actionBarBottom - 2);\n    expect(editOrderLayout.topActionBarButtons).toEqual([...ordersData.buttons.toolbarActions]);\n    for (const label of ordersData.buttons.toolbarActions) {\n      expect(editOrderLayout.buttonCounts[label], `Edit Order: ${label} count should be 1`).toBe(1);\n    }\n    expect(editOrderLayout.bodyOverflowY).toBe('auto');\n    expect(editOrderLayout.bodyBorderBottomWidthPx).toBe(0);\n    expect(editOrderLayout.hasTrailingSiblingAfterBody).toBe(false);\n    await authenticatedOrdersPage.closeModal();\n\n    // 3. New Long Term Order modal (/long-term) — layout + pinned header/action bar on scroll\n    await authenticatedOrdersPage.gotoLongTerm();\n    await expect(authenticatedOrdersPage.heading).toHaveText(ordersData.headings.longTermPage);\n    await authenticatedOrdersPage.openNewLongTermOrderModal();\n    await expect(authenticatedOrdersPage.modalTitle).toHaveText(ordersData.headings.longTermModal);\n\n    const longTermLayout = await authenticatedOrdersPage.getModalCardLayout(\n      ordersData.buttons.toolbarActions\n    );\n    expect(longTermLayout.directChildCount).toBe(3);\n    expect(longTermLayout.actionBarTop).toBeGreaterThanOrEqual(longTermLayout.headerBottom - 2);\n    expect(longTermLayout.bodyTop).toBeGreaterThanOrEqual(longTermLayout.actionBarBottom - 2);\n    expect(longTermLayout.topActionBarButtons).toEqual([...ordersData.buttons.toolbarActions]);\n    for (const label of ordersData.buttons.toolbarActions) {\n      expect(longTermLayout.buttonCounts[label], `Long Term: ${label} count should be 1`).toBe(1);\n    }\n    expect(longTermLayout.bodyOverflowY).toBe('auto');\n    expect(longTermLayout.bodyPaddingBottomPx).toBeGreaterThan(0);\n    expect(longTermLayout.bodyBorderBottomWidthPx).toBe(0);\n    expect(longTermLayout.hasTrailingSiblingAfterBody).toBe(false);\n\n    await authenticatedOrdersPage.setViewport(\n      ordersData.constrainedViewport.width,\n      ordersData.constrainedViewport.height\n    );\n    const longTermScroll = await authenticatedOrdersPage.verifyPinnedHeaderAndActionBarOnScroll();\n    expect(longTermScroll.fitsMaxH90vh).toBe(true);\n    expect(longTermScroll.headerPinned).toBe(true);\n    expect(longTermScroll.actionBarPinned).toBe(true);\n    expect(longTermScroll.scrolled).toBe(true);\n    expect(longTermScroll.bodyPaddingBottomPx).toBeGreaterThan(0);\n    expect(longTermScroll.hasTrailingSiblingAfterBody).toBe(false);\n\n    await authenticatedOrdersPage.closeModal();\n  })",
+      "code": "test('TC-01/TC-05 - Verify single top action bar, zero bottom footer/divider & pinned max-h-[90vh] scroll across New Order, Edit Order & New Long Term Order modals', { tag: '@smoke' }, async ({\n    authenticatedOrdersPage,\n    cleanup,\n  }) => {\n    const seed = await authenticatedOrdersPage.seedTestMasterDataViaApi(\n      ordersData.generateRunTag('BarLayout'),\n      cleanup\n    );\n\n    // Seed an existing order via API so Edit Order mode is deterministically testable\n    const seededOrder = await authenticatedOrdersPage.createOrderViaApi({\n      clientId: seed.activeClientId,\n      tempId: null,\n      jobDate: ordersData.sampleDates.openOrder,\n      shiftOptionId: seed.shiftId,\n      startTime: seed.shiftStart24h,\n      endTime: seed.shiftEnd24h,\n      certification: seed.baseCertName,\n      specialty: seed.baseSpecName,\n      orderTypeId: seed.defaultOrderTypeId,\n    });\n    expect(seededOrder.status).toBe(201);\n    const seededOrderId = seededOrder.data?.id;\n    cleanup.trackOrder(seededOrderId);\n\n    // Reload /orders so the seeded order appears in the Orders table\n    await authenticatedOrdersPage.gotoOrders();\n\n    // 1. New Order modal (/orders) — layout + pinned header/action bar on scroll\n    await authenticatedOrdersPage.openNewOrderModal();\n    await expect(authenticatedOrdersPage.modalTitle).toHaveText(ordersData.headings.modal);\n\n    const newOrderLayout = await authenticatedOrdersPage.getModalCardLayout(\n      ordersData.buttons.toolbarActions\n    );\n    expect(newOrderLayout.directChildCount).toBe(3);\n    expect(newOrderLayout.actionBarTop).toBeGreaterThanOrEqual(newOrderLayout.headerBottom - 2);\n    expect(newOrderLayout.bodyTop).toBeGreaterThanOrEqual(newOrderLayout.actionBarBottom - 2);\n    expect(newOrderLayout.topActionBarButtons).toEqual([...ordersData.buttons.toolbarActions]);\n    for (const label of ordersData.buttons.toolbarActions) {\n      expect(newOrderLayout.buttonCounts[label], `New Order: ${label} count should be 1`).toBe(1);\n    }\n    expect(newOrderLayout.bodyOverflowY).toBe('auto');\n    expect(newOrderLayout.bodyPaddingBottomPx).toBeGreaterThan(0);\n    expect(newOrderLayout.bodyBorderBottomWidthPx).toBe(0);\n    expect(newOrderLayout.hasTrailingSiblingAfterBody).toBe(false);\n\n    await authenticatedOrdersPage.setViewport(\n      ordersData.constrainedViewport.width,\n      ordersData.constrainedViewport.height\n    );\n    const newOrderScroll = await authenticatedOrdersPage.verifyPinnedHeaderAndActionBarOnScroll();\n    expect(newOrderScroll.fitsMaxH90vh).toBe(true);\n    expect(newOrderScroll.headerPinned).toBe(true);\n    expect(newOrderScroll.actionBarPinned).toBe(true);\n    expect(newOrderScroll.scrolled).toBe(true);\n    expect(newOrderScroll.bodyPaddingBottomPx).toBeGreaterThan(0);\n    expect(newOrderScroll.hasTrailingSiblingAfterBody).toBe(false);\n\n    await authenticatedOrdersPage.closeModal();\n    await authenticatedOrdersPage.setViewport(1440, 900);\n\n    // 2. Edit Order modal (/orders) — single top action bar, zero bottom bar/footer\n    await authenticatedOrdersPage.openEditOrderModalById(seededOrderId);\n    await expect(authenticatedOrdersPage.modalTitle).toHaveText(\n      `${ordersData.headings.editOrderModalPrefix}${seededOrderId}`\n    );\n\n    const editOrderLayout = await authenticatedOrdersPage.getModalCardLayout(\n      ordersData.buttons.toolbarActions\n    );\n    expect(editOrderLayout.directChildCount).toBe(3);\n    expect(editOrderLayout.actionBarTop).toBeGreaterThanOrEqual(editOrderLayout.headerBottom - 2);\n    expect(editOrderLayout.bodyTop).toBeGreaterThanOrEqual(editOrderLayout.actionBarBottom - 2);\n    expect(editOrderLayout.topActionBarButtons).toEqual([...ordersData.buttons.toolbarActions]);\n    for (const label of ordersData.buttons.toolbarActions) {\n      expect(editOrderLayout.buttonCounts[label], `Edit Order: ${label} count should be 1`).toBe(1);\n    }\n    expect(editOrderLayout.bodyOverflowY).toBe('auto');\n    expect(editOrderLayout.bodyBorderBottomWidthPx).toBe(0);\n    expect(editOrderLayout.hasTrailingSiblingAfterBody).toBe(false);\n    await authenticatedOrdersPage.closeModal();\n\n    // 3. New Long Term Order modal (/long-term) — layout + pinned header/action bar on scroll\n    await authenticatedOrdersPage.gotoLongTerm();\n    await expect(authenticatedOrdersPage.heading).toHaveText(ordersData.headings.longTermPage);\n    await authenticatedOrdersPage.openNewLongTermOrderModal();\n    await expect(authenticatedOrdersPage.modalTitle).toHaveText(ordersData.headings.longTermModal);\n\n    const longTermLayout = await authenticatedOrdersPage.getModalCardLayout(\n      ordersData.buttons.toolbarActions\n    );\n    expect(longTermLayout.directChildCount).toBe(3);\n    expect(longTermLayout.actionBarTop).toBeGreaterThanOrEqual(longTermLayout.headerBottom - 2);\n    expect(longTermLayout.bodyTop).toBeGreaterThanOrEqual(longTermLayout.actionBarBottom - 2);\n    expect(longTermLayout.topActionBarButtons).toEqual([...ordersData.buttons.toolbarActions]);\n    for (const label of ordersData.buttons.toolbarActions) {\n      expect(longTermLayout.buttonCounts[label], `Long Term: ${label} count should be 1`).toBe(1);\n    }\n    expect(longTermLayout.bodyOverflowY).toBe('auto');\n    expect(longTermLayout.bodyPaddingBottomPx).toBeGreaterThan(0);\n    expect(longTermLayout.bodyBorderBottomWidthPx).toBe(0);\n    expect(longTermLayout.hasTrailingSiblingAfterBody).toBe(false);\n\n    await authenticatedOrdersPage.setViewport(\n      ordersData.constrainedViewport.width,\n      ordersData.constrainedViewport.height\n    );\n    const longTermScroll = await authenticatedOrdersPage.verifyPinnedHeaderAndActionBarOnScroll();\n    expect(longTermScroll.fitsMaxH90vh).toBe(true);\n    expect(longTermScroll.headerPinned).toBe(true);\n    expect(longTermScroll.actionBarPinned).toBe(true);\n    expect(longTermScroll.scrolled).toBe(true);\n    expect(longTermScroll.bodyPaddingBottomPx).toBeGreaterThan(0);\n    expect(longTermScroll.hasTrailingSiblingAfterBody).toBe(false);\n\n    await authenticatedOrdersPage.closeModal();\n  })",
       "corpus": "code",
-      "contentHash": "88fe04d38efdad1e"
+      "contentHash": "bb3cce3eb7f7e85b"
     },
     {
       "id": "tests/ordersModalActionBar.spec.ts#TC-02_TC-03_-_Verify_top_action_bar_Saving____disa",
@@ -15201,14 +15169,11 @@
       "name": "TC-05/TC-11 - Verify Save & Done (filled & open/unfilled), Start/End override, Close dismissal & Neon DB persistence",
       "startLine": 175,
       "endLine": 251,
-      "fixtures": [
-        "authenticatedOrdersPage",
-        "cleanup"
-      ],
+      "fixtures": [],
       "locatorsUsed": [],
-      "code": "test('TC-05/TC-11 - Verify Save & Done (filled & open/unfilled), Start/End override, Close dismissal & Neon DB persistence', async ({\n    authenticatedOrdersPage,\n    cleanup,\n  }) => {\n    cleanup.trackCreated('order');\n    const seed = await authenticatedOrdersPage.seedTestMasterDataViaApi(\n      ordersData.generateRunTag('Done'),\n      cleanup\n    );\n    const baselineCounts = await authenticatedOrdersPage.getCoreTableCountsFromDb();\n\n    // 1. Filled order (with Active Temp) via top Save & Done\n    await authenticatedOrdersPage.openNewOrderModal();\n    await authenticatedOrdersPage.fillOrderForm({\n      clientSearchTerm: seed.activeClientName,\n      clientFullName: seed.activeClientName,\n      tempSearchTerm: seed.activeTempFirstName,\n      tempFullName: seed.activeTempFirstName,\n      jobDate: ordersData.sampleDates.filledOrder,\n      shiftLabel: seed.shiftName,\n      certification: seed.baseCertName,\n      specialty: seed.baseSpecName,\n    });\n    const filledResult = await authenticatedOrdersPage.submitAndCaptureOrderResponse('Save & Done');\n    expect(filledResult.status).toBe(201);\n    cleanup.trackOrder(filledResult.body?.id);\n    await expect(authenticatedOrdersPage.modalDialog).toBeHidden();\n    await expect(authenticatedOrdersPage.pageFeedbackBanner).toContainText(\n      ordersData.messages.createdOnPage\n    );\n\n    const filledRow = await authenticatedOrdersPage.getOrderFromDb(filledResult.body.id);\n    expect(filledRow).not.toBeNull();\n    expect(Number(filledRow!.client_id)).toBe(seed.activeClientId);\n    expect(Number(filledRow!.temp_id)).toBe(seed.activeTempId);\n    expect(filledRow!.certification).toBe(seed.baseCertName);\n    expect(filledRow!.specialty).toBe(seed.baseSpecName);\n\n    // 2. Open/unfilled order (no Temp) + editable Start/End override via top Save & Done\n    await authenticatedOrdersPage.openNewOrderModal();\n    await authenticatedOrdersPage.fillOrderForm({\n      clientSearchTerm: seed.activeClientName,\n      clientFullName: seed.activeClientName,\n      jobDate: ordersData.sampleDates.timeOverride,\n      shiftLabel: seed.shiftName,\n      overrideStartTime: ordersData.customTimes.overrideStart,\n      overrideEndTime: ordersData.customTimes.overrideEnd,\n      certification: seed.baseCertName,\n      specialty: seed.baseSpecName,\n    });\n    const openResult = await authenticatedOrdersPage.submitAndCaptureOrderResponse('Save & Done');\n    expect(openResult.status).toBe(201);\n    cleanup.trackOrder(openResult.body?.id);\n    await expect(authenticatedOrdersPage.modalDialog).toBeHidden();\n\n    const openRow = await authenticatedOrdersPage.getOrderFromDb(openResult.body.id);\n    expect(openRow).not.toBeNull();\n    expect(openRow!.temp_id).toBeNull();\n    expect(String(openRow!.start_time)).toContain(ordersData.customTimes.overrideStart);\n    expect(String(openRow!.end_time)).toContain(ordersData.customTimes.overrideEnd);\n\n    // 3. Close control dismisses modal without saving\n    await authenticatedOrdersPage.openNewOrderModal();\n    await authenticatedOrdersPage.fillJobDate(ordersData.sampleDates.dismissCheck);\n    const closePosts = await authenticatedOrdersPage.countOrderPostsDuring(async () => {\n      await authenticatedOrdersPage.closeModal();\n    });\n    expect(closePosts).toBe(0);\n\n    // 4. Core tables intact (zero data loss)\n    const postCounts = await authenticatedOrdersPage.getCoreTableCountsFromDb();\n    for (const [tableName, minCount] of Object.entries(baselineCounts)) {\n      expect(postCounts[tableName], `Core table ${tableName} must preserve records`).toBeGreaterThanOrEqual(\n        minCount\n      );\n    }\n  })",
+      "code": "test('TC-05/TC-11 - Verify Save & Done (filled & open/unfilled), Start/End override, Close dismissal & Neon DB persistence', { tag: '@smoke' }, async ({\n    authenticatedOrdersPage,\n    cleanup,\n  }) => {\n    cleanup.trackCreated('order');\n    const seed = await authenticatedOrdersPage.seedTestMasterDataViaApi(\n      ordersData.generateRunTag('Done'),\n      cleanup\n    );\n    const baselineCounts = await authenticatedOrdersPage.getCoreTableCountsFromDb();\n\n    // 1. Filled order (with Active Temp) via top Save & Done\n    await authenticatedOrdersPage.openNewOrderModal();\n    await authenticatedOrdersPage.fillOrderForm({\n      clientSearchTerm: seed.activeClientName,\n      clientFullName: seed.activeClientName,\n      tempSearchTerm: seed.activeTempFirstName,\n      tempFullName: seed.activeTempFirstName,\n      jobDate: ordersData.sampleDates.filledOrder,\n      shiftLabel: seed.shiftName,\n      certification: seed.baseCertName,\n      specialty: seed.baseSpecName,\n    });\n    const filledResult = await authenticatedOrdersPage.submitAndCaptureOrderResponse('Save & Done');\n    expect(filledResult.status).toBe(201);\n    cleanup.trackOrder(filledResult.body?.id);\n    await expect(authenticatedOrdersPage.modalDialog).toBeHidden();\n    await expect(authenticatedOrdersPage.pageFeedbackBanner).toContainText(\n      ordersData.messages.createdOnPage\n    );\n\n    const filledRow = await authenticatedOrdersPage.getOrderFromDb(filledResult.body.id);\n    expect(filledRow).not.toBeNull();\n    expect(Number(filledRow!.client_id)).toBe(seed.activeClientId);\n    expect(Number(filledRow!.temp_id)).toBe(seed.activeTempId);\n    expect(filledRow!.certification).toBe(seed.baseCertName);\n    expect(filledRow!.specialty).toBe(seed.baseSpecName);\n\n    // 2. Open/unfilled order (no Temp) + editable Start/End override via top Save & Done\n    await authenticatedOrdersPage.openNewOrderModal();\n    await authenticatedOrdersPage.fillOrderForm({\n      clientSearchTerm: seed.activeClientName,\n      clientFullName: seed.activeClientName,\n      jobDate: ordersData.sampleDates.timeOverride,\n      shiftLabel: seed.shiftName,\n      overrideStartTime: ordersData.customTimes.overrideStart,\n      overrideEndTime: ordersData.customTimes.overrideEnd,\n      certification: seed.baseCertName,\n      specialty: seed.baseSpecName,\n    });\n    const openResult = await authenticatedOrdersPage.submitAndCaptureOrderResponse('Save & Done');\n    expect(openResult.status).toBe(201);\n    cleanup.trackOrder(openResult.body?.id);\n    await expect(authenticatedOrdersPage.modalDialog).toBeHidden();\n\n    const openRow = await authenticatedOrdersPage.getOrderFromDb(openResult.body.id);\n    expect(openRow).not.toBeNull();\n    expect(openRow!.temp_id).toBeNull();\n    expect(String(openRow!.start_time)).toContain(ordersData.customTimes.overrideStart);\n    expect(String(openRow!.end_time)).toContain(ordersData.customTimes.overrideEnd);\n\n    // 3. Close control dismisses modal without saving\n    await authenticatedOrdersPage.openNewOrderModal();\n    await authenticatedOrdersPage.fillJobDate(ordersData.sampleDates.dismissCheck);\n    const closePosts = await authenticatedOrdersPage.countOrderPostsDuring(async () => {\n      await authenticatedOrdersPage.closeModal();\n    });\n    expect(closePosts).toBe(0);\n\n    // 4. Core tables intact (zero data loss)\n    const postCounts = await authenticatedOrdersPage.getCoreTableCountsFromDb();\n    for (const [tableName, minCount] of Object.entries(baselineCounts)) {\n      expect(postCounts[tableName], `Core table ${tableName} must preserve records`).toBeGreaterThanOrEqual(\n        minCount\n      );\n    }\n  })",
       "corpus": "code",
-      "contentHash": "6f370165c447324b"
+      "contentHash": "2befd83cceceb0cc"
     },
     {
       "id": "tests/ordersNewModal.spec.ts#TC-06_TC-07_-_Verify_Save___New_resets_to_defaults",
@@ -15252,15 +15217,11 @@
       "name": "TC-01 - Temp Create transitions to View mode and supports immediate Edit, Cancel, Update & Delete",
       "startLine": 5,
       "endLine": 82,
-      "fixtures": [
-        "authenticatedTempDetailPage",
-        "cleanup",
-        "page"
-      ],
+      "fixtures": [],
       "locatorsUsed": [],
-      "code": "test('TC-01 - Temp Create transitions to View mode and supports immediate Edit, Cancel, Update & Delete', async ({\n    authenticatedTempDetailPage,\n    cleanup,\n    page,\n  }) => {\n    const { temp, httpStatus } = postCreateViewModeData;\n    const { certification, specialty } = await authenticatedTempDetailPage.getActiveMappedCertAndSpecialtyViaApi();\n    const payload = { ...temp.generateTemp('ctmq90-t1'), certification, specialty };\n\n    // 1. Create mode initial state: editable fields and ONLY Save & Cancel (no Delete or Edit)\n    await authenticatedTempDetailPage.gotoAddTemp();\n    await expect(authenticatedTempDetailPage.pageHeading).toHaveText(temp.headings.create);\n    await expect(authenticatedTempDetailPage.saveButton).toBeVisible();\n    await expect(authenticatedTempDetailPage.cancelButton).toBeVisible();\n    await expect(authenticatedTempDetailPage.editButton).toBeHidden();\n    await expect(authenticatedTempDetailPage.deleteButton).toBeHidden();\n\n    // 2. Create Temp -> transitions to /temp/:id in read-only View mode with banner and ONLY Edit & Delete\n    await authenticatedTempDetailPage.fillForm(payload);\n    const postRes = await authenticatedTempDetailPage.saveAndInterceptPostResponse();\n    expect(postRes.status).toBe(httpStatus.created);\n    const tempId = postRes.body.id;\n    expect(tempId).toBeTruthy();\n    cleanup.trackTemp(tempId);\n\n    await expect(page).toHaveURL(temp.urls.detailPattern(tempId));\n    await expect(authenticatedTempDetailPage.pageHeading).toHaveText(temp.headings.view);\n    await expect(authenticatedTempDetailPage.createSuccessBanner).toBeVisible();\n    await expect(authenticatedTempDetailPage.editButton).toBeVisible();\n    await expect(authenticatedTempDetailPage.deleteButton).toBeVisible();\n    await expect(authenticatedTempDetailPage.saveButton).toBeHidden();\n    await expect(authenticatedTempDetailPage.cancelButton).toBeHidden();\n    expect(await authenticatedTempDetailPage.areAllFieldsDisabled()).toBe(true);\n\n    // 3. Edit mode shows ONLY Save & Cancel (Delete hidden), and Cancel restores read-only View mode\n    await authenticatedTempDetailPage.clickEdit();\n    await expect(authenticatedTempDetailPage.pageHeading).toHaveText(temp.headings.edit);\n    await expect(authenticatedTempDetailPage.saveButton).toBeVisible();\n    await expect(authenticatedTempDetailPage.cancelButton).toBeVisible();\n    await expect(authenticatedTempDetailPage.editButton).toBeHidden();\n    await expect(authenticatedTempDetailPage.deleteButton).toBeHidden();\n    expect(await authenticatedTempDetailPage.areAllFieldsEnabled()).toBe(true);\n\n    await authenticatedTempDetailPage.fillForm({ firstName: `${payload.firstName}${temp.editSuffixes.cancelled}` });\n    await authenticatedTempDetailPage.clickCancel();\n    await expect(authenticatedTempDetailPage.pageHeading).toHaveText(temp.headings.view);\n    await expect(authenticatedTempDetailPage.firstNameInput).toHaveValue(payload.firstName);\n    await expect(authenticatedTempDetailPage.editButton).toBeVisible();\n    await expect(authenticatedTempDetailPage.deleteButton).toBeVisible();\n    await expect(authenticatedTempDetailPage.saveButton).toBeHidden();\n    await expect(authenticatedTempDetailPage.cancelButton).toBeHidden();\n    expect(await authenticatedTempDetailPage.areAllFieldsDisabled()).toBe(true);\n\n    // 4. Immediate post-create Update (PUT /api/temps/:id) persists & returns to View mode\n    const updatedFirstName = `${payload.firstName}${temp.editSuffixes.updated}`;\n    await authenticatedTempDetailPage.clickEdit();\n    await authenticatedTempDetailPage.fillForm({ firstName: updatedFirstName });\n    const putRes = await authenticatedTempDetailPage.saveAndInterceptPutResponse();\n    expect(putRes.status).toBe(httpStatus.ok);\n\n    await expect(authenticatedTempDetailPage.pageHeading).toHaveText(temp.headings.view);\n    await expect(authenticatedTempDetailPage.saveSuccessBanner).toBeVisible();\n    await expect(authenticatedTempDetailPage.firstNameInput).toHaveValue(updatedFirstName);\n    await expect(authenticatedTempDetailPage.editButton).toBeVisible();\n    await expect(authenticatedTempDetailPage.deleteButton).toBeVisible();\n    await expect(authenticatedTempDetailPage.saveButton).toBeHidden();\n    await expect(authenticatedTempDetailPage.cancelButton).toBeHidden();\n    expect(await authenticatedTempDetailPage.areAllFieldsDisabled()).toBe(true);\n\n    // 5. Immediate post-create Delete (DELETE /api/temps/:id) via confirmation modal\n    await authenticatedTempDetailPage.clickDelete();\n    await expect(authenticatedTempDetailPage.deleteModal).toBeVisible();\n    await expect(authenticatedTempDetailPage.modalTitle).toBeVisible();\n    await expect(authenticatedTempDetailPage.modalPrompt).toBeVisible();\n    const deleteRes = await authenticatedTempDetailPage.deleteAndInterceptResponse();\n    expect(deleteRes.status).toBe(httpStatus.ok);\n    await expect(page).toHaveURL(temp.urls.listPattern);\n  })",
+      "code": "test('TC-01 - Temp Create transitions to View mode and supports immediate Edit, Cancel, Update & Delete', { tag: '@smoke' }, async ({\n    authenticatedTempDetailPage,\n    cleanup,\n    page,\n  }) => {\n    const { temp, httpStatus } = postCreateViewModeData;\n    const { certification, specialty } = await authenticatedTempDetailPage.getActiveMappedCertAndSpecialtyViaApi();\n    const payload = { ...temp.generateTemp('ctmq90-t1'), certification, specialty };\n\n    // 1. Create mode initial state: editable fields and ONLY Save & Cancel (no Delete or Edit)\n    await authenticatedTempDetailPage.gotoAddTemp();\n    await expect(authenticatedTempDetailPage.pageHeading).toHaveText(temp.headings.create);\n    await expect(authenticatedTempDetailPage.saveButton).toBeVisible();\n    await expect(authenticatedTempDetailPage.cancelButton).toBeVisible();\n    await expect(authenticatedTempDetailPage.editButton).toBeHidden();\n    await expect(authenticatedTempDetailPage.deleteButton).toBeHidden();\n\n    // 2. Create Temp -> transitions to /temp/:id in read-only View mode with banner and ONLY Edit & Delete\n    await authenticatedTempDetailPage.fillForm(payload);\n    const postRes = await authenticatedTempDetailPage.saveAndInterceptPostResponse();\n    expect(postRes.status).toBe(httpStatus.created);\n    const tempId = postRes.body.id;\n    expect(tempId).toBeTruthy();\n    cleanup.trackTemp(tempId);\n\n    await expect(page).toHaveURL(temp.urls.detailPattern(tempId));\n    await expect(authenticatedTempDetailPage.pageHeading).toHaveText(temp.headings.view);\n    await expect(authenticatedTempDetailPage.createSuccessBanner).toBeVisible();\n    await expect(authenticatedTempDetailPage.editButton).toBeVisible();\n    await expect(authenticatedTempDetailPage.deleteButton).toBeVisible();\n    await expect(authenticatedTempDetailPage.saveButton).toBeHidden();\n    await expect(authenticatedTempDetailPage.cancelButton).toBeHidden();\n    expect(await authenticatedTempDetailPage.areAllFieldsDisabled()).toBe(true);\n\n    // 3. Edit mode shows ONLY Save & Cancel (Delete hidden), and Cancel restores read-only View mode\n    await authenticatedTempDetailPage.clickEdit();\n    await expect(authenticatedTempDetailPage.pageHeading).toHaveText(temp.headings.edit);\n    await expect(authenticatedTempDetailPage.saveButton).toBeVisible();\n    await expect(authenticatedTempDetailPage.cancelButton).toBeVisible();\n    await expect(authenticatedTempDetailPage.editButton).toBeHidden();\n    await expect(authenticatedTempDetailPage.deleteButton).toBeHidden();\n    expect(await authenticatedTempDetailPage.areAllFieldsEnabled()).toBe(true);\n\n    await authenticatedTempDetailPage.fillForm({ firstName: `${payload.firstName}${temp.editSuffixes.cancelled}` });\n    await authenticatedTempDetailPage.clickCancel();\n    await expect(authenticatedTempDetailPage.pageHeading).toHaveText(temp.headings.view);\n    await expect(authenticatedTempDetailPage.firstNameInput).toHaveValue(payload.firstName);\n    await expect(authenticatedTempDetailPage.editButton).toBeVisible();\n    await expect(authenticatedTempDetailPage.deleteButton).toBeVisible();\n    await expect(authenticatedTempDetailPage.saveButton).toBeHidden();\n    await expect(authenticatedTempDetailPage.cancelButton).toBeHidden();\n    expect(await authenticatedTempDetailPage.areAllFieldsDisabled()).toBe(true);\n\n    // 4. Immediate post-create Update (PUT /api/temps/:id) persists & returns to View mode\n    const updatedFirstName = `${payload.firstName}${temp.editSuffixes.updated}`;\n    await authenticatedTempDetailPage.clickEdit();\n    await authenticatedTempDetailPage.fillForm({ firstName: updatedFirstName });\n    const putRes = await authenticatedTempDetailPage.saveAndInterceptPutResponse();\n    expect(putRes.status).toBe(httpStatus.ok);\n\n    await expect(authenticatedTempDetailPage.pageHeading).toHaveText(temp.headings.view);\n    await expect(authenticatedTempDetailPage.saveSuccessBanner).toBeVisible();\n    await expect(authenticatedTempDetailPage.firstNameInput).toHaveValue(updatedFirstName);\n    await expect(authenticatedTempDetailPage.editButton).toBeVisible();\n    await expect(authenticatedTempDetailPage.deleteButton).toBeVisible();\n    await expect(authenticatedTempDetailPage.saveButton).toBeHidden();\n    await expect(authenticatedTempDetailPage.cancelButton).toBeHidden();\n    expect(await authenticatedTempDetailPage.areAllFieldsDisabled()).toBe(true);\n\n    // 5. Immediate post-create Delete (DELETE /api/temps/:id) via confirmation modal\n    await authenticatedTempDetailPage.clickDelete();\n    await expect(authenticatedTempDetailPage.deleteModal).toBeVisible();\n    await expect(authenticatedTempDetailPage.modalTitle).toBeVisible();\n    await expect(authenticatedTempDetailPage.modalPrompt).toBeVisible();\n    const deleteRes = await authenticatedTempDetailPage.deleteAndInterceptResponse();\n    expect(deleteRes.status).toBe(httpStatus.ok);\n    await expect(page).toHaveURL(temp.urls.listPattern);\n  })",
       "corpus": "code",
-      "contentHash": "e8239c3846ba2b83"
+      "contentHash": "885fcf99fbb54d50"
     },
     {
       "id": "tests/postCreateViewMode.spec.ts#TC-02_-_Client_Create_transitions_to_View_mode_and",
@@ -15270,15 +15231,11 @@
       "name": "TC-02 - Client Create transitions to View mode and supports immediate Edit, Cancel, Update & Delete",
       "startLine": 84,
       "endLine": 160,
-      "fixtures": [
-        "authenticatedClientDetailPage",
-        "cleanup",
-        "page"
-      ],
+      "fixtures": [],
       "locatorsUsed": [],
-      "code": "test('TC-02 - Client Create transitions to View mode and supports immediate Edit, Cancel, Update & Delete', async ({\n    authenticatedClientDetailPage,\n    cleanup,\n    page,\n  }) => {\n    const { client, httpStatus } = postCreateViewModeData;\n    const payload = client.generateClient('ctmq90-c2');\n\n    // 1. Create mode initial state: editable fields and ONLY Save & Cancel (no Delete or Edit)\n    await authenticatedClientDetailPage.gotoAddClient();\n    await expect(authenticatedClientDetailPage.pageHeading).toHaveText(client.headings.create);\n    await expect(authenticatedClientDetailPage.saveButton).toBeVisible();\n    await expect(authenticatedClientDetailPage.cancelButton).toBeVisible();\n    await expect(authenticatedClientDetailPage.editButton).toBeHidden();\n    await expect(authenticatedClientDetailPage.deleteButton).toBeHidden();\n\n    // 2. Create Client -> transitions to /client/:id in read-only View mode with banner and ONLY Edit & Delete\n    await authenticatedClientDetailPage.fillForm(payload);\n    const postRes = await authenticatedClientDetailPage.saveAndInterceptPostResponse();\n    expect(postRes.status).toBe(httpStatus.created);\n    const clientId = postRes.body.id;\n    expect(clientId).toBeTruthy();\n    cleanup.trackClient(clientId);\n\n    await expect(page).toHaveURL(client.urls.detailPattern(clientId));\n    await expect(authenticatedClientDetailPage.pageHeading).toHaveText(client.headings.view);\n    await expect(authenticatedClientDetailPage.createSuccessBanner).toBeVisible();\n    await expect(authenticatedClientDetailPage.editButton).toBeVisible();\n    await expect(authenticatedClientDetailPage.deleteButton).toBeVisible();\n    await expect(authenticatedClientDetailPage.saveButton).toBeHidden();\n    await expect(authenticatedClientDetailPage.cancelButton).toBeHidden();\n    expect(await authenticatedClientDetailPage.areAllFieldsDisabled()).toBe(true);\n\n    // 3. Edit mode shows ONLY Save & Cancel (Delete hidden), and Cancel restores read-only View mode\n    await authenticatedClientDetailPage.clickEdit();\n    await expect(authenticatedClientDetailPage.pageHeading).toHaveText(client.headings.edit);\n    await expect(authenticatedClientDetailPage.saveButton).toBeVisible();\n    await expect(authenticatedClientDetailPage.cancelButton).toBeVisible();\n    await expect(authenticatedClientDetailPage.editButton).toBeHidden();\n    await expect(authenticatedClientDetailPage.deleteButton).toBeHidden();\n    expect(await authenticatedClientDetailPage.areAllFieldsEnabled()).toBe(true);\n\n    await authenticatedClientDetailPage.fillForm({ fullName: `${payload.fullName}${client.editSuffixes.cancelled}` });\n    await authenticatedClientDetailPage.clickCancel();\n    await expect(authenticatedClientDetailPage.pageHeading).toHaveText(client.headings.view);\n    await expect(authenticatedClientDetailPage.fullNameInput).toHaveValue(payload.fullName);\n    await expect(authenticatedClientDetailPage.editButton).toBeVisible();\n    await expect(authenticatedClientDetailPage.deleteButton).toBeVisible();\n    await expect(authenticatedClientDetailPage.saveButton).toBeHidden();\n    await expect(authenticatedClientDetailPage.cancelButton).toBeHidden();\n    expect(await authenticatedClientDetailPage.areAllFieldsDisabled()).toBe(true);\n\n    // 4. Immediate post-create Update (PUT /api/clients/:id) persists & returns to View mode\n    const updatedFullName = `${payload.fullName}${client.editSuffixes.updated}`;\n    await authenticatedClientDetailPage.clickEdit();\n    await authenticatedClientDetailPage.fillForm({ fullName: updatedFullName });\n    const putRes = await authenticatedClientDetailPage.saveAndInterceptPutResponse();\n    expect(putRes.status).toBe(httpStatus.ok);\n\n    await expect(authenticatedClientDetailPage.pageHeading).toHaveText(client.headings.view);\n    await expect(authenticatedClientDetailPage.saveSuccessBanner).toBeVisible();\n    await expect(authenticatedClientDetailPage.fullNameInput).toHaveValue(updatedFullName);\n    await expect(authenticatedClientDetailPage.editButton).toBeVisible();\n    await expect(authenticatedClientDetailPage.deleteButton).toBeVisible();\n    await expect(authenticatedClientDetailPage.saveButton).toBeHidden();\n    await expect(authenticatedClientDetailPage.cancelButton).toBeHidden();\n    expect(await authenticatedClientDetailPage.areAllFieldsDisabled()).toBe(true);\n\n    // 5. Immediate post-create Delete (DELETE /api/clients/:id) via confirmation modal\n    await authenticatedClientDetailPage.clickDelete();\n    await expect(authenticatedClientDetailPage.deleteModal).toBeVisible();\n    await expect(authenticatedClientDetailPage.modalTitle).toBeVisible();\n    await expect(authenticatedClientDetailPage.modalPrompt).toBeVisible();\n    const deleteRes = await authenticatedClientDetailPage.deleteAndInterceptResponse();\n    expect(deleteRes.status).toBe(httpStatus.ok);\n    await expect(page).toHaveURL(client.urls.listPattern);\n  })",
+      "code": "test('TC-02 - Client Create transitions to View mode and supports immediate Edit, Cancel, Update & Delete', { tag: '@smoke' }, async ({\n    authenticatedClientDetailPage,\n    cleanup,\n    page,\n  }) => {\n    const { client, httpStatus } = postCreateViewModeData;\n    const payload = client.generateClient('ctmq90-c2');\n\n    // 1. Create mode initial state: editable fields and ONLY Save & Cancel (no Delete or Edit)\n    await authenticatedClientDetailPage.gotoAddClient();\n    await expect(authenticatedClientDetailPage.pageHeading).toHaveText(client.headings.create);\n    await expect(authenticatedClientDetailPage.saveButton).toBeVisible();\n    await expect(authenticatedClientDetailPage.cancelButton).toBeVisible();\n    await expect(authenticatedClientDetailPage.editButton).toBeHidden();\n    await expect(authenticatedClientDetailPage.deleteButton).toBeHidden();\n\n    // 2. Create Client -> transitions to /client/:id in read-only View mode with banner and ONLY Edit & Delete\n    await authenticatedClientDetailPage.fillForm(payload);\n    const postRes = await authenticatedClientDetailPage.saveAndInterceptPostResponse();\n    expect(postRes.status).toBe(httpStatus.created);\n    const clientId = postRes.body.id;\n    expect(clientId).toBeTruthy();\n    cleanup.trackClient(clientId);\n\n    await expect(page).toHaveURL(client.urls.detailPattern(clientId));\n    await expect(authenticatedClientDetailPage.pageHeading).toHaveText(client.headings.view);\n    await expect(authenticatedClientDetailPage.createSuccessBanner).toBeVisible();\n    await expect(authenticatedClientDetailPage.editButton).toBeVisible();\n    await expect(authenticatedClientDetailPage.deleteButton).toBeVisible();\n    await expect(authenticatedClientDetailPage.saveButton).toBeHidden();\n    await expect(authenticatedClientDetailPage.cancelButton).toBeHidden();\n    expect(await authenticatedClientDetailPage.areAllFieldsDisabled()).toBe(true);\n\n    // 3. Edit mode shows ONLY Save & Cancel (Delete hidden), and Cancel restores read-only View mode\n    await authenticatedClientDetailPage.clickEdit();\n    await expect(authenticatedClientDetailPage.pageHeading).toHaveText(client.headings.edit);\n    await expect(authenticatedClientDetailPage.saveButton).toBeVisible();\n    await expect(authenticatedClientDetailPage.cancelButton).toBeVisible();\n    await expect(authenticatedClientDetailPage.editButton).toBeHidden();\n    await expect(authenticatedClientDetailPage.deleteButton).toBeHidden();\n    expect(await authenticatedClientDetailPage.areAllFieldsEnabled()).toBe(true);\n\n    await authenticatedClientDetailPage.fillForm({ fullName: `${payload.fullName}${client.editSuffixes.cancelled}` });\n    await authenticatedClientDetailPage.clickCancel();\n    await expect(authenticatedClientDetailPage.pageHeading).toHaveText(client.headings.view);\n    await expect(authenticatedClientDetailPage.fullNameInput).toHaveValue(payload.fullName);\n    await expect(authenticatedClientDetailPage.editButton).toBeVisible();\n    await expect(authenticatedClientDetailPage.deleteButton).toBeVisible();\n    await expect(authenticatedClientDetailPage.saveButton).toBeHidden();\n    await expect(authenticatedClientDetailPage.cancelButton).toBeHidden();\n    expect(await authenticatedClientDetailPage.areAllFieldsDisabled()).toBe(true);\n\n    // 4. Immediate post-create Update (PUT /api/clients/:id) persists & returns to View mode\n    const updatedFullName = `${payload.fullName}${client.editSuffixes.updated}`;\n    await authenticatedClientDetailPage.clickEdit();\n    await authenticatedClientDetailPage.fillForm({ fullName: updatedFullName });\n    const putRes = await authenticatedClientDetailPage.saveAndInterceptPutResponse();\n    expect(putRes.status).toBe(httpStatus.ok);\n\n    await expect(authenticatedClientDetailPage.pageHeading).toHaveText(client.headings.view);\n    await expect(authenticatedClientDetailPage.saveSuccessBanner).toBeVisible();\n    await expect(authenticatedClientDetailPage.fullNameInput).toHaveValue(updatedFullName);\n    await expect(authenticatedClientDetailPage.editButton).toBeVisible();\n    await expect(authenticatedClientDetailPage.deleteButton).toBeVisible();\n    await expect(authenticatedClientDetailPage.saveButton).toBeHidden();\n    await expect(authenticatedClientDetailPage.cancelButton).toBeHidden();\n    expect(await authenticatedClientDetailPage.areAllFieldsDisabled()).toBe(true);\n\n    // 5. Immediate post-create Delete (DELETE /api/clients/:id) via confirmation modal\n    await authenticatedClientDetailPage.clickDelete();\n    await expect(authenticatedClientDetailPage.deleteModal).toBeVisible();\n    await expect(authenticatedClientDetailPage.modalTitle).toBeVisible();\n    await expect(authenticatedClientDetailPage.modalPrompt).toBeVisible();\n    const deleteRes = await authenticatedClientDetailPage.deleteAndInterceptResponse();\n    expect(deleteRes.status).toBe(httpStatus.ok);\n    await expect(page).toHaveURL(client.urls.listPattern);\n  })",
       "corpus": "code",
-      "contentHash": "43c255342a324e81"
+      "contentHash": "2c70ca491134d8d2"
     },
     {
       "id": "tests/postCreateViewMode.spec.ts#TC-03_-_Existing_Temp___Client_View_Edit_mode_butt",
@@ -15338,6 +15295,75 @@
       "code": "test('TC-06 & TC-07 - Reload and browser Back/Forward on transitioned Temp & Client clear one-shot creation banner', async ({\n    authenticatedTempPage,\n    tempDetailPage,\n    clientPage,\n    clientDetailPage,\n    navigationPage,\n    cleanup,\n    page,\n  }) => {\n    const { temp, client, httpStatus } = postCreateViewModeData;\n    const { certification, specialty } = await tempDetailPage.getActiveMappedCertAndSpecialtyViaApi();\n\n    // Temp flow: /temp -> + Add Temp -> Create -> /temp/:id -> Reload -> Back (/temp) -> Forward (/temp/:id)\n    await authenticatedTempPage.clickAddTemp();\n    await expect(page).toHaveURL(new RegExp(`${temp.urls.create}$`));\n    const tempPayload = { ...temp.generateTemp('ctmq90-t67'), certification, specialty };\n    await tempDetailPage.fillForm(tempPayload);\n    const tempPost = await tempDetailPage.saveAndInterceptPostResponse();\n    expect(tempPost.status).toBe(httpStatus.created);\n    const tempId = tempPost.body.id;\n    cleanup.trackTemp(tempId);\n\n    await expect(page).toHaveURL(temp.urls.detailPattern(tempId));\n    await expect(tempDetailPage.createSuccessBanner).toBeVisible();\n\n    await navigationPage.reloadPage();\n    await expect(page).toHaveURL(temp.urls.detailPattern(tempId));\n    await expect(tempDetailPage.pageHeading).toHaveText(temp.headings.view);\n    await expect(tempDetailPage.createSuccessBanner).toBeHidden();\n    await expect(tempDetailPage.editButton).toBeVisible();\n    await expect(tempDetailPage.deleteButton).toBeVisible();\n    expect(await tempDetailPage.areAllFieldsDisabled()).toBe(true);\n\n    await navigationPage.goBack();\n    await expect(page).toHaveURL(temp.urls.listPattern);\n    await navigationPage.goForward();\n    await expect(page).toHaveURL(temp.urls.detailPattern(tempId));\n    await expect(tempDetailPage.pageHeading).toHaveText(temp.headings.view);\n    await expect(tempDetailPage.createSuccessBanner).toBeHidden();\n    await expect(tempDetailPage.editButton).toBeVisible();\n    await expect(tempDetailPage.deleteButton).toBeVisible();\n    expect(await tempDetailPage.areAllFieldsDisabled()).toBe(true);\n\n    // Client flow: /client -> + Add Client -> Create -> /client/:id -> Reload -> Back (/client) -> Forward (/client/:id)\n    await clientPage.gotoClient();\n    await clientPage.clickAddClient();\n    await expect(page).toHaveURL(new RegExp(`${client.urls.create}$`));\n    const clientPayload = client.generateClient('ctmq90-c67');\n    await clientDetailPage.fillForm(clientPayload);\n    const clientPost = await clientDetailPage.saveAndInterceptPostResponse();\n    expect(clientPost.status).toBe(httpStatus.created);\n    const clientId = clientPost.body.id;\n    cleanup.trackClient(clientId);\n\n    await expect(page).toHaveURL(client.urls.detailPattern(clientId));\n    await expect(clientDetailPage.createSuccessBanner).toBeVisible();\n\n    await navigationPage.reloadPage();\n    await expect(page).toHaveURL(client.urls.detailPattern(clientId));\n    await expect(clientDetailPage.pageHeading).toHaveText(client.headings.view);\n    await expect(clientDetailPage.createSuccessBanner).toBeHidden();\n    await expect(clientDetailPage.editButton).toBeVisible();\n    await expect(clientDetailPage.deleteButton).toBeVisible();\n    expect(await clientDetailPage.areAllFieldsDisabled()).toBe(true);\n\n    await navigationPage.goBack();\n    await expect(page).toHaveURL(client.urls.listPattern);\n    await navigationPage.goForward();\n    await expect(page).toHaveURL(client.urls.detailPattern(clientId));\n    await expect(clientDetailPage.pageHeading).toHaveText(client.headings.view);\n    await expect(clientDetailPage.createSuccessBanner).toBeHidden();\n    await expect(clientDetailPage.editButton).toBeVisible();\n    await expect(clientDetailPage.deleteButton).toBeVisible();\n    expect(await clientDetailPage.areAllFieldsDisabled()).toBe(true);\n  })",
       "corpus": "code",
       "contentHash": "ad194838fa02530c"
+    },
+    {
+      "id": "tests/reportsNavigation.spec.ts#TC-01_-_Reports_tab_placement_next_to_Client__styl",
+      "file": "tests/reportsNavigation.spec.ts",
+      "kind": "test",
+      "parent": "CTMQ-88 - Reports Primary Navigation Tab",
+      "name": "TC-01 - Reports tab placement next to Client, styling parity, and global chrome preservation",
+      "startLine": 5,
+      "endLine": 58,
+      "fixtures": [
+        "authenticatedNavigationPage"
+      ],
+      "locatorsUsed": [],
+      "code": "test('TC-01 - Reports tab placement next to Client, styling parity, and global chrome preservation', async ({\n    authenticatedNavigationPage,\n  }) => {\n    await expect(authenticatedNavigationPage.clientLink).toBeVisible();\n    await expect(authenticatedNavigationPage.reportsLink).toBeVisible();\n    await expect(authenticatedNavigationPage.adminLink).toBeVisible();\n\n    const tabNames = await authenticatedNavigationPage.getPrimaryTabNames();\n    const homeIdx = tabNames.indexOf(reportsNavData.tabs.home);\n    const ordersIdx = tabNames.indexOf(reportsNavData.tabs.orders);\n    const longTermIdx = tabNames.indexOf(reportsNavData.tabs.longTerm);\n    const tempIdx = tabNames.indexOf(reportsNavData.tabs.temp);\n    const clientIdx = tabNames.indexOf(reportsNavData.tabs.client);\n    const reportsIdx = tabNames.indexOf(reportsNavData.tabs.reports);\n    const adminIdx = tabNames.indexOf(reportsNavData.tabs.admin);\n\n    // Exact expected positional order: Home | Orders | Long Term | Temp | Client | Reports | Admin\n    expect(homeIdx).toBe(0);\n    expect(ordersIdx).toBe(homeIdx + 1);\n    expect(longTermIdx).toBe(ordersIdx + 1);\n    expect(tempIdx).toBe(longTermIdx + 1);\n    expect(clientIdx).toBe(tempIdx + 1);\n    expect(reportsIdx).toBe(clientIdx + 1);\n    expect(adminIdx).toBeGreaterThan(reportsIdx);\n    expect(adminIdx).toBe(tabNames.length - 1);\n\n    // Verify inactive Reports tab matches Client tab styling and computed typography/spacing\n    const clientStyles = await authenticatedNavigationPage.getElementComputedStyles(\n      authenticatedNavigationPage.clientLink,\n      reportsNavData.computedStyleProps\n    );\n    const reportsStyles = await authenticatedNavigationPage.getElementComputedStyles(\n      authenticatedNavigationPage.reportsLink,\n      reportsNavData.computedStyleProps\n    );\n    expect(reportsStyles).toEqual(clientStyles);\n\n    const reportsInactiveClasses = await authenticatedNavigationPage.getElementClassName(\n      authenticatedNavigationPage.reportsLink\n    );\n    for (const cls of reportsNavData.styles.inactiveHoverClasses) {\n      expect(reportsInactiveClasses).toContain(cls);\n    }\n\n    // Verify global shell chrome preserved and no left sidebar exists\n    await expect(authenticatedNavigationPage.headerLogo).toBeVisible();\n    await expect(authenticatedNavigationPage.userIdentity).toBeVisible();\n    await expect(authenticatedNavigationPage.logoutButton).toBeVisible();\n    const shellClasses = await authenticatedNavigationPage.getElementClassName(\n      authenticatedNavigationPage.appShellRoot\n    );\n    expect(shellClasses).toContain(reportsNavData.styles.selectNoneClass);\n    await expect(authenticatedNavigationPage.leftSidebar).toHaveCount(0);\n  })",
+      "corpus": "code",
+      "contentHash": "30c31c11e174de9e"
+    },
+    {
+      "id": "tests/reportsNavigation.spec.ts#TC-02___TC-05_-_Clicking_Reports_navigates_to__rep",
+      "file": "tests/reportsNavigation.spec.ts",
+      "kind": "test",
+      "parent": "CTMQ-88 - Reports Primary Navigation Tab",
+      "name": "TC-02 & TC-05 - Clicking Reports navigates to /reports with exclusive active state, shell content, and AdminSubNav isolation",
+      "startLine": 60,
+      "endLine": 96,
+      "fixtures": [
+        "authenticatedNavigationPage",
+        "adminPage",
+        "page"
+      ],
+      "locatorsUsed": [],
+      "code": "test('TC-02 & TC-05 - Clicking Reports navigates to /reports with exclusive active state, shell content, and AdminSubNav isolation', async ({\n    authenticatedNavigationPage,\n    adminPage,\n    page,\n  }) => {\n    await authenticatedNavigationPage.clickClient();\n    await expect(page).toHaveURL(reportsNavData.urls.clientPattern);\n    expect(await authenticatedNavigationPage.isTabActive(authenticatedNavigationPage.clientLink)).toBe(true);\n\n    await authenticatedNavigationPage.clickReports();\n    await expect(page).toHaveURL(reportsNavData.urls.reportsPattern);\n\n    // Reports tab is active with standard styling; previous tab (Client) and Admin are inactive\n    expect(await authenticatedNavigationPage.isTabActive(authenticatedNavigationPage.reportsLink)).toBe(true);\n    expect(await authenticatedNavigationPage.isTabActive(authenticatedNavigationPage.clientLink)).toBe(false);\n    expect(await authenticatedNavigationPage.isTabActive(authenticatedNavigationPage.adminLink)).toBe(false);\n\n    const reportsActiveClasses = await authenticatedNavigationPage.getElementClassName(\n      authenticatedNavigationPage.reportsLink\n    );\n    for (const cls of reportsNavData.styles.activeClasses) {\n      expect(reportsActiveClasses).toContain(cls);\n    }\n\n    // Main content renders inside AppShell without report filters, tables, forms, or charts\n    await expect(authenticatedNavigationPage.mainContent).toBeVisible();\n    await expect(authenticatedNavigationPage.mainReportWidgets).toHaveCount(0);\n\n    // AdminSubNav remains hidden on /reports and appears only under /admin\n    await expect(adminPage.adminSubNav).toBeHidden();\n\n    await authenticatedNavigationPage.clickAdmin();\n    await expect(page).toHaveURL(reportsNavData.urls.adminPattern);\n    await expect(adminPage.adminSubNav).toBeVisible();\n    expect(await authenticatedNavigationPage.isTabActive(authenticatedNavigationPage.adminLink)).toBe(true);\n    expect(await authenticatedNavigationPage.isTabActive(authenticatedNavigationPage.reportsLink)).toBe(false);\n  })",
+      "corpus": "code",
+      "contentHash": "6fffe7beeab70be6"
+    },
+    {
+      "id": "tests/reportsNavigation.spec.ts#TC-03_-_Direct__reports_URL_navigation__page_reloa",
+      "file": "tests/reportsNavigation.spec.ts",
+      "kind": "test",
+      "parent": "CTMQ-88 - Reports Primary Navigation Tab",
+      "name": "TC-03 - Direct /reports URL navigation, page reload, and browser back/forward preserve route and active tab",
+      "startLine": 98,
+      "endLine": 129,
+      "fixtures": [
+        "authenticatedNavigationPage",
+        "adminPage",
+        "page"
+      ],
+      "locatorsUsed": [],
+      "code": "test('TC-03 - Direct /reports URL navigation, page reload, and browser back/forward preserve route and active tab', async ({\n    authenticatedNavigationPage,\n    adminPage,\n    page,\n  }) => {\n    await authenticatedNavigationPage.gotoReports();\n    await expect(page).toHaveURL(reportsNavData.urls.reportsPattern);\n    await expect(authenticatedNavigationPage.mainContent).toBeVisible();\n    expect(await authenticatedNavigationPage.isTabActive(authenticatedNavigationPage.reportsLink)).toBe(true);\n    await expect(adminPage.adminSubNav).toBeHidden();\n\n    await authenticatedNavigationPage.reloadPage();\n    await expect(page).toHaveURL(reportsNavData.urls.reportsPattern);\n    await expect(authenticatedNavigationPage.mainContent).toBeVisible();\n    expect(await authenticatedNavigationPage.isTabActive(authenticatedNavigationPage.reportsLink)).toBe(true);\n    await expect(adminPage.adminSubNav).toBeHidden();\n\n    // Navigate to Admin and verify Back / Forward transitions cleanly toggle active tab and AdminSubNav\n    await authenticatedNavigationPage.clickAdmin();\n    await expect(page).toHaveURL(reportsNavData.urls.adminPattern);\n    await expect(adminPage.adminSubNav).toBeVisible();\n\n    await authenticatedNavigationPage.goBack();\n    await expect(page).toHaveURL(reportsNavData.urls.reportsPattern);\n    expect(await authenticatedNavigationPage.isTabActive(authenticatedNavigationPage.reportsLink)).toBe(true);\n    await expect(adminPage.adminSubNav).toBeHidden();\n\n    await authenticatedNavigationPage.goForward();\n    await expect(page).toHaveURL(reportsNavData.urls.adminPattern);\n    expect(await authenticatedNavigationPage.isTabActive(authenticatedNavigationPage.adminLink)).toBe(true);\n    await expect(adminPage.adminSubNav).toBeVisible();\n  })",
+      "corpus": "code",
+      "contentHash": "c944dd3bda4128c3"
+    },
+    {
+      "id": "tests/reportsNavigation.spec.ts#TC-04_-_Unauthenticated_direct_access_to__reports_",
+      "file": "tests/reportsNavigation.spec.ts",
+      "kind": "test",
+      "parent": "CTMQ-88 - Reports Primary Navigation Tab",
+      "name": "TC-04 - Unauthenticated direct access to /reports redirects to /login",
+      "startLine": 131,
+      "endLine": 138,
+      "fixtures": [
+        "navigationPage",
+        "page"
+      ],
+      "locatorsUsed": [],
+      "code": "test('TC-04 - Unauthenticated direct access to /reports redirects to /login', async ({\n    navigationPage,\n    page,\n  }) => {\n    await navigationPage.gotoReports();\n    await expect(page).toHaveURL(reportsNavData.urls.loginPattern);\n    await expect(navigationPage.reportsLink).toBeHidden();\n  })",
+      "corpus": "code",
+      "contentHash": "40d1e0089b31b13d"
     },
     {
       "id": "tests/shifts.spec.ts#TC-01_-_Verify_navigation_to_Shifts_page_from_Admi",
@@ -15443,14 +15469,11 @@
       "name": "TC-07 - Verify successful creation of a new non-default Shift Option",
       "startLine": 100,
       "endLine": 132,
-      "fixtures": [
-        "authenticatedShiftsPage",
-        "cleanup"
-      ],
+      "fixtures": [],
       "locatorsUsed": [],
-      "code": "test('TC-07 - Verify successful creation of a new non-default Shift Option', async ({\n    authenticatedShiftsPage,\n    cleanup,\n  }) => {\n    cleanup.trackCreated('shift');\n    const shiftName = `${shiftsData.testPayloads.validNonDefault.namePrefix}${Date.now()}`;\n    const startTime = shiftsData.testPayloads.validNonDefault.startTime;\n    const endTime = shiftsData.testPayloads.validNonDefault.endTime;\n\n    await authenticatedShiftsPage.createShift(\n      shiftName,\n      startTime,\n      endTime,\n      shiftsData.testPayloads.validNonDefault.isDefault\n    );\n\n    // Modal closes\n    await expect(authenticatedShiftsPage.modalDialog).toBeHidden();\n\n    // Success banner appears\n    await expect(authenticatedShiftsPage.feedbackBanner).toBeVisible();\n    await expect(authenticatedShiftsPage.feedbackBanner).toContainText(\n      shiftsData.validationMessages.createSuccess\n    );\n\n    // Verify row in table\n    const shiftRow = authenticatedShiftsPage.getShiftRow(shiftName);\n    await expect(shiftRow).toBeVisible();\n\n    // Verify Default Shift column displays \"No\"\n    const defaultShiftVal = await authenticatedShiftsPage.getDefaultShiftValueFor(shiftName);\n    expect(defaultShiftVal).toBe('No');\n  })",
+      "code": "test('TC-07 - Verify successful creation of a new non-default Shift Option', { tag: '@smoke' }, async ({\n    authenticatedShiftsPage,\n    cleanup,\n  }) => {\n    cleanup.trackCreated('shift');\n    const shiftName = `${shiftsData.testPayloads.validNonDefault.namePrefix}${Date.now()}`;\n    const startTime = shiftsData.testPayloads.validNonDefault.startTime;\n    const endTime = shiftsData.testPayloads.validNonDefault.endTime;\n\n    await authenticatedShiftsPage.createShift(\n      shiftName,\n      startTime,\n      endTime,\n      shiftsData.testPayloads.validNonDefault.isDefault\n    );\n\n    // Modal closes\n    await expect(authenticatedShiftsPage.modalDialog).toBeHidden();\n\n    // Success banner appears\n    await expect(authenticatedShiftsPage.feedbackBanner).toBeVisible();\n    await expect(authenticatedShiftsPage.feedbackBanner).toContainText(\n      shiftsData.validationMessages.createSuccess\n    );\n\n    // Verify row in table\n    const shiftRow = authenticatedShiftsPage.getShiftRow(shiftName);\n    await expect(shiftRow).toBeVisible();\n\n    // Verify Default Shift column displays \"No\"\n    const defaultShiftVal = await authenticatedShiftsPage.getDefaultShiftValueFor(shiftName);\n    expect(defaultShiftVal).toBe('No');\n  })",
       "corpus": "code",
-      "contentHash": "91631523222f785d"
+      "contentHash": "f5084f937386f824"
     },
     {
       "id": "tests/shifts.spec.ts#TC-08_-_Verify_successful_creation_of_a_new_defaul",
@@ -15655,14 +15678,11 @@
       "name": "TC-08 - Verify successful creation of a new Specialty with mapped certifications and active status",
       "startLine": 132,
       "endLine": 161,
-      "fixtures": [
-        "authenticatedSpecialtiesPage",
-        "cleanup"
-      ],
+      "fixtures": [],
       "locatorsUsed": [],
-      "code": "test('TC-08 - Verify successful creation of a new Specialty with mapped certifications and active status', async ({\n    authenticatedSpecialtiesPage,\n    cleanup,\n  }) => {\n    cleanup.trackCreated('specialty');\n    const uniqueName = `${specialtiesData.testPayloads.validWithMapping.namePrefix}${Date.now()}`;\n    await authenticatedSpecialtiesPage.createSpecialty(\n      uniqueName,\n      specialtiesData.testPayloads.validWithMapping.certifications,\n      specialtiesData.testPayloads.validWithMapping.status\n    );\n\n    // Verify modal dismissed and feedback banner\n    await expect(authenticatedSpecialtiesPage.modalDialog).toBeHidden();\n    await expect(authenticatedSpecialtiesPage.feedbackBanner).toBeVisible();\n    await expect(authenticatedSpecialtiesPage.feedbackBanner).toContainText(\n      specialtiesData.validationMessages.createSuccess\n    );\n\n    // Verify record in table\n    const createdRow = authenticatedSpecialtiesPage.getSpecialtyRow(uniqueName);\n    await expect(createdRow).toBeVisible();\n\n    const certText = await authenticatedSpecialtiesPage.getCertificationMappingFor(uniqueName);\n    expect(certText).toContain('BLS');\n    expect(certText).toContain('RN');\n\n    const statusPill = await authenticatedSpecialtiesPage.getStatusPillFor(uniqueName);\n    await expect(statusPill).toHaveText(specialtiesData.status.active);\n  })",
+      "code": "test('TC-08 - Verify successful creation of a new Specialty with mapped certifications and active status', { tag: '@smoke' }, async ({\n    authenticatedSpecialtiesPage,\n    cleanup,\n  }) => {\n    cleanup.trackCreated('specialty');\n    const uniqueName = `${specialtiesData.testPayloads.validWithMapping.namePrefix}${Date.now()}`;\n    await authenticatedSpecialtiesPage.createSpecialty(\n      uniqueName,\n      specialtiesData.testPayloads.validWithMapping.certifications,\n      specialtiesData.testPayloads.validWithMapping.status\n    );\n\n    // Verify modal dismissed and feedback banner\n    await expect(authenticatedSpecialtiesPage.modalDialog).toBeHidden();\n    await expect(authenticatedSpecialtiesPage.feedbackBanner).toBeVisible();\n    await expect(authenticatedSpecialtiesPage.feedbackBanner).toContainText(\n      specialtiesData.validationMessages.createSuccess\n    );\n\n    // Verify record in table\n    const createdRow = authenticatedSpecialtiesPage.getSpecialtyRow(uniqueName);\n    await expect(createdRow).toBeVisible();\n\n    const certText = await authenticatedSpecialtiesPage.getCertificationMappingFor(uniqueName);\n    expect(certText).toContain('BLS');\n    expect(certText).toContain('RN');\n\n    const statusPill = await authenticatedSpecialtiesPage.getStatusPillFor(uniqueName);\n    await expect(statusPill).toHaveText(specialtiesData.status.active);\n  })",
       "corpus": "code",
-      "contentHash": "e3677a5bdee54abb"
+      "contentHash": "6472dbd0965bf7ba"
     },
     {
       "id": "tests/specialties.spec.ts#TC-09_-_Verify_creation_of_Specialty_without_certi",
@@ -16135,14 +16155,11 @@
       "name": "TC-08 - Verify successful creation of a new Status Option under Client tab",
       "startLine": 118,
       "endLine": 153,
-      "fixtures": [
-        "authenticatedStatusOptionsPage",
-        "cleanup"
-      ],
+      "fixtures": [],
       "locatorsUsed": [],
-      "code": "test('TC-08 - Verify successful creation of a new Status Option under Client tab', async ({\n    authenticatedStatusOptionsPage,\n    cleanup,\n  }) => {\n    cleanup.trackCreated('statusOption');\n    // Ensure Client tab is active\n    if (!(await authenticatedStatusOptionsPage.isClientTabActive())) {\n      await authenticatedStatusOptionsPage.switchToClientTab();\n    }\n\n    const optionName = `${statusOptionsData.testPayloads.clientOption.namePrefix}${Date.now()}`;\n    const description = statusOptionsData.testPayloads.clientOption.description;\n\n    await authenticatedStatusOptionsPage.createStatusOption(\n      optionName,\n      description,\n      statusOptionsData.testPayloads.clientOption.status\n    );\n\n    // Modal closes & banner appears\n    await expect(authenticatedStatusOptionsPage.modalDialog).toBeHidden();\n    await expect(authenticatedStatusOptionsPage.feedbackBanner).toBeVisible();\n    await expect(authenticatedStatusOptionsPage.feedbackBanner).toContainText(\n      statusOptionsData.validationMessages.createSuccess\n    );\n\n    // Verify row in table\n    const optionRow = authenticatedStatusOptionsPage.getStatusOptionRow(optionName);\n    await expect(optionRow).toBeVisible();\n\n    const descText = await authenticatedStatusOptionsPage.getStatusDescriptionFor(optionName);\n    expect(descText).toBe(description);\n\n    const activeText = await authenticatedStatusOptionsPage.getCurrentlyActiveFor(optionName);\n    expect(activeText).toBe(statusOptionsData.status.activeDisplay);\n  })",
+      "code": "test('TC-08 - Verify successful creation of a new Status Option under Client tab', { tag: '@smoke' }, async ({\n    authenticatedStatusOptionsPage,\n    cleanup,\n  }) => {\n    cleanup.trackCreated('statusOption');\n    // Ensure Client tab is active\n    if (!(await authenticatedStatusOptionsPage.isClientTabActive())) {\n      await authenticatedStatusOptionsPage.switchToClientTab();\n    }\n\n    const optionName = `${statusOptionsData.testPayloads.clientOption.namePrefix}${Date.now()}`;\n    const description = statusOptionsData.testPayloads.clientOption.description;\n\n    await authenticatedStatusOptionsPage.createStatusOption(\n      optionName,\n      description,\n      statusOptionsData.testPayloads.clientOption.status\n    );\n\n    // Modal closes & banner appears\n    await expect(authenticatedStatusOptionsPage.modalDialog).toBeHidden();\n    await expect(authenticatedStatusOptionsPage.feedbackBanner).toBeVisible();\n    await expect(authenticatedStatusOptionsPage.feedbackBanner).toContainText(\n      statusOptionsData.validationMessages.createSuccess\n    );\n\n    // Verify row in table\n    const optionRow = authenticatedStatusOptionsPage.getStatusOptionRow(optionName);\n    await expect(optionRow).toBeVisible();\n\n    const descText = await authenticatedStatusOptionsPage.getStatusDescriptionFor(optionName);\n    expect(descText).toBe(description);\n\n    const activeText = await authenticatedStatusOptionsPage.getCurrentlyActiveFor(optionName);\n    expect(activeText).toBe(statusOptionsData.status.activeDisplay);\n  })",
       "corpus": "code",
-      "contentHash": "af4e8269c08da566"
+      "contentHash": "d5538f9c14f22fc9"
     },
     {
       "id": "tests/statusOptions.spec.ts#TC-09_-_Verify_successful_creation_of_a_new_Status",
@@ -16367,14 +16384,11 @@
       "name": "TC-07 - Verify successful creation of Temp record with both Certification and Specialty",
       "startLine": 144,
       "endLine": 166,
-      "fixtures": [
-        "authenticatedAddTempPage",
-        "cleanup"
-      ],
+      "fixtures": [],
       "locatorsUsed": [],
-      "code": "test('TC-07 - Verify successful creation of Temp record with both Certification and Specialty', async ({\n    authenticatedAddTempPage,\n    cleanup,\n  }) => {\n    const tempPayload = tempCertSpecialtyData.testTemps.generateWithCertAndSpecialty(\n      'full',\n      tempCertSpecialtyData.seedData.certWithMapping,\n      tempCertSpecialtyData.seedData.specialtyCardiology\n    );\n\n    await authenticatedAddTempPage.fillForm(tempPayload);\n\n    const { status, body } = await authenticatedAddTempPage.saveAndInterceptApiResponse();\n    cleanup.trackTemp(body?.id);\n    expect(status).toBe(201);\n    expect(body.certification).toBe(tempCertSpecialtyData.seedData.certWithMapping);\n    expect(body.specialty).toBe(tempCertSpecialtyData.seedData.specialtyCardiology);\n    expect(body.firstName).toBe(tempPayload.firstName);\n    expect(body.email).toBe(tempPayload.email);\n\n    await expect(authenticatedAddTempPage.successBanner).toBeVisible();\n    await expect(authenticatedAddTempPage.successBanner).toHaveText(tempCertSpecialtyData.messages.tempCreated);\n  })",
+      "code": "test('TC-07 - Verify successful creation of Temp record with both Certification and Specialty', { tag: '@smoke' }, async ({\n    authenticatedAddTempPage,\n    cleanup,\n  }) => {\n    const tempPayload = tempCertSpecialtyData.testTemps.generateWithCertAndSpecialty(\n      'full',\n      tempCertSpecialtyData.seedData.certWithMapping,\n      tempCertSpecialtyData.seedData.specialtyCardiology\n    );\n\n    await authenticatedAddTempPage.fillForm(tempPayload);\n\n    const { status, body } = await authenticatedAddTempPage.saveAndInterceptApiResponse();\n    cleanup.trackTemp(body?.id);\n    expect(status).toBe(201);\n    expect(body.certification).toBe(tempCertSpecialtyData.seedData.certWithMapping);\n    expect(body.specialty).toBe(tempCertSpecialtyData.seedData.specialtyCardiology);\n    expect(body.firstName).toBe(tempPayload.firstName);\n    expect(body.email).toBe(tempPayload.email);\n\n    await expect(authenticatedAddTempPage.successBanner).toBeVisible();\n    await expect(authenticatedAddTempPage.successBanner).toHaveText(tempCertSpecialtyData.messages.tempCreated);\n  })",
       "corpus": "code",
-      "contentHash": "d6e4350a4609da66"
+      "contentHash": "153f567185b0a42e"
     },
     {
       "id": "tests/tempCertificationSpecialty.spec.ts#TC-08_-_Verify_creation_of_Temp_record_with_Certif",
@@ -16634,15 +16648,11 @@
       "name": "TC-02 - Existing Temp record opens in read-only View mode",
       "startLine": 23,
       "endLine": 38,
-      "fixtures": [
-        "authenticatedTempPage",
-        "tempDetailPage",
-        "page"
-      ],
+      "fixtures": [],
       "locatorsUsed": [],
-      "code": "test('TC-02 - Existing Temp record opens in read-only View mode', async ({\n    authenticatedTempPage,\n    tempDetailPage,\n    page,\n  }) => {\n    await authenticatedTempPage.clickFirstRow();\n\n    await expect(page).toHaveURL(/\\/temp\\/\\d+/);\n    await expect(tempDetailPage.pageHeading).toHaveText(tempDetailData.headings.viewTemp);\n    await expect(tempDetailPage.editButton).toBeVisible();\n    await expect(tempDetailPage.saveButton).toBeHidden();\n    await expect(tempDetailPage.cancelButton).toBeHidden();\n\n    const allFieldsDisabled = await tempDetailPage.areAllFieldsDisabled();\n    expect(allFieldsDisabled).toBe(true);\n  })",
+      "code": "test('TC-02 - Existing Temp record opens in read-only View mode', { tag: '@smoke' }, async ({\n    authenticatedTempPage,\n    tempDetailPage,\n    page,\n  }) => {\n    await authenticatedTempPage.clickFirstRow();\n\n    await expect(page).toHaveURL(/\\/temp\\/\\d+/);\n    await expect(tempDetailPage.pageHeading).toHaveText(tempDetailData.headings.viewTemp);\n    await expect(tempDetailPage.editButton).toBeVisible();\n    await expect(tempDetailPage.saveButton).toBeHidden();\n    await expect(tempDetailPage.cancelButton).toBeHidden();\n\n    const allFieldsDisabled = await tempDetailPage.areAllFieldsDisabled();\n    expect(allFieldsDisabled).toBe(true);\n  })",
       "corpus": "code",
-      "contentHash": "c324e62cdff0d585"
+      "contentHash": "2668ea7e37ee6144"
     },
     {
       "id": "tests/tempDetail.spec.ts#TC-03_-_Transition_from_View_mode_to_Edit_mode_via",
@@ -16669,14 +16679,11 @@
       "name": "TC-04 - Successful update and persistence in Edit mode",
       "startLine": 62,
       "endLine": 89,
-      "fixtures": [
-        "authenticatedTempDetailPage",
-        "cleanup"
-      ],
+      "fixtures": [],
       "locatorsUsed": [],
-      "code": "test('TC-04 - Successful update and persistence in Edit mode', async ({\n    authenticatedTempDetailPage,\n    cleanup,\n  }) => {\n    const seedRecord = await authenticatedTempDetailPage.createTempViaApi(\n      tempDetailData.generateTemp('tc04')\n    );\n    cleanup.trackTemp(seedRecord?.id);\n    await authenticatedTempDetailPage.gotoTempDetail(seedRecord.id);\n\n    await authenticatedTempDetailPage.clickEdit();\n    await authenticatedTempDetailPage.fillForm({\n      cellPhone: tempDetailData.testValues.modifiedPhone,\n      address: tempDetailData.testValues.modifiedAddress,\n    });\n\n    const { status, body } = await authenticatedTempDetailPage.saveAndInterceptPutResponse();\n    expect(status).toBe(200);\n    expect(body.cellPhone).toBe(tempDetailData.testValues.modifiedPhone);\n    expect(body.address).toBe(tempDetailData.testValues.modifiedAddress);\n\n    await expect(authenticatedTempDetailPage.pageHeading).toHaveText(tempDetailData.headings.viewTemp);\n    await expect(authenticatedTempDetailPage.cellPhoneInput).toHaveValue(tempDetailData.testValues.modifiedPhone);\n    await expect(authenticatedTempDetailPage.addressInput).toHaveValue(tempDetailData.testValues.modifiedAddress);\n\n    const allFieldsDisabled = await authenticatedTempDetailPage.areAllFieldsDisabled();\n    expect(allFieldsDisabled).toBe(true);\n  })",
+      "code": "test('TC-04 - Successful update and persistence in Edit mode', { tag: '@smoke' }, async ({\n    authenticatedTempDetailPage,\n    cleanup,\n  }) => {\n    const seedRecord = await authenticatedTempDetailPage.createTempViaApi(\n      tempDetailData.generateTemp('tc04')\n    );\n    cleanup.trackTemp(seedRecord?.id);\n    await authenticatedTempDetailPage.gotoTempDetail(seedRecord.id);\n\n    await authenticatedTempDetailPage.clickEdit();\n    await authenticatedTempDetailPage.fillForm({\n      cellPhone: tempDetailData.testValues.modifiedPhone,\n      address: tempDetailData.testValues.modifiedAddress,\n    });\n\n    const { status, body } = await authenticatedTempDetailPage.saveAndInterceptPutResponse();\n    expect(status).toBe(200);\n    expect(body.cellPhone).toBe(tempDetailData.testValues.modifiedPhone);\n    expect(body.address).toBe(tempDetailData.testValues.modifiedAddress);\n\n    await expect(authenticatedTempDetailPage.pageHeading).toHaveText(tempDetailData.headings.viewTemp);\n    await expect(authenticatedTempDetailPage.cellPhoneInput).toHaveValue(tempDetailData.testValues.modifiedPhone);\n    await expect(authenticatedTempDetailPage.addressInput).toHaveValue(tempDetailData.testValues.modifiedAddress);\n\n    const allFieldsDisabled = await authenticatedTempDetailPage.areAllFieldsDisabled();\n    expect(allFieldsDisabled).toBe(true);\n  })",
       "corpus": "code",
-      "contentHash": "6b7398a50ca9202b"
+      "contentHash": "1baba1e4ebfb6ed3"
     },
     {
       "id": "tests/tempDetail.spec.ts#TC-05_-_Cancel_in_Edit_mode_discards_unsaved_chang",
@@ -17116,14 +17123,11 @@
       "name": "TC-02 - Temp tab navigation to minimal placeholder",
       "startLine": 21,
       "endLine": 26,
-      "fixtures": [
-        "authenticatedNavigationPage",
-        "page"
-      ],
+      "fixtures": [],
       "locatorsUsed": [],
-      "code": "test('TC-02 - Temp tab navigation to minimal placeholder', async ({ authenticatedNavigationPage, page }) => {\n    await authenticatedNavigationPage.clickTemp();\n\n    await expect(page).toHaveURL(new RegExp(tempNavData.urls.temp));\n    await expect(authenticatedNavigationPage.pageHeading).toHaveText(tempNavData.placeholder.heading);\n  })",
+      "code": "test('TC-02 - Temp tab navigation to minimal placeholder', { tag: '@smoke' }, async ({ authenticatedNavigationPage, page }) => {\n    await authenticatedNavigationPage.clickTemp();\n\n    await expect(page).toHaveURL(new RegExp(tempNavData.urls.temp));\n    await expect(authenticatedNavigationPage.pageHeading).toHaveText(tempNavData.placeholder.heading);\n  })",
       "corpus": "code",
-      "contentHash": "289a3d1a40e9a4b4"
+      "contentHash": "ef284d53d732ec8a"
     },
     {
       "id": "tests/tempNavigation.spec.ts#TC-03_-_Active_tab_visual_styling_on_Temp_tab",
@@ -17456,14 +17460,11 @@
       "name": "TC-01 - Default View Mode Verification",
       "startLine": 6,
       "endLine": 31,
-      "fixtures": [
-        "authenticatedUserDetailPage",
-        "page"
-      ],
+      "fixtures": [],
       "locatorsUsed": [],
-      "code": "test('TC-01 - Default View Mode Verification', async ({\n    authenticatedUserDetailPage,\n    page,\n  }) => {\n    const seedUser = await authenticatedUserDetailPage.createUserViaApi(\n      userDetailData.generateUser('tc01')\n    );\n\n    try {\n      await authenticatedUserDetailPage.gotoUserDetail(seedUser.id);\n\n      await expect(page).toHaveURL(new RegExp(`${userDetailData.urls.userDetailPrefix}${seedUser.id}`));\n      await expect(authenticatedUserDetailPage.pageHeading).toHaveText(userDetailData.headings.viewUser);\n      await expect(authenticatedUserDetailPage.editButton).toBeVisible();\n      await expect(authenticatedUserDetailPage.deleteButton).toBeVisible();\n      await expect(authenticatedUserDetailPage.saveButton).toBeHidden();\n      await expect(authenticatedUserDetailPage.cancelButton).toBeHidden();\n\n      const allDisabled = await authenticatedUserDetailPage.areAllFieldsDisabled();\n      expect(allDisabled).toBe(true);\n\n      await expect(authenticatedUserDetailPage.roleDisplay).toHaveText(userDetailData.roles.defaultRole);\n    } finally {\n      await authenticatedUserDetailPage.deleteUserViaApi(seedUser.id);\n    }\n  })",
+      "code": "test('TC-01 - Default View Mode Verification', { tag: '@smoke' }, async ({\n    authenticatedUserDetailPage,\n    page,\n  }) => {\n    const seedUser = await authenticatedUserDetailPage.createUserViaApi(\n      userDetailData.generateUser('tc01')\n    );\n\n    try {\n      await authenticatedUserDetailPage.gotoUserDetail(seedUser.id);\n\n      await expect(page).toHaveURL(new RegExp(`${userDetailData.urls.userDetailPrefix}${seedUser.id}`));\n      await expect(authenticatedUserDetailPage.pageHeading).toHaveText(userDetailData.headings.viewUser);\n      await expect(authenticatedUserDetailPage.editButton).toBeVisible();\n      await expect(authenticatedUserDetailPage.deleteButton).toBeVisible();\n      await expect(authenticatedUserDetailPage.saveButton).toBeHidden();\n      await expect(authenticatedUserDetailPage.cancelButton).toBeHidden();\n\n      const allDisabled = await authenticatedUserDetailPage.areAllFieldsDisabled();\n      expect(allDisabled).toBe(true);\n\n      await expect(authenticatedUserDetailPage.roleDisplay).toHaveText(userDetailData.roles.defaultRole);\n    } finally {\n      await authenticatedUserDetailPage.deleteUserViaApi(seedUser.id);\n    }\n  })",
       "corpus": "code",
-      "contentHash": "6ea2a7d4863019cd"
+      "contentHash": "c4bf4208535d1e1e"
     },
     {
       "id": "tests/userDetail.spec.ts#TC-02_-_Mode_Transition_to_Edit",
@@ -17505,14 +17506,11 @@
       "name": "TC-04 - Save User Changes with In-Page Feedback",
       "startLine": 86,
       "endLine": 117,
-      "fixtures": [
-        "authenticatedUserDetailPage",
-        "page"
-      ],
+      "fixtures": [],
       "locatorsUsed": [],
-      "code": "test('TC-04 - Save User Changes with In-Page Feedback', async ({\n    authenticatedUserDetailPage,\n    page,\n  }) => {\n    const seedUser = await authenticatedUserDetailPage.createUserViaApi(\n      userDetailData.generateUser('tc04')\n    );\n    const updatedTitle = 'Senior Staffing Director';\n\n    try {\n      await authenticatedUserDetailPage.gotoUserDetail(seedUser.id);\n      await authenticatedUserDetailPage.clickEdit();\n\n      await authenticatedUserDetailPage.fillForm({\n        title: updatedTitle,\n      });\n\n      const { status, body } = await authenticatedUserDetailPage.saveAndInterceptPutResponse();\n      expect(status).toBe(200);\n      expect(body.title).toBe(updatedTitle);\n\n      await expect(page).toHaveURL(new RegExp(`${userDetailData.urls.userDetailPrefix}${seedUser.id}`));\n      await expect(authenticatedUserDetailPage.pageHeading).toHaveText(userDetailData.headings.viewUser);\n      await expect(authenticatedUserDetailPage.titleInput).toHaveValue(updatedTitle);\n      await expect(authenticatedUserDetailPage.saveSuccessBanner).toBeVisible();\n\n      const allDisabled = await authenticatedUserDetailPage.areAllFieldsDisabled();\n      expect(allDisabled).toBe(true);\n    } finally {\n      await authenticatedUserDetailPage.deleteUserViaApi(seedUser.id);\n    }\n  })",
+      "code": "test('TC-04 - Save User Changes with In-Page Feedback', { tag: '@smoke' }, async ({\n    authenticatedUserDetailPage,\n    page,\n  }) => {\n    const seedUser = await authenticatedUserDetailPage.createUserViaApi(\n      userDetailData.generateUser('tc04')\n    );\n    const updatedTitle = 'Senior Staffing Director';\n\n    try {\n      await authenticatedUserDetailPage.gotoUserDetail(seedUser.id);\n      await authenticatedUserDetailPage.clickEdit();\n\n      await authenticatedUserDetailPage.fillForm({\n        title: updatedTitle,\n      });\n\n      const { status, body } = await authenticatedUserDetailPage.saveAndInterceptPutResponse();\n      expect(status).toBe(200);\n      expect(body.title).toBe(updatedTitle);\n\n      await expect(page).toHaveURL(new RegExp(`${userDetailData.urls.userDetailPrefix}${seedUser.id}`));\n      await expect(authenticatedUserDetailPage.pageHeading).toHaveText(userDetailData.headings.viewUser);\n      await expect(authenticatedUserDetailPage.titleInput).toHaveValue(updatedTitle);\n      await expect(authenticatedUserDetailPage.saveSuccessBanner).toBeVisible();\n\n      const allDisabled = await authenticatedUserDetailPage.areAllFieldsDisabled();\n      expect(allDisabled).toBe(true);\n    } finally {\n      await authenticatedUserDetailPage.deleteUserViaApi(seedUser.id);\n    }\n  })",
       "corpus": "code",
-      "contentHash": "2b2fc99008ab0c72"
+      "contentHash": "6e81a2104053197b"
     },
     {
       "id": "tests/userDetail.spec.ts#TC-05_-_Validation_Error_on_Required_Fields_in_Edi",
@@ -19450,6 +19448,26 @@
       "code": "export const postCreateViewModeData = {\n  temp: {\n    urls: {\n      list: addTempData.urls.tempList,\n      create: addTempData.urls.addTemp,\n      detailPattern: (id: number | string) => new RegExp(`/temp/${id}$`),\n      listPattern: /\\/temp\\/?$/,\n    },\n    headings: {\n      create: addTempData.headings.addTemp,\n      view: 'View Temp',\n      edit: 'Edit Temp',\n    },\n    messages: {\n      create",
       "corpus": "code",
       "contentHash": "922ebe275b74829c"
+    },
+    {
+      "id": "test-data/reportsNavData.ts#reportsNavData",
+      "file": "test-data/reportsNavData.ts",
+      "kind": "data",
+      "parent": "const",
+      "name": "reportsNavData",
+      "startLine": 3,
+      "endLine": 27,
+      "properties": [
+        "tabs",
+        "expectedOrder",
+        "urls",
+        "styles",
+        "computedStyleProps"
+      ],
+      "signature": "const reportsNavData (tabs, expectedOrder, urls, styles, computedStyleProps)",
+      "code": "export const reportsNavData = {\n  tabs: {\n    ...ordersNavData.tabs,\n    reports: 'Reports',\n  },\n  expectedOrder: [\n    ordersNavData.tabs.home,\n    ordersNavData.tabs.orders,\n    ordersNavData.tabs.longTerm,\n    ordersNavData.tabs.temp,\n    ordersNavData.tabs.client,\n    'Reports',\n    ordersNavData.tabs.admin,\n  ],\n  urls: {\n    ...ordersNavData.urls,\n    client: '/client',\n    clientPattern: /",
+      "corpus": "code",
+      "contentHash": "f0aa4598194800df"
     },
     {
       "id": "test-data/shiftsData.ts#shiftsData",
