@@ -42,8 +42,8 @@ export class AddUserPage extends BasePage {
     this.statusSelect = page.locator('#isActive');
     this.saveButton = page.getByRole('button', { name: 'Save', exact: true });
     this.cancelButton = page.getByRole('button', { name: 'Cancel', exact: true });
-    this.usernameInUseError = page.getByText('That username is already in use.');
-    this.emailInUseError = page.getByText('That email address is already in use.');
+    this.usernameInUseError = page.locator('[role="alert"]').filter({ hasText: 'That username is already in use.' });
+    this.emailInUseError = page.locator('[role="alert"]').filter({ hasText: 'That email address is already in use.' });
     this.passwordMismatchError = page.getByText('Password and Confirm Password must match.');
     this.feedbackBanner = page.locator('[role="alert"], [role="status"]').first();
     this.userCreatedSuccessBanner = page.getByText('User created successfully.');

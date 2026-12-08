@@ -701,20 +701,40 @@ export class OrdersPage extends BasePage {
       Array.isArray(payload) ? payload : payload?.items || payload?.data || [];
 
     const isPermanentRecord = (name: string): boolean =>
-      !/^(Lkp|Dyn|Done|Rapid|Api|OrdQA|ManualQA)_/i.test(String(name || '').trim());
+      !/^(Lkp|Dyn|Done|Rapid|Api|OrdQA|ManualQA|BarBehavior)_|^(BLS-Mapping-Test|ACLS-No-Mapping|CPR-Inactive-Test)$/i.test(
+        String(name || '').trim()
+      );
 
     // 1. Discover existing permanent baseline Shift, Active Cert+Mapped Specialty, and Default PerDiem Order Type
     const shifts = extractItems((await this.apiJson('GET', '/api/admin/shifts')).data);
     const activeShift = shifts.find((s: any) => s.isDefault && isPermanentRecord(s.name)) || shifts[0];
     if (!activeShift) throw new Error('[OrdersPage] No Shift configured in Admin General Settings.');
 
-    const activeCerts = extractItems((await this.apiJson('GET', '/api/admin/certifications?status=Active')).data);
+    const activeSpecs = extractItems(
+      (await this.apiJson('GET', '/api/admin/specialties?status=Active&pageSize=200')).data
+    ).filter((s: any) => !s.status || String(s.status).toLowerCase() === 'active');
+    const activeSpecNameByLower = new Map<string, string>(
+      activeSpecs.map((s: any) => [String(s.name).trim().toLowerCase(), String(s.name).trim()])
+    );
+
+    const resolveMappedActiveSpec = (cert: any): string | null => {
+      const raw = String(cert.mappedSpecialties || '')
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean);
+      for (const name of raw) {
+        const canonical = activeSpecNameByLower.size === 0 ? name : activeSpecNameByLower.get(name.toLowerCase());
+        if (canonical) return canonical;
+      }
+      return null;
+    };
+
+    const activeCerts = extractItems((await this.apiJson('GET', '/api/admin/certifications?status=Active&pageSize=200')).data);
     const baseCert =
-      activeCerts.find(
-        (c: any) => isPermanentRecord(c.name) && String(c.mappedSpecialties || '').trim().length > 0
-      ) || activeCerts.find((c: any) => String(c.mappedSpecialties || '').trim().length > 0);
+      activeCerts.find((c: any) => isPermanentRecord(c.name) && resolveMappedActiveSpec(c) !== null) ||
+      activeCerts.find((c: any) => resolveMappedActiveSpec(c) !== null);
     if (!baseCert) throw new Error('[OrdersPage] No Active Certification with mapped specialty found.');
-    const baseSpecName = String(baseCert.mappedSpecialties).split(',')[0].trim();
+    const baseSpecName = resolveMappedActiveSpec(baseCert)!;
 
     const perDiemTypes = extractItems((await this.apiJson('GET', '/api/admin/order-types?category=PerDiem')).data);
     const defaultOT =

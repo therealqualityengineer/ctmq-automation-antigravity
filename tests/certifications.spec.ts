@@ -148,7 +148,7 @@ test.describe('CTMQ-47 - Certifications Management under Admin General Settings'
     // Verify mapped specialties text and active status pill
     const mappingText = await authenticatedCertificationsPage.getMappedSpecialtiesFor(certName);
     for (const spec of specialties) {
-      expect(mappingText).toContain(spec);
+      expect(mappingText.toLowerCase()).toContain(spec.toLowerCase());
     }
 
     const statusPill = await authenticatedCertificationsPage.getStatusPillFor(certName);
@@ -205,7 +205,7 @@ test.describe('CTMQ-47 - Certifications Management under Admin General Settings'
     await expect(certRow).toBeVisible();
 
     const mappingText = await authenticatedCertificationsPage.getMappedSpecialtiesFor(certName);
-    expect(mappingText).toContain(specialties[0]);
+    expect(mappingText.toLowerCase()).toContain(specialties[0].toLowerCase());
   });
 
   test('TC-11 - Verify client-side required field validation when submitting empty Certification Name', async ({

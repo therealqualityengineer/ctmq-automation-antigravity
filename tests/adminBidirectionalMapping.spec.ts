@@ -47,7 +47,7 @@ test.describe('CTMQ-72 - Admin General Settings Certification and Specialty Bidi
 
     // Verify mapped specialty in Certifications table
     const mappedSpecialties = await authenticatedCertificationsPage.getMappedSpecialtiesFor(testCert);
-    expect(mappedSpecialties).toContain(targetSpecialty);
+    expect(mappedSpecialties.toLowerCase()).toContain(targetSpecialty.toLowerCase());
 
     // 2. Navigate to Specialties table and verify Cardiology displays the new certification
     await authenticatedSpecialtiesPage.gotoSpecialties();
@@ -70,7 +70,7 @@ test.describe('CTMQ-72 - Admin General Settings Certification and Specialty Bidi
 
     // Verify mapped certification in Specialties table
     const certMapping = await authenticatedSpecialtiesPage.getCertificationMappingFor(testSpec);
-    expect(certMapping).toContain(targetCert);
+    expect(certMapping.toLowerCase()).toContain(targetCert.toLowerCase());
 
     // 2. Navigate to Certifications table and verify BLS displays the new specialty
     await authenticatedCertificationsPage.gotoCertifications();

@@ -2,9 +2,9 @@
   "metadata": {
     "version": "1.0.0",
     "partition": "tickets",
-    "generatedAt": "2026-12-08T06:46:20.018Z",
+    "generatedAt": "2026-12-08T07:50:41.414Z",
     "totalNodes": 232,
-    "totalEdges": 710,
+    "totalEdges": 711,
     "nodeCountsByType": {
       "spec": 36,
       "ticket": 88,
@@ -676,6 +676,16 @@
       "module": "admin",
       "chunkId": "jira#CTMQ-70"
     },
+    "ticket:CTMQ-78": {
+      "id": "ticket:CTMQ-78",
+      "type": "ticket",
+      "ticketKey": "CTMQ-78",
+      "name": "CTMQ-78",
+      "status": "Completed",
+      "issueType": "Story",
+      "module": "temps",
+      "chunkId": "jira#CTMQ-78"
+    },
     "spec:tests/tempCountyZipSync.spec.ts": {
       "id": "spec:tests/tempCountyZipSync.spec.ts",
       "type": "spec",
@@ -709,16 +719,6 @@
       "file": "tests/tempMandatoryFields.spec.ts",
       "module": "temps",
       "testCount": 8
-    },
-    "ticket:CTMQ-78": {
-      "id": "ticket:CTMQ-78",
-      "type": "ticket",
-      "ticketKey": "CTMQ-78",
-      "name": "CTMQ-78",
-      "status": "Completed",
-      "issueType": "Story",
-      "module": "temps",
-      "chunkId": "jira#CTMQ-78"
     },
     "spec:tests/tempNavigation.spec.ts": {
       "id": "spec:tests/tempNavigation.spec.ts",
@@ -3174,6 +3174,11 @@
       "from": "ticket:CTMQ-78",
       "relation": "has_test_plan",
       "to": "plan:test-plans/CTMQ-78.md"
+    },
+    {
+      "from": "ticket:CTMQ-78",
+      "relation": "verified_by_spec",
+      "to": "spec:tests/tempCertificationSpecialty.spec.ts"
     },
     {
       "from": "ticket:CTMQ-78",
@@ -6683,6 +6688,10 @@
       {
         "relation": "has_test_plan",
         "to": "plan:test-plans/CTMQ-78.md"
+      },
+      {
+        "relation": "verified_by_spec",
+        "to": "spec:tests/tempCertificationSpecialty.spec.ts"
       },
       {
         "relation": "verified_by_spec",
@@ -10393,6 +10402,10 @@
       {
         "relation": "verified_by_spec",
         "from": "ticket:CTMQ-70"
+      },
+      {
+        "relation": "verified_by_spec",
+        "from": "ticket:CTMQ-78"
       },
       {
         "relation": "verified_by_spec",

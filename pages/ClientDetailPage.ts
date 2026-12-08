@@ -81,7 +81,7 @@ export class ClientDetailPage extends BasePage {
     this.saveSuccessBanner = page.locator('p[role="status"]').filter({ hasText: 'Client saved successfully.' });
     this.deleteSuccessBanner = page.getByText('Client deleted successfully.');
     this.serverErrorBanner = page.locator('p.text-red-700, [role="alert"]').filter({ hasText: /Internal Server Error|failed|error/i });
-    this.deleteErrorBanner = page.locator('[role="alert"], p.text-red-600, p.text-red-700, span.text-red-600');
+    this.deleteErrorBanner = page.locator('[role="alert"], p.text-red-600, p.text-red-700');
     this.feedbackErrorBanner = page.locator('[role="alert"]');
     this.feedbackSuccessBanner = page.locator('[role="status"]');
     this.noCountyFoundMessage = page.getByText('No county found for this ZIP — please check the ZIP.');

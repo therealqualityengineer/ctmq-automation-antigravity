@@ -349,10 +349,9 @@ function collectCases(rows: MonocartRow[] | undefined): {
       const caseType = node.caseType || (node.status === 'passed' ? 'passed' : 'failed');
 
       if (caseType === 'failed' || caseType === 'flaky') {
-        const combinedErrors = [
-          ...(Array.isArray(node.errors) ? node.errors : []),
-          ...collectStepErrors(node.subs as MonocartStep[] | undefined),
-        ];
+        const topLevelErrors = Array.isArray(node.errors) ? node.errors : [];
+        const stepErrors = collectStepErrors(node.subs as MonocartStep[] | undefined);
+        const combinedErrors = topLevelErrors.length > 0 ? topLevelErrors : stepErrors;
         const parsed = parseErrorText(combinedErrors);
         const entry: AgentFailureEntry = {
           index: caseType === 'failed' ? failures.length + 1 : flakyTests.length + 1,

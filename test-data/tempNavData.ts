@@ -2,6 +2,7 @@ export const tempNavData = {
   urls: {
     home: '/',
     temp: '/temp',
+    admin: '/admin',
     adminUsers: '/admin/users',
     login: '/login',
   },

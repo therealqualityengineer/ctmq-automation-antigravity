@@ -4,7 +4,12 @@ import { addTempData } from '../test-data/addTempData';
 test.describe('CTMQ-12 - Improve Temp Save Feedback and Enforce Unique Email', { tag: ['@regression', '@CTMQ-12'] }, () => {
 
   test('TC-01 - Successful Temp save displays clear success message on the same details page without redirection', async ({ authenticatedAddTempPage, page, cleanup }) => {
-    const validTemp = addTempData.generateTemp('tc01_save');
+    const activeCertSpec = await authenticatedAddTempPage.getActiveMappedCertAndSpecialtyViaApi();
+    const validTemp = {
+      ...addTempData.generateTemp('tc01_save'),
+      certification: activeCertSpec.certification,
+      specialty: activeCertSpec.specialty,
+    };
     await authenticatedAddTempPage.fillForm(validTemp);
 
     const { status, body } = await authenticatedAddTempPage.saveAndInterceptApiResponse();
@@ -16,13 +21,18 @@ test.describe('CTMQ-12 - Improve Temp Save Feedback and Enforce Unique Email', {
     await expect(authenticatedAddTempPage.successStatus).toBeVisible();
     await expect(authenticatedAddTempPage.successStatus).toHaveText(addTempData.messages.successCreated);
 
-    // Verify user remains on the Temp details page (no navigation to /temp list)
-    await expect(page).toHaveURL(new RegExp(addTempData.urls.addTemp));
+    // Verify user remains on the Temp details page (transitions to View Temp /temp/:id without redirecting to /temp list)
+    await expect(page).toHaveURL(new RegExp(`/temp/${body.id}$`));
   });
 
   test('TC-02 - Reject exact-match duplicate email with field-level validation and retain form values', async ({ authenticatedAddTempPage, page, cleanup }) => {
+    const activeCertSpec = await authenticatedAddTempPage.getActiveMappedCertAndSpecialtyViaApi();
     // 1. Seed an initial Temp record with a known unique email
-    const seedTemp = addTempData.generateTemp('tc02_seed');
+    const seedTemp = {
+      ...addTempData.generateTemp('tc02_seed'),
+      certification: activeCertSpec.certification,
+      specialty: activeCertSpec.specialty,
+    };
     await authenticatedAddTempPage.fillForm(seedTemp);
     const { status: seedStatus, body: seedBody } = await authenticatedAddTempPage.saveAndInterceptApiResponse();
     cleanup.trackTemp(seedBody?.id);
@@ -30,8 +40,12 @@ test.describe('CTMQ-12 - Improve Temp Save Feedback and Enforce Unique Email', {
 
     // 2. Refresh form to reset state and attempt creating a new Temp with the same email
     await authenticatedAddTempPage.gotoAddTemp();
-    const duplicateTemp = addTempData.generateTemp('tc02_dup');
-    duplicateTemp.email = seedTemp.email;
+    const duplicateTemp = {
+      ...addTempData.generateTemp('tc02_dup'),
+      certification: activeCertSpec.certification,
+      specialty: activeCertSpec.specialty,
+      email: seedTemp.email,
+    };
     await authenticatedAddTempPage.fillForm(duplicateTemp);
 
     const { status: dupStatus } = await authenticatedAddTempPage.saveAndInterceptApiResponse();
@@ -50,8 +64,13 @@ test.describe('CTMQ-12 - Improve Temp Save Feedback and Enforce Unique Email', {
   });
 
   test('TC-03 - Reject duplicate email with leading/trailing whitespace via normalized comparison', async ({ authenticatedAddTempPage, page, cleanup }) => {
+    const activeCertSpec = await authenticatedAddTempPage.getActiveMappedCertAndSpecialtyViaApi();
     // 1. Seed an initial Temp record
-    const seedTemp = addTempData.generateTemp('tc03_seed');
+    const seedTemp = {
+      ...addTempData.generateTemp('tc03_seed'),
+      certification: activeCertSpec.certification,
+      specialty: activeCertSpec.specialty,
+    };
     await authenticatedAddTempPage.fillForm(seedTemp);
     const { status: seedStatus, body: seedBody } = await authenticatedAddTempPage.saveAndInterceptApiResponse();
     cleanup.trackTemp(seedBody?.id);
@@ -62,6 +81,8 @@ test.describe('CTMQ-12 - Improve Temp Save Feedback and Enforce Unique Email', {
     const wsTemp = addTempData.generateTemp('tc03_ws');
     await authenticatedAddTempPage.fillForm({
       ...wsTemp,
+      certification: activeCertSpec.certification,
+      specialty: activeCertSpec.specialty,
       email: `   ${seedTemp.email}   `,
     });
 
@@ -75,8 +96,13 @@ test.describe('CTMQ-12 - Improve Temp Save Feedback and Enforce Unique Email', {
   });
 
   test('TC-04 - Reject duplicate email with uppercase/mixed-case variants via case-insensitive comparison', async ({ authenticatedAddTempPage, page, cleanup }) => {
+    const activeCertSpec = await authenticatedAddTempPage.getActiveMappedCertAndSpecialtyViaApi();
     // 1. Seed an initial Temp record
-    const seedTemp = addTempData.generateTemp('tc04_seed');
+    const seedTemp = {
+      ...addTempData.generateTemp('tc04_seed'),
+      certification: activeCertSpec.certification,
+      specialty: activeCertSpec.specialty,
+    };
     await authenticatedAddTempPage.fillForm(seedTemp);
     const { status: seedStatus, body: seedBody } = await authenticatedAddTempPage.saveAndInterceptApiResponse();
     cleanup.trackTemp(seedBody?.id);
@@ -87,6 +113,8 @@ test.describe('CTMQ-12 - Improve Temp Save Feedback and Enforce Unique Email', {
     const ucTemp = addTempData.generateTemp('tc04_uc');
     await authenticatedAddTempPage.fillForm({
       ...ucTemp,
+      certification: activeCertSpec.certification,
+      specialty: activeCertSpec.specialty,
       email: seedTemp.email.toUpperCase(),
     });
 
@@ -130,7 +158,12 @@ test.describe('CTMQ-12 - Improve Temp Save Feedback and Enforce Unique Email', {
 
   test('TC-06 - Prevent multiple API requests / duplicate records upon rapid repeated clicks on Save', async ({ authenticatedAddTempPage, cleanup }) => {
     cleanup.trackCreated('temp');
-    const temp = addTempData.generateTemp('tc06_rapid');
+    const activeCertSpec = await authenticatedAddTempPage.getActiveMappedCertAndSpecialtyViaApi();
+    const temp = {
+      ...addTempData.generateTemp('tc06_rapid'),
+      certification: activeCertSpec.certification,
+      specialty: activeCertSpec.specialty,
+    };
     await authenticatedAddTempPage.fillForm(temp);
 
     let postRequestCount = 0;
@@ -149,6 +182,7 @@ test.describe('CTMQ-12 - Improve Temp Save Feedback and Enforce Unique Email', {
   });
 
   test('TC-07 - Display clear error notification and retain form data upon server/API failure (500)', async ({ authenticatedAddTempPage, page }) => {
+    const activeCertSpec = await authenticatedAddTempPage.getActiveMappedCertAndSpecialtyViaApi();
     // Mock 500 error on the save endpoint
     await authenticatedAddTempPage.mockApiResponse(
       `**${addTempData.urls.apiTemps}`,
@@ -156,7 +190,11 @@ test.describe('CTMQ-12 - Improve Temp Save Feedback and Enforce Unique Email', {
       { message: addTempData.messages.serverError }
     );
 
-    const temp = addTempData.generateTemp('tc07_error');
+    const temp = {
+      ...addTempData.generateTemp('tc07_error'),
+      certification: activeCertSpec.certification,
+      specialty: activeCertSpec.specialty,
+    };
     await authenticatedAddTempPage.fillForm(temp);
     await authenticatedAddTempPage.clickSave();
 

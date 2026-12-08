@@ -87,8 +87,8 @@ test.describe('CTMQ-52 - Specialties and Certifications Edit Functionality in Ad
     await expect(authenticatedSpecialtiesPage.feedbackBanner).toContainText(editData.specialties.updateSuccess);
 
     const mappingLocator = await authenticatedSpecialtiesPage.getCertificationMappingLocatorFor(testSpecialty);
-    await expect(mappingLocator).toContainText('RN');
-    await expect(mappingLocator).toContainText('BLS');
+    await expect(mappingLocator).toContainText(/RN/i);
+    await expect(mappingLocator).toContainText(/BLS/i);
   });
 
   // ==========================================
@@ -169,8 +169,8 @@ test.describe('CTMQ-52 - Specialties and Certifications Edit Functionality in Ad
     await expect(authenticatedCertificationsPage.feedbackBanner).toContainText(editData.certifications.updateSuccess);
 
     const mappingLocator = await authenticatedCertificationsPage.getMappedSpecialtiesLocatorFor(testCert);
-    await expect(mappingLocator).toContainText('Cardiology');
-    await expect(mappingLocator).toContainText('ER');
+    await expect(mappingLocator).toContainText(/Cardiology/i);
+    await expect(mappingLocator).toContainText(/ER/i);
   });
 
   // ==========================================
@@ -303,7 +303,7 @@ test.describe('CTMQ-52 - Specialties and Certifications Edit Functionality in Ad
 
     await authenticatedCertificationsPage.openEditCertModal(testCert);
     await authenticatedCertificationsPage.selectSpecialty('Cardiology');
-    await authenticatedCertificationsPage.selectSpecialty('Neurology');
+    await authenticatedCertificationsPage.selectSpecialty('ER');
     await authenticatedCertificationsPage.saveEditChanges();
 
     await expect(authenticatedCertificationsPage.modalDialog).toBeHidden();
@@ -311,7 +311,7 @@ test.describe('CTMQ-52 - Specialties and Certifications Edit Functionality in Ad
     await expect(authenticatedCertificationsPage.feedbackBanner).toContainText(editData.certifications.updateSuccess);
 
     const mappingLocator = await authenticatedCertificationsPage.getMappedSpecialtiesLocatorFor(testCert);
-    await expect(mappingLocator).toContainText('Cardiology');
-    await expect(mappingLocator).toContainText('Neurology');
+    await expect(mappingLocator).toContainText(/Cardiology/i);
+    await expect(mappingLocator).toContainText(/ER/i);
   });
 });

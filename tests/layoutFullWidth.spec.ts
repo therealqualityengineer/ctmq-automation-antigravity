@@ -110,7 +110,7 @@ test.describe('CTMQ-10 - Full-Width Application Layout Across All Pages', { tag:
     await expect(authenticatedLayoutPage.tempTab).toHaveClass(layoutData.styles.activeNavClassPattern);
 
     await authenticatedLayoutPage.clickAdmin();
-    await expect(page).toHaveURL(new RegExp(layoutData.urls.adminUsers));
+    await expect(page).toHaveURL(new RegExp(`${layoutData.urls.admin}$`));
     await expect(authenticatedLayoutPage.adminTab).toHaveClass(layoutData.styles.activeNavClassPattern);
   });
 

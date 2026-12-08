@@ -4,6 +4,9 @@ import { addTempData } from '../test-data/addTempData';
 import { authData } from '../test-data/authData';
 
 test.describe('CTMQ-70 - Add Certification and Specialty fields in Temp page Suite', { tag: ['@regression', '@CTMQ-70'] }, () => {
+  let resolvedCardiology = tempCertSpecialtyData.seedData.specialtyCardiology;
+  let altCertName = 'RN';
+  let altSpecName = 'ER';
 
   test.beforeAll(async ({ request }) => {
     // Authenticate API request context
@@ -30,11 +33,23 @@ test.describe('CTMQ-70 - Add Certification and Specialty fields in Temp page Sui
       },
     });
 
+    // Resolve canonical active specialty name casing from Admin Specialties
+    const specsRes = await request.get(`${tempCertSpecialtyData.urls.apiAdminSpecialties}?pageSize=200`);
+    const specsJson = await specsRes.json();
+    const specs: any[] = Array.isArray(specsJson) ? specsJson : specsJson.items ?? specsJson.data ?? [];
+    const activeSpecs = specs.filter((s: any) => !s.status || String(s.status).toLowerCase() === 'active');
+    const specByLower = new Map<string, string>(
+      activeSpecs.map((s: any) => [String(s.name).trim().toLowerCase(), String(s.name).trim()])
+    );
+    resolvedCardiology =
+      specByLower.get(tempCertSpecialtyData.seedData.specialtyCardiology.toLowerCase()) ||
+      tempCertSpecialtyData.seedData.specialtyCardiology;
+
     // Seed Active Certification mapped to Cardiology
     await request.post(tempCertSpecialtyData.urls.apiAdminCertifications, {
       data: {
         name: tempCertSpecialtyData.seedData.certWithMapping,
-        mappedSpecialties: tempCertSpecialtyData.seedData.specialtyCardiology,
+        mappedSpecialties: resolvedCardiology,
         status: 'Active',
       },
     });
@@ -56,17 +71,35 @@ test.describe('CTMQ-70 - Add Certification and Specialty fields in Temp page Sui
         status: 'Inactive',
       },
     });
+
+    // Resolve a secondary active cert + mapped specialty for Edit mode update verification
+    const certsRes = await request.get(`${tempCertSpecialtyData.urls.apiAdminCertifications}?pageSize=200`);
+    const certsJson = await certsRes.json();
+    const certs: any[] = Array.isArray(certsJson) ? certsJson : certsJson.items ?? certsJson.data ?? [];
+    for (const c of certs) {
+      if (String(c.status || 'Active').toLowerCase() !== 'active') continue;
+      if (String(c.name).trim().toLowerCase() === tempCertSpecialtyData.seedData.certWithMapping.toLowerCase()) continue;
+      const mapped = String(c.mappedSpecialties || '')
+        .split(',')
+        .map((s) => specByLower.get(s.trim().toLowerCase()))
+        .filter((s): s is string => Boolean(s));
+      if (mapped.length > 0) {
+        altCertName = String(c.name).trim();
+        altSpecName = mapped[0];
+        break;
+      }
+    }
   });
 
   test('TC-01 - Verify presence, labeling, and placement of Certification and Specialty fields on Temp form', async ({
     authenticatedAddTempPage,
   }) => {
     await expect(authenticatedAddTempPage.certificationLabel).toBeVisible();
-    await expect(authenticatedAddTempPage.certificationLabel).toHaveText(tempCertSpecialtyData.labels.certification);
+    await expect(authenticatedAddTempPage.certificationLabel).toHaveText(`${tempCertSpecialtyData.labels.certification}*`);
     await expect(authenticatedAddTempPage.certificationSelect).toBeVisible();
 
     await expect(authenticatedAddTempPage.specialtyLabel).toBeVisible();
-    await expect(authenticatedAddTempPage.specialtyLabel).toHaveText(tempCertSpecialtyData.labels.specialty);
+    await expect(authenticatedAddTempPage.specialtyLabel).toHaveText(`${tempCertSpecialtyData.labels.specialty}*`);
     await expect(authenticatedAddTempPage.specialtySelect).toBeVisible();
 
     // Verify placement in Right Box
@@ -104,12 +137,12 @@ test.describe('CTMQ-70 - Add Certification and Specialty fields in Temp page Sui
 
     const specOptions = await authenticatedAddTempPage.getSpecialtyOptionTexts();
     expect(specOptions).toContain(tempCertSpecialtyData.placeholders.selectSpecialty);
-    expect(specOptions).toContain(tempCertSpecialtyData.seedData.specialtyCardiology);
+    expect(specOptions).toContain(resolvedCardiology);
 
     // Select the specialty and verify value
-    await authenticatedAddTempPage.selectSpecialty(tempCertSpecialtyData.seedData.specialtyCardiology);
+    await authenticatedAddTempPage.selectSpecialty(resolvedCardiology);
     const selectedSpecialty = await authenticatedAddTempPage.getSelectedSpecialty();
-    expect(selectedSpecialty).toBe(tempCertSpecialtyData.seedData.specialtyCardiology);
+    expect(selectedSpecialty).toBe(resolvedCardiology);
   });
 
   test('TC-05 - Verify Specialty dropdown behavior when selected Certification has no mapped specialties', async ({
@@ -130,7 +163,7 @@ test.describe('CTMQ-70 - Add Certification and Specialty fields in Temp page Sui
     // First select certification with mapping
     await authenticatedAddTempPage.selectCertification(tempCertSpecialtyData.seedData.certWithMapping);
     await expect(authenticatedAddTempPage.specialtySelect).toBeEnabled();
-    await authenticatedAddTempPage.selectSpecialty(tempCertSpecialtyData.seedData.specialtyCardiology);
+    await authenticatedAddTempPage.selectSpecialty(resolvedCardiology);
 
     // Clear Certification selection back to default
     await authenticatedAddTempPage.selectCertification('');
@@ -148,7 +181,7 @@ test.describe('CTMQ-70 - Add Certification and Specialty fields in Temp page Sui
     const tempPayload = tempCertSpecialtyData.testTemps.generateWithCertAndSpecialty(
       'full',
       tempCertSpecialtyData.seedData.certWithMapping,
-      tempCertSpecialtyData.seedData.specialtyCardiology
+      resolvedCardiology
     );
 
     await authenticatedAddTempPage.fillForm(tempPayload);
@@ -157,7 +190,7 @@ test.describe('CTMQ-70 - Add Certification and Specialty fields in Temp page Sui
     cleanup.trackTemp(body?.id);
     expect(status).toBe(201);
     expect(body.certification).toBe(tempCertSpecialtyData.seedData.certWithMapping);
-    expect(body.specialty).toBe(tempCertSpecialtyData.seedData.specialtyCardiology);
+    expect(body.specialty).toBe(resolvedCardiology);
     expect(body.firstName).toBe(tempPayload.firstName);
     expect(body.email).toBe(tempPayload.email);
 
@@ -165,9 +198,10 @@ test.describe('CTMQ-70 - Add Certification and Specialty fields in Temp page Sui
     await expect(authenticatedAddTempPage.successBanner).toHaveText(tempCertSpecialtyData.messages.tempCreated);
   });
 
-  test('TC-08 - Verify creation of Temp record with Certification selected and Specialty omitted', async ({
+  test('TC-08 - Verify creation of Temp record with Certification selected and Specialty omitted is blocked per mandatory fields policy', async ({
     authenticatedAddTempPage,
-    cleanup,
+    tempDetailPage,
+    page,
   }) => {
     const tempPayload = tempCertSpecialtyData.testTemps.generateWithCertAndSpecialty(
       'certOnly',
@@ -175,33 +209,32 @@ test.describe('CTMQ-70 - Add Certification and Specialty fields in Temp page Sui
     );
 
     await authenticatedAddTempPage.fillForm(tempPayload);
+    await authenticatedAddTempPage.clickSave();
 
-    const { status, body } = await authenticatedAddTempPage.saveAndInterceptApiResponse();
-    cleanup.trackTemp(body?.id);
-    expect(status).toBe(201);
-    expect(body.certification).toBe(tempCertSpecialtyData.seedData.certWithoutMapping);
-    expect(body.specialty).toBeNull();
+    // Per CTMQ-78, Specialty is mandatory: form stays on /temp/new without creating a record
+    await expect(page).toHaveURL(new RegExp(`${tempCertSpecialtyData.urls.addTemp}$`));
+    await expect(authenticatedAddTempPage.successBanner).not.toBeVisible();
 
-    await expect(authenticatedAddTempPage.successBanner).toBeVisible();
-    await expect(authenticatedAddTempPage.successBanner).toHaveText(tempCertSpecialtyData.messages.tempCreated);
+    const apiRes = await tempDetailPage.createTempRawViaApi(tempPayload);
+    expect(apiRes.status).toBe(400);
   });
 
-  test('TC-09 - Verify creation of Temp record without Certification and Specialty (optional fields)', async ({
+  test('TC-09 - Verify creation of Temp record without Certification and Specialty is blocked per mandatory fields policy', async ({
     authenticatedAddTempPage,
-    cleanup,
+    tempDetailPage,
+    page,
   }) => {
     const tempPayload = tempCertSpecialtyData.testTemps.generateWithoutCert('optional');
 
     await authenticatedAddTempPage.fillForm(tempPayload);
+    await authenticatedAddTempPage.clickSave();
 
-    const { status, body } = await authenticatedAddTempPage.saveAndInterceptApiResponse();
-    cleanup.trackTemp(body?.id);
-    expect(status).toBe(201);
-    expect(body.certification).toBeNull();
-    expect(body.specialty).toBeNull();
+    // Per CTMQ-78, Certification and Specialty are mandatory: form stays on /temp/new without creating a record
+    await expect(page).toHaveURL(new RegExp(`${tempCertSpecialtyData.urls.addTemp}$`));
+    await expect(authenticatedAddTempPage.successBanner).not.toBeVisible();
 
-    await expect(authenticatedAddTempPage.successBanner).toBeVisible();
-    await expect(authenticatedAddTempPage.successBanner).toHaveText(tempCertSpecialtyData.messages.tempCreated);
+    const apiRes = await tempDetailPage.createTempRawViaApi(tempPayload);
+    expect(apiRes.status).toBe(400);
   });
 
   test('TC-10 - Verify pre-population and read-only state of Certification and Specialty on existing Temp record', async ({
@@ -213,7 +246,7 @@ test.describe('CTMQ-70 - Add Certification and Specialty fields in Temp page Sui
     const tempPayload = tempCertSpecialtyData.testTemps.generateWithCertAndSpecialty(
       'detail',
       tempCertSpecialtyData.seedData.certWithMapping,
-      tempCertSpecialtyData.seedData.specialtyCardiology
+      resolvedCardiology
     );
     await authenticatedAddTempPage.fillForm(tempPayload);
     const { body } = await authenticatedAddTempPage.saveAndInterceptApiResponse();
@@ -224,7 +257,7 @@ test.describe('CTMQ-70 - Add Certification and Specialty fields in Temp page Sui
 
     // Verify fields are pre-populated
     expect(await authenticatedTempDetailPage.getSelectedCertification()).toBe(tempCertSpecialtyData.seedData.certWithMapping);
-    expect(await authenticatedTempDetailPage.getSelectedSpecialty()).toBe(tempCertSpecialtyData.seedData.specialtyCardiology);
+    expect(await authenticatedTempDetailPage.getSelectedSpecialty()).toBe(resolvedCardiology);
 
     // Verify fields are read-only / disabled in view mode
     await expect(authenticatedTempDetailPage.certificationSelect).toBeDisabled();
@@ -240,7 +273,7 @@ test.describe('CTMQ-70 - Add Certification and Specialty fields in Temp page Sui
     const tempPayload = tempCertSpecialtyData.testTemps.generateWithCertAndSpecialty(
       'update',
       tempCertSpecialtyData.seedData.certWithMapping,
-      tempCertSpecialtyData.seedData.specialtyCardiology
+      resolvedCardiology
     );
     await authenticatedAddTempPage.fillForm(tempPayload);
     const { body } = await authenticatedAddTempPage.saveAndInterceptApiResponse();
@@ -254,13 +287,15 @@ test.describe('CTMQ-70 - Add Certification and Specialty fields in Temp page Sui
     await expect(authenticatedTempDetailPage.certificationSelect).toBeEnabled();
     await expect(authenticatedTempDetailPage.specialtySelect).toBeEnabled();
 
-    // Update Specialty to empty
-    await authenticatedTempDetailPage.selectSpecialty('');
+    // Update Certification and mapped Specialty to another valid active pair
+    await authenticatedTempDetailPage.selectCertification(altCertName);
+    await expect(authenticatedTempDetailPage.specialtySelect).toBeEnabled();
+    await authenticatedTempDetailPage.selectSpecialty(altSpecName);
 
     const { status: putStatus, body: putBody } = await authenticatedTempDetailPage.saveAndInterceptPutResponse();
     expect(putStatus).toBe(200);
-    expect(putBody.certification).toBe(tempCertSpecialtyData.seedData.certWithMapping);
-    expect(putBody.specialty).toBeNull();
+    expect(putBody.certification).toBe(altCertName);
+    expect(putBody.specialty).toBe(altSpecName);
   });
 
   test('TC-12 - Verify Cancel action discards selected Certification and Specialty without saving', async ({
@@ -270,7 +305,7 @@ test.describe('CTMQ-70 - Add Certification and Specialty fields in Temp page Sui
     const tempPayload = tempCertSpecialtyData.testTemps.generateWithCertAndSpecialty(
       'cancel',
       tempCertSpecialtyData.seedData.certWithMapping,
-      tempCertSpecialtyData.seedData.specialtyCardiology
+      resolvedCardiology
     );
     await authenticatedAddTempPage.fillForm(tempPayload);
 
