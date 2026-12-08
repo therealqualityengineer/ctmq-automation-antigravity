@@ -59,11 +59,13 @@ async function ensureAuthenticated(page: any, context: any): Promise<void> {
       return;
     }
     await page.goto('/', { waitUntil: 'domcontentloaded' });
-    const isLoggedIn = await Promise.race([
-      page.waitForURL(/\/login/, { timeout: 8000 }).then(() => false).catch(() => false),
-      page.locator('header nav, header span').first().waitFor({ state: 'visible', timeout: 8000 }).then(() => true).catch(() => false),
-    ]);
-    if (isLoggedIn && !page.url().includes('/login')) {
+    const headerReady = page.locator('header nav, header span').first();
+    const loginFormReady = page.locator('#username');
+    await headerReady
+      .or(loginFormReady)
+      .waitFor({ state: 'visible', timeout: 8000 })
+      .catch(() => {});
+    if (!page.url().includes('/login') && (await headerReady.isVisible())) {
       return;
     }
     cachedCookies = null;

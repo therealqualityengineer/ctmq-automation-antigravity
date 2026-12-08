@@ -153,8 +153,9 @@ export class CertificationsPage extends BasePage {
   }
 
   getSpecialtyCheckbox(specialtyName: string): Locator {
+    const escaped = specialtyName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     return this.modalDialog
-      .locator('label', { hasText: new RegExp(`^\\s*${specialtyName}\\s*$`) })
+      .locator('label', { hasText: new RegExp(`^\\s*${escaped}\\s*$`, 'i') })
       .locator('input[type="checkbox"]');
   }
 
@@ -257,7 +258,12 @@ export class CertificationsPage extends BasePage {
   }
 
   getCertRow(name: string): Locator {
-    return this.tableRows.filter({ hasText: name }).first();
+    const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return this.tableRows
+      .filter({
+        has: this.page.locator('td').first().filter({ hasText: new RegExp(`^\\s*${escaped}\\s*$`, 'i') }),
+      })
+      .first();
   }
 
   async getMappedSpecialtiesLocatorFor(name: string): Promise<Locator> {

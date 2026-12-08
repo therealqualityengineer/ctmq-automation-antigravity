@@ -69,11 +69,11 @@ export class UserDetailPage extends BasePage {
     this.feedbackBanner = page.locator('[role="alert"], [role="status"]').first();
     this.saveSuccessBanner = page.getByText('User saved successfully.');
     this.deleteSuccessBanner = page.getByText('User deleted successfully.');
-    this.errorBanner = page.locator('[role="alert"], p.text-red-600, p.text-red-700, span.text-red-600');
+    this.errorBanner = page.locator('[role="alert"], p.text-red-600, p.text-red-700');
     this.selfDeactivationError = page.getByText('You cannot deactivate your own account.');
     this.selfDeletionError = page.getByText('You cannot delete your own account.');
-    this.duplicateUsernameError = page.getByText('That username is already in use.');
-    this.duplicateEmailError = page.getByText('That email address is already in use.');
+    this.duplicateUsernameError = page.locator('[role="alert"]').filter({ hasText: 'That username is already in use.' });
+    this.duplicateEmailError = page.locator('[role="alert"]').filter({ hasText: 'That email address is already in use.' });
     this.fullNameRequiredError = page.getByText(/Full Name.*is required\./i).first();
   }
 

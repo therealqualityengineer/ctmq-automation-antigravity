@@ -256,11 +256,14 @@ test.describe('CTMQ-75 - Dynamically populate Temp and Client Status dropdowns f
     });
     cleanup.trackStatusOption(createdOption.body?.id);
 
+    const activeCertSpec = await addTempPage.getActiveMappedCertAndSpecialtyViaApi();
     await addTempPage.gotoAddTemp();
     await expect(addTempPage.pageHeading).toBeVisible();
 
     const tempPayload = {
       ...addTempData.generateTemp('tc05'),
+      certification: activeCertSpec.certification,
+      specialty: activeCertSpec.specialty,
       status: customTempStatus,
     };
     await addTempPage.fillForm(tempPayload);
@@ -445,7 +448,12 @@ test.describe('CTMQ-75 - Dynamically populate Temp and Client Status dropdowns f
     });
     cleanup.trackStatusOption(cOption.body?.id);
 
-    const existingTemp = await tempDetailPage.createTempViaApi(addTempData.generateTemp('tc09'));
+    const activeCertSpec = await tempDetailPage.getActiveMappedCertAndSpecialtyViaApi();
+    const existingTemp = await tempDetailPage.createTempViaApi({
+      ...addTempData.generateTemp('tc09'),
+      certification: activeCertSpec.certification,
+      specialty: activeCertSpec.specialty,
+    });
     cleanup.trackTemp(existingTemp?.id);
     const existingClient = await clientDetailPage.createClientViaApi(clientData.generateClient('tc09'));
     cleanup.trackClient(existingClient?.id);
@@ -459,6 +467,8 @@ test.describe('CTMQ-75 - Dynamically populate Temp and Client Status dropdowns f
     for (const badStatus of invalidTempStatuses) {
       const postRes = await tempDetailPage.createTempRawViaApi({
         ...addTempData.generateTemp('badPost'),
+        certification: activeCertSpec.certification,
+        specialty: activeCertSpec.specialty,
         status: badStatus,
       });
       expect(postRes.status).toBe(400);

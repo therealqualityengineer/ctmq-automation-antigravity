@@ -11,6 +11,7 @@ export const layoutData = {
     home: '/',
     temp: '/temp',
     tempNew: '/temp/new',
+    admin: '/admin',
     adminUsers: '/admin/users',
     adminUsersNew: '/admin/users/new',
     login: '/login',
@@ -28,7 +29,7 @@ export const layoutData = {
     admin: 'Admin',
     userManager: 'User Manager',
     logout: 'Logout',
-    userName: 'Real QA Engineer',
+    userName: 'QA Engineer',
   },
   styles: {
     activeNavClassPattern: /border-blue-900/,

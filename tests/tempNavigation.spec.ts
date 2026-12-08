@@ -51,7 +51,7 @@ test.describe('CTMQ-7 - Temp Navigation Tab Suite', { tag: ['@regression', '@CTM
     await authenticatedNavigationPage.gotoTemp();
     await authenticatedNavigationPage.clickAdmin();
 
-    await expect(page).toHaveURL(new RegExp(tempNavData.urls.adminUsers));
+    await expect(page).toHaveURL(new RegExp(`${tempNavData.urls.admin}$`));
     await expect(authenticatedNavigationPage.adminLink).toHaveAttribute('aria-current', 'page');
     await expect(authenticatedNavigationPage.tempLink).not.toHaveAttribute('aria-current', 'page');
   });
@@ -116,14 +116,14 @@ test.describe('CTMQ-7 - Temp Navigation Tab Suite', { tag: ['@regression', '@CTM
     await expect(page).toHaveURL(new RegExp(tempNavData.urls.temp));
 
     await authenticatedNavigationPage.clickAdmin();
-    await expect(page).toHaveURL(new RegExp(tempNavData.urls.adminUsers));
+    await expect(page).toHaveURL(new RegExp(`${tempNavData.urls.admin}$`));
 
     await authenticatedNavigationPage.goBack();
     await expect(page).toHaveURL(new RegExp(tempNavData.urls.temp));
     await expect(authenticatedNavigationPage.tempLink).toHaveAttribute('aria-current', 'page');
 
     await authenticatedNavigationPage.goForward();
-    await expect(page).toHaveURL(new RegExp(tempNavData.urls.adminUsers));
+    await expect(page).toHaveURL(new RegExp(`${tempNavData.urls.admin}$`));
     await expect(authenticatedNavigationPage.adminLink).toHaveAttribute('aria-current', 'page');
   });
 

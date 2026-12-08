@@ -128,8 +128,13 @@ test.describe('CTMQ-14 - Temp Details View & Edit Mode Suite', { tag: ['@regress
     authenticatedTempDetailPage,
     cleanup,
   }) => {
+    const activeCertSpec = await authenticatedTempDetailPage.getActiveMappedCertAndSpecialtyViaApi();
     await authenticatedTempDetailPage.gotoAddTemp();
-    const newTemp = tempDetailData.generateTemp('tc07');
+    const newTemp = {
+      ...tempDetailData.generateTemp('tc07'),
+      certification: activeCertSpec.certification,
+      specialty: activeCertSpec.specialty,
+    };
     await authenticatedTempDetailPage.fillForm(newTemp);
 
     const { status, body } = await authenticatedTempDetailPage.saveAndInterceptPostResponse();

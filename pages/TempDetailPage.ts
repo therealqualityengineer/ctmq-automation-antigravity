@@ -37,7 +37,7 @@ export class TempDetailPage extends BaseTempFormPage {
     this.modalCancelButton = this.deleteModal.getByRole('button', { name: 'Cancel', exact: true });
     this.modalConfirmDeleteButton = this.deleteModal.getByRole('button', { name: 'Delete', exact: true });
     this.deleteSuccessBanner = page.getByText('Temp deleted successfully.');
-    this.deleteErrorBanner = page.locator('[role="alert"], p.text-red-600, p.text-red-700, span.text-red-600');
+    this.deleteErrorBanner = page.locator('[role="alert"], p.text-red-600, p.text-red-700');
     this.createSuccessBanner = page.locator('p[role="status"]').filter({ hasText: 'Temp created successfully.' });
     this.saveSuccessBanner = page.locator('p[role="status"]').filter({ hasText: 'Temp saved successfully.' });
   }
@@ -105,7 +105,13 @@ export class TempDetailPage extends BaseTempFormPage {
   }
 
   async createTempViaApi(payload: TempPayload): Promise<any> {
-    const response = await this.page.request.post('/api/temps', { data: payload });
+    const enrichedPayload: TempPayload = { ...payload };
+    if (!enrichedPayload.certification || !enrichedPayload.specialty) {
+      const active = await this.getActiveMappedCertAndSpecialtyViaApi();
+      enrichedPayload.certification = enrichedPayload.certification || active.certification;
+      enrichedPayload.specialty = enrichedPayload.specialty || active.specialty;
+    }
+    const response = await this.page.request.post('/api/temps', { data: enrichedPayload });
     return await response.json();
   }
 

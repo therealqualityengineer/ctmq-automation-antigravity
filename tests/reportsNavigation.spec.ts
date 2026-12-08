@@ -64,15 +64,23 @@ test.describe('CTMQ-88 - Reports Primary Navigation Tab', () => {
   }) => {
     await authenticatedNavigationPage.clickClient();
     await expect(page).toHaveURL(reportsNavData.urls.clientPattern);
-    expect(await authenticatedNavigationPage.isTabActive(authenticatedNavigationPage.clientLink)).toBe(true);
+    await expect
+      .poll(() => authenticatedNavigationPage.isTabActive(authenticatedNavigationPage.clientLink))
+      .toBe(true);
 
     await authenticatedNavigationPage.clickReports();
     await expect(page).toHaveURL(reportsNavData.urls.reportsPattern);
 
     // Reports tab is active with standard styling; previous tab (Client) and Admin are inactive
-    expect(await authenticatedNavigationPage.isTabActive(authenticatedNavigationPage.reportsLink)).toBe(true);
-    expect(await authenticatedNavigationPage.isTabActive(authenticatedNavigationPage.clientLink)).toBe(false);
-    expect(await authenticatedNavigationPage.isTabActive(authenticatedNavigationPage.adminLink)).toBe(false);
+    await expect
+      .poll(() => authenticatedNavigationPage.isTabActive(authenticatedNavigationPage.reportsLink))
+      .toBe(true);
+    await expect
+      .poll(() => authenticatedNavigationPage.isTabActive(authenticatedNavigationPage.clientLink))
+      .toBe(false);
+    await expect
+      .poll(() => authenticatedNavigationPage.isTabActive(authenticatedNavigationPage.adminLink))
+      .toBe(false);
 
     const reportsActiveClasses = await authenticatedNavigationPage.getElementClassName(
       authenticatedNavigationPage.reportsLink

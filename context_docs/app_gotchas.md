@@ -203,7 +203,19 @@ This living register records practical DOM quirks, timing workarounds, locator p
 
 ---
 
-## 17. How to Add New Learnings Here
+## 17. Fixture `Promise.race` Dangling Waits, Mandatory Red Asterisk Strict-Mode Collisions & Staging Master Casing (`Jenkins Build #5 Triage`)
+- **Symptom / Quirk**:
+  1. Using `Promise.race([page.waitForURL(/\/login/, { timeout: 8000 }), header.waitFor(...)])` in `ensureAuthenticated()` leaves `page.waitForURL` dangling after the header resolves, logging spurious step timeouts/errors that also masked real test errors in `utils/monocartReport.ts` when step errors were appended after `node.errors`.
+  2. Adding mandatory red asterisks (`<span aria-hidden="true" class="ml-0.5 text-red-600">*</span>`) across Temp, Client, and User forms caused strict-mode violations on `deleteErrorBanner` / `errorBanner` locators containing `span.text-red-600`, and dual `[role="alert"]` + inline `<p>` 409 conflict messages caused strict-mode violations on bare `page.getByText(...)` locators in `AddUserPage` / `UserDetailPage`.
+  3. Staging Admin Master records can have mixed/lowercase names (e.g., `cardiology`, `bls`), causing case-sensitive checkbox/row/listbox matching and raw `mappedSpecialties` strings in `OrdersPage.seedTestMasterDataViaApi()` to mismatch rendered options.
+- **Solution**:
+  - In `fixtures/customFixtures.ts`, replace `Promise.race` with a single `headerReady.or(loginFormReady).waitFor(...)` check; in `utils/monocartReport.ts`, prefer top-level `node.errors` over `collectStepErrors()` when present.
+  - Scope error banners to `[role="alert"], p.text-red-600, p.text-red-700` (never `span.text-red-600`) and 409 conflict locators to `page.locator('[role="alert"]').filter({ hasText: ... })`.
+  - Match Admin Certifications/Specialties checkboxes and table first-column rows case-insensitively, normalize mapped specialty casing from `GET /api/admin/specialties?pageSize=200` in `OrdersPage` and `BaseTempFormPage`, and auto-enrich `TempDetailPage.createTempViaApi()` with an active mapped Certification + Specialty whenever omitted.
+
+---
+
+## 18. How to Add New Learnings Here
 When you complete RCA on a failed test or discover an application quirk:
 1. Provide a clear **Symptom / Quirk** description.
 2. Provide the verified **Solution / Workaround** implemented in Page Objects or fixtures.

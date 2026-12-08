@@ -153,8 +153,8 @@ test.describe('CTMQ-46 - Specialties Management under Admin General Settings', {
     await expect(createdRow).toBeVisible();
 
     const certText = await authenticatedSpecialtiesPage.getCertificationMappingFor(uniqueName);
-    expect(certText).toContain('BLS');
-    expect(certText).toContain('RN');
+    expect(certText.toLowerCase()).toContain('bls');
+    expect(certText.toLowerCase()).toContain('rn');
 
     const statusPill = await authenticatedSpecialtiesPage.getStatusPillFor(uniqueName);
     await expect(statusPill).toHaveText(specialtiesData.status.active);

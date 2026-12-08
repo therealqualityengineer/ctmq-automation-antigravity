@@ -1,10 +1,10 @@
 {
   "metadata": {
     "corpusName": "docs",
-    "generatedAt": "2026-12-08T06:46:19.055Z",
+    "generatedAt": "2026-12-08T07:50:30.326Z",
     "generator": "Domain & Evidence Doc Chunker v1.0 (Phase 5.2)",
     "totalFilesScanned": 2,
-    "totalChunks": 27,
+    "totalChunks": 28,
     "redactions": 1,
     "redactionByRule": {
       "inline_slash_credentials": 1
@@ -18,10 +18,10 @@
     "stats": {
       "filesProcessed": 2,
       "domainDocs": 10,
-      "gotchas": 17,
+      "gotchas": 18,
       "explorations": 0,
       "byEvidenceTier": {
-        "Active": 27
+        "Active": 28
       }
     }
   },
@@ -521,23 +521,42 @@
       "contentHash": "2a795250aec3315e"
     },
     {
-      "id": "context_docs/app_gotchas.md#17_how_to_add_new_learnings_here",
+      "id": "context_docs/app_gotchas.md#17_fixture_promise_race_dangling_waits_mandatory_red_asteris",
       "corpus": "docs",
       "file": "context_docs/app_gotchas.md",
       "kind": "gotcha",
       "docType": "gotcha",
       "parent": "Application Quirks, Timing & RCA Gotchas Memory Bank",
-      "name": "17. How to Add New Learnings Here",
-      "heading": "17. How to Add New Learnings Here",
-      "sectionPath": "Application Quirks, Timing & RCA Gotchas Memory Bank > 17. How to Add New Learnings Here",
-      "module": "general",
+      "name": "17. Fixture `Promise.race` Dangling Waits, Mandatory Red Asterisk Strict-Mode Collisions & Staging Master Casing (`Jenkins Build #5 Triage`)",
+      "heading": "17. Fixture `Promise.race` Dangling Waits, Mandatory Red Asterisk Strict-Mode Collisions & Staging Master Casing (`Jenkins Build #5 Triage`)",
+      "sectionPath": "Application Quirks, Timing & RCA Gotchas Memory Bank > 17. Fixture `Promise.race` Dangling Waits, Mandatory Red Asterisk Strict-Mode Collisions & Staging Master Casing (`Jenkins Build #5 Triage`)",
+      "module": "admin",
       "evidenceTier": "Active",
       "evidenceWeight": 1,
       "startLine": 206,
-      "endLine": 211,
-      "signature": "[Active] Application Quirks, Timing & RCA Gotchas Memory Bank > 17. How to Add New Learnings Here",
-      "text": "## 17. How to Add New Learnings Here\nWhen you complete RCA on a failed test or discover an application quirk:\n1. Provide a clear **Symptom / Quirk** description.\n2. Provide the verified **Solution / Workaround** implemented in Page Objects or fixtures.\n3. Link the diagnostic script in `scratch/` (e.g. `[scratch/probe-<feature>.ts](file:///...)`).",
-      "contentHash": "d70c24d98a0c6d8e"
+      "endLine": 217,
+      "signature": "[Active] Application Quirks, Timing & RCA Gotchas Memory Bank > 17. Fixture `Promise.race` Dangling Waits, Mandatory Red Asterisk Strict-Mode Collisions & Staging Master Casing (`Jenkins Build #5 Triage`)",
+      "text": "## 17. Fixture `Promise.race` Dangling Waits, Mandatory Red Asterisk Strict-Mode Collisions & Staging Master Casing (`Jenkins Build #5 Triage`)\n- **Symptom / Quirk**:\n  1. Using `Promise.race([page.waitForURL(/\\/login/, { timeout: 8000 }), header.waitFor(...)])` in `ensureAuthenticated()` leaves `page.waitForURL` dangling after the header resolves, logging spurious step timeouts/errors that also masked real test errors in `utils/monocartReport.ts` when step errors were appended after `node.errors`.\n  2. Adding mandatory red asterisks (`<span aria-hidden=\"true\" class=\"ml-0.5 text-red-600\">*</span>`) across Temp, Client, and User forms caused strict-mode violations on `deleteErrorBanner` / `errorBanner` locators containing `span.text-red-600`, and dual `[role=\"alert\"]` + inline `<p>` 409 conflict messages caused strict-mode violations on bare `page.getByText(...)` locators in `AddUserPage` / `UserDetailPage`.\n  3. Staging Admin Master records can have mixed/lowercase names (e.g., `cardiology`, `bls`), causing case-sensitive checkbox/row/listbox matching and raw `mappedSpecialties` strings in `OrdersPage.seedTestMasterDataViaApi()` to mismatch rendered options.\n- **Solution**:\n  - In `fixtures/customFixtures.ts`, replace `Promise.race` with a single `headerReady.or(loginFormReady).waitFor(...)` check; in `utils/monocartReport.ts`, prefer top-level `node.errors` over `collectStepErrors()` when present.\n  - Scope error banners to `[role=\"alert\"], p.text-red-600, p.text-red-700` (never `span.text-red-600`) and 409 conflict locators to `page.locator('[role=\"alert\"]').filter({ hasText: ... })`.\n  - Match Admin Certifications/Specialties checkboxes and table first-column rows case-insensitively, normalize mapped specialty casing from `GET /api/admin/specialties?pageSize=200` in `OrdersPage` and `BaseTempFormPage`, and auto-enrich `TempDetailPage.createTempViaApi()` with an active mapped Certification + Specialty whenever omitted.\n\n---",
+      "contentHash": "13e2fbeb9ad3640d"
+    },
+    {
+      "id": "context_docs/app_gotchas.md#18_how_to_add_new_learnings_here",
+      "corpus": "docs",
+      "file": "context_docs/app_gotchas.md",
+      "kind": "gotcha",
+      "docType": "gotcha",
+      "parent": "Application Quirks, Timing & RCA Gotchas Memory Bank",
+      "name": "18. How to Add New Learnings Here",
+      "heading": "18. How to Add New Learnings Here",
+      "sectionPath": "Application Quirks, Timing & RCA Gotchas Memory Bank > 18. How to Add New Learnings Here",
+      "module": "general",
+      "evidenceTier": "Active",
+      "evidenceWeight": 1,
+      "startLine": 218,
+      "endLine": 223,
+      "signature": "[Active] Application Quirks, Timing & RCA Gotchas Memory Bank > 18. How to Add New Learnings Here",
+      "text": "## 18. How to Add New Learnings Here\nWhen you complete RCA on a failed test or discover an application quirk:\n1. Provide a clear **Symptom / Quirk** description.\n2. Provide the verified **Solution / Workaround** implemented in Page Objects or fixtures.\n3. Link the diagnostic script in `scratch/` (e.g. `[scratch/probe-<feature>.ts](file:///...)`).",
+      "contentHash": "39621a81246efd1a"
     }
   ]
 }
