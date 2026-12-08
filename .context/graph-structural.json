@@ -2,17 +2,17 @@
   "metadata": {
     "version": "1.0.0",
     "partition": "structural",
-    "generatedAt": "2026-12-08T14:32:25.136Z",
-    "totalNodes": 182,
-    "totalEdges": 391,
+    "generatedAt": "2026-12-08T16:29:27.004Z",
+    "totalNodes": 186,
+    "totalEdges": 408,
     "nodeCountsByType": {
-      "page_object": 20,
+      "page_object": 21,
       "route": 30,
-      "test_data": 30,
       "util": 7,
+      "test_data": 31,
       "fixture": 39,
-      "spec": 36,
-      "gotcha": 20
+      "spec": 37,
+      "gotcha": 21
     }
   },
   "nodes": {
@@ -45,6 +45,16 @@
       "chunkId": "pages/AdminPage.ts#AdminPage",
       "startLine": 4,
       "endLine": 127
+    },
+    "page:pages/BaseAdminLookupPage.ts": {
+      "id": "page:pages/BaseAdminLookupPage.ts",
+      "type": "page_object",
+      "name": "BaseAdminLookupPage",
+      "file": "pages/BaseAdminLookupPage.ts",
+      "module": "general",
+      "chunkId": "pages/BaseAdminLookupPage.ts#BaseAdminLookupPage",
+      "startLine": 32,
+      "endLine": 538
     },
     "page:pages/BasePage.ts": {
       "id": "page:pages/BasePage.ts",
@@ -134,7 +144,7 @@
       "module": "order-types",
       "chunkId": "pages/OrderTypesPage.ts#OrderTypesPage",
       "startLine": 4,
-      "endLine": 294
+      "endLine": 304
     },
     "page:pages/OrdersPage.ts": {
       "id": "page:pages/OrdersPage.ts",
@@ -154,7 +164,7 @@
       "module": "shifts",
       "chunkId": "pages/ShiftsPage.ts#ShiftsPage",
       "startLine": 16,
-      "endLine": 246
+      "endLine": 251
     },
     "page:pages/SpecialtiesPage.ts": {
       "id": "page:pages/SpecialtiesPage.ts",
@@ -174,7 +184,7 @@
       "module": "status-options",
       "chunkId": "pages/StatusOptionsPage.ts#StatusOptionsPage",
       "startLine": 4,
-      "endLine": 372
+      "endLine": 382
     },
     "page:pages/TempDetailPage.ts": {
       "id": "page:pages/TempDetailPage.ts",
@@ -251,6 +261,13 @@
       "type": "route",
       "name": "/admin/users",
       "module": "users"
+    },
+    "util:utils/dbClient.ts": {
+      "id": "util:utils/dbClient.ts",
+      "type": "util",
+      "name": "dbClient",
+      "file": "utils/dbClient.ts",
+      "chunkId": "utils/dbClient.ts#closeDbPool"
     },
     "data:test-data/addTempData.ts": {
       "id": "data:test-data/addTempData.ts",
@@ -372,13 +389,6 @@
       "module": "orders",
       "chunkId": "test-data/ordersData.ts#validBase"
     },
-    "util:utils/dbClient.ts": {
-      "id": "util:utils/dbClient.ts",
-      "type": "util",
-      "name": "dbClient",
-      "file": "utils/dbClient.ts",
-      "chunkId": "utils/dbClient.ts#closeDbPool"
-    },
     "util:utils/envConfig.ts": {
       "id": "util:utils/envConfig.ts",
       "type": "util",
@@ -464,6 +474,14 @@
       "file": "test-data/adminHeadingsData.ts",
       "module": "admin",
       "chunkId": "test-data/adminHeadingsData.ts#adminHeadingsData"
+    },
+    "data:test-data/adminLookupDeleteData.ts": {
+      "id": "data:test-data/adminLookupDeleteData.ts",
+      "type": "test_data",
+      "name": "adminLookupDeleteData",
+      "file": "test-data/adminLookupDeleteData.ts",
+      "module": "admin",
+      "chunkId": "test-data/adminLookupDeleteData.ts#adminLookupDeleteData"
     },
     "data:test-data/adminModalSubmitResetData.ts": {
       "id": "data:test-data/adminModalSubmitResetData.ts",
@@ -1056,6 +1074,26 @@
         "tests/admin/adminGeneralSettingsEdit.spec.ts#TC-08_-_Verify_dismissing_Edit_modal_via_Cancel_or",
         "tests/admin/adminGeneralSettingsEdit.spec.ts#TC-09_-_Verify_Status_Option_Display_Order_boundar",
         "tests/admin/adminGeneralSettingsEdit.spec.ts#TC-10_-_Verify_toggling_Default_flag_between_Yes_a"
+      ]
+    },
+    "spec:tests/admin/adminLookupDelete.spec.ts": {
+      "id": "spec:tests/admin/adminLookupDelete.spec.ts",
+      "type": "spec",
+      "name": "adminLookupDelete.spec.ts",
+      "file": "tests/admin/adminLookupDelete.spec.ts",
+      "module": "admin",
+      "testCount": 7,
+      "describes": [
+        "CTMQ-91 - Admin Lookup Delete with Confirmation Modal & Link Protection"
+      ],
+      "chunkIds": [
+        "tests/admin/adminLookupDelete.spec.ts#TC-01_-_Verify_Actions_column__individual_row_Dele",
+        "tests/admin/adminLookupDelete.spec.ts#TC-02_-_Verify_ConfirmDeleteModal_prompt__all_4_di",
+        "tests/admin/adminLookupDelete.spec.ts#TC-03_04_05_-_Verify_deleting_unlinked_Shifts__Ord",
+        "tests/admin/adminLookupDelete.spec.ts#TC-06_07_08_-_Verify_409_Conflict_link-protection_",
+        "tests/admin/adminLookupDelete.spec.ts#TC-08b_-_Verify_Status_Option_cross-entity_isolati",
+        "tests/admin/adminLookupDelete.spec.ts#TC-09_-_Verify_API_401_404_guardrails_across_all_3",
+        "tests/admin/adminLookupDelete.spec.ts#TC-10_-_Verify_deleting_the_sole_remaining_record_"
       ]
     },
     "spec:tests/admin/adminModalSubmitReset.spec.ts": {
@@ -2124,16 +2162,27 @@
       "startLine": 232,
       "endLine": 241
     },
-    "gotcha:context_docs/app_gotchas.md#20_how_to_add_new_learnings_here": {
-      "id": "gotcha:context_docs/app_gotchas.md#20_how_to_add_new_learnings_here",
+    "gotcha:context_docs/app_gotchas.md#20_admin_lookup_tables_async_loading_row_tab_vs_row_name_but": {
+      "id": "gotcha:context_docs/app_gotchas.md#20_admin_lookup_tables_async_loading_row_tab_vs_row_name_but",
       "type": "gotcha",
-      "name": "20. How to Add New Learnings Here",
+      "name": "20. Admin Lookup Tables Async `\"Loading ...\"` Row & Tab vs Row-Name Button Collision (`CTMQ-91`)",
       "file": "context_docs/app_gotchas.md",
-      "module": "general",
-      "chunkId": "context_docs/app_gotchas.md#20_how_to_add_new_learnings_here",
+      "module": "admin",
+      "chunkId": "context_docs/app_gotchas.md#20_admin_lookup_tables_async_loading_row_tab_vs_row_name_but",
       "evidenceTier": "Active",
       "startLine": 242,
-      "endLine": 247
+      "endLine": 254
+    },
+    "gotcha:context_docs/app_gotchas.md#21_how_to_add_new_learnings_here": {
+      "id": "gotcha:context_docs/app_gotchas.md#21_how_to_add_new_learnings_here",
+      "type": "gotcha",
+      "name": "21. How to Add New Learnings Here",
+      "file": "context_docs/app_gotchas.md",
+      "module": "general",
+      "chunkId": "context_docs/app_gotchas.md#21_how_to_add_new_learnings_here",
+      "evidenceTier": "Active",
+      "startLine": 255,
+      "endLine": 260
     }
   },
   "edges": [
@@ -2490,6 +2539,11 @@
     {
       "from": "page:pages/AdminPage.ts",
       "relation": "has_gotcha",
+      "to": "gotcha:context_docs/app_gotchas.md#20_admin_lookup_tables_async_loading_row_tab_vs_row_name_but"
+    },
+    {
+      "from": "page:pages/AdminPage.ts",
+      "relation": "has_gotcha",
       "to": "gotcha:context_docs/app_gotchas.md#3_admin_status_options_modal_dialogs"
     },
     {
@@ -2526,6 +2580,26 @@
       "from": "page:pages/AdminPage.ts",
       "relation": "navigates_route",
       "to": "route:/admin/users/new"
+    },
+    {
+      "from": "page:pages/BaseAdminLookupPage.ts",
+      "relation": "extends",
+      "to": "page:pages/BasePage.ts"
+    },
+    {
+      "from": "page:pages/BaseAdminLookupPage.ts",
+      "relation": "has_gotcha",
+      "to": "gotcha:context_docs/app_gotchas.md#20_admin_lookup_tables_async_loading_row_tab_vs_row_name_but"
+    },
+    {
+      "from": "page:pages/BaseAdminLookupPage.ts",
+      "relation": "imports_page",
+      "to": "page:pages/BasePage.ts"
+    },
+    {
+      "from": "page:pages/BaseAdminLookupPage.ts",
+      "relation": "imports_util",
+      "to": "util:utils/dbClient.ts"
     },
     {
       "from": "page:pages/BasePage.ts",
@@ -2885,7 +2959,12 @@
     {
       "from": "page:pages/OrderTypesPage.ts",
       "relation": "extends",
-      "to": "page:pages/BasePage.ts"
+      "to": "page:pages/BaseAdminLookupPage.ts"
+    },
+    {
+      "from": "page:pages/OrderTypesPage.ts",
+      "relation": "has_gotcha",
+      "to": "gotcha:context_docs/app_gotchas.md#20_admin_lookup_tables_async_loading_row_tab_vs_row_name_but"
     },
     {
       "from": "page:pages/OrderTypesPage.ts",
@@ -2895,7 +2974,7 @@
     {
       "from": "page:pages/OrderTypesPage.ts",
       "relation": "imports_page",
-      "to": "page:pages/BasePage.ts"
+      "to": "page:pages/BaseAdminLookupPage.ts"
     },
     {
       "from": "page:pages/OrderTypesPage.ts",
@@ -2910,12 +2989,12 @@
     {
       "from": "page:pages/ShiftsPage.ts",
       "relation": "extends",
-      "to": "page:pages/BasePage.ts"
+      "to": "page:pages/BaseAdminLookupPage.ts"
     },
     {
       "from": "page:pages/ShiftsPage.ts",
       "relation": "imports_page",
-      "to": "page:pages/BasePage.ts"
+      "to": "page:pages/BaseAdminLookupPage.ts"
     },
     {
       "from": "page:pages/ShiftsPage.ts",
@@ -2960,7 +3039,12 @@
     {
       "from": "page:pages/StatusOptionsPage.ts",
       "relation": "extends",
-      "to": "page:pages/BasePage.ts"
+      "to": "page:pages/BaseAdminLookupPage.ts"
+    },
+    {
+      "from": "page:pages/StatusOptionsPage.ts",
+      "relation": "has_gotcha",
+      "to": "gotcha:context_docs/app_gotchas.md#20_admin_lookup_tables_async_loading_row_tab_vs_row_name_but"
     },
     {
       "from": "page:pages/StatusOptionsPage.ts",
@@ -2970,7 +3054,7 @@
     {
       "from": "page:pages/StatusOptionsPage.ts",
       "relation": "imports_page",
-      "to": "page:pages/BasePage.ts"
+      "to": "page:pages/BaseAdminLookupPage.ts"
     },
     {
       "from": "page:pages/StatusOptionsPage.ts",
@@ -3181,6 +3265,56 @@
       "from": "spec:tests/admin/adminGeneralSettingsEdit.spec.ts",
       "relation": "uses_fixture",
       "to": "fixture:cleanup"
+    },
+    {
+      "from": "spec:tests/admin/adminLookupDelete.spec.ts",
+      "relation": "has_gotcha",
+      "to": "gotcha:context_docs/app_gotchas.md#2_table_loading_async_data_rows"
+    },
+    {
+      "from": "spec:tests/admin/adminLookupDelete.spec.ts",
+      "relation": "has_gotcha",
+      "to": "gotcha:context_docs/app_gotchas.md#3_admin_status_options_modal_dialogs"
+    },
+    {
+      "from": "spec:tests/admin/adminLookupDelete.spec.ts",
+      "relation": "imports_data",
+      "to": "data:test-data/adminLookupDeleteData.ts"
+    },
+    {
+      "from": "spec:tests/admin/adminLookupDelete.spec.ts",
+      "relation": "navigates_route",
+      "to": "route:/api/admin/status-options"
+    },
+    {
+      "from": "spec:tests/admin/adminLookupDelete.spec.ts",
+      "relation": "navigates_route",
+      "to": "route:/api/clients"
+    },
+    {
+      "from": "spec:tests/admin/adminLookupDelete.spec.ts",
+      "relation": "uses_fixture",
+      "to": "fixture:authenticatedShiftsPage"
+    },
+    {
+      "from": "spec:tests/admin/adminLookupDelete.spec.ts",
+      "relation": "uses_fixture",
+      "to": "fixture:authenticatedStatusOptionsPage"
+    },
+    {
+      "from": "spec:tests/admin/adminLookupDelete.spec.ts",
+      "relation": "uses_fixture",
+      "to": "fixture:cleanup"
+    },
+    {
+      "from": "spec:tests/admin/adminLookupDelete.spec.ts",
+      "relation": "uses_fixture",
+      "to": "fixture:orderTypesPage"
+    },
+    {
+      "from": "spec:tests/admin/adminLookupDelete.spec.ts",
+      "relation": "uses_fixture",
+      "to": "fixture:statusOptionsPage"
     },
     {
       "from": "spec:tests/admin/adminModalSubmitReset.spec.ts",
@@ -4457,6 +4591,10 @@
       },
       {
         "relation": "has_gotcha",
+        "to": "gotcha:context_docs/app_gotchas.md#20_admin_lookup_tables_async_loading_row_tab_vs_row_name_but"
+      },
+      {
+        "relation": "has_gotcha",
         "to": "gotcha:context_docs/app_gotchas.md#3_admin_status_options_modal_dialogs"
       },
       {
@@ -4486,6 +4624,24 @@
       {
         "relation": "navigates_route",
         "to": "route:/admin/users/new"
+      }
+    ],
+    "page:pages/BaseAdminLookupPage.ts": [
+      {
+        "relation": "extends",
+        "to": "page:pages/BasePage.ts"
+      },
+      {
+        "relation": "has_gotcha",
+        "to": "gotcha:context_docs/app_gotchas.md#20_admin_lookup_tables_async_loading_row_tab_vs_row_name_but"
+      },
+      {
+        "relation": "imports_page",
+        "to": "page:pages/BasePage.ts"
+      },
+      {
+        "relation": "imports_util",
+        "to": "util:utils/dbClient.ts"
       }
     ],
     "page:pages/BasePage.ts": [
@@ -4793,7 +4949,11 @@
     "page:pages/OrderTypesPage.ts": [
       {
         "relation": "extends",
-        "to": "page:pages/BasePage.ts"
+        "to": "page:pages/BaseAdminLookupPage.ts"
+      },
+      {
+        "relation": "has_gotcha",
+        "to": "gotcha:context_docs/app_gotchas.md#20_admin_lookup_tables_async_loading_row_tab_vs_row_name_but"
       },
       {
         "relation": "has_gotcha",
@@ -4801,7 +4961,7 @@
       },
       {
         "relation": "imports_page",
-        "to": "page:pages/BasePage.ts"
+        "to": "page:pages/BaseAdminLookupPage.ts"
       },
       {
         "relation": "navigates_route",
@@ -4815,11 +4975,11 @@
     "page:pages/ShiftsPage.ts": [
       {
         "relation": "extends",
-        "to": "page:pages/BasePage.ts"
+        "to": "page:pages/BaseAdminLookupPage.ts"
       },
       {
         "relation": "imports_page",
-        "to": "page:pages/BasePage.ts"
+        "to": "page:pages/BaseAdminLookupPage.ts"
       },
       {
         "relation": "navigates_route",
@@ -4859,7 +5019,11 @@
     "page:pages/StatusOptionsPage.ts": [
       {
         "relation": "extends",
-        "to": "page:pages/BasePage.ts"
+        "to": "page:pages/BaseAdminLookupPage.ts"
+      },
+      {
+        "relation": "has_gotcha",
+        "to": "gotcha:context_docs/app_gotchas.md#20_admin_lookup_tables_async_loading_row_tab_vs_row_name_but"
       },
       {
         "relation": "has_gotcha",
@@ -4867,7 +5031,7 @@
       },
       {
         "relation": "imports_page",
-        "to": "page:pages/BasePage.ts"
+        "to": "page:pages/BaseAdminLookupPage.ts"
       },
       {
         "relation": "navigates_route",
@@ -5054,6 +5218,48 @@
       {
         "relation": "uses_fixture",
         "to": "fixture:cleanup"
+      }
+    ],
+    "spec:tests/admin/adminLookupDelete.spec.ts": [
+      {
+        "relation": "has_gotcha",
+        "to": "gotcha:context_docs/app_gotchas.md#2_table_loading_async_data_rows"
+      },
+      {
+        "relation": "has_gotcha",
+        "to": "gotcha:context_docs/app_gotchas.md#3_admin_status_options_modal_dialogs"
+      },
+      {
+        "relation": "imports_data",
+        "to": "data:test-data/adminLookupDeleteData.ts"
+      },
+      {
+        "relation": "navigates_route",
+        "to": "route:/api/admin/status-options"
+      },
+      {
+        "relation": "navigates_route",
+        "to": "route:/api/clients"
+      },
+      {
+        "relation": "uses_fixture",
+        "to": "fixture:authenticatedShiftsPage"
+      },
+      {
+        "relation": "uses_fixture",
+        "to": "fixture:authenticatedStatusOptionsPage"
+      },
+      {
+        "relation": "uses_fixture",
+        "to": "fixture:cleanup"
+      },
+      {
+        "relation": "uses_fixture",
+        "to": "fixture:orderTypesPage"
+      },
+      {
+        "relation": "uses_fixture",
+        "to": "fixture:statusOptionsPage"
       }
     ],
     "spec:tests/admin/adminModalSubmitReset.spec.ts": [
@@ -6189,6 +6395,14 @@
       },
       {
         "relation": "extends",
+        "from": "page:pages/BaseAdminLookupPage.ts"
+      },
+      {
+        "relation": "imports_page",
+        "from": "page:pages/BaseAdminLookupPage.ts"
+      },
+      {
+        "relation": "extends",
         "from": "page:pages/BaseTempFormPage.ts"
       },
       {
@@ -6253,35 +6467,11 @@
       },
       {
         "relation": "extends",
-        "from": "page:pages/OrderTypesPage.ts"
-      },
-      {
-        "relation": "imports_page",
-        "from": "page:pages/OrderTypesPage.ts"
-      },
-      {
-        "relation": "extends",
-        "from": "page:pages/ShiftsPage.ts"
-      },
-      {
-        "relation": "imports_page",
-        "from": "page:pages/ShiftsPage.ts"
-      },
-      {
-        "relation": "extends",
         "from": "page:pages/SpecialtiesPage.ts"
       },
       {
         "relation": "imports_page",
         "from": "page:pages/SpecialtiesPage.ts"
-      },
-      {
-        "relation": "extends",
-        "from": "page:pages/StatusOptionsPage.ts"
-      },
-      {
-        "relation": "imports_page",
-        "from": "page:pages/StatusOptionsPage.ts"
       },
       {
         "relation": "extends",
@@ -6409,6 +6599,10 @@
       },
       {
         "relation": "has_gotcha",
+        "from": "spec:tests/admin/adminLookupDelete.spec.ts"
+      },
+      {
+        "relation": "has_gotcha",
         "from": "spec:tests/admin/adminModalSubmitReset.spec.ts"
       },
       {
@@ -6418,6 +6612,24 @@
       {
         "relation": "has_gotcha",
         "from": "spec:tests/admin/adminPageHeadings.spec.ts"
+      }
+    ],
+    "gotcha:context_docs/app_gotchas.md#20_admin_lookup_tables_async_loading_row_tab_vs_row_name_but": [
+      {
+        "relation": "has_gotcha",
+        "from": "page:pages/AdminPage.ts"
+      },
+      {
+        "relation": "has_gotcha",
+        "from": "page:pages/BaseAdminLookupPage.ts"
+      },
+      {
+        "relation": "has_gotcha",
+        "from": "page:pages/OrderTypesPage.ts"
+      },
+      {
+        "relation": "has_gotcha",
+        "from": "page:pages/StatusOptionsPage.ts"
       }
     ],
     "gotcha:context_docs/app_gotchas.md#3_admin_status_options_modal_dialogs": [
@@ -6432,6 +6644,10 @@
       {
         "relation": "has_gotcha",
         "from": "spec:tests/admin/adminGeneralSettingsEdit.spec.ts"
+      },
+      {
+        "relation": "has_gotcha",
+        "from": "spec:tests/admin/adminLookupDelete.spec.ts"
       },
       {
         "relation": "has_gotcha",
@@ -6526,6 +6742,16 @@
       {
         "relation": "navigates_route",
         "from": "page:pages/UserManagerPage.ts"
+      }
+    ],
+    "util:utils/dbClient.ts": [
+      {
+        "relation": "imports_util",
+        "from": "page:pages/BaseAdminLookupPage.ts"
+      },
+      {
+        "relation": "imports_util",
+        "from": "page:pages/OrdersPage.ts"
       }
     ],
     "gotcha:context_docs/app_gotchas.md#18_admin_table_pagination_past_page_1_parallel_db_count_race": [
@@ -6654,6 +6880,10 @@
       {
         "relation": "navigates_route",
         "from": "page:pages/OrdersPage.ts"
+      },
+      {
+        "relation": "navigates_route",
+        "from": "spec:tests/admin/adminLookupDelete.spec.ts"
       },
       {
         "relation": "navigates_route",
@@ -6802,12 +7032,6 @@
         "from": "spec:tests/orders/ordersNewModal.spec.ts"
       }
     ],
-    "util:utils/dbClient.ts": [
-      {
-        "relation": "imports_util",
-        "from": "page:pages/OrdersPage.ts"
-      }
-    ],
     "util:utils/envConfig.ts": [
       {
         "relation": "imports_util",
@@ -6856,6 +7080,32 @@
         "from": "page:pages/OrdersPage.ts"
       }
     ],
+    "page:pages/BaseAdminLookupPage.ts": [
+      {
+        "relation": "extends",
+        "from": "page:pages/OrderTypesPage.ts"
+      },
+      {
+        "relation": "imports_page",
+        "from": "page:pages/OrderTypesPage.ts"
+      },
+      {
+        "relation": "extends",
+        "from": "page:pages/ShiftsPage.ts"
+      },
+      {
+        "relation": "imports_page",
+        "from": "page:pages/ShiftsPage.ts"
+      },
+      {
+        "relation": "extends",
+        "from": "page:pages/StatusOptionsPage.ts"
+      },
+      {
+        "relation": "imports_page",
+        "from": "page:pages/StatusOptionsPage.ts"
+      }
+    ],
     "route:/admin/order-types": [
       {
         "relation": "navigates_route",
@@ -6884,6 +7134,10 @@
       {
         "relation": "navigates_route",
         "from": "page:pages/StatusOptionsPage.ts"
+      },
+      {
+        "relation": "navigates_route",
+        "from": "spec:tests/admin/adminLookupDelete.spec.ts"
       }
     ],
     "data:test-data/userDetailData.ts": [
@@ -6985,6 +7239,10 @@
       },
       {
         "relation": "uses_fixture",
+        "from": "spec:tests/admin/adminLookupDelete.spec.ts"
+      },
+      {
+        "relation": "uses_fixture",
         "from": "spec:tests/admin/adminModalSubmitReset.spec.ts"
       },
       {
@@ -7000,6 +7258,10 @@
       {
         "relation": "uses_fixture",
         "from": "spec:tests/admin/adminGeneralSettingsEdit.spec.ts"
+      },
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/admin/adminLookupDelete.spec.ts"
       },
       {
         "relation": "uses_fixture",
@@ -7022,6 +7284,10 @@
       {
         "relation": "uses_fixture",
         "from": "spec:tests/admin/adminGeneralSettingsEdit.spec.ts"
+      },
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/admin/adminLookupDelete.spec.ts"
       },
       {
         "relation": "uses_fixture",
@@ -7102,6 +7368,40 @@
       {
         "relation": "uses_fixture",
         "from": "spec:tests/users/addUser.spec.ts"
+      }
+    ],
+    "data:test-data/adminLookupDeleteData.ts": [
+      {
+        "relation": "imports_data",
+        "from": "spec:tests/admin/adminLookupDelete.spec.ts"
+      }
+    ],
+    "fixture:orderTypesPage": [
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/admin/adminLookupDelete.spec.ts"
+      },
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/admin/adminPageHeadings.spec.ts"
+      },
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/admin/orderTypes.spec.ts"
+      }
+    ],
+    "fixture:statusOptionsPage": [
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/admin/adminLookupDelete.spec.ts"
+      },
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/admin/adminPageHeadings.spec.ts"
+      },
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/admin/statusOptions.spec.ts"
       }
     ],
     "data:test-data/adminModalSubmitResetData.ts": [
@@ -7234,16 +7534,6 @@
         "from": "spec:tests/certifications/specialtiesCertificationsEdit.spec.ts"
       }
     ],
-    "fixture:orderTypesPage": [
-      {
-        "relation": "uses_fixture",
-        "from": "spec:tests/admin/adminPageHeadings.spec.ts"
-      },
-      {
-        "relation": "uses_fixture",
-        "from": "spec:tests/admin/orderTypes.spec.ts"
-      }
-    ],
     "fixture:shiftsPage": [
       {
         "relation": "uses_fixture",
@@ -7270,16 +7560,6 @@
       {
         "relation": "uses_fixture",
         "from": "spec:tests/certifications/specialtiesCertificationsEdit.spec.ts"
-      }
-    ],
-    "fixture:statusOptionsPage": [
-      {
-        "relation": "uses_fixture",
-        "from": "spec:tests/admin/adminPageHeadings.spec.ts"
-      },
-      {
-        "relation": "uses_fixture",
-        "from": "spec:tests/admin/statusOptions.spec.ts"
       }
     ],
     "data:test-data/statusOptionsData.ts": [

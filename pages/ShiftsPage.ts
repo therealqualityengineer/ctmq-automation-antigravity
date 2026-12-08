@@ -1,5 +1,5 @@
 import { Page, Locator } from '@playwright/test';
-import { BasePage } from './BasePage';
+import { BaseAdminLookupPage } from './BaseAdminLookupPage';
 
 function to24HourFormat(timeStr: string): string {
   const match = timeStr.match(/^(\d{1,2}):(\d{2})(?:\s*(AM|PM))?$/i);
@@ -13,7 +13,7 @@ function to24HourFormat(timeStr: string): string {
   return `${h.toString().padStart(2, '0')}:${minutes}`;
 }
 
-export class ShiftsPage extends BasePage {
+export class ShiftsPage extends BaseAdminLookupPage {
   // AppShell & Navigation
   readonly primaryNav: Locator;
   readonly adminLink: Locator;
@@ -242,5 +242,10 @@ export class ShiftsPage extends BasePage {
   async deleteShiftViaApi(id: number | string): Promise<number> {
     const response = await this.page.request.delete(`/api/admin/shifts/${id}`);
     return response.status();
+  }
+
+  async openView(): Promise<void> {
+    await this.gotoShifts();
+    await this.waitForTableDataLoaded();
   }
 }

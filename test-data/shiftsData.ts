@@ -6,7 +6,7 @@ export const shiftsData = {
   },
   pageHeading: 'Shifts',
   addButtonText: 'Add Shift Option',
-  tableHeaders: ['#', 'Shift Name', 'Start Time', 'End Time', 'Default Shift'],
+  tableHeaders: ['#', 'Shift Name', 'Start Time', 'End Time', 'Default Shift', 'Actions'],
   defaultShiftOptions: {
     yes: 'Yes',
     no: 'No',

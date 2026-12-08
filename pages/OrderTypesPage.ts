@@ -1,7 +1,7 @@
 import { Page, Locator } from '@playwright/test';
-import { BasePage } from './BasePage';
+import { BaseAdminLookupPage } from './BaseAdminLookupPage';
 
-export class OrderTypesPage extends BasePage {
+export class OrderTypesPage extends BaseAdminLookupPage {
   // AppShell & Navigation
   readonly primaryNav: Locator;
   readonly adminLink: Locator;
@@ -290,5 +290,15 @@ export class OrderTypesPage extends BasePage {
   async deleteOrderTypeViaApi(id: number | string): Promise<number> {
     const response = await this.page.request.delete(`/api/admin/order-types/${id}`);
     return response.status();
+  }
+
+  async openView(tab: 'PerDiem' | 'LongTerm' = 'PerDiem'): Promise<void> {
+    await this.gotoOrderTypes();
+    if (tab === 'LongTerm') {
+      await this.clickLongTermTab();
+    } else {
+      await this.clickPerDiemTab();
+    }
+    await this.waitForTableDataLoaded();
   }
 }

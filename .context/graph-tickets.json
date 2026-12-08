@@ -2,16 +2,16 @@
   "metadata": {
     "version": "1.0.0",
     "partition": "tickets",
-    "generatedAt": "2026-12-08T14:32:25.137Z",
-    "totalNodes": 232,
-    "totalEdges": 711,
+    "generatedAt": "2026-12-08T16:29:27.004Z",
+    "totalNodes": 236,
+    "totalEdges": 729,
     "nodeCountsByType": {
-      "spec": 36,
+      "spec": 37,
       "ticket": 88,
       "module": 9,
-      "subtask": 45,
-      "test_plan": 37,
-      "manual_report": 7,
+      "subtask": 46,
+      "test_plan": 38,
+      "manual_report": 8,
       "domain_doc": 10
     }
   },
@@ -111,6 +111,24 @@
       "issueType": "Story",
       "module": "admin",
       "chunkId": "jira#CTMQ-53"
+    },
+    "spec:tests/admin/adminLookupDelete.spec.ts": {
+      "id": "spec:tests/admin/adminLookupDelete.spec.ts",
+      "type": "spec",
+      "name": "adminLookupDelete.spec.ts",
+      "file": "tests/admin/adminLookupDelete.spec.ts",
+      "module": "admin",
+      "testCount": 7
+    },
+    "ticket:CTMQ-91": {
+      "id": "ticket:CTMQ-91",
+      "type": "ticket",
+      "ticketKey": "CTMQ-91",
+      "name": "CTMQ-91",
+      "status": "QA Testing",
+      "issueType": "Story",
+      "module": "admin",
+      "chunkId": "jira#CTMQ-91"
     },
     "spec:tests/admin/adminModalSubmitReset.spec.ts": {
       "id": "spec:tests/admin/adminModalSubmitReset.spec.ts",
@@ -849,6 +867,15 @@
       "parentTicket": "CTMQ-90",
       "chunkId": "jira#CTMQ-100"
     },
+    "subtask:CTMQ-101": {
+      "id": "subtask:CTMQ-101",
+      "type": "subtask",
+      "ticketKey": "CTMQ-101",
+      "name": "CTMQ-101: QA Testing Antigravity",
+      "status": "To Do",
+      "parentTicket": "CTMQ-91",
+      "chunkId": "jira#CTMQ-101"
+    },
     "module:reports": {
       "id": "module:reports",
       "type": "module",
@@ -1437,16 +1464,6 @@
       "module": "reports",
       "chunkId": "jira#CTMQ-89"
     },
-    "ticket:CTMQ-91": {
-      "id": "ticket:CTMQ-91",
-      "type": "ticket",
-      "ticketKey": "CTMQ-91",
-      "name": "CTMQ-91: [Admin] Add Delete button with confirmation modal and link-protection for Shifts, Order Types, and Status Options",
-      "status": "QA Testing",
-      "issueType": "Story",
-      "module": "admin",
-      "chunkId": "jira#CTMQ-91"
-    },
     "ticket:CTMQ-92": {
       "id": "ticket:CTMQ-92",
       "type": "ticket",
@@ -1947,6 +1964,29 @@
       "startLine": 1,
       "endLine": 34
     },
+    "manual_report:test-plans/CTMQ-91-manual-report.md": {
+      "id": "manual_report:test-plans/CTMQ-91-manual-report.md",
+      "type": "manual_report",
+      "ticketKey": "CTMQ-91",
+      "name": "Manual QA Verification Report — CTMQ-91",
+      "file": "test-plans/CTMQ-91-manual-report.md",
+      "module": "reports",
+      "chunkId": "test-plans/CTMQ-91-manual-report.md#report",
+      "evidenceTier": "Observed",
+      "startLine": 1,
+      "endLine": 60
+    },
+    "plan:test-plans/CTMQ-91.md": {
+      "id": "plan:test-plans/CTMQ-91.md",
+      "type": "test_plan",
+      "ticketKey": "CTMQ-91",
+      "name": "Test Plan: CTMQ-91 - [Admin] Add Delete button with confirmation modal and link-protection for Shifts, Order Types, and Status Options",
+      "file": "test-plans/CTMQ-91.md",
+      "module": "admin",
+      "chunkId": "test-plans/CTMQ-91.md#overview",
+      "startLine": 1,
+      "endLine": 41
+    },
     "manual_report:test-plans/CTMQ-96-manual-report.md": {
       "id": "manual_report:test-plans/CTMQ-96-manual-report.md",
       "type": "manual_report",
@@ -2068,7 +2108,7 @@
       "chunkId": "context_docs/application_knowledge.md#c_admin_master_configurations_status_options_certifications_",
       "evidenceTier": "Active",
       "startLine": 64,
-      "endLine": 85
+      "endLine": 89
     },
     "doc:context_docs/application_knowledge.md#d_user_management_lifecycle_validation_admin_users": {
       "id": "doc:context_docs/application_knowledge.md#d_user_management_lifecycle_validation_admin_users",
@@ -2078,8 +2118,8 @@
       "module": "users",
       "chunkId": "context_docs/application_knowledge.md#d_user_management_lifecycle_validation_admin_users",
       "evidenceTier": "Active",
-      "startLine": 86,
-      "endLine": 97
+      "startLine": 90,
+      "endLine": 101
     },
     "doc:context_docs/application_knowledge.md#e_orders_lifecycle_creation_orders_post_api_orders": {
       "id": "doc:context_docs/application_knowledge.md#e_orders_lifecycle_creation_orders_post_api_orders",
@@ -2089,8 +2129,8 @@
       "module": "orders",
       "chunkId": "context_docs/application_knowledge.md#e_orders_lifecycle_creation_orders_post_api_orders",
       "evidenceTier": "Active",
-      "startLine": 98,
-      "endLine": 116
+      "startLine": 102,
+      "endLine": 120
     },
     "doc:context_docs/application_knowledge.md#4_test_environment_data_state_dependencies": {
       "id": "doc:context_docs/application_knowledge.md#4_test_environment_data_state_dependencies",
@@ -2100,8 +2140,8 @@
       "module": "temps",
       "chunkId": "context_docs/application_knowledge.md#4_test_environment_data_state_dependencies",
       "evidenceTier": "Active",
-      "startLine": 117,
-      "endLine": 124
+      "startLine": 121,
+      "endLine": 128
     }
   },
   "edges": [
@@ -2144,6 +2184,11 @@
       "from": "doc:context_docs/application_knowledge.md#c_admin_master_configurations_status_options_certifications_",
       "relation": "documents_module",
       "to": "module:admin"
+    },
+    {
+      "from": "doc:context_docs/application_knowledge.md#c_admin_master_configurations_status_options_certifications_",
+      "relation": "references_ticket",
+      "to": "ticket:CTMQ-91"
     },
     {
       "from": "doc:context_docs/application_knowledge.md#d_user_management_lifecycle_validation_admin_users",
@@ -2344,6 +2389,26 @@
       "from": "plan:test-plans/CTMQ-90.md",
       "relation": "verified_by_spec",
       "to": "spec:tests/common/postCreateViewMode.spec.ts"
+    },
+    {
+      "from": "plan:test-plans/CTMQ-91.md",
+      "relation": "verified_by_spec",
+      "to": "spec:tests/admin/adminLookupDelete.spec.ts"
+    },
+    {
+      "from": "plan:test-plans/CTMQ-91.md",
+      "relation": "verified_by_spec",
+      "to": "spec:tests/admin/orderTypes.spec.ts"
+    },
+    {
+      "from": "plan:test-plans/CTMQ-91.md",
+      "relation": "verified_by_spec",
+      "to": "spec:tests/admin/shifts.spec.ts"
+    },
+    {
+      "from": "plan:test-plans/CTMQ-91.md",
+      "relation": "verified_by_spec",
+      "to": "spec:tests/admin/statusOptions.spec.ts"
     },
     {
       "from": "plan:test-plans/CTMQ-96.md",
@@ -3471,6 +3536,41 @@
       "to": "module:admin"
     },
     {
+      "from": "ticket:CTMQ-91",
+      "relation": "has_manual_report",
+      "to": "manual_report:test-plans/CTMQ-91-manual-report.md"
+    },
+    {
+      "from": "ticket:CTMQ-91",
+      "relation": "has_subtask",
+      "to": "subtask:CTMQ-101"
+    },
+    {
+      "from": "ticket:CTMQ-91",
+      "relation": "has_test_plan",
+      "to": "plan:test-plans/CTMQ-91.md"
+    },
+    {
+      "from": "ticket:CTMQ-91",
+      "relation": "verified_by_spec",
+      "to": "spec:tests/admin/adminLookupDelete.spec.ts"
+    },
+    {
+      "from": "ticket:CTMQ-91",
+      "relation": "verified_by_spec",
+      "to": "spec:tests/admin/orderTypes.spec.ts"
+    },
+    {
+      "from": "ticket:CTMQ-91",
+      "relation": "verified_by_spec",
+      "to": "spec:tests/admin/shifts.spec.ts"
+    },
+    {
+      "from": "ticket:CTMQ-91",
+      "relation": "verified_by_spec",
+      "to": "spec:tests/admin/statusOptions.spec.ts"
+    },
+    {
       "from": "ticket:CTMQ-92",
       "relation": "belongs_to_module",
       "to": "module:admin"
@@ -3553,6 +3653,11 @@
     {
       "from": "ticket:TC-01",
       "relation": "verified_by_spec",
+      "to": "spec:tests/admin/adminLookupDelete.spec.ts"
+    },
+    {
+      "from": "ticket:TC-01",
+      "relation": "verified_by_spec",
       "to": "spec:tests/admin/adminModalSubmitReset.spec.ts"
     },
     {
@@ -3733,6 +3838,11 @@
     {
       "from": "ticket:TC-02",
       "relation": "verified_by_spec",
+      "to": "spec:tests/admin/adminLookupDelete.spec.ts"
+    },
+    {
+      "from": "ticket:TC-02",
+      "relation": "verified_by_spec",
       "to": "spec:tests/admin/adminModalSubmitReset.spec.ts"
     },
     {
@@ -3909,6 +4019,11 @@
       "from": "ticket:TC-03",
       "relation": "verified_by_spec",
       "to": "spec:tests/admin/adminGeneralSettingsEdit.spec.ts"
+    },
+    {
+      "from": "ticket:TC-03",
+      "relation": "verified_by_spec",
+      "to": "spec:tests/admin/adminLookupDelete.spec.ts"
     },
     {
       "from": "ticket:TC-03",
@@ -4444,6 +4559,11 @@
       "from": "ticket:TC-06",
       "relation": "verified_by_spec",
       "to": "spec:tests/admin/adminGeneralSettingsEdit.spec.ts"
+    },
+    {
+      "from": "ticket:TC-06",
+      "relation": "verified_by_spec",
+      "to": "spec:tests/admin/adminLookupDelete.spec.ts"
     },
     {
       "from": "ticket:TC-06",
@@ -4914,6 +5034,11 @@
       "from": "ticket:TC-09",
       "relation": "verified_by_spec",
       "to": "spec:tests/admin/adminGeneralSettingsEdit.spec.ts"
+    },
+    {
+      "from": "ticket:TC-09",
+      "relation": "verified_by_spec",
+      "to": "spec:tests/admin/adminLookupDelete.spec.ts"
     },
     {
       "from": "ticket:TC-09",
@@ -5049,6 +5174,11 @@
       "from": "ticket:TC-10",
       "relation": "verified_by_spec",
       "to": "spec:tests/admin/adminGeneralSettingsEdit.spec.ts"
+    },
+    {
+      "from": "ticket:TC-10",
+      "relation": "verified_by_spec",
+      "to": "spec:tests/admin/adminLookupDelete.spec.ts"
     },
     {
       "from": "ticket:TC-10",
@@ -5704,6 +5834,10 @@
       {
         "relation": "documents_module",
         "to": "module:admin"
+      },
+      {
+        "relation": "references_ticket",
+        "to": "ticket:CTMQ-91"
       }
     ],
     "doc:context_docs/application_knowledge.md#d_user_management_lifecycle_validation_admin_users": [
@@ -5940,6 +6074,24 @@
       {
         "relation": "verified_by_spec",
         "to": "spec:tests/common/postCreateViewMode.spec.ts"
+      }
+    ],
+    "plan:test-plans/CTMQ-91.md": [
+      {
+        "relation": "verified_by_spec",
+        "to": "spec:tests/admin/adminLookupDelete.spec.ts"
+      },
+      {
+        "relation": "verified_by_spec",
+        "to": "spec:tests/admin/orderTypes.spec.ts"
+      },
+      {
+        "relation": "verified_by_spec",
+        "to": "spec:tests/admin/shifts.spec.ts"
+      },
+      {
+        "relation": "verified_by_spec",
+        "to": "spec:tests/admin/statusOptions.spec.ts"
       }
     ],
     "plan:test-plans/CTMQ-96.md": [
@@ -6948,6 +7100,34 @@
       {
         "relation": "belongs_to_module",
         "to": "module:admin"
+      },
+      {
+        "relation": "has_manual_report",
+        "to": "manual_report:test-plans/CTMQ-91-manual-report.md"
+      },
+      {
+        "relation": "has_subtask",
+        "to": "subtask:CTMQ-101"
+      },
+      {
+        "relation": "has_test_plan",
+        "to": "plan:test-plans/CTMQ-91.md"
+      },
+      {
+        "relation": "verified_by_spec",
+        "to": "spec:tests/admin/adminLookupDelete.spec.ts"
+      },
+      {
+        "relation": "verified_by_spec",
+        "to": "spec:tests/admin/orderTypes.spec.ts"
+      },
+      {
+        "relation": "verified_by_spec",
+        "to": "spec:tests/admin/shifts.spec.ts"
+      },
+      {
+        "relation": "verified_by_spec",
+        "to": "spec:tests/admin/statusOptions.spec.ts"
       }
     ],
     "ticket:CTMQ-92": [
@@ -7020,6 +7200,10 @@
       {
         "relation": "verified_by_spec",
         "to": "spec:tests/admin/adminGeneralSettingsEdit.spec.ts"
+      },
+      {
+        "relation": "verified_by_spec",
+        "to": "spec:tests/admin/adminLookupDelete.spec.ts"
       },
       {
         "relation": "verified_by_spec",
@@ -7169,6 +7353,10 @@
       },
       {
         "relation": "verified_by_spec",
+        "to": "spec:tests/admin/adminLookupDelete.spec.ts"
+      },
+      {
+        "relation": "verified_by_spec",
         "to": "spec:tests/admin/adminModalSubmitReset.spec.ts"
       },
       {
@@ -7312,6 +7500,10 @@
       {
         "relation": "verified_by_spec",
         "to": "spec:tests/admin/adminGeneralSettingsEdit.spec.ts"
+      },
+      {
+        "relation": "verified_by_spec",
+        "to": "spec:tests/admin/adminLookupDelete.spec.ts"
       },
       {
         "relation": "verified_by_spec",
@@ -7749,6 +7941,10 @@
       },
       {
         "relation": "verified_by_spec",
+        "to": "spec:tests/admin/adminLookupDelete.spec.ts"
+      },
+      {
+        "relation": "verified_by_spec",
         "to": "spec:tests/admin/adminModalSubmitReset.spec.ts"
       },
       {
@@ -8131,6 +8327,10 @@
       },
       {
         "relation": "verified_by_spec",
+        "to": "spec:tests/admin/adminLookupDelete.spec.ts"
+      },
+      {
+        "relation": "verified_by_spec",
         "to": "spec:tests/admin/adminNavigation.spec.ts"
       },
       {
@@ -8238,6 +8438,10 @@
       {
         "relation": "verified_by_spec",
         "to": "spec:tests/admin/adminGeneralSettingsEdit.spec.ts"
+      },
+      {
+        "relation": "verified_by_spec",
+        "to": "spec:tests/admin/adminLookupDelete.spec.ts"
       },
       {
         "relation": "verified_by_spec",
@@ -8952,6 +9156,12 @@
       {
         "relation": "belongs_to_module",
         "from": "ticket:CTMQ-80"
+      }
+    ],
+    "ticket:CTMQ-91": [
+      {
+        "relation": "references_ticket",
+        "from": "doc:context_docs/application_knowledge.md#c_admin_master_configurations_status_options_certifications_"
       }
     ],
     "module:users": [
@@ -9703,7 +9913,15 @@
       },
       {
         "relation": "verified_by_spec",
+        "from": "plan:test-plans/CTMQ-91.md"
+      },
+      {
+        "relation": "verified_by_spec",
         "from": "ticket:CTMQ-48"
+      },
+      {
+        "relation": "verified_by_spec",
+        "from": "ticket:CTMQ-91"
       },
       {
         "relation": "verified_by_spec",
@@ -9773,7 +9991,15 @@
       },
       {
         "relation": "verified_by_spec",
+        "from": "plan:test-plans/CTMQ-91.md"
+      },
+      {
+        "relation": "verified_by_spec",
         "from": "ticket:CTMQ-49"
+      },
+      {
+        "relation": "verified_by_spec",
+        "from": "ticket:CTMQ-91"
       },
       {
         "relation": "verified_by_spec",
@@ -9897,7 +10123,15 @@
       },
       {
         "relation": "verified_by_spec",
+        "from": "plan:test-plans/CTMQ-91.md"
+      },
+      {
+        "relation": "verified_by_spec",
         "from": "ticket:CTMQ-50"
+      },
+      {
+        "relation": "verified_by_spec",
+        "from": "ticket:CTMQ-91"
       },
       {
         "relation": "verified_by_spec",
@@ -11058,6 +11292,40 @@
         "from": "ticket:TC-07"
       }
     ],
+    "spec:tests/admin/adminLookupDelete.spec.ts": [
+      {
+        "relation": "verified_by_spec",
+        "from": "plan:test-plans/CTMQ-91.md"
+      },
+      {
+        "relation": "verified_by_spec",
+        "from": "ticket:CTMQ-91"
+      },
+      {
+        "relation": "verified_by_spec",
+        "from": "ticket:TC-01"
+      },
+      {
+        "relation": "verified_by_spec",
+        "from": "ticket:TC-02"
+      },
+      {
+        "relation": "verified_by_spec",
+        "from": "ticket:TC-03"
+      },
+      {
+        "relation": "verified_by_spec",
+        "from": "ticket:TC-06"
+      },
+      {
+        "relation": "verified_by_spec",
+        "from": "ticket:TC-09"
+      },
+      {
+        "relation": "verified_by_spec",
+        "from": "ticket:TC-10"
+      }
+    ],
     "spec:tests/orders/ordersList.spec.ts": [
       {
         "relation": "verified_by_spec",
@@ -11898,6 +12166,24 @@
       {
         "relation": "has_test_plan",
         "from": "ticket:CTMQ-90"
+      }
+    ],
+    "manual_report:test-plans/CTMQ-91-manual-report.md": [
+      {
+        "relation": "has_manual_report",
+        "from": "ticket:CTMQ-91"
+      }
+    ],
+    "subtask:CTMQ-101": [
+      {
+        "relation": "has_subtask",
+        "from": "ticket:CTMQ-91"
+      }
+    ],
+    "plan:test-plans/CTMQ-91.md": [
+      {
+        "relation": "has_test_plan",
+        "from": "ticket:CTMQ-91"
       }
     ],
     "manual_report:test-plans/CTMQ-96-manual-report.md": [

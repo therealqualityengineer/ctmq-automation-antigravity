@@ -1,10 +1,10 @@
 {
   "metadata": {
     "project": "CTMQ",
-    "lastSyncedAt": "2026-12-07T12:41:53.457Z",
-    "highWaterUpdated": "2026-12-07T18:11+0530",
-    "source": "import:jira-upsert-CTMQ-90.json",
-    "issueCount": 100
+    "lastSyncedAt": "2026-12-08T15:29:38.340Z",
+    "highWaterUpdated": "2026-12-08T20:59:00+05:30",
+    "source": "import:jira-upsert-CTMQ-91.json",
+    "issueCount": 101
   },
   "issues": {
     "CTMQ-88": {
@@ -155,21 +155,17 @@
     },
     "CTMQ-91": {
       "key": "CTMQ-91",
-      "id": "10492",
+      "id": "CTMQ-91",
       "summary": "[Admin] Add Delete button with confirmation modal and link-protection for Shifts, Order Types, and Status Options",
-      "description": "## User story\n\nAs a Staffing Admin, I want an individual Delete button with confirmation pop-up and reference protection on the Admin **Shifts**, **Order Types**, and **Status Options** pages so that I can safely remove unused lookup options without breaking existing Orders, Long Term Orders, Temps, or Clients.\n\n## Scope\n\nAdd end-to-end delete capability (UI, REST API, and PostgreSQL persistence) across three Admin General Settings screens, matching the pattern established for **Certifications** and **Specialties**:\n\n1. **Admin → Shifts (**`/admin/shifts`)\n\n    * Add an **Actions** column with an individual **Delete** button for each Shift row.\n    * Add `DELETE /api/admin/shifts/{id:long}` (`[Authorize]`).\n    * Block deletion (`409 Conflict`) if the Shift is linked to any existing **Order** (`orders.shift_option_id`) or **Long Term Order** (`long_term_orders.shift_option_id`).\n    \n2. **Admin → Order Types (**`/admin/order-types`)\n\n    * Add an **Actions** column with an individual **Delete** button for each Order Type row across both tabs (**Per Diem** and **Long Term**).\n    * Add `DELETE /api/admin/order-types/{id:long}` (`[Authorize]`).\n    * Block deletion (`409 Conflict`) if the Order Type is linked to any existing **Order** (`orders.order_type_id`) or **Long Term Order** (`long_term_orders.order_type_id`).\n    \n3. **Admin → Status Options (**`/admin/status-options`)\n\n    * Add an **Actions** column with an individual **Delete** button for each Status Option row across both tabs (**Client** and **Temp**).\n    * Add `DELETE /api/admin/status-options/{id:long}` (`[Authorize]`).\n    * Block deletion (`409 Conflict`) if the Status Option is linked to any existing **Client** (when `EntityType == \"Client\"`, matching `clients.status` case-insensitively) or any existing **Temp** (when `EntityType == \"Temp\"`, matching `temps.status` case-insensitively).\n    \n\n## Acceptance Criteria\n\n1. **Individual Row Delete Buttons (UI)**\n\n    * On `/admin/shifts`, `/admin/order-types` (both `PerDiem` and `LongTerm` tabs), and `/admin/status-options` (both `Client` and `Temp` tabs), an **Actions** column is displayed on the right side of the table with a **Delete** button on every row.\n    * Clicking a row's **Delete** button calls `stopPropagation()` so it does **not** open the Edit modal for that row.\n    * Table empty, loading, and error states update `colSpan` to span the new Actions column cleanly.\n    \n2. **Confirmation Pop-up Flow**\n\n    * Clicking **Delete** on any Shift, Order Type, or Status Option opens the shared `ConfirmDeleteModal` displaying a clear confirmation message (e.g., `Are you sure you want to delete \"<Name>\"? This can't be undone.`) with **Cancel** and **Delete** buttons.\n    * Clicking **Cancel**, the close (`×`) icon, backdrop, or pressing `Escape` dismisses the modal without deleting the record.\n    * While deletion is in progress, the modal buttons show a loading state (`Deleting…`) and are disabled to prevent duplicate requests.\n    \n3. **Shift Deletion & Link Protection (**`DELETE /api/admin/shifts/{id:long}`)\n\n    * Returns `401 Unauthorized` if unauthenticated and `404 Not Found` if the Shift ID does not exist.\n    * If the Shift is referenced by any record in `orders` (`shift_option_id`) and/or `long_term_orders` (`shift_option_id`), the endpoint rejects deletion with `409 Conflict` and a descriptive message listing the linked entity types (e.g., `\"Shift '<Name>' is already linked to existing Orders and Long Term Orders and cannot be deleted.\"`), and the record remains intact in PostgreSQL.\n    * If unlinked, permanently removes the Shift from `shift_options` and returns `200 OK` (`{ message: \"Shift deleted successfully.\" }`).\n    \n4. **Order Type Deletion & Link Protection (**`DELETE /api/admin/order-types/{id:long}`)\n\n    * Returns `401 Unauthorized` if unauthenticated and `404 Not Found` if the Order Type ID does not exist.\n    * If the Order Type is referenced by any record in `orders` (`order_type_id`) and/or `long_term_orders` (`order_type_id`), the endpoint rejects deletion with `409 Conflict` and a descriptive message listing the linked entity types (e.g., `\"Order Type '<Name>' is already linked to existing Orders and cannot be deleted.\"`), and the record remains intact in PostgreSQL.\n    * If unlinked, permanently removes the Order Type from `order_types` and returns `200 OK` (`{ message: \"Order type deleted successfully.\" }`).\n    \n5. **Status Option Deletion & Link Protection (**`DELETE /api/admin/status-options/{id:long}`)\n\n    * Returns `401 Unauthorized` if unauthenticated and `404 Not Found` if the Status Option ID does not exist.\n    * For `EntityType == \"Client\"`: if any record in `clients` has `status` matching the Status Option `Name` (case-insensitive, trimmed), rejects deletion with `409 Conflict` (`\"Status Option '<Name>' is already linked to existing Clients and cannot be deleted.\"`).\n    * For `EntityType == \"Temp\"`: if any record in `temps` has `status` matching the Status Option `Name` (case-insensitive, trimmed), rejects deletion with `409 Conflict` (`\"Status Option '<Name>' is already linked to existing Temps and cannot be deleted.\"`).\n    * If unlinked, permanently removes the Status Option from `status_options` and returns `200 OK` (`{ message: \"Status option deleted successfully.\" }`).\n    \n6. **Feedback & Table Refresh**\n\n    * On `409 Conflict` or API error after clicking **Delete** in the pop-up, the modal closes and the error message is rendered in the page's shared `FeedbackBanner` (scrolled into view if off-screen).\n    * On `200 OK`, the modal closes, a green success message appears in `FeedbackBanner`, and the table reloads (automatically stepping back one page if the last item on a page > 1 was deleted).\n    * On `401`, the frontend redirects to `/login`.\n    \n7. **Permissions & Data Safety**\n\n    * Available to all authenticated `Staffing Admin` users via plain `[Authorize]` (no new role policies).\n    * No database schema migrations required; existing records in all tables remain preserved.\n    \n\n## Implementation Notes\n\n* **Backend files to update**:\n\n    * `backend/src/CTMQ.Api/Modules/Admin/Controllers/ShiftsController.cs`\n    * `backend/src/CTMQ.Api/Modules/Admin/Controllers/OrderTypesController.cs`\n    * `backend/src/CTMQ.Api/Modules/Admin/Controllers/StatusOptionsController.cs`\n    * Note: `orders` and `long_term_orders` already define `OnDelete(DeleteBehavior.Restrict)` foreign keys to `shift_options` and `order_types`; explicit pre-checks returning `409 Conflict` (plus a `DbUpdateException` fallback guard if a concurrent order is inserted mid-delete) ensure clean user-facing errors.\n    \n* **Frontend files to update**:\n\n    * `frontend/src/admin/ShiftsPage.tsx`\n    * `frontend/src/admin/OrderTypesPage.tsx`\n    * `frontend/src/admin/StatusOptionsPage.tsx`\n    \n* **Reuse existing components & patterns**:\n\n    * Mirror `CertificationsPage.tsx` and `SpecialtiesPage.tsx` (shared `ConfirmDeleteModal`, `FeedbackBanner`, `parseApiError`, `reloadTick` refresh pattern, and `e.stopPropagation()` on row Delete buttons).",
+      "description": "",
       "issueType": "Story",
       "status": "QA Testing",
-      "priority": "Medium",
-      "labels": [
-        "admin",
-        "ctmq",
-        "fullstack"
-      ],
+      "priority": null,
+      "labels": [],
       "parentKey": null,
       "linkedIssues": [],
-      "createdAt": "2026-12-05T22:20+0530",
-      "updatedAt": "2026-12-07T12:05+0530",
+      "createdAt": null,
+      "updatedAt": "2026-12-08T20:59:00+05:30",
       "comments": []
     },
     "CTMQ-89": {
@@ -1761,6 +1757,21 @@
       "linkedIssues": [],
       "createdAt": null,
       "updatedAt": "2026-12-07T18:11+0530",
+      "comments": []
+    },
+    "CTMQ-101": {
+      "key": "CTMQ-101",
+      "id": "CTMQ-101",
+      "summary": "QA Testing Antigravity",
+      "description": "",
+      "issueType": "Subtask",
+      "status": "To Do",
+      "priority": null,
+      "labels": [],
+      "parentKey": "CTMQ-91",
+      "linkedIssues": [],
+      "createdAt": null,
+      "updatedAt": "2026-12-08T20:59:00+05:30",
       "comments": []
     }
   }
