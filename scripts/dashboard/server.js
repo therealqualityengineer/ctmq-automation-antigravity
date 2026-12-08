@@ -50,6 +50,20 @@ function getGitInfo() {
   }
 }
 
+function collectSpecFiles(dirPath) {
+  const results = [];
+  if (!fs.existsSync(dirPath)) return results;
+  for (const entry of fs.readdirSync(dirPath, { withFileTypes: true })) {
+    const fullPath = path.join(dirPath, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...collectSpecFiles(fullPath));
+    } else if (entry.isFile() && entry.name.endsWith('.spec.ts')) {
+      results.push(fullPath);
+    }
+  }
+  return results;
+}
+
 function inspectArchitectureGates() {
   const testsDir = path.join(ROOT_DIR, 'tests');
   const pagesDir = path.join(ROOT_DIR, 'pages');
@@ -58,9 +72,7 @@ function inspectArchitectureGates() {
   const blueprintPath = path.join(ROOT_DIR, 'context_docs', 'application_knowledge.md');
   const gotchasPath = path.join(ROOT_DIR, 'context_docs', 'app_gotchas.md');
 
-  const specs = fs.existsSync(testsDir)
-    ? fs.readdirSync(testsDir).filter((f) => f.endsWith('.spec.ts'))
-    : [];
+  const specs = collectSpecFiles(testsDir);
   const pageObjects = fs.existsSync(pagesDir)
     ? fs.readdirSync(pagesDir).filter((f) => f.endsWith('.ts'))
     : [];
@@ -72,8 +84,8 @@ function inspectArchitectureGates() {
   let specsImportingTestData = 0;
   let waitForTimeoutViolations = 0;
 
-  for (const spec of specs) {
-    const content = fs.readFileSync(path.join(testsDir, spec), 'utf8');
+  for (const specPath of specs) {
+    const content = fs.readFileSync(specPath, 'utf8');
     if (content.includes('customFixtures')) specsUsingCustomFixtures++;
     if (content.includes('test-data/')) specsImportingTestData++;
     const timeoutMatches = content.match(/waitForTimeout\s*\(/g);

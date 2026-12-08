@@ -469,6 +469,20 @@ function parseTestSpec(sourceFile, relPath) {
   return chunks;
 }
 
+function collectTsFiles(dirPath) {
+  const results = [];
+  if (!fs.existsSync(dirPath)) return results;
+  for (const entry of fs.readdirSync(dirPath, { withFileTypes: true })) {
+    const fullPath = path.join(dirPath, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...collectTsFiles(fullPath));
+    } else if (entry.isFile() && entry.name.endsWith('.ts') && !entry.name.endsWith('.d.ts')) {
+      results.push(fullPath);
+    }
+  }
+  return results.sort();
+}
+
 /**
  * Main chunking coordinator (Corpus 3: TypeScript Code Corpus v2)
  */
@@ -492,15 +506,14 @@ function buildCodeCorpus(options = {}) {
     const fullDir = path.join(REPO_ROOT, dir);
     if (!fs.existsSync(fullDir)) return;
 
-    const files = fs.readdirSync(fullDir).filter(f => f.endsWith('.ts') && !f.endsWith('.d.ts'));
+    const filePaths = collectTsFiles(fullDir);
 
-    files.forEach(file => {
-      const filePath = path.join(fullDir, file);
-      const relPath = path.relative(REPO_ROOT, filePath);
+    filePaths.forEach(filePath => {
+      const relPath = path.relative(REPO_ROOT, filePath).replace(/\\/g, '/');
       const content = fs.readFileSync(filePath, 'utf-8');
 
       const sourceFile = ts.createSourceFile(
-        file,
+        relPath,
         content,
         ts.ScriptTarget.Latest,
         true

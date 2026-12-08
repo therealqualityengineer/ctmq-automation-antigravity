@@ -172,6 +172,7 @@ function inferCodeModule(fileOrName) {
   if (/status/.test(s)) return 'status-options';
   if (/\btemp/.test(s)) return 'temps';
   if (/\bclient/.test(s)) return 'clients';
+  if (/report/.test(s)) return 'reports';
   if (/\buser|login|auth/.test(s)) return 'users';
   if (/\badmin/.test(s)) return 'admin';
   if (/nav|layout/.test(s)) return 'navigation';
@@ -198,6 +199,7 @@ function buildKnowledgeGraph(options = {}) {
   const pageFileToNodeId = new Map();
   const fixtureNameToNodeId = new Map();
   const specFileToNodeId = new Map();
+  const specBasenameToNodeId = new Map();
 
   // -------------------------------------------------------------------------
   // 1. STRUCTURAL GRAPH: Page Objects, Fixtures, Specs, Data, Utils, Routes, Gotchas
@@ -325,6 +327,7 @@ function buildKnowledgeGraph(options = {}) {
       chunkIds: specChunkIds
     });
     specFileToNodeId.set(specFile, specId);
+    specBasenameToNodeId.set(path.basename(specFile), specId);
 
     // Also add lightweight spec node in tickets graph for ticket -> spec traceability
     tickets.addNode(specId, 'spec', {
@@ -495,11 +498,14 @@ function buildKnowledgeGraph(options = {}) {
         tickets.addEdge(ticketId, 'belongs_to_module', `module:${mod}`);
       }
 
-      // Cross-link any specs mentioned inside the test plan file
-      const specRefs = (c.text || '').match(/tests\/[a-zA-Z0-9._-]+\.spec\.ts/g) || [];
+      // Cross-link any specs mentioned inside the test plan file (supports nested tests/<folder>/*.spec.ts and legacy flat paths)
+      const specRefs = (c.text || '').match(/tests\/[a-zA-Z0-9._/-]+\.spec\.ts/g) || [];
       for (const specRel of new Set(specRefs)) {
-        const specId = `spec:${specRel}`;
-        if (tickets.nodes[specId]) {
+        const directId = `spec:${specRel}`;
+        const specId = tickets.nodes[directId]
+          ? directId
+          : specBasenameToNodeId.get(path.basename(specRel));
+        if (specId && tickets.nodes[specId]) {
           tickets.addEdge(ticketId, 'verified_by_spec', specId);
           tickets.addEdge(planId, 'verified_by_spec', specId);
         }

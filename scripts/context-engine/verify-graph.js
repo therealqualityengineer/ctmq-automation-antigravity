@@ -76,11 +76,11 @@ function run() {
     brokenStructural.length === 0 && brokenTickets.length === 0
   );
 
-  // Structural impact: pages/OrdersPage.ts -> tests/ordersNewModal.spec.ts
+  // Structural impact: pages/OrdersPage.ts -> tests/orders/ordersNewModal.spec.ts
   const ordersImpact = findAffectedSpecs({ files: ['pages/OrdersPage.ts'] });
   check(
-    'affected-specs(pages/OrdersPage.ts) detects tests/ordersNewModal.spec.ts',
-    ordersImpact.allSpecs.includes('tests/ordersNewModal.spec.ts'),
+    'affected-specs(pages/OrdersPage.ts) detects tests/orders/ordersNewModal.spec.ts',
+    ordersImpact.allSpecs.includes('tests/orders/ordersNewModal.spec.ts'),
     `specs=[${ordersImpact.allSpecs.join(', ')}]`
   );
 
@@ -97,7 +97,7 @@ function run() {
   const hasPlan = ctmq86Edges.some(e => e.relation === 'has_test_plan');
   const hasManual = ctmq86Edges.some(e => e.relation === 'has_manual_report');
   const hasSpec = ctmq86Edges.some(
-    e => e.relation === 'verified_by_spec' && e.to === 'spec:tests/ordersNewModal.spec.ts'
+    e => e.relation === 'verified_by_spec' && e.to === 'spec:tests/orders/ordersNewModal.spec.ts'
   );
   check(
     'Ticket traceability for CTMQ-86 links test_plan, manual_report, and ordersNewModal.spec.ts',
@@ -108,7 +108,7 @@ function run() {
   const ticketImpact = findAffectedSpecs({ tickets: ['CTMQ-86'] });
   check(
     'affected-specs(CTMQ-86) returns ordersNewModal.spec.ts & orders gotchas',
-    ticketImpact.allSpecs.includes('tests/ordersNewModal.spec.ts') && ticketImpact.relatedGotchas.length >= 1,
+    ticketImpact.allSpecs.includes('tests/orders/ordersNewModal.spec.ts') && ticketImpact.relatedGotchas.length >= 1,
     `specs=${ticketImpact.allSpecs.length}, gotchas=${ticketImpact.relatedGotchas.length}`
   );
 

@@ -27,7 +27,7 @@ pipeline {
         string(
             name: 'SPEC_PATH',
             defaultValue: '',
-            description: 'Spec file(s) or folder path (used when RUN_MODE = By Spec / Folder, e.g., tests/login.spec.ts or tests/)'
+            description: 'Spec file(s) or folder path (used when RUN_MODE = By Spec / Folder, e.g., tests/auth/login.spec.ts or tests/temps/)'
         )
         string(
             name: 'TEST_FILTER',
@@ -129,7 +129,7 @@ pipeline {
 
                             "By Spec / Folder")
                                 if [ -z "$SPEC_VAL" ]; then
-                                    echo "❌ RUN_MODE is 'By Spec / Folder', please provide SPEC_PATH (e.g., tests/login.spec.ts or tests/)."
+                                    echo "❌ RUN_MODE is 'By Spec / Folder', please provide SPEC_PATH (e.g., tests/auth/login.spec.ts or tests/temps/)."
                                     exit 1
                                 fi
                                 read -r -a SPEC_ARGS <<< "$SPEC_VAL"
