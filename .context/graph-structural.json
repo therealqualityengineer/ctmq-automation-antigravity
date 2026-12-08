@@ -2,9 +2,9 @@
   "metadata": {
     "version": "1.0.0",
     "partition": "structural",
-    "generatedAt": "2026-12-08T02:58:34.478Z",
+    "generatedAt": "2026-12-08T06:46:20.017Z",
     "totalNodes": 179,
-    "totalEdges": 377,
+    "totalEdges": 378,
     "nodeCountsByType": {
       "page_object": 20,
       "route": 30,
@@ -64,7 +64,7 @@
       "module": "general",
       "chunkId": "pages/BaseTempFormPage.ts#BaseTempFormPage",
       "startLine": 5,
-      "endLine": 313
+      "endLine": 321
     },
     "page:pages/CertificationsPage.ts": {
       "id": "page:pages/CertificationsPage.ts",
@@ -3010,6 +3010,11 @@
       "to": "route:/admin/users"
     },
     {
+      "from": "route:/api/admin/specialties",
+      "relation": "has_gotcha",
+      "to": "gotcha:context_docs/app_gotchas.md#8_admin_certifications_mappedspecialties_api_shape_fieldrow_"
+    },
+    {
       "from": "route:/api/admin/status-options",
       "relation": "has_gotcha",
       "to": "gotcha:context_docs/app_gotchas.md#7_dynamic_status_options_temp_client_status_length_constrain"
@@ -4831,6 +4836,12 @@
         "to": "route:/admin/users"
       }
     ],
+    "route:/api/admin/specialties": [
+      {
+        "relation": "has_gotcha",
+        "to": "gotcha:context_docs/app_gotchas.md#8_admin_certifications_mappedspecialties_api_shape_fieldrow_"
+      }
+    ],
     "route:/api/admin/status-options": [
       {
         "relation": "has_gotcha",
@@ -6315,6 +6326,10 @@
       {
         "relation": "has_gotcha",
         "from": "page:pages/ClientDetailPage.ts"
+      },
+      {
+        "relation": "has_gotcha",
+        "from": "route:/api/admin/specialties"
       }
     ],
     "route:/admin": [
