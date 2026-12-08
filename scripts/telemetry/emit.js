@@ -39,7 +39,10 @@ const STEP_LABELS = {
   'gotchas-check': 'Gotchas Memory Check',
   'code-author': 'Page Object & Spec Authoring',
   'playwright-run': 'Playwright Suite Execution',
+  'triage-ingest': 'Ingest Monocart Failure Report',
+  'triage-verify': 'Live Failure Reproduction & Verification',
   'rca-heal': 'RCA & Probe Auto-Fix',
+  'bug-report': 'Real Bug Report & Jira Filing',
   'corpus-sync': '3-Corpus + Vectors + Graph Sync',
   'raise-pr': 'Commit & Raise Pull Request',
   'jira-close': 'Complete Sub-task & Close Ticket (CL)'
