@@ -2,17 +2,17 @@
   "metadata": {
     "version": "1.0.0",
     "partition": "structural",
-    "generatedAt": "2026-12-08T16:29:27.004Z",
-    "totalNodes": 186,
-    "totalEdges": 408,
+    "generatedAt": "2026-12-09T05:18:04.466Z",
+    "totalNodes": 189,
+    "totalEdges": 418,
     "nodeCountsByType": {
       "page_object": 21,
       "route": 30,
       "util": 7,
-      "test_data": 31,
+      "test_data": 32,
       "fixture": 39,
-      "spec": 37,
-      "gotcha": 21
+      "spec": 38,
+      "gotcha": 22
     }
   },
   "nodes": {
@@ -53,8 +53,8 @@
       "file": "pages/BaseAdminLookupPage.ts",
       "module": "general",
       "chunkId": "pages/BaseAdminLookupPage.ts#BaseAdminLookupPage",
-      "startLine": 32,
-      "endLine": 538
+      "startLine": 40,
+      "endLine": 625
     },
     "page:pages/BasePage.ts": {
       "id": "page:pages/BasePage.ts",
@@ -84,7 +84,7 @@
       "module": "certifications",
       "chunkId": "pages/CertificationsPage.ts#CertificationsPage",
       "startLine": 4,
-      "endLine": 320
+      "endLine": 325
     },
     "page:pages/ClientDetailPage.ts": {
       "id": "page:pages/ClientDetailPage.ts",
@@ -174,7 +174,7 @@
       "module": "specialties",
       "chunkId": "pages/SpecialtiesPage.ts#SpecialtiesPage",
       "startLine": 4,
-      "endLine": 320
+      "endLine": 325
     },
     "page:pages/StatusOptionsPage.ts": {
       "id": "page:pages/StatusOptionsPage.ts",
@@ -514,6 +514,14 @@
       "file": "test-data/certificationsData.ts",
       "module": "certifications",
       "chunkId": "test-data/certificationsData.ts#prefix"
+    },
+    "data:test-data/certificationsSpecialtiesDeleteData.ts": {
+      "id": "data:test-data/certificationsSpecialtiesDeleteData.ts",
+      "type": "test_data",
+      "name": "certificationsSpecialtiesDeleteData",
+      "file": "test-data/certificationsSpecialtiesDeleteData.ts",
+      "module": "certifications",
+      "chunkId": "test-data/certificationsSpecialtiesDeleteData.ts#certificationsSpecialtiesDeleteData"
     },
     "data:test-data/clientNavData.ts": {
       "id": "data:test-data/clientNavData.ts",
@@ -1360,6 +1368,25 @@
         "tests/certifications/certifications.spec.ts#TC-14_-_Verify_Certification_Name_maximum_characte"
       ]
     },
+    "spec:tests/certifications/certificationsSpecialtiesDelete.spec.ts": {
+      "id": "spec:tests/certifications/certificationsSpecialtiesDelete.spec.ts",
+      "type": "spec",
+      "name": "certificationsSpecialtiesDelete.spec.ts",
+      "file": "tests/certifications/certificationsSpecialtiesDelete.spec.ts",
+      "module": "certifications",
+      "testCount": 6,
+      "describes": [
+        "CTMQ-92 - Admin Certifications & Specialties Delete with Confirmation Modal and Link Protection"
+      ],
+      "chunkIds": [
+        "tests/certifications/certificationsSpecialtiesDelete.spec.ts#TC-01_-_Verify_Actions_column__individual_row_Dele",
+        "tests/certifications/certificationsSpecialtiesDelete.spec.ts#TC-02_-_Verify_ConfirmDeleteModal_prompt__all_4_di",
+        "tests/certifications/certificationsSpecialtiesDelete.spec.ts#TC-03___TC-04_-_Verify_deleting_unlinked_Certifica",
+        "tests/certifications/certificationsSpecialtiesDelete.spec.ts#TC-05___TC-06_-_Verify_409_Conflict_link-protectio",
+        "tests/certifications/certificationsSpecialtiesDelete.spec.ts#TC-07_-_Verify_401_unauthenticated__404_nonexisten",
+        "tests/certifications/certificationsSpecialtiesDelete.spec.ts#TC-08_-_Verify_pagination_steps_back_to_page_N-1_w"
+      ]
+    },
     "spec:tests/certifications/specialties.spec.ts": {
       "id": "spec:tests/certifications/specialties.spec.ts",
       "type": "spec",
@@ -2173,16 +2200,27 @@
       "startLine": 242,
       "endLine": 254
     },
-    "gotcha:context_docs/app_gotchas.md#21_how_to_add_new_learnings_here": {
-      "id": "gotcha:context_docs/app_gotchas.md#21_how_to_add_new_learnings_here",
+    "gotcha:context_docs/app_gotchas.md#21_certifications_specialties_exact_first_cell_row_delete_ma": {
+      "id": "gotcha:context_docs/app_gotchas.md#21_certifications_specialties_exact_first_cell_row_delete_ma",
       "type": "gotcha",
-      "name": "21. How to Add New Learnings Here",
+      "name": "21. Certifications & Specialties Exact First-Cell Row Delete & Mapping Column Order (`CTMQ-92`)",
       "file": "context_docs/app_gotchas.md",
-      "module": "general",
-      "chunkId": "context_docs/app_gotchas.md#21_how_to_add_new_learnings_here",
+      "module": "admin",
+      "chunkId": "context_docs/app_gotchas.md#21_certifications_specialties_exact_first_cell_row_delete_ma",
       "evidenceTier": "Active",
       "startLine": 255,
-      "endLine": 260
+      "endLine": 266
+    },
+    "gotcha:context_docs/app_gotchas.md#22_how_to_add_new_learnings_here": {
+      "id": "gotcha:context_docs/app_gotchas.md#22_how_to_add_new_learnings_here",
+      "type": "gotcha",
+      "name": "22. How to Add New Learnings Here",
+      "file": "context_docs/app_gotchas.md",
+      "module": "general",
+      "chunkId": "context_docs/app_gotchas.md#22_how_to_add_new_learnings_here",
+      "evidenceTier": "Active",
+      "startLine": 267,
+      "endLine": 272
     }
   },
   "edges": [
@@ -2544,6 +2582,11 @@
     {
       "from": "page:pages/AdminPage.ts",
       "relation": "has_gotcha",
+      "to": "gotcha:context_docs/app_gotchas.md#21_certifications_specialties_exact_first_cell_row_delete_ma"
+    },
+    {
+      "from": "page:pages/AdminPage.ts",
+      "relation": "has_gotcha",
       "to": "gotcha:context_docs/app_gotchas.md#3_admin_status_options_modal_dialogs"
     },
     {
@@ -2590,6 +2633,11 @@
       "from": "page:pages/BaseAdminLookupPage.ts",
       "relation": "has_gotcha",
       "to": "gotcha:context_docs/app_gotchas.md#20_admin_lookup_tables_async_loading_row_tab_vs_row_name_but"
+    },
+    {
+      "from": "page:pages/BaseAdminLookupPage.ts",
+      "relation": "has_gotcha",
+      "to": "gotcha:context_docs/app_gotchas.md#21_certifications_specialties_exact_first_cell_row_delete_ma"
     },
     {
       "from": "page:pages/BaseAdminLookupPage.ts",
@@ -2649,7 +2697,7 @@
     {
       "from": "page:pages/CertificationsPage.ts",
       "relation": "extends",
-      "to": "page:pages/BasePage.ts"
+      "to": "page:pages/BaseAdminLookupPage.ts"
     },
     {
       "from": "page:pages/CertificationsPage.ts",
@@ -2659,12 +2707,17 @@
     {
       "from": "page:pages/CertificationsPage.ts",
       "relation": "has_gotcha",
+      "to": "gotcha:context_docs/app_gotchas.md#21_certifications_specialties_exact_first_cell_row_delete_ma"
+    },
+    {
+      "from": "page:pages/CertificationsPage.ts",
+      "relation": "has_gotcha",
       "to": "gotcha:context_docs/app_gotchas.md#6_fixture_chaining_multi_page_test_navigation"
     },
     {
       "from": "page:pages/CertificationsPage.ts",
       "relation": "imports_page",
-      "to": "page:pages/BasePage.ts"
+      "to": "page:pages/BaseAdminLookupPage.ts"
     },
     {
       "from": "page:pages/CertificationsPage.ts",
@@ -3009,7 +3062,7 @@
     {
       "from": "page:pages/SpecialtiesPage.ts",
       "relation": "extends",
-      "to": "page:pages/BasePage.ts"
+      "to": "page:pages/BaseAdminLookupPage.ts"
     },
     {
       "from": "page:pages/SpecialtiesPage.ts",
@@ -3019,12 +3072,17 @@
     {
       "from": "page:pages/SpecialtiesPage.ts",
       "relation": "has_gotcha",
+      "to": "gotcha:context_docs/app_gotchas.md#21_certifications_specialties_exact_first_cell_row_delete_ma"
+    },
+    {
+      "from": "page:pages/SpecialtiesPage.ts",
+      "relation": "has_gotcha",
       "to": "gotcha:context_docs/app_gotchas.md#6_fixture_chaining_multi_page_test_navigation"
     },
     {
       "from": "page:pages/SpecialtiesPage.ts",
       "relation": "imports_page",
-      "to": "page:pages/BasePage.ts"
+      "to": "page:pages/BaseAdminLookupPage.ts"
     },
     {
       "from": "page:pages/SpecialtiesPage.ts",
@@ -3650,6 +3708,36 @@
       "from": "spec:tests/certifications/certifications.spec.ts",
       "relation": "uses_fixture",
       "to": "fixture:cleanup"
+    },
+    {
+      "from": "spec:tests/certifications/certificationsSpecialtiesDelete.spec.ts",
+      "relation": "imports_data",
+      "to": "data:test-data/certificationsSpecialtiesDeleteData.ts"
+    },
+    {
+      "from": "spec:tests/certifications/certificationsSpecialtiesDelete.spec.ts",
+      "relation": "navigates_route",
+      "to": "route:/api/admin/certifications"
+    },
+    {
+      "from": "spec:tests/certifications/certificationsSpecialtiesDelete.spec.ts",
+      "relation": "navigates_route",
+      "to": "route:/api/admin/specialties"
+    },
+    {
+      "from": "spec:tests/certifications/certificationsSpecialtiesDelete.spec.ts",
+      "relation": "uses_fixture",
+      "to": "fixture:authenticatedCertificationsPage"
+    },
+    {
+      "from": "spec:tests/certifications/certificationsSpecialtiesDelete.spec.ts",
+      "relation": "uses_fixture",
+      "to": "fixture:cleanup"
+    },
+    {
+      "from": "spec:tests/certifications/certificationsSpecialtiesDelete.spec.ts",
+      "relation": "uses_fixture",
+      "to": "fixture:specialtiesPage"
     },
     {
       "from": "spec:tests/certifications/specialties.spec.ts",
@@ -4595,6 +4683,10 @@
       },
       {
         "relation": "has_gotcha",
+        "to": "gotcha:context_docs/app_gotchas.md#21_certifications_specialties_exact_first_cell_row_delete_ma"
+      },
+      {
+        "relation": "has_gotcha",
         "to": "gotcha:context_docs/app_gotchas.md#3_admin_status_options_modal_dialogs"
       },
       {
@@ -4634,6 +4726,10 @@
       {
         "relation": "has_gotcha",
         "to": "gotcha:context_docs/app_gotchas.md#20_admin_lookup_tables_async_loading_row_tab_vs_row_name_but"
+      },
+      {
+        "relation": "has_gotcha",
+        "to": "gotcha:context_docs/app_gotchas.md#21_certifications_specialties_exact_first_cell_row_delete_ma"
       },
       {
         "relation": "imports_page",
@@ -4687,7 +4783,7 @@
     "page:pages/CertificationsPage.ts": [
       {
         "relation": "extends",
-        "to": "page:pages/BasePage.ts"
+        "to": "page:pages/BaseAdminLookupPage.ts"
       },
       {
         "relation": "has_gotcha",
@@ -4695,11 +4791,15 @@
       },
       {
         "relation": "has_gotcha",
+        "to": "gotcha:context_docs/app_gotchas.md#21_certifications_specialties_exact_first_cell_row_delete_ma"
+      },
+      {
+        "relation": "has_gotcha",
         "to": "gotcha:context_docs/app_gotchas.md#6_fixture_chaining_multi_page_test_navigation"
       },
       {
         "relation": "imports_page",
-        "to": "page:pages/BasePage.ts"
+        "to": "page:pages/BaseAdminLookupPage.ts"
       },
       {
         "relation": "navigates_route",
@@ -4993,7 +5093,7 @@
     "page:pages/SpecialtiesPage.ts": [
       {
         "relation": "extends",
-        "to": "page:pages/BasePage.ts"
+        "to": "page:pages/BaseAdminLookupPage.ts"
       },
       {
         "relation": "has_gotcha",
@@ -5001,11 +5101,15 @@
       },
       {
         "relation": "has_gotcha",
+        "to": "gotcha:context_docs/app_gotchas.md#21_certifications_specialties_exact_first_cell_row_delete_ma"
+      },
+      {
+        "relation": "has_gotcha",
         "to": "gotcha:context_docs/app_gotchas.md#6_fixture_chaining_multi_page_test_navigation"
       },
       {
         "relation": "imports_page",
-        "to": "page:pages/BasePage.ts"
+        "to": "page:pages/BaseAdminLookupPage.ts"
       },
       {
         "relation": "navigates_route",
@@ -5548,6 +5652,32 @@
       {
         "relation": "uses_fixture",
         "to": "fixture:cleanup"
+      }
+    ],
+    "spec:tests/certifications/certificationsSpecialtiesDelete.spec.ts": [
+      {
+        "relation": "imports_data",
+        "to": "data:test-data/certificationsSpecialtiesDeleteData.ts"
+      },
+      {
+        "relation": "navigates_route",
+        "to": "route:/api/admin/certifications"
+      },
+      {
+        "relation": "navigates_route",
+        "to": "route:/api/admin/specialties"
+      },
+      {
+        "relation": "uses_fixture",
+        "to": "fixture:authenticatedCertificationsPage"
+      },
+      {
+        "relation": "uses_fixture",
+        "to": "fixture:cleanup"
+      },
+      {
+        "relation": "uses_fixture",
+        "to": "fixture:specialtiesPage"
       }
     ],
     "spec:tests/certifications/specialties.spec.ts": [
@@ -6411,14 +6541,6 @@
       },
       {
         "relation": "extends",
-        "from": "page:pages/CertificationsPage.ts"
-      },
-      {
-        "relation": "imports_page",
-        "from": "page:pages/CertificationsPage.ts"
-      },
-      {
-        "relation": "extends",
         "from": "page:pages/ClientDetailPage.ts"
       },
       {
@@ -6464,14 +6586,6 @@
       {
         "relation": "imports_page",
         "from": "page:pages/OrdersPage.ts"
-      },
-      {
-        "relation": "extends",
-        "from": "page:pages/SpecialtiesPage.ts"
-      },
-      {
-        "relation": "imports_page",
-        "from": "page:pages/SpecialtiesPage.ts"
       },
       {
         "relation": "extends",
@@ -6630,6 +6744,24 @@
       {
         "relation": "has_gotcha",
         "from": "page:pages/StatusOptionsPage.ts"
+      }
+    ],
+    "gotcha:context_docs/app_gotchas.md#21_certifications_specialties_exact_first_cell_row_delete_ma": [
+      {
+        "relation": "has_gotcha",
+        "from": "page:pages/AdminPage.ts"
+      },
+      {
+        "relation": "has_gotcha",
+        "from": "page:pages/BaseAdminLookupPage.ts"
+      },
+      {
+        "relation": "has_gotcha",
+        "from": "page:pages/CertificationsPage.ts"
+      },
+      {
+        "relation": "has_gotcha",
+        "from": "page:pages/SpecialtiesPage.ts"
       }
     ],
     "gotcha:context_docs/app_gotchas.md#3_admin_status_options_modal_dialogs": [
@@ -6798,6 +6930,48 @@
         "from": "spec:tests/temps/tempSaveFeedbackAndUniqueEmail.spec.ts"
       }
     ],
+    "page:pages/BaseAdminLookupPage.ts": [
+      {
+        "relation": "extends",
+        "from": "page:pages/CertificationsPage.ts"
+      },
+      {
+        "relation": "imports_page",
+        "from": "page:pages/CertificationsPage.ts"
+      },
+      {
+        "relation": "extends",
+        "from": "page:pages/OrderTypesPage.ts"
+      },
+      {
+        "relation": "imports_page",
+        "from": "page:pages/OrderTypesPage.ts"
+      },
+      {
+        "relation": "extends",
+        "from": "page:pages/ShiftsPage.ts"
+      },
+      {
+        "relation": "imports_page",
+        "from": "page:pages/ShiftsPage.ts"
+      },
+      {
+        "relation": "extends",
+        "from": "page:pages/SpecialtiesPage.ts"
+      },
+      {
+        "relation": "imports_page",
+        "from": "page:pages/SpecialtiesPage.ts"
+      },
+      {
+        "relation": "extends",
+        "from": "page:pages/StatusOptionsPage.ts"
+      },
+      {
+        "relation": "imports_page",
+        "from": "page:pages/StatusOptionsPage.ts"
+      }
+    ],
     "gotcha:context_docs/app_gotchas.md#6_fixture_chaining_multi_page_test_navigation": [
       {
         "relation": "has_gotcha",
@@ -6838,6 +7012,10 @@
       {
         "relation": "navigates_route",
         "from": "page:pages/OrdersPage.ts"
+      },
+      {
+        "relation": "navigates_route",
+        "from": "spec:tests/certifications/certificationsSpecialtiesDelete.spec.ts"
       }
     ],
     "gotcha:context_docs/app_gotchas.md#15_temp_client_post_create_view_transition_replace_true_hist": [
@@ -7066,6 +7244,10 @@
       {
         "relation": "navigates_route",
         "from": "page:pages/SpecialtiesPage.ts"
+      },
+      {
+        "relation": "navigates_route",
+        "from": "spec:tests/certifications/certificationsSpecialtiesDelete.spec.ts"
       }
     ],
     "route:/api/long-term-orders": [
@@ -7078,32 +7260,6 @@
       {
         "relation": "navigates_route",
         "from": "page:pages/OrdersPage.ts"
-      }
-    ],
-    "page:pages/BaseAdminLookupPage.ts": [
-      {
-        "relation": "extends",
-        "from": "page:pages/OrderTypesPage.ts"
-      },
-      {
-        "relation": "imports_page",
-        "from": "page:pages/OrderTypesPage.ts"
-      },
-      {
-        "relation": "extends",
-        "from": "page:pages/ShiftsPage.ts"
-      },
-      {
-        "relation": "imports_page",
-        "from": "page:pages/ShiftsPage.ts"
-      },
-      {
-        "relation": "extends",
-        "from": "page:pages/StatusOptionsPage.ts"
-      },
-      {
-        "relation": "imports_page",
-        "from": "page:pages/StatusOptionsPage.ts"
       }
     ],
     "route:/admin/order-types": [
@@ -7319,6 +7475,10 @@
       },
       {
         "relation": "uses_fixture",
+        "from": "spec:tests/certifications/certificationsSpecialtiesDelete.spec.ts"
+      },
+      {
+        "relation": "uses_fixture",
         "from": "spec:tests/certifications/specialties.spec.ts"
       },
       {
@@ -7422,6 +7582,10 @@
       {
         "relation": "uses_fixture",
         "from": "spec:tests/certifications/certifications.spec.ts"
+      },
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/certifications/certificationsSpecialtiesDelete.spec.ts"
       },
       {
         "relation": "uses_fixture",
@@ -7552,6 +7716,10 @@
       {
         "relation": "uses_fixture",
         "from": "spec:tests/certifications/adminBidirectionalMapping.spec.ts"
+      },
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/certifications/certificationsSpecialtiesDelete.spec.ts"
       },
       {
         "relation": "uses_fixture",
@@ -7696,6 +7864,12 @@
       {
         "relation": "imports_data",
         "from": "spec:tests/certifications/certifications.spec.ts"
+      }
+    ],
+    "data:test-data/certificationsSpecialtiesDeleteData.ts": [
+      {
+        "relation": "imports_data",
+        "from": "spec:tests/certifications/certificationsSpecialtiesDelete.spec.ts"
       }
     ],
     "data:test-data/specialtiesData.ts": [

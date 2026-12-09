@@ -252,7 +252,19 @@ This living register records practical DOM quirks, timing workarounds, locator p
 
 ---
 
-## 21. How to Add New Learnings Here
+## 21. Certifications & Specialties Exact First-Cell Row Delete & Mapping Column Order (`CTMQ-92`)
+- **Symptom / Quirk**:
+  1. On `/admin/certifications` and `/admin/specialties`, short entity names like `RN` or `ER` appear as substrings inside other rows (e.g., `CRNA`, `LPN-RN`, or mapped specialty strings in column 2). Using a loose `hasText: name` row locator can click the wrong row's `Delete` button.
+  2. Table columns are ordered `[Name (nth 0), Mapped Specialties / Certification Mapping (nth 1), Status (nth 2), Actions (nth 3)]` — reading `nth(2)` reads `Status` (`Active`) instead of the mapping column (`nth(1)`).
+  3. Adding the `Actions` column increases table headers from 3 to 4; `tableHeaders` arrays in `test-data/certificationsData.ts`, `test-data/specialtiesData.ts`, and `test-data/adminBidirectionalMappingData.ts` must include `Actions`.
+- **Solution**:
+  - Inherit `BaseAdminLookupPage` in `CertificationsPage` and `SpecialtiesPage` and use `clickExactRowDelete(name)` (matching exact trimmed first `<td>` text case-insensitively) whenever deleting short or common lookup names.
+  - Reuse `CertificationsPage.getMappedSpecialtiesFor(name)` and `SpecialtiesPage.getCertificationMappingFor(name)` (`td.nth(1)`) alongside `BaseAdminLookupPage.getMappingColumnFromReadOnlyDb()` for reciprocal mapping assertions.
+- **Reference Probe**: [scratch/probe-ctmq92-manual.ts](file:///Users/arunramalingam/Documents/GitHub/ctmq-automation-antigravity/scratch/probe-ctmq92-manual.ts)
+
+---
+
+## 22. How to Add New Learnings Here
 When you complete RCA on a failed test or discover an application quirk:
 1. Provide a clear **Symptom / Quirk** description.
 2. Provide the verified **Solution / Workaround** implemented in Page Objects or fixtures.

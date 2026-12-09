@@ -1,7 +1,7 @@
 import { Page, Locator } from '@playwright/test';
-import { BasePage } from './BasePage';
+import { BaseAdminLookupPage } from './BaseAdminLookupPage';
 
-export class SpecialtiesPage extends BasePage {
+export class SpecialtiesPage extends BaseAdminLookupPage {
   // AppShell & Navigation
   readonly primaryNav: Locator;
   readonly adminLink: Locator;
@@ -85,6 +85,11 @@ export class SpecialtiesPage extends BasePage {
   async gotoSpecialties(): Promise<void> {
     await this.navigate('/admin/specialties');
     await this.waitForPageLoaded();
+  }
+
+  async openView(): Promise<void> {
+    await this.gotoSpecialties();
+    await this.waitForTableDataLoaded();
   }
 
   async getHeadingText(): Promise<string> {

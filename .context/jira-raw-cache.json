@@ -1,10 +1,10 @@
 {
   "metadata": {
     "project": "CTMQ",
-    "lastSyncedAt": "2026-12-08T15:29:38.340Z",
-    "highWaterUpdated": "2026-12-08T20:59:00+05:30",
-    "source": "import:jira-upsert-CTMQ-91.json",
-    "issueCount": 101
+    "lastSyncedAt": "2026-12-09T04:59:25.097Z",
+    "highWaterUpdated": "2026-12-09T10:27:55+05:30",
+    "source": "import:jira-upsert-CTMQ-92.json",
+    "issueCount": 102
   },
   "issues": {
     "CTMQ-88": {
@@ -134,23 +134,17 @@
     },
     "CTMQ-92": {
       "key": "CTMQ-92",
-      "id": "10493",
+      "id": "CTMQ-92",
       "summary": "[Admin] Add Delete button with confirmation modal and link-protection for Certifications and Specialties",
-      "description": "## User story\n\nAs a Staffing Admin, I want an individual Delete button with confirmation pop-up and reference protection on the Admin **Certifications** and **Specialties** pages so that I can safely delete unused certifications and specialties without breaking existing Temps, Orders, or Long Term Orders.\n\n## Scope\n\nAdd end-to-end delete capability (UI, REST API, and PostgreSQL persistence) for **Certifications** and **Specialties** under Admin General Settings:\n\n1. **Admin → Certifications (**`/admin/certifications`)\n\n    * Add an **Actions** column with an individual **Delete** button for each Certification row.\n    * Add `DELETE /api/admin/certifications/{id:long}` (`[Authorize]`).\n    * Block deletion (`409 Conflict`) if the Certification is linked to any existing **Temp** (`temps.certification`), **Order** (`orders.certification`), or **Long Term Order** (`long_term_orders.certification`) — case-insensitive, trimmed comparison.\n    * When unlinked, remove the Certification name from `Specialty.CertificationMapping` on any mapped Specialties (keeping bidirectional mappings synchronized) and permanently delete the Certification from PostgreSQL.\n    \n2. **Admin → Specialties (**`/admin/specialties`)\n\n    * Add an **Actions** column with an individual **Delete** button for each Specialty row.\n    * Add `DELETE /api/admin/specialties/{id:long}` (`[Authorize]`).\n    * Block deletion (`409 Conflict`) if the Specialty is linked to any existing **Temp** (`temps.specialty`), **Order** (`orders.specialty`), or **Long Term Order** (`long_term_orders.specialty`) — case-insensitive, trimmed comparison.\n    * When unlinked, remove the Specialty name from `Certification.MappedSpecialties` on any mapped Certifications (keeping bidirectional mappings synchronized) and permanently delete the Specialty from PostgreSQL.\n    \n\n_(Note:_ `clients` does not currently store Certification or Specialty fields in the database schema, so link checks apply to `temps`, `orders`, and `long_term_orders`.)\n\n## Acceptance Criteria\n\n1. **Individual Row Delete Buttons (UI)**\n\n    * On `/admin/certifications` and `/admin/specialties`, an **Actions** column appears on the right side of the table with a **Delete** button for each row.\n    * Clicking a row's **Delete** button calls `stopPropagation()` so it does **not** open the Edit modal for that row.\n    * Loading, error, and empty table states span all 4 columns (`colSpan={4}`).\n    \n2. **Confirmation Pop-up Flow**\n\n    * Clicking **Delete** opens the shared `ConfirmDeleteModal` displaying `\"Are you sure you want to delete \\\"<Name>\\\"? This can't be undone.\"` with **Cancel** and **Delete** buttons.\n    * Clicking **Cancel**, the close (`×`) button, backdrop, or pressing `Escape` dismisses the modal without deleting the record.\n    * While deleting, modal controls are disabled and the confirm button shows `Deleting…`.\n    \n3. **Certification Deletion & Link Protection (**`DELETE /api/admin/certifications/{id:long}`)\n\n    * Returns `401 Unauthorized` if unauthenticated and `404 Not Found` if the Certification does not exist.\n    * If referenced by any existing record in `temps`, `orders`, and/or `long_term_orders`, returns `409 Conflict` with a descriptive message listing the linked entity types (e.g., `\"Certification 'RN' is already linked to existing Temps, Orders, and Long Term Orders and cannot be deleted.\"`), and the record is preserved.\n    * If unlinked, removes the certification from any `Specialty.CertificationMapping`, deletes the certification from `certifications`, and returns `200 OK` (`{ message: \"Certification deleted successfully.\" }`).\n    \n4. **Specialty Deletion & Link Protection (**`DELETE /api/admin/specialties/{id:long}`)\n\n    * Returns `401 Unauthorized` if unauthenticated and `404 Not Found` if the Specialty does not exist.\n    * If referenced by any existing record in `temps`, `orders`, and/or `long_term_orders`, returns `409 Conflict` with a descriptive message listing the linked entity types (e.g., `\"Specialty 'ICU' is already linked to existing Temps and Orders and cannot be deleted.\"`), and the record is preserved.\n    * If unlinked, removes the specialty from any `Certification.MappedSpecialties`, deletes the specialty from `specialties`, and returns `200 OK` (`{ message: \"Specialty deleted successfully.\" }`).\n    \n5. **Feedback & Table Refresh**\n\n    * On `409 Conflict` or API error after confirming **Delete** in the pop-up, the modal closes, the red error message renders in the page's shared `FeedbackBanner`, and the banner scrolls into view.\n    * On `200 OK`, the modal closes, a green success banner is displayed, and the table reloads (stepping back one page if the last row on a page > 1 was deleted).\n    * On `401`, the frontend redirects to `/login`.\n    \n6. **Permissions & Data Safety**\n\n    * Accessible to all authenticated `Staffing Admin` users via plain `[Authorize]`.\n    * No database schema migrations required; existing records in all tables remain preserved.\n    \n\n## Implementation Notes\n\n* **Backend files updated**:\n\n    * `backend/src/CTMQ.Api/Modules/Admin/Controllers/CertificationsController.cs`\n    * `backend/src/CTMQ.Api/Modules/Admin/Controllers/SpecialtiesController.cs`\n    \n* **Frontend files updated**:\n\n    * `frontend/src/admin/CertificationsPage.tsx`\n    * `frontend/src/admin/SpecialtiesPage.tsx`\n    \n* **Reused shared utilities & components**: `ConfirmDeleteModal`, `FeedbackBanner`, `parseApiError`, and `MappingHelper.RemoveItem`.",
+      "description": "",
       "issueType": "Story",
       "status": "QA Testing",
-      "priority": "Medium",
-      "labels": [
-        "admin",
-        "certifications",
-        "ctmq",
-        "fullstack",
-        "specialties"
-      ],
+      "priority": null,
+      "labels": [],
       "parentKey": null,
       "linkedIssues": [],
-      "createdAt": "2026-12-05T22:26+0530",
-      "updatedAt": "2026-12-07T12:05+0530",
+      "createdAt": null,
+      "updatedAt": "2026-12-09T10:27:00+05:30",
       "comments": []
     },
     "CTMQ-91": {
@@ -1772,6 +1766,21 @@
       "linkedIssues": [],
       "createdAt": null,
       "updatedAt": "2026-12-08T20:59:00+05:30",
+      "comments": []
+    },
+    "CTMQ-102": {
+      "key": "CTMQ-102",
+      "id": "CTMQ-102",
+      "summary": "QA Testing Antigravity",
+      "description": "",
+      "issueType": "Subtask",
+      "status": "To Do",
+      "priority": null,
+      "labels": [],
+      "parentKey": "CTMQ-92",
+      "linkedIssues": [],
+      "createdAt": null,
+      "updatedAt": "2026-12-09T10:27:55+05:30",
       "comments": []
     }
   }
