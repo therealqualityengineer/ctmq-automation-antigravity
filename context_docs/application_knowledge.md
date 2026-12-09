@@ -118,6 +118,16 @@ CTMQ is a healthcare staffing and facility management platform managing temps (h
   - Auto-refreshes the Orders table after creating orders via `Save & Done`, or closing the modal after `Save & New` / `Save & Clone`.
   - **Clickable Blue Order ID Link**: Clicking an order's blue `Order ID` link opens the shared Order popup modal pre-filled with that order's existing data in editable mode with all standard action buttons (`Save & Done`, `Save & New`, `Save & Clone`, `Reset Form`, and `Close`). Order deletion and `/long-term` list view remain deferred to separate tickets.
 
+### F. Long Term Orders Creation (`/long-term`, `POST /api/long-term-orders`, CTMQ-87)
+- **Trigger & Modal Shell**: `/long-term` displays a **New** button that opens the **New Long Term Order** popup modal using the shared `OrderFormModal` shell (single top action bar per **CTMQ-97**: `Save & Done`, `Save & New`, `Save & Clone`, `Reset Form`, plus `Close` button; no duplicate bottom bar).
+- **Required Fields (9 Mandatory Fields with red `*`)**: `Client`, `Start Date`, `End Date`, `Shift`, `Start`, `End`, `Certification`, `Specialty`, and `Type` (`Order Type`). `Temp Name` is optional (no asterisk, `temp_id = NULL` for open/unfilled orders). Single `Job Date` is replaced by `Start Date` and `End Date`, with client-side and server-side validation enforcing `End Date >= Start Date`.
+- **Dynamic Master Integrations**:
+  - Active-only Client & Temp lookup controls (`Search`, `Enter`, `Browse`, `Clear`, "No matches").
+  - `Shift` loads from `GET /api/admin/shifts` and auto-populates editable `Start`/`End` times.
+  - `Certification` loads Active certifications (`GET /api/admin/certifications?status=Active`); `Specialty` dynamically filters to Active specialties mapped to the selected Certification and clears unmapped selections on Certification change.
+  - `Type` loads Active `LongTerm` order types (`GET /api/admin/order-types?category=LongTerm`, excluding `Hidden` and `PerDiem`) and defaults to the `isDefault` active `LongTerm` option (restored on `Reset Form` / `Save & New`).
+- **Persistence & Auth**: `[Authorize]` `POST /api/long-term-orders` returns `401` when unauthenticated, `400` JSON on invalid/inactive/unmapped references or `endDate < startDate`, and persists to the additive `long_term_orders` table (`id`, `client_id`, `temp_id`, `start_date`, `end_date`, `shift_option_id`, `start_time`, `end_time`, `certification`, `specialty`, `order_type_id`, `created_at`, `updated_at`). List/Edit/Delete for Long Term Orders remain scoped to separate tickets.
+
 ---
 
 ## 4. Test Environment, Data & State Dependencies

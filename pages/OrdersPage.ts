@@ -71,6 +71,20 @@ export interface OrderDbRow {
   order_type_id: string;
 }
 
+export interface LongTermOrderDbRow {
+  id: string;
+  client_id: string;
+  temp_id: string | null;
+  start_date: string;
+  end_date: string;
+  shift_option_id: string;
+  start_time: string;
+  end_time: string;
+  certification: string;
+  specialty: string;
+  order_type_id: string;
+}
+
 export interface OrdersListLayoutSnapshot {
   asideCount: number;
   tableWrapperHasOverflowXAuto: boolean;
@@ -558,6 +572,22 @@ export class OrdersPage extends BasePage {
     return postCount;
   }
 
+  async countLongTermOrderPostsDuring(action: () => Promise<void>): Promise<number> {
+    let postCount = 0;
+    const listener = (req: { method: () => string; url: () => string }) => {
+      if (req.method() === 'POST' && req.url().includes('/api/long-term-orders')) {
+        postCount++;
+      }
+    };
+    this.page.on('request', listener);
+    try {
+      await action();
+    } finally {
+      this.page.off('request', listener);
+    }
+    return postCount;
+  }
+
   async submitAndCaptureOrderResponse(
     action: OrderSaveAction
   ): Promise<{ status: number; body: any }> {
@@ -701,7 +731,7 @@ export class OrdersPage extends BasePage {
       Array.isArray(payload) ? payload : payload?.items || payload?.data || [];
 
     const isPermanentRecord = (name: string): boolean =>
-      !/^(Lkp|Dyn|Done|Rapid|Api|OrdQA|ManualQA|BarBehavior)_|^(BLS-Mapping-Test|ACLS-No-Mapping|CPR-Inactive-Test)$/i.test(
+      !/^(Lkp|Dyn|Done|Rapid|Api|OrdQA|ManualQA|BarBehavior|LT|LTLkp|LTDyn|LTDone|LTRapid|LTApi|LTVal)_|^(BLS-Mapping-Test|ACLS-No-Mapping|CPR-Inactive-Test)$/i.test(
         String(name || '').trim()
       );
 
@@ -742,6 +772,13 @@ export class OrdersPage extends BasePage {
       perDiemTypes.find((ot: any) => ot.status === 'Active' && isPermanentRecord(ot.name)) ||
       perDiemTypes[0];
     if (!defaultOT) throw new Error('[OrdersPage] No Active PerDiem Order Type found.');
+
+    const longTermTypes = extractItems((await this.apiJson('GET', '/api/admin/order-types?category=LongTerm')).data);
+    const defaultLongTermOT =
+      longTermTypes.find((ot: any) => ot.status === 'Active' && ot.isDefault && isPermanentRecord(ot.name)) ||
+      longTermTypes.find((ot: any) => ot.status === 'Active' && isPermanentRecord(ot.name)) ||
+      longTermTypes[0];
+    if (!defaultLongTermOT) throw new Error('[OrdersPage] No Active LongTerm Order Type found.');
 
     // 2. Clone existing permanent Client/Temp DTO shape for schema-safe seeding
     const existingClients = extractItems((await this.apiJson('GET', '/api/clients')).data);
@@ -891,6 +928,16 @@ export class OrdersPage extends BasePage {
     if (ltOTRes.status !== 201) throw new Error(`Failed to seed longTermOrderType: ${ltOTRes.status}`);
     cleanup.trackOrderType(ltOTRes.data.id);
 
+    const hiddenLongTermOrderTypeName = `${tag}_HiddenLT`;
+    const hiddenLtOTRes = await this.apiJson('POST', '/api/admin/order-types', {
+      category: 'LongTerm',
+      name: hiddenLongTermOrderTypeName,
+      status: 'Hidden',
+      isDefault: false,
+    });
+    if (hiddenLtOTRes.status !== 201) throw new Error(`Failed to seed hiddenLongTermOrderType: ${hiddenLtOTRes.status}`);
+    cleanup.trackOrderType(hiddenLtOTRes.data.id);
+
     return {
       activeClientId: actClientRes.data.id,
       activeClientName,
@@ -918,6 +965,10 @@ export class OrdersPage extends BasePage {
       hiddenOrderTypeName,
       longTermOrderTypeId: ltOTRes.data.id,
       longTermOrderTypeName,
+      defaultLongTermOrderTypeId: defaultLongTermOT.id,
+      defaultLongTermOrderTypeName: defaultLongTermOT.name,
+      hiddenLongTermOrderTypeId: hiddenLtOTRes.data.id,
+      hiddenLongTermOrderTypeName,
     };
   }
 
@@ -927,6 +978,19 @@ export class OrdersPage extends BasePage {
 
   async createOrderUnauthenticatedViaApi(payload: Record<string, unknown>): Promise<number> {
     const res = await fetch(`${getStagingOrigin()}/api/orders`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    return res.status;
+  }
+
+  async createLongTermOrderViaApi(payload: Record<string, unknown>): Promise<{ status: number; data: any }> {
+    return this.apiJson('POST', '/api/long-term-orders', payload);
+  }
+
+  async createLongTermOrderUnauthenticatedViaApi(payload: Record<string, unknown>): Promise<number> {
+    const res = await fetch(`${getStagingOrigin()}/api/long-term-orders`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
@@ -952,6 +1016,28 @@ export class OrdersPage extends BasePage {
        WHERE id = $1`,
       [id]
     );
+  }
+
+  async getLongTermOrderFromDb(id: number | string): Promise<LongTermOrderDbRow | null> {
+    return queryOne<LongTermOrderDbRow>(
+      `SELECT id, client_id, temp_id,
+              to_char(start_date, 'YYYY-MM-DD') AS start_date,
+              to_char(end_date, 'YYYY-MM-DD') AS end_date,
+              shift_option_id, start_time, end_time, certification, specialty, order_type_id
+       FROM long_term_orders
+       WHERE id = $1`,
+      [id]
+    );
+  }
+
+  async getLongTermOrdersColumnsFromDb(): Promise<string[]> {
+    const rows = await queryDb<{ column_name: string }>(
+      `SELECT column_name
+       FROM information_schema.columns
+       WHERE table_schema = 'public' AND table_name = 'long_term_orders'
+       ORDER BY ordinal_position`
+    );
+    return rows.map((r) => r.column_name);
   }
 
   async getCoreTableCountsFromDb(): Promise<Record<string, number>> {

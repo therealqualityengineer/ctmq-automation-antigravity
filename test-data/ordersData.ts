@@ -48,6 +48,10 @@ export interface OrderSeedContext {
   hiddenOrderTypeName: string;
   longTermOrderTypeId: number;
   longTermOrderTypeName: string;
+  defaultLongTermOrderTypeId: number;
+  defaultLongTermOrderTypeName: string;
+  hiddenLongTermOrderTypeId: number;
+  hiddenLongTermOrderTypeName: string;
 }
 
 export const ordersData = {
@@ -85,6 +89,18 @@ export const ordersData = {
     { htmlFor: 'order-certification', labelText: 'Certification', required: true },
     { htmlFor: 'order-specialty', labelText: 'Specialty', required: true },
   ] as OrderFieldIndicatorSpec[],
+  longTermFieldIndicators: [
+    { htmlFor: 'order-client', labelText: 'Client', required: true },
+    { htmlFor: 'order-temp', labelText: 'Temp Name', required: false },
+    { htmlFor: 'order-start-date', labelText: 'Start Date', required: true },
+    { htmlFor: 'order-end-date', labelText: 'End Date', required: true },
+    { htmlFor: 'order-type', labelText: 'Type', required: true },
+    { htmlFor: 'order-shift', labelText: 'Shift', required: true },
+    { htmlFor: 'order-start-time', labelText: 'Start', required: true },
+    { htmlFor: 'order-end-time', labelText: 'End', required: true },
+    { htmlFor: 'order-certification', labelText: 'Certification', required: true },
+    { htmlFor: 'order-specialty', labelText: 'Specialty', required: true },
+  ] as OrderFieldIndicatorSpec[],
   excludedLegacyTerms: [
     'Save & Query',
     'Send Shift Match',
@@ -106,11 +122,33 @@ export const ordersData = {
     'All Statuses',
     'View All',
   ],
+  longTermExcludedLegacyTerms: [
+    'Job Date',
+    'Quantity',
+    'Save & Query',
+    'Order Notes',
+    'IVR',
+    'PO Number',
+    'Cost Center',
+  ],
   messages: {
     createdOnPage: 'Order created successfully.',
     createdSaveNew: 'Order created successfully. Ready for next order.',
     createdSaveClone: 'Order created successfully. Form values retained for cloning.',
     longTermCreatedOnPage: 'Long term order created successfully.',
+    longTermCreatedSaveNew: 'Long term order created successfully. Ready for next order.',
+    longTermCreatedSaveClone: 'Long term order created successfully. Form values retained for cloning.',
+    longTermDateRangeError: 'End Date must be on or after Start Date.',
+    longTermExpectedInlineRequiredErrors: [
+      'Client is required.',
+      'Start Date is required.',
+      'End Date is required.',
+      'Shift is required.',
+      'Start Time is required.',
+      'End Time is required.',
+      'Certification is required.',
+      'Specialty is required.',
+    ],
     orderUpdatedOnPage: (orderId: number | string) => `Order #${orderId} updated successfully.`,
     orderUpdatedSaveClone: (orderId: number | string) =>
       `Order #${orderId} updated successfully. Form values retained for cloning.`,
@@ -299,6 +337,122 @@ export const ordersData = {
         payload: { ...validBase, orderTypeId: seed.longTermOrderTypeId },
         expectedStatus: 400,
         expectedMessagePattern: /active per diem order type/i,
+      },
+      {
+        name: 'Nonexistent Shift reference',
+        payload: { ...validBase, shiftOptionId: 999999 },
+        expectedStatus: 400,
+        expectedMessagePattern: /shift was not found/i,
+      },
+      {
+        name: 'Invalid Start Time format',
+        payload: { ...validBase, startTime: 'not-a-time' },
+        expectedStatus: 400,
+        expectedMessagePattern: /start time .* valid time/i,
+      },
+    ];
+  },
+  longTermSampleDates: {
+    filledStart: '2026-12-20',
+    filledEnd: '2026-12-27',
+    sameDay: '2026-12-22',
+    saveNewStart: '2026-12-23',
+    saveNewEnd: '2026-12-28',
+    cloneStart: '2026-12-24',
+    cloneEnd: '2026-12-29',
+    cloneAdjustedEnd: '2026-12-31',
+    invalidRangeStart: '2026-12-25',
+    invalidRangeEnd: '2026-12-24',
+    apiStart: '2026-12-21',
+    apiEnd: '2026-12-28',
+  },
+  longTermRequiredDbColumns: [
+    'id',
+    'client_id',
+    'temp_id',
+    'start_date',
+    'end_date',
+    'shift_option_id',
+    'start_time',
+    'end_time',
+    'certification',
+    'specialty',
+    'order_type_id',
+    'created_at',
+    'updated_at',
+  ],
+  buildLongTermNegativeApiCases(seed: OrderSeedContext): NegativeOrderApiCase[] {
+    const validBase = {
+      clientId: seed.activeClientId,
+      tempId: seed.activeTempId,
+      startDate: ordersData.longTermSampleDates.apiStart,
+      endDate: ordersData.longTermSampleDates.apiEnd,
+      shiftOptionId: seed.shiftId,
+      startTime: seed.shiftStart24h,
+      endTime: seed.shiftEnd24h,
+      certification: seed.baseCertName,
+      specialty: seed.baseSpecName,
+      orderTypeId: seed.defaultLongTermOrderTypeId,
+    };
+
+    return [
+      {
+        name: 'Missing mandatory fields',
+        payload: {},
+        expectedStatus: 400,
+        expectedMessagePattern: /client is required/i,
+      },
+      {
+        name: 'End Date earlier than Start Date',
+        payload: {
+          ...validBase,
+          startDate: ordersData.longTermSampleDates.invalidRangeStart,
+          endDate: ordersData.longTermSampleDates.invalidRangeEnd,
+        },
+        expectedStatus: 400,
+        expectedMessagePattern: /end date must be on or after start date/i,
+      },
+      {
+        name: 'Inactive Client reference',
+        payload: { ...validBase, clientId: seed.inactiveClientId },
+        expectedStatus: 400,
+        expectedMessagePattern: /client is not active/i,
+      },
+      {
+        name: 'Nonexistent Client reference',
+        payload: { ...validBase, clientId: 999999 },
+        expectedStatus: 400,
+        expectedMessagePattern: /client was not found/i,
+      },
+      {
+        name: 'Inactive Temp reference',
+        payload: { ...validBase, tempId: seed.inactiveTempId },
+        expectedStatus: 400,
+        expectedMessagePattern: /temp is not active/i,
+      },
+      {
+        name: 'Unmapped Certification and Specialty pair',
+        payload: { ...validBase, certification: seed.baseCertName, specialty: seed.altSpecName },
+        expectedStatus: 400,
+        expectedMessagePattern: /not mapped to certification/i,
+      },
+      {
+        name: 'Inactive Certification reference',
+        payload: { ...validBase, certification: seed.inactiveCertName, specialty: seed.baseSpecName },
+        expectedStatus: 400,
+        expectedMessagePattern: /certification .* is not active/i,
+      },
+      {
+        name: 'PerDiem Order Type rejected for Long Term',
+        payload: { ...validBase, orderTypeId: seed.defaultOrderTypeId },
+        expectedStatus: 400,
+        expectedMessagePattern: /active long term order type/i,
+      },
+      {
+        name: 'Hidden LongTerm Order Type rejected',
+        payload: { ...validBase, orderTypeId: seed.hiddenLongTermOrderTypeId },
+        expectedStatus: 400,
+        expectedMessagePattern: /active long term order type/i,
       },
       {
         name: 'Nonexistent Shift reference',
