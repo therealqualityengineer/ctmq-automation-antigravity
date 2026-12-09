@@ -19,6 +19,7 @@ import { OrderTypesPage } from '../pages/OrderTypesPage';
 import { StatusOptionsPage } from '../pages/StatusOptionsPage';
 import { UserDetailPage } from '../pages/UserDetailPage';
 import { OrdersPage } from '../pages/OrdersPage';
+import { ReportsPage } from '../pages/ReportsPage';
 import { authData } from '../test-data/authData';
 import { TestCleanup } from '../utils/testCleanup';
 import { getStagingHostname } from '../utils/envConfig';
@@ -144,6 +145,8 @@ type TestFixtures = {
   authenticatedUserDetailPage: UserDetailPage;
   ordersPage: OrdersPage;
   authenticatedOrdersPage: OrdersPage;
+  reportsPage: ReportsPage;
+  authenticatedReportsPage: ReportsPage;
   cleanup: TestCleanup;
 };
 
@@ -342,6 +345,17 @@ export const test = baseTest.extend<TestFixtures>({
     await ordersPage.gotoOrders();
     await page.waitForURL(/.*\/orders.*/);
     await use(ordersPage);
+  },
+  reportsPage: async ({ page }, use) => {
+    const reportsPage = new ReportsPage(page);
+    await use(reportsPage);
+  },
+  authenticatedReportsPage: async ({ page, context }, use) => {
+    const reportsPage = new ReportsPage(page);
+    await ensureAuthenticated(page, context);
+    await reportsPage.gotoReports();
+    await page.waitForURL(/.*\/reports.*/);
+    await use(reportsPage);
   },
   cleanup: async ({ page }, use) => {
     const cleanup = new TestCleanup(page);
