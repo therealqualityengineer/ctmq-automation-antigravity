@@ -2,16 +2,16 @@
   "metadata": {
     "version": "1.0.0",
     "partition": "tickets",
-    "generatedAt": "2026-12-09T05:18:04.467Z",
-    "totalNodes": 240,
-    "totalEdges": 751,
+    "generatedAt": "2026-12-09T05:46:54.831Z",
+    "totalNodes": 244,
+    "totalEdges": 762,
     "nodeCountsByType": {
-      "spec": 38,
+      "spec": 39,
       "ticket": 88,
       "module": 9,
-      "subtask": 47,
-      "test_plan": 39,
-      "manual_report": 9,
+      "subtask": 48,
+      "test_plan": 40,
+      "manual_report": 10,
       "domain_doc": 10
     }
   },
@@ -359,7 +359,7 @@
       "type": "ticket",
       "ticketKey": "CTMQ-92",
       "name": "CTMQ-92",
-      "status": "QA Testing",
+      "status": "Completed",
       "issueType": "Story",
       "module": "admin",
       "chunkId": "jira#CTMQ-92"
@@ -619,6 +619,24 @@
       "issueType": "Story",
       "module": "reports",
       "chunkId": "jira#CTMQ-88"
+    },
+    "spec:tests/reports/tempProfileReport.spec.ts": {
+      "id": "spec:tests/reports/tempProfileReport.spec.ts",
+      "type": "spec",
+      "name": "tempProfileReport.spec.ts",
+      "file": "tests/reports/tempProfileReport.spec.ts",
+      "module": "temps",
+      "testCount": 4
+    },
+    "ticket:CTMQ-89": {
+      "id": "ticket:CTMQ-89",
+      "type": "ticket",
+      "ticketKey": "CTMQ-89",
+      "name": "CTMQ-89",
+      "status": "QA Testing",
+      "issueType": "Story",
+      "module": "reports",
+      "chunkId": "jira#CTMQ-89"
     },
     "spec:tests/temps/addTemp.spec.ts": {
       "id": "spec:tests/temps/addTemp.spec.ts",
@@ -899,7 +917,7 @@
       "type": "subtask",
       "ticketKey": "CTMQ-102",
       "name": "CTMQ-102: QA Testing Antigravity",
-      "status": "To Do",
+      "status": "Completed",
       "parentTicket": "CTMQ-92",
       "chunkId": "jira#CTMQ-102"
     },
@@ -907,6 +925,15 @@
       "id": "module:reports",
       "type": "module",
       "name": "reports"
+    },
+    "subtask:CTMQ-103": {
+      "id": "subtask:CTMQ-103",
+      "type": "subtask",
+      "ticketKey": "CTMQ-103",
+      "name": "CTMQ-103: QA Testing Antigravity",
+      "status": "To Do",
+      "parentTicket": "CTMQ-89",
+      "chunkId": "jira#CTMQ-103"
     },
     "ticket:CTMQ-11": {
       "id": "ticket:CTMQ-11",
@@ -1481,16 +1508,6 @@
       "module": "long-term",
       "chunkId": "jira#CTMQ-87"
     },
-    "ticket:CTMQ-89": {
-      "id": "ticket:CTMQ-89",
-      "type": "ticket",
-      "ticketKey": "CTMQ-89",
-      "name": "CTMQ-89: [Reports] Add Temp Profile link on Reports page",
-      "status": "QA Testing",
-      "issueType": "Story",
-      "module": "reports",
-      "chunkId": "jira#CTMQ-89"
-    },
     "subtask:CTMQ-93": {
       "id": "subtask:CTMQ-93",
       "type": "subtask",
@@ -1946,6 +1963,29 @@
       "chunkId": "test-plans/CTMQ-88.md#overview",
       "startLine": 1,
       "endLine": 35
+    },
+    "manual_report:test-plans/CTMQ-89-manual-report.md": {
+      "id": "manual_report:test-plans/CTMQ-89-manual-report.md",
+      "type": "manual_report",
+      "ticketKey": "CTMQ-89",
+      "name": "Manual QA Verification Report — CTMQ-89",
+      "file": "test-plans/CTMQ-89-manual-report.md",
+      "module": "reports",
+      "chunkId": "test-plans/CTMQ-89-manual-report.md#report",
+      "evidenceTier": "Observed",
+      "startLine": 1,
+      "endLine": 47
+    },
+    "plan:test-plans/CTMQ-89.md": {
+      "id": "plan:test-plans/CTMQ-89.md",
+      "type": "test_plan",
+      "ticketKey": "CTMQ-89",
+      "name": "Test Plan: CTMQ-89 - [Reports] Add Temp Profile link on Reports page",
+      "file": "test-plans/CTMQ-89.md",
+      "module": "reports",
+      "chunkId": "test-plans/CTMQ-89.md#overview",
+      "startLine": 1,
+      "endLine": 37
     },
     "plan:test-plans/CTMQ-9.md": {
       "id": "plan:test-plans/CTMQ-9.md",
@@ -2424,6 +2464,16 @@
       "from": "plan:test-plans/CTMQ-88.md",
       "relation": "verified_by_spec",
       "to": "spec:tests/reports/reportsNavigation.spec.ts"
+    },
+    {
+      "from": "plan:test-plans/CTMQ-89.md",
+      "relation": "verified_by_spec",
+      "to": "spec:tests/reports/reportsNavigation.spec.ts"
+    },
+    {
+      "from": "plan:test-plans/CTMQ-89.md",
+      "relation": "verified_by_spec",
+      "to": "spec:tests/reports/tempProfileReport.spec.ts"
     },
     {
       "from": "plan:test-plans/CTMQ-9.md",
@@ -3532,8 +3582,28 @@
     },
     {
       "from": "ticket:CTMQ-89",
-      "relation": "links_to",
-      "to": "ticket:CTMQ-88"
+      "relation": "has_manual_report",
+      "to": "manual_report:test-plans/CTMQ-89-manual-report.md"
+    },
+    {
+      "from": "ticket:CTMQ-89",
+      "relation": "has_subtask",
+      "to": "subtask:CTMQ-103"
+    },
+    {
+      "from": "ticket:CTMQ-89",
+      "relation": "has_test_plan",
+      "to": "plan:test-plans/CTMQ-89.md"
+    },
+    {
+      "from": "ticket:CTMQ-89",
+      "relation": "verified_by_spec",
+      "to": "spec:tests/reports/reportsNavigation.spec.ts"
+    },
+    {
+      "from": "ticket:CTMQ-89",
+      "relation": "verified_by_spec",
+      "to": "spec:tests/reports/tempProfileReport.spec.ts"
     },
     {
       "from": "ticket:CTMQ-9",
@@ -3888,6 +3958,11 @@
     {
       "from": "ticket:TC-01",
       "relation": "verified_by_spec",
+      "to": "spec:tests/reports/tempProfileReport.spec.ts"
+    },
+    {
+      "from": "ticket:TC-01",
+      "relation": "verified_by_spec",
       "to": "spec:tests/temps/addTemp.spec.ts"
     },
     {
@@ -4078,6 +4153,11 @@
     {
       "from": "ticket:TC-02",
       "relation": "verified_by_spec",
+      "to": "spec:tests/reports/tempProfileReport.spec.ts"
+    },
+    {
+      "from": "ticket:TC-02",
+      "relation": "verified_by_spec",
       "to": "spec:tests/temps/addTemp.spec.ts"
     },
     {
@@ -4268,6 +4348,11 @@
     {
       "from": "ticket:TC-03",
       "relation": "verified_by_spec",
+      "to": "spec:tests/reports/tempProfileReport.spec.ts"
+    },
+    {
+      "from": "ticket:TC-03",
+      "relation": "verified_by_spec",
       "to": "spec:tests/temps/addTemp.spec.ts"
     },
     {
@@ -4444,6 +4529,11 @@
       "from": "ticket:TC-04",
       "relation": "verified_by_spec",
       "to": "spec:tests/reports/reportsNavigation.spec.ts"
+    },
+    {
+      "from": "ticket:TC-04",
+      "relation": "verified_by_spec",
+      "to": "spec:tests/reports/tempProfileReport.spec.ts"
     },
     {
       "from": "ticket:TC-04",
@@ -4629,6 +4719,11 @@
       "from": "ticket:TC-05",
       "relation": "verified_by_spec",
       "to": "spec:tests/reports/reportsNavigation.spec.ts"
+    },
+    {
+      "from": "ticket:TC-05",
+      "relation": "verified_by_spec",
+      "to": "spec:tests/reports/tempProfileReport.spec.ts"
     },
     {
       "from": "ticket:TC-05",
@@ -6218,6 +6313,16 @@
         "to": "spec:tests/reports/reportsNavigation.spec.ts"
       }
     ],
+    "plan:test-plans/CTMQ-89.md": [
+      {
+        "relation": "verified_by_spec",
+        "to": "spec:tests/reports/reportsNavigation.spec.ts"
+      },
+      {
+        "relation": "verified_by_spec",
+        "to": "spec:tests/reports/tempProfileReport.spec.ts"
+      }
+    ],
     "plan:test-plans/CTMQ-9.md": [
       {
         "relation": "verified_by_spec",
@@ -7212,8 +7317,24 @@
         "to": "module:reports"
       },
       {
-        "relation": "links_to",
-        "to": "ticket:CTMQ-88"
+        "relation": "has_manual_report",
+        "to": "manual_report:test-plans/CTMQ-89-manual-report.md"
+      },
+      {
+        "relation": "has_subtask",
+        "to": "subtask:CTMQ-103"
+      },
+      {
+        "relation": "has_test_plan",
+        "to": "plan:test-plans/CTMQ-89.md"
+      },
+      {
+        "relation": "verified_by_spec",
+        "to": "spec:tests/reports/reportsNavigation.spec.ts"
+      },
+      {
+        "relation": "verified_by_spec",
+        "to": "spec:tests/reports/tempProfileReport.spec.ts"
       }
     ],
     "ticket:CTMQ-9": [
@@ -7511,6 +7632,10 @@
       },
       {
         "relation": "verified_by_spec",
+        "to": "spec:tests/reports/tempProfileReport.spec.ts"
+      },
+      {
+        "relation": "verified_by_spec",
         "to": "spec:tests/temps/addTemp.spec.ts"
       },
       {
@@ -7662,6 +7787,10 @@
       {
         "relation": "verified_by_spec",
         "to": "spec:tests/reports/reportsNavigation.spec.ts"
+      },
+      {
+        "relation": "verified_by_spec",
+        "to": "spec:tests/reports/tempProfileReport.spec.ts"
       },
       {
         "relation": "verified_by_spec",
@@ -7819,6 +7948,10 @@
       },
       {
         "relation": "verified_by_spec",
+        "to": "spec:tests/reports/tempProfileReport.spec.ts"
+      },
+      {
+        "relation": "verified_by_spec",
         "to": "spec:tests/temps/addTemp.spec.ts"
       },
       {
@@ -7962,6 +8095,10 @@
       {
         "relation": "verified_by_spec",
         "to": "spec:tests/reports/reportsNavigation.spec.ts"
+      },
+      {
+        "relation": "verified_by_spec",
+        "to": "spec:tests/reports/tempProfileReport.spec.ts"
       },
       {
         "relation": "verified_by_spec",
@@ -8112,6 +8249,10 @@
       {
         "relation": "verified_by_spec",
         "to": "spec:tests/reports/reportsNavigation.spec.ts"
+      },
+      {
+        "relation": "verified_by_spec",
+        "to": "spec:tests/reports/tempProfileReport.spec.ts"
       },
       {
         "relation": "verified_by_spec",
@@ -11403,7 +11544,45 @@
       },
       {
         "relation": "verified_by_spec",
+        "from": "plan:test-plans/CTMQ-89.md"
+      },
+      {
+        "relation": "verified_by_spec",
         "from": "ticket:CTMQ-88"
+      },
+      {
+        "relation": "verified_by_spec",
+        "from": "ticket:CTMQ-89"
+      },
+      {
+        "relation": "verified_by_spec",
+        "from": "ticket:TC-01"
+      },
+      {
+        "relation": "verified_by_spec",
+        "from": "ticket:TC-02"
+      },
+      {
+        "relation": "verified_by_spec",
+        "from": "ticket:TC-03"
+      },
+      {
+        "relation": "verified_by_spec",
+        "from": "ticket:TC-04"
+      },
+      {
+        "relation": "verified_by_spec",
+        "from": "ticket:TC-05"
+      }
+    ],
+    "spec:tests/reports/tempProfileReport.spec.ts": [
+      {
+        "relation": "verified_by_spec",
+        "from": "plan:test-plans/CTMQ-89.md"
+      },
+      {
+        "relation": "verified_by_spec",
+        "from": "ticket:CTMQ-89"
       },
       {
         "relation": "verified_by_spec",
@@ -12434,9 +12613,21 @@
         "from": "ticket:CTMQ-88"
       }
     ],
-    "ticket:CTMQ-88": [
+    "manual_report:test-plans/CTMQ-89-manual-report.md": [
       {
-        "relation": "links_to",
+        "relation": "has_manual_report",
+        "from": "ticket:CTMQ-89"
+      }
+    ],
+    "subtask:CTMQ-103": [
+      {
+        "relation": "has_subtask",
+        "from": "ticket:CTMQ-89"
+      }
+    ],
+    "plan:test-plans/CTMQ-89.md": [
+      {
+        "relation": "has_test_plan",
         "from": "ticket:CTMQ-89"
       }
     ],

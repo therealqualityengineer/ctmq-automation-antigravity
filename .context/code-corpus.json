@@ -1,19 +1,19 @@
 {
   "metadata": {
     "corpusName": "code",
-    "generatedAt": "2026-12-09T05:18:01.764Z",
+    "generatedAt": "2026-12-09T05:46:53.103Z",
     "generator": "AST Symbol Chunker v2.0 (Phase 5.2)",
-    "totalFilesScanned": 99,
-    "totalChunks": 1138,
+    "totalFilesScanned": 102,
+    "totalChunks": 1151,
     "redactions": 2,
     "stats": {
-      "pageObjects": 21,
-      "methods": 542,
-      "tests": 423,
-      "testData": 63,
-      "fixtures": 39,
+      "pageObjects": 22,
+      "methods": 547,
+      "tests": 427,
+      "testData": 64,
+      "fixtures": 41,
       "utils": 50,
-      "filesProcessed": 99
+      "filesProcessed": 102
     }
   },
   "chunks": [
@@ -8471,6 +8471,147 @@
       "contentHash": "913acc8f023a836f"
     },
     {
+      "id": "pages/ReportsPage.ts#ReportsPage",
+      "file": "pages/ReportsPage.ts",
+      "kind": "class",
+      "parent": "BasePage",
+      "name": "ReportsPage",
+      "startLine": 4,
+      "endLine": 50,
+      "properties": [
+        "tempReportsCard",
+        "tempReportsHeader",
+        "tempSubsectionHeading",
+        "reportCardLinks",
+        "tempProfileLink",
+        "backToReportsLink",
+        "tempProfileHeading",
+        "tempProfilePlaceholderText",
+        "mainInteractiveWidgets"
+      ],
+      "locatorsDefined": [
+        "page.getByRole('region', { name: 'Temp Reports' })",
+        "this.tempReportsCard.locator('div.border-b').first()",
+        "this.tempReportsCard.locator('div.border-b')",
+        "this.tempReportsCard.getByRole('heading', { name: 'Temp', exact: true })",
+        "page.locator('main section a')",
+        "this.tempReportsCard.getByRole('link', { name: 'Temp Profile', exact: true })",
+        "page.locator('main').getByRole('link', { name: /Back to Reports/i })",
+        "page.locator('main')",
+        "page.locator('main h1').first()",
+        "page.locator('main h1')",
+        "page.locator('main p').first()",
+        "page.locator('main p')",
+        "page.locator(\n      'main table, main form, main input, main select, main textarea, main button, main canvas'\n    )"
+      ],
+      "methodsSummary": [
+        {
+          "name": "gotoReports",
+          "signature": "async gotoReports()",
+          "startLine": 30,
+          "endLine": 32
+        },
+        {
+          "name": "gotoTempProfileReport",
+          "signature": "async gotoTempProfileReport()",
+          "startLine": 34,
+          "endLine": 36
+        },
+        {
+          "name": "clickTempProfileLink",
+          "signature": "async clickTempProfileLink()",
+          "startLine": 38,
+          "endLine": 40
+        },
+        {
+          "name": "clickBackToReports",
+          "signature": "async clickBackToReports()",
+          "startLine": 42,
+          "endLine": 44
+        },
+        {
+          "name": "getReportCardLinkTexts",
+          "signature": "async getReportCardLinkTexts()",
+          "startLine": 46,
+          "endLine": 49
+        }
+      ],
+      "signature": "class ReportsPage extends BasePage",
+      "code": "export class ReportsPage extends BasePage {\n  readonly tempReportsCard: Locator;\n  readonly tempReportsHeader: Locator;\n  readonly tempSubsectionHeading: Locator;\n  readonly reportCardLinks: Locator;\n  readonly tempProfileLink: Locator;\n  readonly backToReportsLink: Locator;\n  readonly tempProfileHeading: Locator;\n  readonly tempProfilePlaceholderText: Locator;\n  readonly mainInteractiveWidgets: L...",
+      "corpus": "code",
+      "contentHash": "30368769bc8c86ae"
+    },
+    {
+      "id": "pages/ReportsPage.ts#ReportsPage.gotoReports",
+      "file": "pages/ReportsPage.ts",
+      "kind": "method",
+      "parent": "ReportsPage",
+      "name": "gotoReports",
+      "startLine": 30,
+      "endLine": 32,
+      "signature": "async gotoReports()",
+      "locatorsUsed": [],
+      "code": "async gotoReports(): Promise<void> {\n    await this.navigate('/reports');\n  }",
+      "corpus": "code",
+      "contentHash": "8d7e3e3901de8bdc"
+    },
+    {
+      "id": "pages/ReportsPage.ts#ReportsPage.gotoTempProfileReport",
+      "file": "pages/ReportsPage.ts",
+      "kind": "method",
+      "parent": "ReportsPage",
+      "name": "gotoTempProfileReport",
+      "startLine": 34,
+      "endLine": 36,
+      "signature": "async gotoTempProfileReport()",
+      "locatorsUsed": [],
+      "code": "async gotoTempProfileReport(): Promise<void> {\n    await this.navigate('/reports/temp-profile');\n  }",
+      "corpus": "code",
+      "contentHash": "58c9f3ca61c30f72"
+    },
+    {
+      "id": "pages/ReportsPage.ts#ReportsPage.clickTempProfileLink",
+      "file": "pages/ReportsPage.ts",
+      "kind": "method",
+      "parent": "ReportsPage",
+      "name": "clickTempProfileLink",
+      "startLine": 38,
+      "endLine": 40,
+      "signature": "async clickTempProfileLink()",
+      "locatorsUsed": [],
+      "code": "async clickTempProfileLink(): Promise<void> {\n    await this.tempProfileLink.click();\n  }",
+      "corpus": "code",
+      "contentHash": "9b202b3bc4759114"
+    },
+    {
+      "id": "pages/ReportsPage.ts#ReportsPage.clickBackToReports",
+      "file": "pages/ReportsPage.ts",
+      "kind": "method",
+      "parent": "ReportsPage",
+      "name": "clickBackToReports",
+      "startLine": 42,
+      "endLine": 44,
+      "signature": "async clickBackToReports()",
+      "locatorsUsed": [],
+      "code": "async clickBackToReports(): Promise<void> {\n    await this.backToReportsLink.click();\n  }",
+      "corpus": "code",
+      "contentHash": "551dd46626256b50"
+    },
+    {
+      "id": "pages/ReportsPage.ts#ReportsPage.getReportCardLinkTexts",
+      "file": "pages/ReportsPage.ts",
+      "kind": "method",
+      "parent": "ReportsPage",
+      "name": "getReportCardLinkTexts",
+      "startLine": 46,
+      "endLine": 49,
+      "signature": "async getReportCardLinkTexts()",
+      "locatorsUsed": [],
+      "code": "async getReportCardLinkTexts(): Promise<string[]> {\n    const texts = await this.reportCardLinks.allInnerTexts();\n    return texts.map((text) => text.trim());\n  }",
+      "corpus": "code",
+      "contentHash": "6d6ae59585276c55"
+    },
+    {
       "id": "pages/ShiftsPage.ts#ShiftsPage",
       "file": "pages/ShiftsPage.ts",
       "kind": "class",
@@ -16797,6 +16938,81 @@
       "contentHash": "700cb6aade459be1"
     },
     {
+      "id": "tests/reports/tempProfileReport.spec.ts#TC-01_-_Reports_landing_page_renders_AdminPage-sty",
+      "file": "tests/reports/tempProfileReport.spec.ts",
+      "kind": "test",
+      "parent": "CTMQ-89 - Reports Temp Profile Link & Placeholder Route",
+      "name": "TC-01 - Reports landing page renders AdminPage-styled category card with exclusive Temp Profile link and no report widgets",
+      "startLine": 5,
+      "endLine": 85,
+      "fixtures": [
+        "authenticatedReportsPage",
+        "adminPage",
+        "navigationPage",
+        "page"
+      ],
+      "locatorsUsed": [],
+      "code": "test('TC-01 - Reports landing page renders AdminPage-styled category card with exclusive Temp Profile link and no report widgets', async ({\n    authenticatedReportsPage,\n    adminPage,\n    navigationPage,\n    page,\n  }) => {\n    await expect(page).toHaveURL(tempProfileReportData.urls.reportsPattern);\n    await expect(authenticatedReportsPage.tempReportsCard).toBeVisible();\n    await expect(authenticatedReportsPage.tempReportsHeader).toHaveText(tempProfileReportData.card.headerText);\n    await expect(authenticatedReportsPage.tempSubsectionHeading).toHaveText(\n      tempProfileReportData.card.subsectionHeading\n    );\n    await expect(authenticatedReportsPage.tempProfileLink).toBeVisible();\n    await expect(authenticatedReportsPage.tempProfileLink).toHaveText(tempProfileReportData.card.tempProfileLinkText);\n    await expect(authenticatedReportsPage.tempProfileLink).toHaveAttribute(\n      'href',\n      tempProfileReportData.urls.tempProfile\n    );\n\n    // Strictly only the Temp Profile link exists (no extra report links, report widgets, or left sidebar)\n    const reportLinks = await authenticatedReportsPage.getReportCardLinkTexts();\n    expect(reportLinks).toEqual(tempProfileReportData.card.expectedLinkTexts);\n    await expect(authenticatedReportsPage.mainInteractiveWidgets).toHaveCount(0);\n    await expect(navigationPage.leftSidebar).toHaveCount(0);\n\n    // Verify Tailwind class tokens and capture computed styles for AdminPage parity comparison\n    const reportsCardClass = await authenticatedReportsPage.getElementClassName(\n      authenticatedReportsPage.tempReportsCard\n    );\n    const reportsHeaderClass = await authenticatedReportsPage.getElementClassName(\n      authenticatedReportsPage.tempReportsHeader\n    );\n    const reportsLinkClass = await authenticatedReportsPage.getElementClassName(\n      authenticatedReportsPage.tempProfileLink\n    );\n\n    for (const token of tempProfileReportData.styles.cardClassTokens) {\n      expect(reportsCardClass).toContain(token);\n    }\n    for (const token of tempProfileReportData.styles.headerClassTokens) {\n      expect(reportsHeaderClass).toContain(token);\n    }\n    for (const token of tempProfileReportData.styles.linkClassTokens) {\n      expect(reportsLinkClass).toContain(token);\n    }\n\n    const reportsCardStyles = await authenticatedReportsPage.getElementComputedStyles(\n      authenticatedReportsPage.tempReportsCard,\n      tempProfileReportData.styles.cardParityProps\n    );\n    const reportsHeaderStyles = await authenticatedReportsPage.getElementComputedStyles(\n      authenticatedReportsPage.tempReportsHeader,\n      tempProfileReportData.styles.headerParityProps\n    );\n    const reportsLinkStyles = await authenticatedReportsPage.getElementComputedStyles(\n      authenticatedReportsPage.tempProfileLink,\n      tempProfileReportData.styles.linkParityProps\n    );\n\n    // Compare computed styling against AdminPage General Settings card\n    await navigationPage.clickAdmin();\n    await expect(page).toHaveURL(tempProfileReportData.urls.adminPattern);\n    await expect(adminPage.generalSettingsCard).toBeVisible();\n\n    const adminCardStyles = await adminPage.getElementComputedStyles(\n      adminPage.generalSettingsCard,\n      tempProfileReportData.styles.cardParityProps\n    );\n    const adminHeaderStyles = await adminPage.getElementComputedStyles(\n      adminPage.generalSettingsHeader,\n      tempProfileReportData.styles.headerParityProps\n    );\n    const adminLinkStyles = await adminPage.getElementComputedStyles(\n      adminPage.generalSettingLinks.first(),\n      tempProfileReportData.styles.linkParityProps\n    );\n\n    expect(reportsCardStyles).toEqual(adminCardStyles);\n    expect(reportsHeaderStyles).toEqual(adminHeaderStyles);\n    expect(reportsLinkStyles).toEqual(adminLinkStyles);\n  })",
+      "corpus": "code",
+      "contentHash": "f76cdaf1002fe87f"
+    },
+    {
+      "id": "tests/reports/tempProfileReport.spec.ts#TC-02_-_Clicking_Temp_Profile_renders_minimal_plac",
+      "file": "tests/reports/tempProfileReport.spec.ts",
+      "kind": "test",
+      "parent": "CTMQ-89 - Reports Temp Profile Link & Placeholder Route",
+      "name": "TC-02 - Clicking Temp Profile renders minimal placeholder page, keeps Reports tab exclusively active, hides AdminSubNav, and returns to Reports",
+      "startLine": 87,
+      "endLine": 143,
+      "fixtures": [
+        "authenticatedReportsPage",
+        "navigationPage",
+        "adminPage",
+        "page"
+      ],
+      "locatorsUsed": [],
+      "code": "test('TC-02 - Clicking Temp Profile renders minimal placeholder page, keeps Reports tab exclusively active, hides AdminSubNav, and returns to Reports', async ({\n    authenticatedReportsPage,\n    navigationPage,\n    adminPage,\n    page,\n  }) => {\n    await authenticatedReportsPage.clickTempProfileLink();\n    await expect(page).toHaveURL(tempProfileReportData.urls.tempProfilePattern);\n\n    // Minimal placeholder heading, body, and back link inside AppShell\n    await expect(authenticatedReportsPage.tempProfileHeading).toBeVisible();\n    await expect(authenticatedReportsPage.tempProfileHeading).toHaveText(tempProfileReportData.placeholder.heading);\n    const headingClass = await authenticatedReportsPage.getElementClassName(\n      authenticatedReportsPage.tempProfileHeading\n    );\n    for (const token of tempProfileReportData.styles.headingClasses) {\n      expect(headingClass).toContain(token);\n    }\n    await expect(authenticatedReportsPage.tempProfilePlaceholderText).toHaveText(\n      tempProfileReportData.placeholder.bodyText\n    );\n    await expect(authenticatedReportsPage.backToReportsLink).toBeVisible();\n    await expect(authenticatedReportsPage.backToReportsLink).toHaveAttribute('href', tempProfileReportData.urls.reports);\n\n    // No filters, tables, forms, export buttons, or left sidebar\n    await expect(authenticatedReportsPage.mainInteractiveWidgets).toHaveCount(0);\n    await expect(navigationPage.leftSidebar).toHaveCount(0);\n\n    // Reports primary tab stays exclusively highlighted as active and AdminSubNav remains hidden\n    await expect(navigationPage.reportsLink).toHaveAttribute('aria-current', 'page');\n    const reportsTabClass = await navigationPage.getElementClassName(navigationPage.reportsLink);\n    for (const token of tempProfileReportData.styles.activeClasses) {\n      expect(reportsTabClass).toContain(token);\n    }\n    for (const otherTab of [\n      navigationPage.homeLink,\n      navigationPage.ordersLink,\n      navigationPage.longTermLink,\n      navigationPage.tempLink,\n      navigationPage.clientLink,\n      navigationPage.adminLink,\n    ]) {\n      expect(await navigationPage.isTabActive(otherTab)).toBe(false);\n    }\n    await expect(adminPage.adminSubNav).toBeHidden();\n\n    // Return to /reports via Back to Reports link, re-enter, and return via Reports primary tab\n    await authenticatedReportsPage.clickBackToReports();\n    await expect(page).toHaveURL(tempProfileReportData.urls.reportsPattern);\n    await expect(authenticatedReportsPage.tempReportsCard).toBeVisible();\n\n    await authenticatedReportsPage.clickTempProfileLink();\n    await expect(page).toHaveURL(tempProfileReportData.urls.tempProfilePattern);\n    await navigationPage.clickReports();\n    await expect(page).toHaveURL(tempProfileReportData.urls.reportsPattern);\n    await expect(authenticatedReportsPage.tempReportsCard).toBeVisible();\n  })",
+      "corpus": "code",
+      "contentHash": "cf2354fa8119ea23"
+    },
+    {
+      "id": "tests/reports/tempProfileReport.spec.ts#TC-03___TC-05_-_Direct__reports_temp-profile_URL__",
+      "file": "tests/reports/tempProfileReport.spec.ts",
+      "kind": "test",
+      "parent": "CTMQ-89 - Reports Temp Profile Link & Placeholder Route",
+      "name": "TC-03 & TC-05 - Direct /reports/temp-profile URL, reload, browser back/forward, and AdminSubNav isolation work cleanly",
+      "startLine": 145,
+      "endLine": 195,
+      "fixtures": [
+        "authenticatedReportsPage",
+        "navigationPage",
+        "adminPage",
+        "page"
+      ],
+      "locatorsUsed": [],
+      "code": "test('TC-03 & TC-05 - Direct /reports/temp-profile URL, reload, browser back/forward, and AdminSubNav isolation work cleanly', async ({\n    authenticatedReportsPage,\n    navigationPage,\n    adminPage,\n    page,\n  }) => {\n    // Direct URL access\n    await authenticatedReportsPage.gotoTempProfileReport();\n    await expect(page).toHaveURL(tempProfileReportData.urls.tempProfilePattern);\n    await expect(authenticatedReportsPage.tempProfileHeading).toHaveText(tempProfileReportData.placeholder.heading);\n    await expect(navigationPage.reportsLink).toHaveAttribute('aria-current', 'page');\n    await expect(adminPage.adminSubNav).toBeHidden();\n\n    // Page refresh preserves route, placeholder, active Reports tab, and hidden AdminSubNav\n    await navigationPage.reloadPage();\n    await expect(page).toHaveURL(tempProfileReportData.urls.tempProfilePattern);\n    await expect(authenticatedReportsPage.tempProfileHeading).toHaveText(tempProfileReportData.placeholder.heading);\n    await expect(navigationPage.reportsLink).toHaveAttribute('aria-current', 'page');\n    await expect(adminPage.adminSubNav).toBeHidden();\n\n    // Navigate to Admin and verify AdminSubNav + General Settings card remain intact\n    await navigationPage.clickAdmin();\n    await expect(page).toHaveURL(tempProfileReportData.urls.adminPattern);\n    await expect(adminPage.adminSubNav).toBeVisible();\n    await expect(adminPage.generalSettingsCard).toBeVisible();\n\n    // Browser Back returns to /reports/temp-profile with Reports active and AdminSubNav hidden\n    await navigationPage.goBack();\n    await expect(page).toHaveURL(tempProfileReportData.urls.tempProfilePattern);\n    await expect(navigationPage.reportsLink).toHaveAttribute('aria-current', 'page');\n    await expect(adminPage.adminSubNav).toBeHidden();\n\n    // Browser Forward returns to /admin with AdminSubNav visible\n    await navigationPage.goForward();\n    await expect(page).toHaveURL(tempProfileReportData.urls.adminPattern);\n    await expect(adminPage.adminSubNav).toBeVisible();\n\n    // Browser Back/Forward between /reports and /reports/temp-profile\n    await navigationPage.clickReports();\n    await expect(page).toHaveURL(tempProfileReportData.urls.reportsPattern);\n    await authenticatedReportsPage.clickTempProfileLink();\n    await expect(page).toHaveURL(tempProfileReportData.urls.tempProfilePattern);\n\n    await navigationPage.goBack();\n    await expect(page).toHaveURL(tempProfileReportData.urls.reportsPattern);\n    await expect(authenticatedReportsPage.tempReportsCard).toBeVisible();\n\n    await navigationPage.goForward();\n    await expect(page).toHaveURL(tempProfileReportData.urls.tempProfilePattern);\n    await expect(authenticatedReportsPage.tempProfileHeading).toHaveText(tempProfileReportData.placeholder.heading);\n  })",
+      "corpus": "code",
+      "contentHash": "336ca3a604dbbaa2"
+    },
+    {
+      "id": "tests/reports/tempProfileReport.spec.ts#TC-04_-_Unauthenticated_direct_access_to__reports_",
+      "file": "tests/reports/tempProfileReport.spec.ts",
+      "kind": "test",
+      "parent": "CTMQ-89 - Reports Temp Profile Link & Placeholder Route",
+      "name": "TC-04 - Unauthenticated direct access to /reports/temp-profile redirects to /login",
+      "startLine": 197,
+      "endLine": 206,
+      "fixtures": [
+        "reportsPage",
+        "navigationPage",
+        "page"
+      ],
+      "locatorsUsed": [],
+      "code": "test('TC-04 - Unauthenticated direct access to /reports/temp-profile redirects to /login', async ({\n    reportsPage,\n    navigationPage,\n    page,\n  }) => {\n    await reportsPage.gotoTempProfileReport();\n    await expect(page).toHaveURL(tempProfileReportData.urls.loginPattern);\n    await expect(navigationPage.reportsLink).toBeHidden();\n    await expect(reportsPage.tempProfileHeading).toBeHidden();\n  })",
+      "corpus": "code",
+      "contentHash": "d71252df0c1f78e1"
+    },
+    {
       "id": "tests/temps/addTemp.spec.ts#TC-01_-_Navigation_to_Add_Temp_form_via___Add_Temp",
       "file": "tests/temps/addTemp.spec.ts",
       "kind": "test",
@@ -19144,8 +19360,8 @@
       "kind": "fixture",
       "parent": "FixtureHelper",
       "name": "cookiesMatchStagingHost",
-      "startLine": 29,
-      "endLine": 35,
+      "startLine": 30,
+      "endLine": 36,
       "signature": "function cookiesMatchStagingHost(cookies: any[])",
       "locatorsUsed": [],
       "code": "function cookiesMatchStagingHost(cookies: any[]): boolean {\n  const expectedHost = getStagingHostname().toLowerCase();\n  return cookies.every((c) => {\n    const domain = String(c?.domain || '').replace(/^\\./, '').toLowerCase();\n    return domain === expectedHost || expectedHost.endsWith(`.${domain}`);\n  });\n}",
@@ -19158,8 +19374,8 @@
       "kind": "fixture",
       "parent": "FixtureHelper",
       "name": "ensureAuthenticated",
-      "startLine": 37,
-      "endLine": 109,
+      "startLine": 38,
+      "endLine": 110,
       "signature": "async function ensureAuthenticated(page: any, context: any)",
       "locatorsUsed": [
         "page.locator('header nav, header span').first()",
@@ -19176,8 +19392,8 @@
       "kind": "fixture",
       "parent": "TestFixturesType",
       "name": "TestFixtures",
-      "startLine": 111,
-      "endLine": 148,
+      "startLine": 112,
+      "endLine": 151,
       "properties": [
         "loginPage",
         "userManagerPage",
@@ -19214,6 +19430,8 @@
         "authenticatedUserDetailPage",
         "ordersPage",
         "authenticatedOrdersPage",
+        "reportsPage",
+        "authenticatedReportsPage",
         "cleanup"
       ],
       "fixtures": [
@@ -19252,12 +19470,14 @@
         "authenticatedUserDetailPage",
         "ordersPage",
         "authenticatedOrdersPage",
+        "reportsPage",
+        "authenticatedReportsPage",
         "cleanup"
       ],
-      "signature": "type TestFixtures (36 fixtures)",
-      "code": "type TestFixtures = {\n  loginPage: LoginPage;\n  userManagerPage: UserManagerPage;\n  authenticatedUserManagerPage: UserManagerPage;\n  addUserPage: AddUserPage;\n  authenticatedAddUserPage: AddUserPage;\n  navigationPage: NavigationPage;\n  authenticatedNavigationPage: NavigationPage;\n  tempPage: TempPage;\n  authenticatedTempPage: TempPage;\n  addTempPage: AddTempPage;\n  authenticatedAddTempPage: AddTempPage;\n  tempDetailPage: TempDetailPage;\n  authenticatedTempDetailPage: TempDetailPage;\n  clientPage: ClientPage;\n  authenticatedClientPage: ClientPage;\n  clientDetailPage: ClientDetailPage;\n  authenticatedClientDetailPage: ClientDetailPage;\n  layoutPage: LayoutPage;\n  authenticatedLayoutPage: LayoutPage;\n  adminPage: AdminPage;\n  authenticatedAdminPage: AdminPage;\n  specialtiesPage: SpecialtiesPage;\n  authenticatedSpecialtiesPage: SpecialtiesPage;\n  certificationsPage: CertificationsPage;\n  authenticatedCertificationsPage: CertificationsPage;\n  shiftsPage: ShiftsPage;\n  authenticatedShiftsPage: ShiftsPage;\n  orderTypesPage: OrderTypesPage;\n  authenticatedOrderTypesPage: OrderTypesPage;\n  statusOptionsPage: StatusOptionsPage;\n  authenticatedStatusOptionsPage: StatusOptionsPage;\n  userDetailPage: UserDetailPage;\n  authenticatedUserDetailPage: UserDetailPage;\n  ordersPage: OrdersPage;\n  authenticatedOrdersPage: OrdersPage;\n  cleanup: TestCleanup;\n};",
+      "signature": "type TestFixtures (38 fixtures)",
+      "code": "type TestFixtures = {\n  loginPage: LoginPage;\n  userManagerPage: UserManagerPage;\n  authenticatedUserManagerPage: UserManagerPage;\n  addUserPage: AddUserPage;\n  authenticatedAddUserPage: AddUserPage;\n  navigationPage: NavigationPage;\n  authenticatedNavigationPage: NavigationPage;\n  tempPage: TempPage;\n  authenticatedTempPage: TempPage;\n  addTempPage: AddTempPage;\n  authenticatedAddTempPage: AddTempPage;\n  tempDetailPage: TempDetailPage;\n  authenticatedTempDetailPage: TempDetailPage;\n  clientPage: ClientPage;\n  authenticatedClientPage: ClientPage;\n  clientDetailPage: ClientDetailPage;\n  authenticatedClientDetailPage: ClientDetailPage;\n  layoutPage: LayoutPage;\n  authenticatedLayoutPage: LayoutPage;\n  adminPage: AdminPage;\n  authenticatedAdminPage: AdminPage;\n  specialtiesPage: SpecialtiesPage;\n  authenticatedSpecialtiesPage: SpecialtiesPage;\n  certificationsPage: CertificationsPage;\n  authenticatedCertificationsPage: CertificationsPage;\n  shiftsPage: ShiftsPage;\n  authenticatedShiftsPage: ShiftsPage;\n  orderTypesPage: OrderTypesPage;\n  authenticatedOrderTypesPage: OrderTypesPage;\n  statusOptionsPage: StatusOptionsPage;\n  authenticatedStatusOptionsPage: StatusOptionsPage;\n  userDetailPage: UserDetailPage;\n  authenticatedUserDetailPage: UserDetailPage;\n  ordersPage: OrdersPage;\n  authenticatedOrdersPage: OrdersPage;\n  reportsPage: ReportsPage;\n  authenticatedReportsPage: ReportsPage;\n  cleanup: TestCleanup;\n};",
       "corpus": "code",
-      "contentHash": "d5bcc2fdde82ed4d"
+      "contentHash": "8a06a2ad887bcc6c"
     },
     {
       "id": "fixtures/customFixtures.ts#fixture.loginPage",
@@ -19265,8 +19485,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "loginPage",
-      "startLine": 151,
-      "endLine": 154,
+      "startLine": 154,
+      "endLine": 157,
       "fixtures": [
         "loginPage"
       ],
@@ -19282,8 +19502,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "userManagerPage",
-      "startLine": 155,
-      "endLine": 158,
+      "startLine": 158,
+      "endLine": 161,
       "fixtures": [
         "userManagerPage"
       ],
@@ -19299,8 +19519,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "addUserPage",
-      "startLine": 159,
-      "endLine": 162,
+      "startLine": 162,
+      "endLine": 165,
       "fixtures": [
         "addUserPage"
       ],
@@ -19316,8 +19536,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedUserManagerPage",
-      "startLine": 163,
-      "endLine": 169,
+      "startLine": 166,
+      "endLine": 172,
       "fixtures": [
         "authenticatedUserManagerPage"
       ],
@@ -19333,8 +19553,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedAddUserPage",
-      "startLine": 170,
-      "endLine": 176,
+      "startLine": 173,
+      "endLine": 179,
       "fixtures": [
         "authenticatedAddUserPage"
       ],
@@ -19350,8 +19570,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "navigationPage",
-      "startLine": 177,
-      "endLine": 180,
+      "startLine": 180,
+      "endLine": 183,
       "fixtures": [
         "navigationPage"
       ],
@@ -19367,8 +19587,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedNavigationPage",
-      "startLine": 181,
-      "endLine": 186,
+      "startLine": 184,
+      "endLine": 189,
       "fixtures": [
         "authenticatedNavigationPage"
       ],
@@ -19384,8 +19604,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "tempPage",
-      "startLine": 187,
-      "endLine": 190,
+      "startLine": 190,
+      "endLine": 193,
       "fixtures": [
         "tempPage"
       ],
@@ -19401,8 +19621,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedTempPage",
-      "startLine": 191,
-      "endLine": 197,
+      "startLine": 194,
+      "endLine": 200,
       "fixtures": [
         "authenticatedTempPage"
       ],
@@ -19418,8 +19638,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "addTempPage",
-      "startLine": 198,
-      "endLine": 201,
+      "startLine": 201,
+      "endLine": 204,
       "fixtures": [
         "addTempPage"
       ],
@@ -19435,8 +19655,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedAddTempPage",
-      "startLine": 202,
-      "endLine": 220,
+      "startLine": 205,
+      "endLine": 223,
       "fixtures": [
         "authenticatedAddTempPage"
       ],
@@ -19452,8 +19672,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "tempDetailPage",
-      "startLine": 221,
-      "endLine": 224,
+      "startLine": 224,
+      "endLine": 227,
       "fixtures": [
         "tempDetailPage"
       ],
@@ -19469,8 +19689,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedTempDetailPage",
-      "startLine": 225,
-      "endLine": 229,
+      "startLine": 228,
+      "endLine": 232,
       "fixtures": [
         "authenticatedTempDetailPage"
       ],
@@ -19486,8 +19706,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "clientPage",
-      "startLine": 230,
-      "endLine": 233,
+      "startLine": 233,
+      "endLine": 236,
       "fixtures": [
         "clientPage"
       ],
@@ -19503,8 +19723,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedClientPage",
-      "startLine": 234,
-      "endLine": 240,
+      "startLine": 237,
+      "endLine": 243,
       "fixtures": [
         "authenticatedClientPage"
       ],
@@ -19520,8 +19740,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "clientDetailPage",
-      "startLine": 241,
-      "endLine": 244,
+      "startLine": 244,
+      "endLine": 247,
       "fixtures": [
         "clientDetailPage"
       ],
@@ -19537,8 +19757,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedClientDetailPage",
-      "startLine": 245,
-      "endLine": 249,
+      "startLine": 248,
+      "endLine": 252,
       "fixtures": [
         "authenticatedClientDetailPage"
       ],
@@ -19554,8 +19774,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "layoutPage",
-      "startLine": 250,
-      "endLine": 253,
+      "startLine": 253,
+      "endLine": 256,
       "fixtures": [
         "layoutPage"
       ],
@@ -19571,8 +19791,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedLayoutPage",
-      "startLine": 254,
-      "endLine": 259,
+      "startLine": 257,
+      "endLine": 262,
       "fixtures": [
         "authenticatedLayoutPage"
       ],
@@ -19588,8 +19808,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "adminPage",
-      "startLine": 260,
-      "endLine": 263,
+      "startLine": 263,
+      "endLine": 266,
       "fixtures": [
         "adminPage"
       ],
@@ -19605,8 +19825,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedAdminPage",
-      "startLine": 264,
-      "endLine": 270,
+      "startLine": 267,
+      "endLine": 273,
       "fixtures": [
         "authenticatedAdminPage"
       ],
@@ -19622,8 +19842,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "specialtiesPage",
-      "startLine": 271,
-      "endLine": 274,
+      "startLine": 274,
+      "endLine": 277,
       "fixtures": [
         "specialtiesPage"
       ],
@@ -19639,8 +19859,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedSpecialtiesPage",
-      "startLine": 275,
-      "endLine": 281,
+      "startLine": 278,
+      "endLine": 284,
       "fixtures": [
         "authenticatedSpecialtiesPage"
       ],
@@ -19656,8 +19876,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "certificationsPage",
-      "startLine": 282,
-      "endLine": 285,
+      "startLine": 285,
+      "endLine": 288,
       "fixtures": [
         "certificationsPage"
       ],
@@ -19673,8 +19893,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedCertificationsPage",
-      "startLine": 286,
-      "endLine": 292,
+      "startLine": 289,
+      "endLine": 295,
       "fixtures": [
         "authenticatedCertificationsPage"
       ],
@@ -19690,8 +19910,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "shiftsPage",
-      "startLine": 293,
-      "endLine": 296,
+      "startLine": 296,
+      "endLine": 299,
       "fixtures": [
         "shiftsPage"
       ],
@@ -19707,8 +19927,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedShiftsPage",
-      "startLine": 297,
-      "endLine": 303,
+      "startLine": 300,
+      "endLine": 306,
       "fixtures": [
         "authenticatedShiftsPage"
       ],
@@ -19724,8 +19944,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "orderTypesPage",
-      "startLine": 304,
-      "endLine": 307,
+      "startLine": 307,
+      "endLine": 310,
       "fixtures": [
         "orderTypesPage"
       ],
@@ -19741,8 +19961,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedOrderTypesPage",
-      "startLine": 308,
-      "endLine": 314,
+      "startLine": 311,
+      "endLine": 317,
       "fixtures": [
         "authenticatedOrderTypesPage"
       ],
@@ -19758,8 +19978,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "statusOptionsPage",
-      "startLine": 315,
-      "endLine": 318,
+      "startLine": 318,
+      "endLine": 321,
       "fixtures": [
         "statusOptionsPage"
       ],
@@ -19775,8 +19995,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedStatusOptionsPage",
-      "startLine": 319,
-      "endLine": 325,
+      "startLine": 322,
+      "endLine": 328,
       "fixtures": [
         "authenticatedStatusOptionsPage"
       ],
@@ -19792,8 +20012,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "userDetailPage",
-      "startLine": 326,
-      "endLine": 329,
+      "startLine": 329,
+      "endLine": 332,
       "fixtures": [
         "userDetailPage"
       ],
@@ -19809,8 +20029,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedUserDetailPage",
-      "startLine": 330,
-      "endLine": 334,
+      "startLine": 333,
+      "endLine": 337,
       "fixtures": [
         "authenticatedUserDetailPage"
       ],
@@ -19826,8 +20046,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "ordersPage",
-      "startLine": 335,
-      "endLine": 338,
+      "startLine": 338,
+      "endLine": 341,
       "fixtures": [
         "ordersPage"
       ],
@@ -19843,8 +20063,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedOrdersPage",
-      "startLine": 339,
-      "endLine": 345,
+      "startLine": 342,
+      "endLine": 348,
       "fixtures": [
         "authenticatedOrdersPage"
       ],
@@ -19855,13 +20075,47 @@
       "contentHash": "0ebc3dd8e47e1c73"
     },
     {
+      "id": "fixtures/customFixtures.ts#fixture.reportsPage",
+      "file": "fixtures/customFixtures.ts",
+      "kind": "fixture",
+      "parent": "customFixtures",
+      "name": "reportsPage",
+      "startLine": 349,
+      "endLine": 352,
+      "fixtures": [
+        "reportsPage"
+      ],
+      "signature": "fixture reportsPage: ReportsPage",
+      "locatorsUsed": [],
+      "code": "reportsPage: async ({ page }, use) => {\n    const reportsPage = new ReportsPage(page);\n    await use(reportsPage);\n  }",
+      "corpus": "code",
+      "contentHash": "c7807b4ce5121df5"
+    },
+    {
+      "id": "fixtures/customFixtures.ts#fixture.authenticatedReportsPage",
+      "file": "fixtures/customFixtures.ts",
+      "kind": "fixture",
+      "parent": "customFixtures",
+      "name": "authenticatedReportsPage",
+      "startLine": 353,
+      "endLine": 359,
+      "fixtures": [
+        "authenticatedReportsPage"
+      ],
+      "signature": "fixture authenticatedReportsPage: ReportsPage",
+      "locatorsUsed": [],
+      "code": "authenticatedReportsPage: async ({ page, context }, use) => {\n    const reportsPage = new ReportsPage(page);\n    await ensureAuthenticated(page, context);\n    await reportsPage.gotoReports();\n    await page.waitForURL(/.*\\/reports.*/);\n    await use(reportsPage);\n  }",
+      "corpus": "code",
+      "contentHash": "3b2c9ff740949eb2"
+    },
+    {
       "id": "fixtures/customFixtures.ts#fixture.cleanup",
       "file": "fixtures/customFixtures.ts",
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "cleanup",
-      "startLine": 346,
-      "endLine": 353,
+      "startLine": 360,
+      "endLine": 367,
       "fixtures": [
         "cleanup"
       ],
@@ -21056,6 +21310,26 @@
       "code": "export const tempNavData = {\n  urls: {\n    home: '/',\n    temp: '/temp',\n    admin: '/admin',\n    adminUsers: '/admin/users',\n    login: '/login',\n  },\n  tabs: {\n    expectedOrder: ['Home', 'Temp', 'Admin'],\n    home: 'Home',\n    temp: 'Temp',\n    admin: 'Admin',\n  },\n  styles: {\n    activeClassPattern: /border-blue-900.*text-blue-900/,\n    inactiveClassPattern: /border-transparent.*text-slate-600",
       "corpus": "code",
       "contentHash": "7781ccd4bba97599"
+    },
+    {
+      "id": "test-data/tempProfileReportData.ts#tempProfileReportData",
+      "file": "test-data/tempProfileReportData.ts",
+      "kind": "data",
+      "parent": "const",
+      "name": "tempProfileReportData",
+      "startLine": 3,
+      "endLine": 30,
+      "properties": [
+        "urls",
+        "card",
+        "placeholder",
+        "styles",
+        "tabs"
+      ],
+      "signature": "const tempProfileReportData (urls, card, placeholder, styles, tabs)",
+      "code": "export const tempProfileReportData = {\n  urls: {\n    ...reportsNavData.urls,\n    tempProfile: '/reports/temp-profile',\n    tempProfilePattern: /\\/reports\\/temp-profile$/,\n  },\n  card: {\n    headerText: 'TEMP REPORTS',\n    subsectionHeading: 'Temp',\n    tempProfileLinkText: 'Temp Profile',\n    expectedLinkTexts: ['Temp Profile'],\n  },\n  placeholder: {\n    heading: 'Temp Profile',\n    bodyText: 'Tem",
+      "corpus": "code",
+      "contentHash": "33c35807dd27c141"
     },
     {
       "id": "test-data/userDetailData.ts#UserDetailPayload",
