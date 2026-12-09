@@ -145,6 +145,7 @@ type TestFixtures = {
   authenticatedUserDetailPage: UserDetailPage;
   ordersPage: OrdersPage;
   authenticatedOrdersPage: OrdersPage;
+  authenticatedLongTermPage: OrdersPage;
   reportsPage: ReportsPage;
   authenticatedReportsPage: ReportsPage;
   cleanup: TestCleanup;
@@ -344,6 +345,13 @@ export const test = baseTest.extend<TestFixtures>({
     await ensureAuthenticated(page, context);
     await ordersPage.gotoOrders();
     await page.waitForURL(/.*\/orders.*/);
+    await use(ordersPage);
+  },
+  authenticatedLongTermPage: async ({ page, context }, use) => {
+    const ordersPage = new OrdersPage(page);
+    await ensureAuthenticated(page, context);
+    await ordersPage.gotoLongTerm();
+    await page.waitForURL(/.*\/long-term.*/);
     await use(ordersPage);
   },
   reportsPage: async ({ page }, use) => {

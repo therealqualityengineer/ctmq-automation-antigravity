@@ -264,7 +264,20 @@ This living register records practical DOM quirks, timing workarounds, locator p
 
 ---
 
-## 22. How to Add New Learnings Here
+## 22. Long Term Order Modal (`CTMQ-87`) — `LongTerm` Order Type Filtering, Date-Range Validation & `OrdersPage` Helper Return Shapes
+- **Symptom / Quirk**:
+  1. On `/long-term`, **New Long Term Order** shares `OrderFormModal` (`OrdersPage`), replaces `#order-job-date` with `#order-start-date` and `#order-end-date` (`type="date"`), and loads only Active `LongTerm` Order Types (`GET /api/admin/order-types?category=LongTerm`).
+  2. Completed ticket **CTMQ-97** removed the duplicate bottom action bar on both `/orders` and `/long-term`; expecting 2 toolbar button instances will fail (exact count is `1` in the single top action bar).
+  3. `OrdersPage.getFieldLabelAsteriskState(htmlFor)` returns `{ text, hasRedAsterisk }` (not `{ found }`), `OrdersPage.verifyCoreTableBaselineIdsInDb()` returns `Record<string, boolean>` (not a boolean scalar), and `ordersData.customTimes` keys are `overrideStart` / `overrideEnd`.
+  4. `DELETE /api/long-term-orders/:id` is not yet implemented (`404`); `TestCleanup` skips it cleanly per the Strictly Read-Only DB Policy, and any seeded Client/Temp attached to a persisted Long Term Order will stay protected from deletion by FK guards.
+- **Solution**:
+  - Reuse `authenticatedLongTermPage` fixture (`OrdersPage`) and `OrdersPage.getLongTermOrderFromDb()` (formatting `start_date`/`end_date` with `to_char(..., 'YYYY-MM-DD')` to avoid `pg` local-midnight timezone shifts).
+  - Include `LT*` prefixes (`LT`, `LTLkp`, `LTDyn`, `LTDone`, `LTRapid`, `LTApi`, `LTVal`) in `OrdersPage.seedTestMasterDataViaApi()`'s `isPermanentRecord` filter so parallel workers never collide with transient Long Term test master records.
+- **Reference Probe**: [scratch/probe-ctmq87-manual.ts](file:///Users/arunramalingam/Documents/GitHub/ctmq-automation-antigravity/scratch/probe-ctmq87-manual.ts)
+
+---
+
+## 23. How to Add New Learnings Here
 When you complete RCA on a failed test or discover an application quirk:
 1. Provide a clear **Symptom / Quirk** description.
 2. Provide the verified **Solution / Workaround** implemented in Page Objects or fixtures.
