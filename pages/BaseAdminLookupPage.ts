@@ -23,9 +23,17 @@ export interface LinkedStatusOptionRow {
   entity_type: string;
 }
 
+export interface LinkedCertSpecialtyRow {
+  id: string;
+  name: string;
+  has_temps: boolean;
+  has_orders: boolean;
+  has_lto: boolean;
+}
+
 /**
  * Shared base Page Object for Admin General Settings lookup tables
- * (Shifts, Order Types, Status Options).
+ * (Shifts, Order Types, Status Options, Certifications, Specialties).
  * Centralizes individual row Delete buttons, shared ConfirmDeleteModal flows,
  * FeedbackBanner locators, read-only DB assertions, and API/error verification helpers.
  */
@@ -72,6 +80,35 @@ export class BaseAdminLookupPage extends BasePage {
     await btn.waitFor({ state: 'visible', timeout: 10000 });
     await btn.click();
     await this.confirmDeleteModal.waitFor({ state: 'visible', timeout: 5000 });
+  }
+
+  getExactRowDeleteButtonByName(name: string): Locator {
+    const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return this.page
+      .locator('table tbody tr')
+      .filter({
+        has: this.page
+          .locator('td')
+          .first()
+          .filter({ hasText: new RegExp(`^\\s*${escaped}\\s*$`, 'i') }),
+      })
+      .first()
+      .getByRole('button', { name: /^Delete$/i });
+  }
+
+  async clickExactRowDelete(name: string): Promise<void> {
+    const btn = this.getExactRowDeleteButtonByName(name);
+    await btn.waitFor({ state: 'visible', timeout: 10000 });
+    await btn.click();
+    await this.confirmDeleteModal.waitFor({ state: 'visible', timeout: 5000 });
+  }
+
+  async isErrorBannerInViewport(): Promise<boolean> {
+    await this.errorAlertBanner.waitFor({ state: 'visible', timeout: 8000 });
+    return await this.errorAlertBanner.evaluate((el) => {
+      const rect = el.getBoundingClientRect();
+      return rect.top >= 0 && rect.bottom <= window.innerHeight;
+    });
   }
 
   async clickFirstRowDelete(): Promise<void> {
@@ -279,16 +316,71 @@ export class BaseAdminLookupPage extends BasePage {
   }
 
   async countRowsInReadOnlyDb(
-    table: 'shift_options' | 'order_types' | 'status_options',
+    table: 'shift_options' | 'order_types' | 'status_options' | 'certifications' | 'specialties',
     id: number | string
   ): Promise<number> {
-    const sqlByTable: Record<'shift_options' | 'order_types' | 'status_options', string> = {
+    const sqlByTable: Record<
+      'shift_options' | 'order_types' | 'status_options' | 'certifications' | 'specialties',
+      string
+    > = {
       shift_options: 'SELECT COUNT(*)::int AS cnt FROM shift_options WHERE id = $1',
       order_types: 'SELECT COUNT(*)::int AS cnt FROM order_types WHERE id = $1',
       status_options: 'SELECT COUNT(*)::int AS cnt FROM status_options WHERE id = $1',
+      certifications: 'SELECT COUNT(*)::int AS cnt FROM certifications WHERE id = $1',
+      specialties: 'SELECT COUNT(*)::int AS cnt FROM specialties WHERE id = $1',
     };
     const row = await queryOne<{ cnt: number }>(sqlByTable[table], [Number(id)]);
     return row?.cnt ?? 0;
+  }
+
+  async getMappingColumnFromReadOnlyDb(
+    table: 'certifications' | 'specialties',
+    id: number | string
+  ): Promise<string | null> {
+    const sql =
+      table === 'certifications'
+        ? 'SELECT mapped_specialties AS mapping FROM certifications WHERE id = $1'
+        : 'SELECT certification_mapping AS mapping FROM specialties WHERE id = $1';
+    const row = await queryOne<{ mapping: string | null }>(sql, [Number(id)]);
+    return row?.mapping ?? null;
+  }
+
+  async findLinkedCertificationInDb(): Promise<LinkedCertSpecialtyRow | null> {
+    return await queryOne<LinkedCertSpecialtyRow>(`
+      SELECT c.id::text AS id, c.name,
+        EXISTS(SELECT 1 FROM temps t WHERE LOWER(TRIM(t.certification)) = LOWER(TRIM(c.name))) AS has_temps,
+        EXISTS(SELECT 1 FROM orders o WHERE LOWER(TRIM(o.certification)) = LOWER(TRIM(c.name))) AS has_orders,
+        EXISTS(SELECT 1 FROM long_term_orders l WHERE LOWER(TRIM(l.certification)) = LOWER(TRIM(c.name))) AS has_lto
+      FROM certifications c
+      WHERE EXISTS(SELECT 1 FROM temps t WHERE LOWER(TRIM(t.certification)) = LOWER(TRIM(c.name)))
+         OR EXISTS(SELECT 1 FROM orders o WHERE LOWER(TRIM(o.certification)) = LOWER(TRIM(c.name)))
+         OR EXISTS(SELECT 1 FROM long_term_orders l WHERE LOWER(TRIM(l.certification)) = LOWER(TRIM(c.name)))
+      ORDER BY (
+        CASE WHEN EXISTS(SELECT 1 FROM temps t WHERE LOWER(TRIM(t.certification)) = LOWER(TRIM(c.name))) THEN 1 ELSE 0 END +
+        CASE WHEN EXISTS(SELECT 1 FROM orders o WHERE LOWER(TRIM(o.certification)) = LOWER(TRIM(c.name))) THEN 1 ELSE 0 END +
+        CASE WHEN EXISTS(SELECT 1 FROM long_term_orders l WHERE LOWER(TRIM(l.certification)) = LOWER(TRIM(c.name))) THEN 1 ELSE 0 END
+      ) DESC, c.id ASC
+      LIMIT 1
+    `);
+  }
+
+  async findLinkedSpecialtyInDb(): Promise<LinkedCertSpecialtyRow | null> {
+    return await queryOne<LinkedCertSpecialtyRow>(`
+      SELECT s.id::text AS id, s.name,
+        EXISTS(SELECT 1 FROM temps t WHERE LOWER(TRIM(t.specialty)) = LOWER(TRIM(s.name))) AS has_temps,
+        EXISTS(SELECT 1 FROM orders o WHERE LOWER(TRIM(o.specialty)) = LOWER(TRIM(s.name))) AS has_orders,
+        EXISTS(SELECT 1 FROM long_term_orders l WHERE LOWER(TRIM(l.specialty)) = LOWER(TRIM(s.name))) AS has_lto
+      FROM specialties s
+      WHERE EXISTS(SELECT 1 FROM temps t WHERE LOWER(TRIM(t.specialty)) = LOWER(TRIM(s.name)))
+         OR EXISTS(SELECT 1 FROM orders o WHERE LOWER(TRIM(o.specialty)) = LOWER(TRIM(s.name)))
+         OR EXISTS(SELECT 1 FROM long_term_orders l WHERE LOWER(TRIM(l.specialty)) = LOWER(TRIM(s.name)))
+      ORDER BY (
+        CASE WHEN EXISTS(SELECT 1 FROM temps t WHERE LOWER(TRIM(t.specialty)) = LOWER(TRIM(s.name))) THEN 1 ELSE 0 END +
+        CASE WHEN EXISTS(SELECT 1 FROM orders o WHERE LOWER(TRIM(o.specialty)) = LOWER(TRIM(s.name))) THEN 1 ELSE 0 END +
+        CASE WHEN EXISTS(SELECT 1 FROM long_term_orders l WHERE LOWER(TRIM(l.specialty)) = LOWER(TRIM(s.name))) THEN 1 ELSE 0 END
+      ) DESC, s.id ASC
+      LIMIT 1
+    `);
   }
 
   async findLinkedShiftInDb(): Promise<LinkedShiftRow | null> {
@@ -413,6 +505,7 @@ export class BaseAdminLookupPage extends BasePage {
     mockPage2Id: number;
     mockPage2Name: string;
     successMessage: string;
+    buildMockItem?: (id: number, name: string) => Record<string, unknown>;
   }): Promise<{
     requestedPages: number[];
     pageSize: number;
@@ -423,6 +516,16 @@ export class BaseAdminLookupPage extends BasePage {
     const requestedPages: number[] = [];
     let observedPageSize = 20;
     let deletedMockItem = false;
+    const makeItem =
+      config.buildMockItem ??
+      ((id: number, name: string) => ({
+        id,
+        name,
+        startTime: '08:00',
+        endTime: '16:00',
+        isActive: true,
+        isDefault: id === 700000,
+      }));
 
     await this.page.route(config.apiPattern, async (route) => {
       const url = new URL(route.request().url());
@@ -445,14 +548,7 @@ export class BaseAdminLookupPage extends BasePage {
         requestedPages.push(reqPage);
 
         const buildPage1Items = () =>
-          Array.from({ length: reqPageSize }, (_, i) => ({
-            id: 700000 + i,
-            name: `Mock Shift ${i + 1}`,
-            startTime: '08:00',
-            endTime: '16:00',
-            isActive: true,
-            isDefault: i === 0,
-          }));
+          Array.from({ length: reqPageSize }, (_, i) => makeItem(700000 + i, `Mock Item ${i + 1}`));
 
         if (!deletedMockItem) {
           if (reqPage === 1) {
@@ -471,16 +567,7 @@ export class BaseAdminLookupPage extends BasePage {
               status: 200,
               contentType: 'application/json',
               body: JSON.stringify({
-                items: [
-                  {
-                    id: config.mockPage2Id,
-                    name: config.mockPage2Name,
-                    startTime: '09:00',
-                    endTime: '17:00',
-                    isActive: true,
-                    isDefault: false,
-                  },
-                ],
+                items: [makeItem(config.mockPage2Id, config.mockPage2Name)],
                 page: 2,
                 pageSize: reqPageSize,
                 totalCount: reqPageSize + 1,

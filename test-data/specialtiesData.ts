@@ -6,7 +6,7 @@ export const specialtiesData = {
   },
   pageHeading: 'Specialties',
   addButtonText: 'Add Specialty',
-  tableHeaders: ['Specialty Name', 'Certification Mapping', 'Status'],
+  tableHeaders: ['Specialty Name', 'Certification Mapping', 'Status', 'Actions'],
   status: {
     active: 'Active',
     inactive: 'Inactive',

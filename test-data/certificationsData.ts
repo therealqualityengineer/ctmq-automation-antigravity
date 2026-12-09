@@ -6,7 +6,7 @@ export const certificationsData = {
   },
   pageHeading: 'Certifications',
   addButtonText: 'Add Certification',
-  tableHeaders: ['Certification Name', 'Mapped Specialties', 'Status'],
+  tableHeaders: ['Certification Name', 'Mapped Specialties', 'Status', 'Actions'],
   status: {
     active: 'Active',
     inactive: 'Inactive',

@@ -5,8 +5,8 @@ export const adminBidirectionalMappingData = {
     login: '/login',
   },
   tableHeaders: {
-    certifications: ['CERTIFICATION NAME', 'MAPPED SPECIALTIES', 'STATUS'],
-    specialties: ['SPECIALTY NAME', 'CERTIFICATION MAPPING', 'STATUS'],
+    certifications: ['CERTIFICATION NAME', 'MAPPED SPECIALTIES', 'STATUS', 'ACTIONS'],
+    specialties: ['SPECIALTY NAME', 'CERTIFICATION MAPPING', 'STATUS', 'ACTIONS'],
   },
   fallbackPlaceholder: '-',
   baseEntities: {
