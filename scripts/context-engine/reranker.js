@@ -125,6 +125,7 @@ function candidateToPassage(chunk) {
   const parts = [];
   if (chunk.ticketKey) parts.push(`Ticket ${chunk.ticketKey}`);
   if (chunk.kind) parts.push(`[${chunk.kind}]`);
+  if (chunk.file) parts.push(chunk.file);
   if (chunk.name) parts.push(chunk.name);
   if (chunk.signature && chunk.signature !== chunk.name) parts.push(chunk.signature);
   if (chunk.sectionPath) parts.push(chunk.sectionPath);
@@ -235,7 +236,7 @@ async function rerankCandidates(query, candidates, options = {}) {
     const logit = Math.round(logitsOut[idx] * 1000) / 1000;
     const prob = Math.round(sigmoid(logitsOut[idx]) * 10000) / 10000;
     const rrfNorm = (cand.rrfScore || 0) / maxRrf;
-    const anchorBoost = cand.anchorScore > 0 ? 0.15 : 0;
+    const anchorBoost = cand.anchorScore >= 2 ? 0.28 : cand.anchorScore > 0 ? 0.16 : 0;
     const ew = typeof cand.evidenceWeight === 'number' ? cand.evidenceWeight : 1.0;
 
     // Cross-encoder dominates precision (0.65) while preserving RRF multi-tier stability (0.35)

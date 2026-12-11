@@ -56,7 +56,7 @@ Add Testcase {JiraTicket}
      - Check **`🚨 POTENTIAL SEMANTIC DUPLICATES`** (`cosine >= 0.85`) so you do not duplicate scenarios already covered by earlier tickets.
      - Remember: Jira ticket text is labeled **`REQUIREMENT INPUT`** (not proven runtime behavior); prefer `Observed` manual reports and `Active` domain docs when resolving ambiguities.
      - **Targeted Reads Only**: Use the `[Lstart-end]` line ranges returned by `rag:query` when reading specific sections of `context_docs/application_knowledge.md` or prior `test-plans/*.md`.
-   - **Calibrated `ABSTAIN` Safety Gate**: If `rag:query` returns `## ABSTAIN - THIS PACKET IS NOT GROUNDED`, do **not** invent unverified cross-module rules or legacy constraints. Refine your query keywords once if needed, or ground strictly in `{JiraTicket}`'s explicit Acceptance Criteria and flag any missing domain rules as open questions / live-verification items.
+   - **Calibrated `ABSTAIN` Safety Gate**: If `rag:query` returns `## ABSTAIN - THIS PACKET IS NOT GROUNDED`, do **not** invent unverified cross-module rules or legacy constraints. Refine your query keywords once if needed; if still ungrounded, invoke read-only **`explorer-agent`** (`.agents/skills/explorer-agent/SKILL.md`) to gather live staging facts into `context_docs/explorations/` (auto-indexed via `npm run index:sync`), or ground strictly in `{JiraTicket}`'s explicit Acceptance Criteria and flag missing domain rules as open questions.
 5. Emit completion telemetry for `jira-fetch` and `blueprint-read`, and `in_progress` for `testcase-design`:
    ```bash
    npm run telemetry:emit -- --ticket {JiraTicket} --agent plan-agent --stage DEFINE --step jira-fetch --status passed --message "Fetched {JiraTicket} requirements & sub-tasks"

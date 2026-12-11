@@ -64,7 +64,9 @@ const REGEX_RULES = [
   {
     name: 'inline_slash_credentials',
     // Catches docs patterns like: (`qaengineer` / `Secret@123`) or (qaengineer / Secret@123)
-    regex: /(\bcredentials?\s*\(\s*`?[A-Za-z0-9._-]+`?\s*\/\s*`?)([^`\s)]+)(`?\s*\))/gi,
+    // Requires whitespace around `/` so file paths like `(test-plans/CTMQ-3.md)` never false-match,
+    // and skips generic placeholders like `password`, `<...>`, `$VAR`, or `[REDACTED...]`.
+    regex: /(\bcredentials?\s*\(\s*`?[A-Za-z0-9._-]+`?\s+\/\s+`?)(?!(?:(?:password|pass)(?:[`)\s\\]|$)|\[REDACTED|<|\$))([^`\s)\\]+)(`?\s*\))/gi,
     replace: '$1[REDACTED_PASSWORD]$3'
   },
   {

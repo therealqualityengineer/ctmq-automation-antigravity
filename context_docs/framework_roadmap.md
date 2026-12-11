@@ -1,18 +1,18 @@
-# CTMQ Antigravity Automation Framework — Master Roadmap (v3.0)
+# CTMQ Antigravity Automation Framework — Master Roadmap (v3.2)
 
-> **Current Status — Phase 6 Complete (6.1 + 6.2 + 6.3 ✅):**
-> Phases **0–6** are complete and operational: **Phase 5** (3-Corpus Chunking + Shared-Tokenizer BM25F + Local ONNX `Xenova/bge-small-en-v1.5` `int8` Vector Stores) and **Phase 6** (**Partitioned Knowledge Graph + `affected-specs.js` + 4-Tier RRF Hybrid RAG + Local ONNX Cross-Encoder Reranking `Xenova/ms-marco-MiniLM-L-6-v2` + Calibrated `ABSTAIN` Gate + Role-Scoped Wiring into `plan-agent`, `script-agent`, `qa-orchestrator-agent`**). Next up: **Phase 7 (Evals with Grounding Guard, `explorer-agent` & Fail-Closed Gates `ctx:gate`)**.
+> **Current Status — Phases 0–7 ✅ Complete (7.1 + 7.2 + 7.3 ✅) | Selected Phase 8–10 Capabilities Pulled Forward:**
+> Phases **0–7** are complete and operational — including **Phase 7** (**24-Query Golden Retrieval Eval Suite + Lexical Grounding Guard + RRF Weight & ABSTAIN Sweeps + Strictly Read-Only `explorer-agent` + Mechanical Fail-Closed Gate `npm run ctx:gate`**), alongside early-delivered Phase 8–10 capabilities (**`triage-agent`**, **Monocart Reporter + `test-summary.json/.md`**, **`@smoke`/`@regression`/`@CTMQ` tag matrix**, **CI-ready `playwright.config.ts`**, **parameterized `Jenkinsfile`**, and **strictly read-only DB guardrails**). Next up: **Phase 8 remaining deliverables (Self-Heal Governor, Selector Bandit, Counter-Examples, Dashboard Analytics & API Seeding)** or **Phase 9 (Worker-Safe Auth, Playwright Sharding & Docker)**.
 
 ---
 
-## 1. Current Maturity Snapshot (Phases 0–6 ✅ Complete)
+## 1. Current Maturity Snapshot
 
 | Layer | What Is Built Today | Live Metrics / Files |
 | :--- | :--- | :--- |
-| **Layer 1 — Playwright Automation** | Layered TypeScript POM, fixtures, test data, selective cleanup, custom telemetry reporter | `32` specs (`394` tests), `20` Page Objects (`471` methods), `39` fixtures, `20` utils, `28` test-data modules |
-| **Layer 2 — Agents & Skills** | Autonomous [`qa-orchestrator-agent`](../.agents/agents/qa-orchestrator-agent.md) + [`manual-qa-agent`](../.agents/agents/manual-qa-agent.md) + 4 skills (`git-agent`, `plan-agent`, `script-agent`, `jira-agent`) + [`GEMINI.md`](../.agents/rules/GEMINI.md) | Role-scoped Hybrid RAG wired into `plan-agent` (`--scope planning`) & `script-agent` (`--scope automation`) + live Chrome manual QA + Atlassian MCP sync |
-| **Layer 3 — Knowledge (v3.0 — Role-Scoped Hybrid RAG + Knowledge Graph)** | 3-Corpus Chunker + Secret Redaction (`redact.js`) + Shared-Tokenizer BM25F + Local ONNX `bge-small-en-v1.5` `int8` Vectors + Partitioned Knowledge Graph (`graph-structural.json`, `graph-tickets.json`) + `affected-specs.js` + 4-Tier RRF Hybrid RAG (`rag-query.js`) + Local ONNX `ms-marco-MiniLM-L-6-v2` Cross-Encoder Reranker + Calibrated `ABSTAIN` Gate (`queryTimeNetworkCall: false`) | `1,578` total chunks (`557` Jira/Test Plans + `23` Docs + `998` Code), `1,578` `int8` vectors (`591.8 KB` binary), Graph: `166n/357e` structural + `214n/655e` tickets, `0.77s` offline incremental sync |
-| **Observability** | Real-time SSE **QA-SDLC Live Dashboard** (`http://127.0.0.1:5174`) | [`scripts/dashboard/server.js`](../scripts/dashboard/server.js), [`utils/telemetryReporter.ts`](../utils/telemetryReporter.ts) |
+| **Layer 1 — Playwright Automation** | Domain-organized TypeScript POM (`tests/<module>/`), custom fixtures, test data, selective API-only cleanup, strictly read-only Neon DB guard (`utils/dbClient.ts`), Monocart + JUnit + telemetry reporters, `@smoke`/`@regression`/`@CTMQ-*` tags | `40` specs (`433` tests), `22` Page Objects (`552` methods), `42` fixtures, `7` utils, `33` test-data modules |
+| **Layer 2 — Agents & Skills** | Autonomous [`qa-orchestrator-agent`](../.agents/agents/qa-orchestrator-agent.md) + [`manual-qa-agent`](../.agents/agents/manual-qa-agent.md) + [`triage-agent`](../.agents/agents/triage-agent.md) + skills (`git-agent`, `plan-agent`, `explorer-agent`, `script-agent`, `jira-agent`, `manual-qa-agent`, `triage-agent`) + [`GEMINI.md`](../.agents/rules/GEMINI.md) | Role-scoped Hybrid RAG wired into `plan-agent` (`--scope planning`) & `script-agent` (`--scope automation`) + read-only `explorer-agent` on `ABSTAIN` + live Chrome manual QA + failure triage & Jira Bug reporting via Atlassian MCP |
+| **Layer 3 — Knowledge & Quality Gates (v3.2 — Hybrid RAG + Evals + Fail-Closed Gates)** | 3-Corpus Chunker + Secret Redaction (`redact.js`) + Shared-Tokenizer BM25F + Local ONNX `bge-small-en-v1.5` `int8` Vectors + Partitioned Knowledge Graph (`graph-structural.json`, `graph-tickets.json`) + `affected-specs.js` + 4-Tier RRF Hybrid RAG (`rag-query.js`) + Local ONNX `ms-marco-MiniLM-L-6-v2` Cross-Encoder Reranker + Calibrated `ABSTAIN` Gate + **24-Query Golden Eval Suite & Lexical Grounding Guard** + **Mechanical Fail-Closed Gate (`ctx:gate`)** | `1,858` total chunks (`660` Jira/Test Plans + `34` Docs + `1,164` Code), `1,858` `int8` vectors (`696.8 KB` binary), Graph: `198n/436e` structural + `249n/780e` tickets, Eval: `Recall@8=75.3%`, `nDCG@8=91.2%`, `MRR=89.8%`, `ABSTAIN F1=100%`, `ctx:gate`: `4/4` in `~235ms` |
+| **CI/CD & Observability** | Parameterized [`Jenkinsfile`](../Jenkinsfile) (tag/spec/grep/all modes, Render wake-up, JUnit + Monocart HTML + `test-summary.md` archiving) + real-time SSE **QA-SDLC Live Dashboard** (`http://127.0.0.1:5174`) | [`Jenkinsfile`](../Jenkinsfile), [`utils/monocartReport.ts`](../utils/monocartReport.ts), [`scripts/dashboard/server.js`](../scripts/dashboard/server.js), [`utils/telemetryReporter.ts`](../utils/telemetryReporter.ts) |
 
 ---
 
@@ -66,24 +66,22 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-    subgraph DONE["COMPLETED (Phases 0–4)"]
-        P0["Phase 0\nPlaywright POM"] --> P1["Phase 1\n4 Agent Skills +\nJira MCP"]
+    subgraph DONE["COMPLETED (Phases 0–7)"]
+        P0["Phase 0\nPlaywright POM"] --> P1["Phase 1\nAgent Skills +\nJira MCP"]
         P1 --> P2["Phase 2\nBlueprint &\nGotchas"]
         P2 --> P3["Phase 3\nTS AST Chunker &\nKeyword Corpus"]
         P3 --> P4["Phase 4\nQA Orchestrator &\nLive Dashboard"]
+        P4 --> P5["Phase 5\n3-Corpus Chunking,\nBM25F & int8 Vectors"]
+        P5 --> P6["Phase 6\nRole-Scoped Hybrid RAG,\nCross-Encoder, ABSTAIN\n& Knowledge Graph"]
+        P6 --> P7["Phase 7\nEvals + Grounding Guard,\nexplorer-agent &\nctx:gate Validators"]
     end
 
-    HOLD["CURRENT PAUSE\nBuild CTMQ Features\n(Long-Term Orders, etc.)\nGrow Jira to 500–2,000+ Tickets"]
-
-    subgraph NEXT["UPCOMING BUILD (Phases 5–10)"]
-        P5["Phase 5\n3-Corpus Chunking\n(Jira + Docs + Code),\nBM25 & int8 Vectors"] --> P6["Phase 6\nRole-Scoped Hybrid RAG,\nCross-Encoder, ABSTAIN\n& Knowledge Graph"]
-        P6 --> P7["Phase 7\nEvals + Guard Metric,\nexplorer-agent &\nctx:gate Validators"]
-        P7 --> P8["Phase 8\nHeal Governor, Bandit,\nAuto Counter-Examples &\nAPI Seeding"]
-        P8 --> P9["Phase 9\nPlaywright Sharding,\nWorker-Safe Auth &\nDocker Runtime"]
-        P9 --> P10["Phase 10\nJenkins CI/CD,\nRAG PR Impact &\nUnified Reporting"]
+    subgraph NEXT["REMAINING BUILD (Phases 8–10)"]
+        P8["Phase 8 (Partial ✅)\nHeal Governor, Bandit,\nCounter-Examples &\nAPI Seeding"] --> P9["Phase 9 (Partial ✅)\nPlaywright Sharding,\nWorker-Safe Auth &\nDocker Runtime"]
+        P9 --> P10["Phase 10 (Partial ✅)\nJenkins RAG PR Impact,\nParallel Shards &\nUnified Notifications"]
     end
 
-    P4 --> HOLD --> P5
+    P7 --> P8
 ```
 
 ---
@@ -134,38 +132,51 @@ flowchart LR
 
 ---
 
-### Phase 7 — Evals with Grounding Guard, `explorer-agent` & Fail-Closed Gates (`ctx:gate`)
-**Why (Drawback Today):** Without evals, RAG tuning is guesswork; without a read-only explorer, unconfirmed UI gets guessed; without CLI validators, prompt rules can slip.
+### Phase 7 — ✅ Complete (7.1 + 7.2 + 7.3): Evals with Grounding Guard, `explorer-agent` & Fail-Closed Gates (`ctx:gate`)
+**Why (Solved):** RAG tuning is now quantitatively benchmarked with a Lexical Grounding Guard instead of guesswork; unconfirmed UI/API facts route to a strictly read-only `explorer-agent`; and `GEMINI.md` safety/architecture/freshness rules are mechanically enforced fail-closed via CLI.
 
-**Deliverables:**
-1. **Retrieval Evaluation Suite (`eval-retrieval.js`, `weight-sweep.js`, `abstention-sweep.js`)**:
-   - Golden set covering **both** `--scope planning` (Jira/Doc queries) and `--scope automation` (Code/Locator queries) plus out-of-domain trap queries.
-   - Measures `recall@8`, `nDCG@8`, abstention accuracy, and enforces the **Lexical Grounding Guard Metric** (rejecting tweaks that cause hallucination).
-2. **Dedicated Read-Only `explorer-agent` Skill (`.agents/skills/explorer-agent/SKILL.md`)**:
-   - Formalizes ad-hoc `scratch/probe-*.ts` scripts into safe read-only live app verification (`Verified` / `Needs Verification` / `Projected` labels), triggered whenever `plan-agent` or `script-agent` hits `ABSTAIN` or ambiguous DOM failures.
-   - Exploration reports are automatically re-indexed into Corpus 2.
-3. **Mechanical Fail-Closed Validators & `npm run ctx:gate`**:
-   - `secret-scan.js --strict`, `verify-anchors.js`, `lint-arch.js` (generation quality gate checking `GEMINI.md` rules), and `context-health-check.js` (index SHA freshness + Jira/doc drift warnings).
+**Completed Deliverables:**
+1. **✅ Retrieval Evaluation Suite (`eval/golden-set.json`, `eval-retrieval.js`, `weight-sweep.js`, `abstention-sweep.js`) — *(Phase 7.1 Complete)***:
+   - 24-query golden benchmark covering `--scope planning` (8), `--scope automation` (10), and out-of-domain `ABSTAIN` trap queries (6) with graded relevance (`primary=2`, `secondary=1`).
+   - Measures `Recall@8` (`75.3%`), `nDCG@8` (`91.2%`), `MRR` (`89.8%`), `ABSTAIN F1` (`100.0%`, `0` false abstains, `0` OOD leaks), and enforces the **Lexical Grounding Guard Metric** (`93.8%`, `0` planning→code leaks, `queryTimeNetworkCall === false`).
+   - Eval diagnostics drove 4 concrete RAG improvements: per-file Pass 1 diversity (`max 2/file`), `chunk.file` in cross-encoder passages, camelCase/filename anchor matching, and per-file anchor diversification (`max 3/file`).
+2. **✅ Dedicated Read-Only `explorer-agent` Skill (`.agents/skills/explorer-agent/SKILL.md` + `context_docs/explorations/README.md`) — *(Phase 7.2 Complete)***:
+   - Formalizes strictly read-only live staging inspection (zero UI/API/DB mutation) with Evidence Tier labels (`Verified:` `1.0`, `Observed:` `0.75`, `Needs Verification:` / `Projected:` `0.60`, `Refuted:` `0.05`).
+   - Reports under `context_docs/explorations/*.md` (excluding `README.md`) auto-index into Corpus 2 (`kind: 'exploration'`) and surface in both `--scope planning` and `--scope automation`; wired into `GEMINI.md`, `plan-agent`, `script-agent`, `qa-orchestrator-agent`, and `rag-query.js` `ABSTAIN` banner.
+3. **✅ Mechanical Fail-Closed Validators & `npm run ctx:gate` — *(Phase 7.3 Complete)***:
+   - `scripts/verify/secret-scan.js --strict` (scrubbed 5 legacy hardcoded password literals from `test-data/` and docs; zero leaks across 220 files).
+   - `scripts/verify/verify-anchors.js` (verifies `1,921` corpus/graph file+line anchors + `15` doc links).
+   - `scripts/verify/lint-arch.js` (mechanically enforces Rule 0 strictly read-only DB, domain test folders, `customFixtures`, `POM` inheritance, no `test.only`, staging-only target, hard-sleep guard).
+   - `scripts/verify/context-health-check.js` (verifies all 14 `.context/` artifacts, ONNX `int8` vector alignment, and source-vs-index freshness).
+   - `scripts/verify/ctx-gate.js` (`4/4` fail-closed in `~235ms`) + `scripts/verify/verify-phase7.js` (`7/7` positive + negative tamper proofs).
+
+**Commands:** `npm run rag:eval`, `npm run rag:sweep:weights`, `npm run rag:sweep:abstain`, `npm run ctx:gate`, `npm run ctx:gate -- --with-eval`, `npm run phase7:verify`
 
 ---
 
-### Phase 8 — Self-Heal Governor, Selector Bandit, Auto Counter-Examples & API Seeding
+### Phase 8 — 🟨 Partial (~20% Complete): Self-Heal Governor, Selector Bandit, Auto Counter-Examples & API Seeding
 **Why (Drawback Today):** Healing loops need hard brakes, learning loops need negative counter-examples (not just wins), and UI-only setup slows down large regression suites.
 
-**Deliverables:**
+**Completed Ahead of Schedule:**
+- ✅ Interactive AI Failure Triage & Self-Healing via [`triage-agent`](../.agents/agents/triage-agent.md) + Monocart Reporter failure summary (`reports/test-summary.json` / `reports/test-summary.md`).
+
+**Remaining Deliverables:**
 1. **Self-Heal Governor**: Enforces `maxHealsPerRun`, `maxHealMsPerRun`, `noProgressLimit`, and `quarantineThreshold: 3` while forbidding assertion weakening.
 2. **Auto-Captured Experience Store & Selector Bandit**: Wired into [`utils/telemetryReporter.ts`](../utils/telemetryReporter.ts) to auto-record **both winning exemplars AND failure counter-examples** + per-page locator reliability rankings (`merge=union`, content-addressed IDs).
 3. **Live Dashboard Intelligence Upgrade (`:5174`)**: Adds **Jira Corpus Coverage**, **RAG Eval Trends**, **Flake Leaderboard**, and **Selector Bandit Confidence** panels.
-4. **AI Failure Triage (`scripts/triage/analyze-failures.js`)** + **Hybrid API Seeding (`api/`)** for fast entity setup/teardown (Orders, Temps, Clients, Users).
+4. **Headless CI Failure Triage Script (`scripts/triage/analyze-failures.js`)** + **Hybrid API Seeding (`api/`)** for fast entity setup/teardown (Orders, Temps, Clients, Users).
 
 ---
 
-### Phase 9 — Execution Scaling: Playwright Sharding, Worker-Safe Auth & Docker Runtime
-**Why (Drawback Today):** `workers: 2`, `headless: false`, and mutable `.auth_cookies.json` won't scale across 500–2,000+ tests in parallel CI containers.
+### Phase 9 — 🟨 Partial (~25% Complete): Execution Scaling — Playwright Sharding, Worker-Safe Auth & Docker Runtime
+**Why (Drawback Today):** Single-node `workers: 2` and mutable `.auth_cookies.json` won't scale across 500–2,000+ tests in parallel CI containers.
 
-**Deliverables:**
-1. **Test Tagging Matrix**: `@smoke`, `@regression`, `@critical`, `@module:orders|admin|temp|client|users`.
-2. **Worker-Safe Auth `setup` Project**: Immutable per-role `storageState` files in `.auth/` + `headless: !!process.env.CI`.
+**Completed Ahead of Schedule:**
+- ✅ Standardized `@smoke`, `@regression`, and `@CTMQ-*` tagging across all `40` specs + CI-driven `headless: !!process.env.CI`, `WORKERS`, and `RETRIES` in [`playwright.config.ts`](../playwright.config.ts).
+
+**Remaining Deliverables:**
+1. **Extended Tagging Matrix (Optional)**: Add `@critical` and `@module:orders|admin|temp|client|users` tags on top of existing tags.
+2. **Worker-Safe Auth `setup` Project**: Replace mutable `.auth_cookies.json` with immutable per-role `storageState` files in `.auth/`.
 3. **Playwright Execution Sharding + Blob Merging + Duration Balancing**:
    - `--shard=X/N --reporter=blob` → `npx playwright merge-reports --reporter=html,junit,json` into one unified report.
    - Historical timing ledger (`.context/test-timings.json`) balances shards by duration.
@@ -174,7 +185,7 @@ flowchart LR
 
 ---
 
-### Phase 10 — Jenkins CI/CD Pipeline, RAG PR Impact Gating & Unified Reporting
+### Phase 10 — 🟨 Partial (~40% Complete): Jenkins CI/CD Pipeline, RAG PR Impact Gating & Unified Reporting
 **Why (Final Milestone):** Automates quality verification on every PR and nightly schedule with fast feedback, parallel execution, and centralized reporting.
 
 ```mermaid
@@ -187,19 +198,21 @@ flowchart TD
     S5 --> S6["Stage 6: Publish & Notify\nJUnit Trends + HTML Report + Traces + Slack/Jira"]
 ```
 
-**Deliverables:**
-- Declarative **`Jenkinsfile`** supporting parameterized builds (`TARGET_ENV`, `SUITE_MODE`, `SHARD_COUNT`, `BROWSER`, `TICKET_ID`), fast PR gating via RAG impact analysis, nightly parallel sharded regression, merged HTML + JUnit trend publishing, AI failure triage attachment, and safe reporter ordering (core reporters first, external Jira/Slack reporters last).
+**Completed Ahead of Schedule:**
+- ✅ Parameterized [`Jenkinsfile`](../Jenkinsfile) (`ENVIRONMENT`, `RUN_MODE`, `TAG`, `SPEC_PATH`, `TEST_FILTER`, `WORKERS`, `RETRIES`, `HEADLESS`) with Render staging wake-up, JUnit XML publishing, Monocart HTML report publishing, and archived `reports/test-summary.md`.
+
+**Remaining Deliverables:**
+- Upgrade [`Jenkinsfile`](../Jenkinsfile) with Docker agent execution, fail-closed `npx tsc --noEmit && npm run ctx:gate` stage, RAG git-diff PR impact test selection (`npm run graph:affected -- --git-diff`), parallel sharded stages + blob merge, automated CI failure triage attachment, and Slack/Jira notifications (with safe reporter ordering).
 
 ---
 
-## 5. Readiness Checklist (When Resuming From App & Jira Expansion)
+## 5. Readiness Checklist & Roadmap Tracker
 
-| Step | Milestone | Trigger Condition |
+| Milestone | Scope | Status |
 | :--- | :--- | :--- |
-| **Now (In Progress)** | Build CTMQ features (Long-Term Orders, multi-module workflows) & grow Jira backlog (500–2,000+ tickets) | Continue using current `qa-orchestrator-agent` / `plan-agent` / `script-agent` |
-| **Resume → Milestone 1** | **Phase 5**: 3-Corpus Chunker (Jira + Docs + Code) + BM25 + Local `int8` Vectors | Ready when Jira backlog & app modules are built out |
-| **Milestone 2** | **Phase 6**: Role-Scoped Hybrid RAG (`plan-agent` vs. `script-agent`) + `ABSTAIN` + Knowledge Graph | Follows Milestone 1 |
-| **Milestone 3** | **Phase 7**: Golden Eval Suite + Grounding Guard + `explorer-agent` + `npm run ctx:gate` | Follows Milestone 2 |
-| **Milestone 4** | **Phase 8**: Heal Governor + Selector Bandit + Auto Counter-Examples + Live Dashboard + API Seeding | Follows Milestone 3 |
-| **Milestone 5** | **Phase 9**: Tags + Worker-Safe Auth + Playwright Sharding + Blob Merge + Docker | Follows Milestone 4 |
-| **Milestone 6** | **Phase 10**: Jenkins CI/CD (`Jenkinsfile`) + RAG PR Impact + Unified Reporting | Final production milestone |
+| **Milestone 1** | **Phase 5**: 3-Corpus Chunker (Jira + Docs + Code) + BM25F + Local `int8` Vectors | ✅ Complete |
+| **Milestone 2** | **Phase 6**: Role-Scoped Hybrid RAG (`plan-agent` vs. `script-agent`) + Reranker + `ABSTAIN` + Knowledge Graph | ✅ Complete |
+| **Milestone 3** | **Phase 7**: Golden Eval Suite + Grounding Guard + `explorer-agent` + `npm run ctx:gate` | ✅ Complete |
+| **Milestone 4** | **Phase 8**: Heal Governor + Selector Bandit + Auto Counter-Examples + Live Dashboard + API Seeding | 🟨 Partial (`triage-agent` + Monocart done) |
+| **Milestone 5** | **Phase 9**: Worker-Safe Auth + Playwright Sharding + Blob Merge + Docker | 🟨 Partial (tags + CI config done) |
+| **Milestone 6** | **Phase 10**: Jenkins CI/CD (`Jenkinsfile`) upgrades — Docker, `ctx:gate`, RAG PR Impact, Parallel Shards & Notifications | 🟨 Partial (base parameterized `Jenkinsfile` done) |

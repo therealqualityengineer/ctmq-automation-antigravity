@@ -1,12 +1,12 @@
 import dotenv from 'dotenv';
 import path from 'path';
 
-dotenv.config({ path: path.resolve(__dirname, '../.env') });
+dotenv.config({ path: process.env.ENV_FILE || path.resolve(__dirname, '../.env') });
 
 export const authData = {
   validUser: {
     username: process.env.Staffing_USERNAME || 'qaengineer',
-    password: process.env.Staffing_PASSWORD || 'Varshini@99',
+    password: process.env.Staffing_PASSWORD || '',
   },
   invalidUser: {
     username: 'invalid_user_antigravity@test.com',

@@ -1,11 +1,11 @@
 {
   "metadata": {
     "corpusName": "code",
-    "generatedAt": "2026-12-09T06:13:31.475Z",
+    "generatedAt": "2026-12-10T17:10:03.554Z",
     "generator": "AST Symbol Chunker v2.0 (Phase 5.2)",
     "totalFilesScanned": 103,
     "totalChunks": 1164,
-    "redactions": 2,
+    "redactions": 0,
     "stats": {
       "pageObjects": 22,
       "methods": 552,
@@ -20611,9 +20611,9 @@
         "apiEndpoints"
       ],
       "signature": "const authData (validUser, invalidUser, inactiveUser, nonExistentUser, branding, messages, viewports, apiEndpoints)",
-      "code": "export const authData = {\n  validUser: {\n    username: process.env.Staffing_USERNAME || 'qaengineer',\n    password: process.env.Staffing_PASSWORD || '[REDACTED_Staffing_PASSWORD]',\n  },\n  invalidUser: {\n    username: 'invalid_user_antigravity@test.com',\n    password: 'WrongPassword!',\n  },\n  inactiveUser: {\n    username: 'inactive_staffing_user',\n    password: 'Password123!',\n  },\n  nonExistentUser: {\n    username",
+      "code": "export const authData = {\n  validUser: {\n    username: process.env.Staffing_USERNAME || 'qaengineer',\n    password: process.env.Staffing_PASSWORD || '',\n  },\n  invalidUser: {\n    username: 'invalid_user_antigravity@test.com',\n    password: 'WrongPassword!',\n  },\n  inactiveUser: {\n    username: 'inactive_staffing_user',\n    password: 'Password123!',\n  },\n  nonExistentUser: {\n    username: 'nonexist",
       "corpus": "code",
-      "contentHash": "cfd68c6e5fb47792"
+      "contentHash": "23bb77ea62a6253d"
     },
     {
       "id": "test-data/certificationsData.ts#certificationsData",
@@ -21662,9 +21662,9 @@
         "apiEndpoints"
       ],
       "signature": "const userManagerData (validUser, urls, button, navigation, table, search, messages, viewports, apiEndpoints)",
-      "code": "export const userManagerData = {\n  validUser: {\n    username: process.env.Staffing_USERNAME || 'qaengineer',\n    password: process.env.Staffing_PASSWORD || '[REDACTED_Staffing_PASSWORD]',\n  },\n  urls: {\n    userManager: '/admin/users',\n    login: '/login',\n    adminUserDetailPrefix: '/admin/users/',\n  },\n  button: {\n    name: 'Add User',\n    ariaLabel: 'Add User',\n    tailwindClasses: {\n      bg: 'bg-blue-600',\n  ",
+      "code": "export const userManagerData = {\n  validUser: {\n    username: process.env.Staffing_USERNAME || 'qaengineer',\n    password: process.env.Staffing_PASSWORD || '',\n  },\n  urls: {\n    userManager: '/admin/users',\n    login: '/login',\n    adminUserDetailPrefix: '/admin/users/',\n  },\n  button: {\n    name: 'Add User',\n    ariaLabel: 'Add User',\n    tailwindClasses: {\n      bg: 'bg-blue-600',\n      hoverBg",
       "corpus": "code",
-      "contentHash": "a7acf8a91833c80e"
+      "contentHash": "c91db923f61edf66"
     },
     {
       "id": "utils/dbClient.ts#sanitizeSqlForInspection",

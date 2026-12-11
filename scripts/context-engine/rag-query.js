@@ -48,6 +48,26 @@ const TIER_WEIGHTS = {
   graph: 0.7
 };
 
+const DEFAULT_ABSTAIN_THRESHOLDS = {
+  neural: {
+    minCeLowLex: 0.02,
+    maxLexForCeReject: 0.35,
+    zeroLexCe: 0.25,
+    zeroLexVec: 0.72,
+    weakVec: 0.54,
+    weakCe: 0.05
+  },
+  vectorOnly: {
+    zeroLexVec: 0.68,
+    lowLex: 0.30,
+    lowLexVec: 0.58
+  },
+  fallback: {
+    minLex: 0.25,
+    minVec: 0.40
+  }
+};
+
 const DUPLICATE_COSINE_THRESHOLD = 0.85;
 
 const SCOPE_PROFILES = {
@@ -68,7 +88,7 @@ const SCOPE_PROFILES = {
       test_case: 3,
       manual_report: 2,
       jira_subtask: 1,
-      exploration: 1
+      exploration: 2
     }
   },
   automation: {
@@ -78,18 +98,19 @@ const SCOPE_PROFILES = {
     corpora: ['code', 'docs'],
     allowedKindsByCorpus: {
       code: new Set(['class', 'method', 'fixture', 'data', 'util', 'test']),
-      docs: new Set(['gotcha', 'domain_doc'])
+      docs: new Set(['gotcha', 'domain_doc', 'exploration'])
     },
     blockedCorpora: [],
     quotas: {
-      class: 3,
+      class: 4,
       fixture: 2,
       data: 2,
       method: 3,
       test: 4,
       gotcha: 3,
-      util: 1,
-      domain_doc: 1
+      util: 2,
+      domain_doc: 1,
+      exploration: 2
     }
   }
 };
@@ -161,7 +182,7 @@ function extractQueryAnchors(query, explicitTicket = null) {
   }
 
   const symbols = new Set();
-  const symRe = /\b([A-Z][a-zA-Z0-9]*(?:Page|Data|Fixture|Cleanup|Client|Spec)|[a-zA-Z0-9._-]+\.(?:spec\.ts|ts|md))\b/g;
+  const symRe = /\b([A-Z][a-zA-Z0-9]*(?:Page|Data|Fixtures?|Cleanup|Client|Spec|Modal|Helper|Config)|[a-z]+[A-Z][a-zA-Z0-9]{2,}|[a-zA-Z0-9._-]+\.(?:spec\.ts|ts|md))\b/g;
   while ((m = symRe.exec(query)) !== null) {
     symbols.add(m[1].toLowerCase());
   }
@@ -210,10 +231,15 @@ function runAnchorTier(loadedCorpora, profile, anchors) {
       const nameLow = (chunk.name || '').toLowerCase();
       const fileLow = (chunk.file || '').toLowerCase();
       const baseLow = path.basename(fileLow);
+      const baseNoExt = baseLow.replace(/\.(?:spec\.ts|ts|js|md)$/, '');
+      const isPrimaryKind = chunk.kind === 'class' || chunk.kind === 'util' || chunk.kind === 'data' || chunk.kind === 'test_plan';
       for (const sym of anchors.symbols) {
-        if (nameLow === sym || baseLow === sym || fileLow === sym) {
-          score += 12;
+        if (nameLow === sym) {
+          score += 14;
           reasons.push(`symbol:${sym}`);
+        } else if (baseLow === sym || baseNoExt === sym || fileLow === sym) {
+          score += isPrimaryKind ? 12 : 8;
+          reasons.push(`file:${sym}`);
         } else if (fileLow.includes(sym) || nameLow.includes(sym)) {
           score += 6;
           reasons.push(`partial:${sym}`);
@@ -243,7 +269,18 @@ function runAnchorTier(loadedCorpora, profile, anchors) {
   }
 
   hits.sort((a, b) => b.score - a.score);
-  return hits.slice(0, 30);
+  // Prevent a single large file (e.g., 60-method Page Object or 42-fixture file) from crowding out other anchored files
+  const diversified = [];
+  const perFile = Object.create(null);
+  for (const h of hits) {
+    const f = h.chunk.file || h.chunk.id;
+    const c = perFile[f] || 0;
+    if (c >= 3) continue;
+    perFile[f] = c + 1;
+    diversified.push(h);
+    if (diversified.length >= 30) break;
+  }
+  return diversified;
 }
 
 /**
@@ -440,8 +477,15 @@ function evaluateAbstainGate({
   hasAnchorMatch,
   vectorProvider,
   rerankerProvider,
-  noRerank
+  noRerank,
+  abstainThresholds = null
 }) {
+  const th = {
+    neural: { ...DEFAULT_ABSTAIN_THRESHOLDS.neural, ...(abstainThresholds?.neural || {}) },
+    vectorOnly: { ...DEFAULT_ABSTAIN_THRESHOLDS.vectorOnly, ...(abstainThresholds?.vectorOnly || {}) },
+    fallback: { ...DEFAULT_ABSTAIN_THRESHOLDS.fallback, ...(abstainThresholds?.fallback || {}) }
+  };
+
   if (!results || results.length === 0) {
     return {
       abstain: true,
@@ -490,27 +534,27 @@ function evaluateAbstainGate({
   if (!hasAnchorMatch) {
     if (isNeuralVec && isNeuralRerank) {
       // Neural-calibrated dual-signal gate (prevents false abstains on paraphrases AND blocks OOD queries)
-      if (topRerankProb < 0.02 && lexicalCoverage < 0.35) {
+      if (topRerankProb < th.neural.minCeLowLex && lexicalCoverage < th.neural.maxLexForCeReject) {
         abstain = true;
         reason = `Cross-encoder rejected all top hits (ce=${topRerankProb.toFixed(3)}) with low lexical coverage (${(lexicalCoverage * 100).toFixed(0)}%).`;
-      } else if (lexicalCoverage === 0 && topRerankProb < 0.25 && topVectorSim < 0.72) {
+      } else if (lexicalCoverage === 0 && topRerankProb < th.neural.zeroLexCe && topVectorSim < th.neural.zeroLexVec) {
         abstain = true;
         reason = `Zero lexical term match (0/${uniqueTokens.length}) and weak semantic/rerank confidence (vec=${topVectorSim.toFixed(3)}, ce=${topRerankProb.toFixed(3)}).`;
-      } else if (topVectorSim < 0.54 && topRerankProb < 0.05) {
+      } else if (topVectorSim < th.neural.weakVec && topRerankProb < th.neural.weakCe) {
         abstain = true;
         reason = `Weak semantic similarity (vec=${topVectorSim.toFixed(3)}) and cross-encoder confidence (ce=${topRerankProb.toFixed(3)}).`;
       }
     } else if (isNeuralVec) {
-      if (lexicalCoverage === 0 && topVectorSim < 0.68) {
+      if (lexicalCoverage === 0 && topVectorSim < th.vectorOnly.zeroLexVec) {
         abstain = true;
-        reason = `Zero lexical match and low vector similarity (${topVectorSim.toFixed(3)} < 0.68).`;
-      } else if (lexicalCoverage < 0.30 && topVectorSim < 0.58) {
+        reason = `Zero lexical match and low vector similarity (${topVectorSim.toFixed(3)} < ${th.vectorOnly.zeroLexVec}).`;
+      } else if (lexicalCoverage < th.vectorOnly.lowLex && topVectorSim < th.vectorOnly.lowLexVec) {
         abstain = true;
         reason = `Insufficient lexical (${(lexicalCoverage * 100).toFixed(0)}%) and vector (${topVectorSim.toFixed(3)}) grounding.`;
       }
     } else {
       // Hash-fallback calibration: require >=25% lexical coverage unless vector cosine is strong
-      if (lexicalCoverage < 0.25 && topVectorSim < 0.40) {
+      if (lexicalCoverage < th.fallback.minLex && topVectorSim < th.fallback.minVec) {
         abstain = true;
         reason = `Low lexical coverage (${(lexicalCoverage * 100).toFixed(0)}%) and weak fallback vector similarity (vec=${topVectorSim.toFixed(3)}).`;
       } else if (lexicalCoverage === 0 && topBm25Score === 0) {
@@ -540,17 +584,22 @@ function evaluateAbstainGate({
  */
 function selectBudgetedResults(ranked, profile, { limit, budget, explain }) {
   const quotas = profile.quotas || {};
+  const maxPerFilePass1 = 2;
   const picked = [];
   const seen = new Set();
   const kindCounts = Object.create(null);
+  const fileCounts = Object.create(null);
   let tokensUsed = 0;
 
-  // Pass 1: Respect per-kind caps for balanced coverage (preserving rank order)
+  // Pass 1: Respect per-kind caps & per-file diversity (max 2 chunks/file) for balanced coverage
   for (const item of ranked) {
     if (picked.length >= limit) break;
     const cap = quotas[item.chunk.kind] ?? 3;
     const cur = kindCounts[item.chunk.kind] || 0;
     if (cur >= cap) continue;
+    const fileKey = item.chunk.file || item.chunk.id;
+    const fCur = fileCounts[fileKey] || 0;
+    if (fCur >= maxPerFilePass1) continue;
 
     const est = estimateTokens(formatChunkPacketBlock(item, explain));
     if (picked.length > 0 && tokensUsed + est > budget) continue;
@@ -558,6 +607,7 @@ function selectBudgetedResults(ranked, profile, { limit, budget, explain }) {
     picked.push(item);
     seen.add(item.chunk.id);
     kindCounts[item.chunk.kind] = cur + 1;
+    fileCounts[fileKey] = fCur + 1;
     tokensUsed += est;
   }
 
@@ -589,8 +639,12 @@ async function runHybridRagQuery(options = {}) {
     limit = 12,
     budget = 2600,
     explain = false,
-    noRerank = false
+    noRerank = false,
+    tierWeights = null,
+    abstainThresholds = null
   } = options;
+
+  const activeWeights = { ...TIER_WEIGHTS, ...(tierWeights || {}) };
 
   const profile = SCOPE_PROFILES[scope];
   if (!profile) {
@@ -718,10 +772,10 @@ async function runHybridRagQuery(options = {}) {
   const fusedList = [];
   for (const cand of candidates.values()) {
     let rrf = 0;
-    if (cand.ranks.anchor) rrf += TIER_WEIGHTS.anchor / (RRF_K + cand.ranks.anchor);
-    if (cand.ranks.bm25) rrf += TIER_WEIGHTS.bm25 / (RRF_K + cand.ranks.bm25);
-    if (cand.ranks.vector) rrf += TIER_WEIGHTS.vector / (RRF_K + cand.ranks.vector);
-    if (cand.ranks.graph) rrf += TIER_WEIGHTS.graph / (RRF_K + cand.ranks.graph);
+    if (cand.ranks.anchor) rrf += activeWeights.anchor / (RRF_K + cand.ranks.anchor);
+    if (cand.ranks.bm25) rrf += activeWeights.bm25 / (RRF_K + cand.ranks.bm25);
+    if (cand.ranks.vector) rrf += activeWeights.vector / (RRF_K + cand.ranks.vector);
+    if (cand.ranks.graph) rrf += activeWeights.graph / (RRF_K + cand.ranks.graph);
     cand.rrfScore = Math.round(rrf * cand.evidenceWeight * 100000) / 100000;
     cand.finalScore = cand.rrfScore;
     fusedList.push(cand);
@@ -779,7 +833,8 @@ async function runHybridRagQuery(options = {}) {
     hasAnchorMatch: anchorHits.length > 0,
     vectorProvider,
     rerankerProvider,
-    noRerank
+    noRerank,
+    abstainThresholds
   });
 
   return {
@@ -837,7 +892,7 @@ function renderRagPacket(packet, explain = false) {
     }
     console.log(
       `> Action Required: Do NOT invent requirements, business rules, or locators from guesswork. ` +
-      `Verify live behavior via \`manual-qa-agent\` / probe script, refine query keywords, or ask the user.`
+      `Invoke read-only \`explorer-agent\` (for live UI/API fact-checking into \`context_docs/explorations/\`) or \`manual-qa-agent\`, refine query keywords, or ask the user.`
     );
     console.log('='.repeat(82) + '\n');
     return;
@@ -872,7 +927,7 @@ function renderRagPacket(packet, explain = false) {
       { title: '⚙️ MATCHED METHODS:', kinds: ['method'] },
       { title: '🗂️ TEST DATA & UTILITIES:', kinds: ['data', 'util'] },
       { title: '🧪 EXISTING AUTOMATED SCENARIOS (Deduplication Check):', kinds: ['test'] },
-      { title: '⚠️ APP GOTCHAS & DOMAIN NOTES:', kinds: ['gotcha', 'domain_doc'] }
+      { title: '⚠️ APP GOTCHAS, EXPLORATIONS & DOMAIN NOTES:', kinds: ['gotcha', 'exploration', 'domain_doc'] }
     ];
     for (const g of groups) {
       const items = packet.results.filter(r => g.kinds.includes(r.chunk.kind));
@@ -986,7 +1041,10 @@ if (require.main === module) {
 
 module.exports = {
   SCOPE_PROFILES,
+  TIER_WEIGHTS,
+  DEFAULT_ABSTAIN_THRESHOLDS,
   DUPLICATE_COSINE_THRESHOLD,
+  evaluateAbstainGate,
   runHybridRagQuery,
   evaluateAbstainGate,
   extractQueryAnchors

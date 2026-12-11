@@ -1,14 +1,12 @@
 {
   "metadata": {
     "corpusName": "docs",
-    "generatedAt": "2026-12-09T06:13:31.310Z",
+    "generatedAt": "2026-12-10T17:10:03.392Z",
     "generator": "Domain & Evidence Doc Chunker v1.0 (Phase 5.2)",
     "totalFilesScanned": 2,
     "totalChunks": 34,
-    "redactions": 1,
-    "redactionByRule": {
-      "inline_slash_credentials": 1
-    },
+    "redactions": 0,
+    "redactionByRule": {},
     "evidenceWeights": {
       "Active": 1,
       "Observed": 0.75,
@@ -251,8 +249,8 @@
       "startLine": 12,
       "endLine": 20,
       "signature": "[Active] Application Quirks, Timing & RCA Gotchas Memory Bank > 1. Authentication & Session Persistence",
-      "text": "## 1. Authentication & Session Persistence\n- **Symptom / Quirk**: Navigating directly to protected routes (e.g. `/admin`, `/temps`) triggers redirect to `/login` if session storage/cookies are invalid.\n- **Solution**:\n  - Fixtures and probe scripts read `.auth_cookies.json` to inject session cookies before `page.goto()`.\n  - If redirect to `/login` occurs, submit credentials (`qaengineer` / `[REDACTED_PASSWORD]`), wait for `page.waitForURL(/\\/(?!login).*/)`, and serialize updated cookies back to `.auth_cookies.json`.\n- **Reference Probe**: [scratch/probe-client-auth.ts](file:///Users/arunramalingam/Documents/GitHub/ctmq-automation-antigravity/scratch/probe-client-auth.ts)\n\n---",
-      "contentHash": "84119c7113763e96"
+      "text": "## 1. Authentication & Session Persistence\n- **Symptom / Quirk**: Navigating directly to protected routes (e.g. `/admin`, `/temps`) triggers redirect to `/login` if session storage/cookies are invalid.\n- **Solution**:\n  - Fixtures and probe scripts read `.auth_cookies.json` to inject session cookies before `page.goto()`.\n  - If redirect to `/login` occurs, submit credentials from `.env` (`$Staffing_USERNAME` / `$Staffing_PASSWORD`), wait for `page.waitForURL(/\\/(?!login).*/)`, and serialize updated cookies back to `.auth_cookies.json`.\n- **Reference Probe**: [scratch/probe-client-auth.ts](file:///Users/arunramalingam/Documents/GitHub/ctmq-automation-antigravity/scratch/probe-client-auth.ts)\n\n---",
+      "contentHash": "f434b882149fd8e5"
     },
     {
       "id": "context_docs/app_gotchas.md#2_table_loading_async_data_rows",

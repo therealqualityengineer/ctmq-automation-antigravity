@@ -78,8 +78,11 @@ function detectEvidenceTier(heading, body, defaultTier = 'Active') {
   if (/\bRefuted\s*:|\[Refuted\]/i.test(combined)) {
     return { evidenceTier: 'Refuted', evidenceWeight: EVIDENCE_TIERS.Refuted };
   }
-  if (/\bNeeds Verification\s*:|\[Needs Verification\]/i.test(combined)) {
+  if (/\bNeeds Verification\s*:|\[Needs Verification\]|\bProjected\s*:|\[Projected\]/i.test(combined)) {
     return { evidenceTier: 'Needs Verification', evidenceWeight: EVIDENCE_TIERS['Needs Verification'] };
+  }
+  if (/\bVerified\s*:|\[Verified\]/i.test(combined)) {
+    return { evidenceTier: 'Active', evidenceWeight: EVIDENCE_TIERS.Active };
   }
   if (/\bObserved\s*:|\[Observed\]/i.test(combined)) {
     return { evidenceTier: 'Observed', evidenceWeight: EVIDENCE_TIERS.Observed };
@@ -218,7 +221,10 @@ function discoverDocSources() {
 
   const explorationsDir = path.join(REPO_ROOT, 'context_docs', 'explorations');
   if (fs.existsSync(explorationsDir)) {
-    const files = fs.readdirSync(explorationsDir).filter(f => f.endsWith('.md')).sort();
+    const files = fs
+      .readdirSync(explorationsDir)
+      .filter(f => f.endsWith('.md') && f.toLowerCase() !== 'readme.md')
+      .sort();
     for (const file of files) {
       sources.push({
         relPath: path.join('context_docs', 'explorations', file),

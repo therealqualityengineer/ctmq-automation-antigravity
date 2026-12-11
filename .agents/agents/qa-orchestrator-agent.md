@@ -147,7 +147,7 @@ Emit milestone check-in:
        ```bash
        npm run rag:query -- --scope planning --ticket {TicketNumber} "<summary & domain keywords>"
        ```
-     - Respect the `ABSTAIN` gate if ungrounded.
+     - Respect the `ABSTAIN` gate if ungrounded (invoke read-only `explorer-agent` to capture `Verified:` live evidence into `context_docs/explorations/` and re-index Corpus 2 rather than guessing).
      - Emit telemetry:
        ```bash
        npm run telemetry:emit -- --ticket {TicketNumber} --agent plan-agent --stage DEFINE --step blueprint-read --status passed --artifact "context_docs/application_knowledge.md" --message "Grounded requirements via Plan-Scoped Hybrid RAG (--scope planning)"

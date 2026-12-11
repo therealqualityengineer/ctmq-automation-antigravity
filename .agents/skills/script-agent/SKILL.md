@@ -72,7 +72,7 @@ This automatically fuses **Anchor Exact Matches + BM25F + local `int8` vectors (
 
 Evaluate the returned grounded RAG packet:
 1. **Calibrated `ABSTAIN` Safety Gate**:
-   - If `rag:query` emits `## ABSTAIN - THIS PACKET IS NOT GROUNDED`, **never guess selectors, fixtures, or routes**. Refine query terms once if needed; if still ungrounded (e.g., brand-new module), rely strictly on `test-plans/{JiraTicket}-manual-report.md` from `manual-qa-agent` and/or a targeted `scratch/` DOM probe.
+   - If `rag:query` emits `## ABSTAIN - THIS PACKET IS NOT GROUNDED`, **never guess selectors, fixtures, or routes**. Refine query terms once if needed; if still ungrounded (e.g., brand-new module or ambiguous DOM/API contract), invoke read-only **`explorer-agent`** (`.agents/skills/explorer-agent/SKILL.md`) to capture `Verified:` ground truth into `context_docs/explorations/` and re-index Corpus 2, and/or rely strictly on `test-plans/{JiraTicket}-manual-report.md` from `manual-qa-agent`.
 2. **Existing Test Scenarios & Semantic Duplicate Alerts (`cosine >= 0.85`)**:
    - Review every existing test scenario and **`🚨 POTENTIAL SEMANTIC DUPLICATES`** alert returned by `rag:query`.
    - Compare each Jira test case from `plan-agent` against the existing suite.
