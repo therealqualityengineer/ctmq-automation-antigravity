@@ -31,7 +31,7 @@ Polish the existing CTMQ Login page by adding the approved CTMQ logo as a local 
 | TC-14 | Negative | Server failure (500) and network disconnect recovery | 1. Intercept `POST /api/auth/login` to return HTTP 500 or simulate network error.<br>2. Attempt login.<br>3. Observe feedback and retry availability. | Error message displays "Something went wrong. Please try again."; Log In button resets to enabled state allowing retry. | Negative & Error Handling | Automated (PASSED) |
 
 ### Required Test Data
-- **Valid Staffing Admin User**: `username: process.env.Staffing_USERNAME || 'qaengineer'`, `password: process.env.Staffing_PASSWORD || 'Varshini@99'`
+- **Valid Staffing Admin User**: `username: process.env.Staffing_USERNAME`, `password: process.env.Staffing_PASSWORD` (loaded from `.env`)
 - **Invalid User**: `username: 'invalid_user_antigravity@test.com'`, `password: 'WrongPassword!'`
 - **Inactive User**: `username: 'inactive_staffing_user'`, `password: 'Password123!'`
 - **Logo Asset**: `/assets/ctmq-logo.png`

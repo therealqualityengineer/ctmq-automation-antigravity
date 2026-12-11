@@ -31,7 +31,7 @@ Add and verify the `+ Add User` button on the Admin → User Manager page (`/adm
 | TC-14 | Edge | Button behavior boundary isolation (no unintended mutations) | 1. Navigate to `/admin/users`.<br>2. Inspect network activity while interacting with page.<br>3. Verify button does not trigger rogue API mutations or backend errors. | Button adheres strictly to CTMQ-5 scope; no extraneous backend API calls or unhandled exceptions occur. | Error Guessing | Automated (PASSED) |
 
 ### Required Test Data
-- **Staffing Admin User**: `username: process.env.Staffing_USERNAME || 'qaengineer'`, `password: process.env.Staffing_PASSWORD || 'Varshini@99'`
+- **Staffing Admin User**: `username: process.env.Staffing_USERNAME`, `password: process.env.Staffing_PASSWORD` (loaded from `.env`)
 - **Target URL**: `/admin/users`
 - **Button Label**: `Add User` (with SVG icon)
 - **Styling Classes**: `bg-blue-600`, `hover:bg-blue-700`, `rounded-lg`, `px-4`, `py-2`, `text-white`

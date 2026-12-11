@@ -13,7 +13,7 @@ This living register records practical DOM quirks, timing workarounds, locator p
 - **Symptom / Quirk**: Navigating directly to protected routes (e.g. `/admin`, `/temps`) triggers redirect to `/login` if session storage/cookies are invalid.
 - **Solution**:
   - Fixtures and probe scripts read `.auth_cookies.json` to inject session cookies before `page.goto()`.
-  - If redirect to `/login` occurs, submit credentials (`qaengineer` / `Varshini@99`), wait for `page.waitForURL(/\/(?!login).*/)`, and serialize updated cookies back to `.auth_cookies.json`.
+  - If redirect to `/login` occurs, submit credentials from `.env` (`$Staffing_USERNAME` / `$Staffing_PASSWORD`), wait for `page.waitForURL(/\/(?!login).*/)`, and serialize updated cookies back to `.auth_cookies.json`.
 - **Reference Probe**: [scratch/probe-client-auth.ts](file:///Users/arunramalingam/Documents/GitHub/ctmq-automation-antigravity/scratch/probe-client-auth.ts)
 
 ---

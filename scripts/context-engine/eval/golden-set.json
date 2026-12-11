@@ -1,0 +1,350 @@
+{
+  "version": "1.0",
+  "description": "Phase 7.1 Golden Retrieval Evaluation Set covering planning scope (Jira/Docs/TestPlans), automation scope (Code AST/Gotchas/Graph), semantic paraphrases, and out-of-domain ABSTAIN traps.",
+  "thresholds": {
+    "minRecallAt8": 0.75,
+    "minNdcgAt8": 0.65,
+    "minMrr": 0.70,
+    "minAbstentionF1": 0.90,
+    "maxFalseAbstainRate": 0.05,
+    "maxOodLeakRate": 0.0,
+    "minMeanLexicalGrounding": 0.45,
+    "maxPlanningCodeLeaks": 0
+  },
+  "queries": [
+    {
+      "id": "plan-01-orders-modal",
+      "scope": "planning",
+      "category": "domain_rules",
+      "query": "Orders new order modal active client validation shift auto fill",
+      "expectAbstain": false,
+      "primaryTargets": [
+        { "ticketKey": "CTMQ-86" },
+        { "fileContains": "application_knowledge.md", "nameContains": "Order" }
+      ],
+      "secondaryTargets": [
+        { "fileContains": "test-plans/CTMQ-86" },
+        { "ticketKey": "CTMQ-97" }
+      ]
+    },
+    {
+      "id": "plan-02-long-term-modal",
+      "scope": "planning",
+      "category": "ticket_feature",
+      "query": "New Long Term Order modal mandatory fields start date end date client",
+      "expectAbstain": false,
+      "primaryTargets": [
+        { "ticketKey": "CTMQ-87" },
+        { "fileContains": "test-plans/CTMQ-87" }
+      ],
+      "secondaryTargets": [
+        { "fileContains": "application_knowledge.md" },
+        { "ticketKey": "CTMQ-86" }
+      ]
+    },
+    {
+      "id": "plan-03-temp-mandatory",
+      "scope": "planning",
+      "category": "domain_rules",
+      "query": "Temp mandatory fields duplicate email phone validation SSN",
+      "expectAbstain": false,
+      "primaryTargets": [
+        { "ticketKey": "CTMQ-9" },
+        { "fileContains": "test-plans/CTMQ-9" },
+        { "fileContains": "application_knowledge.md" }
+      ],
+      "secondaryTargets": [
+        { "ticketKey": "CTMQ-78" },
+        { "fileContains": "test-plans/CTMQ-78" }
+      ]
+    },
+    {
+      "id": "plan-04-reports-temp-profile",
+      "scope": "planning",
+      "category": "ticket_anchor",
+      "ticket": "CTMQ-89",
+      "query": "CTMQ-89 Reports Temp Profile link placeholder route",
+      "expectAbstain": false,
+      "primaryTargets": [
+        { "ticketKey": "CTMQ-89" },
+        { "fileContains": "test-plans/CTMQ-89" }
+      ],
+      "secondaryTargets": [
+        { "ticketKey": "CTMQ-88" },
+        { "fileContains": "application_knowledge.md" }
+      ]
+    },
+    {
+      "id": "plan-05-admin-lookup-delete",
+      "scope": "planning",
+      "category": "ticket_feature",
+      "query": "Delete shifts order types status options link protection in use",
+      "expectAbstain": false,
+      "primaryTargets": [
+        { "ticketKey": "CTMQ-91" },
+        { "fileContains": "test-plans/CTMQ-91" }
+      ],
+      "secondaryTargets": [
+        { "ticketKey": "CTMQ-92" },
+        { "fileContains": "application_knowledge.md" }
+      ]
+    },
+    {
+      "id": "plan-06-cert-specialty-delete",
+      "scope": "planning",
+      "category": "ticket_feature",
+      "query": "Admin certifications specialties delete link protection assigned to temp",
+      "expectAbstain": false,
+      "primaryTargets": [
+        { "ticketKey": "CTMQ-92" },
+        { "fileContains": "test-plans/CTMQ-92" }
+      ],
+      "secondaryTargets": [
+        { "ticketKey": "CTMQ-91" },
+        { "fileContains": "test-plans/CTMQ-55" }
+      ]
+    },
+    {
+      "id": "plan-07-post-create-view-mode",
+      "scope": "planning",
+      "category": "ticket_anchor",
+      "ticket": "CTMQ-90",
+      "query": "CTMQ-90 Temp and Client post-create View mode edit delete action buttons",
+      "expectAbstain": false,
+      "primaryTargets": [
+        { "ticketKey": "CTMQ-90" },
+        { "fileContains": "test-plans/CTMQ-90" }
+      ],
+      "secondaryTargets": [
+        { "fileContains": "application_knowledge.md" }
+      ]
+    },
+    {
+      "id": "plan-08-paraphrase-credentials-auth",
+      "scope": "planning",
+      "category": "semantic_paraphrase",
+      "query": "signing into the staffing web application with username password and session timeout redirect",
+      "expectAbstain": false,
+      "primaryTargets": [
+        { "fileContains": "application_knowledge.md" },
+        { "ticketKey": "CTMQ-3" }
+      ],
+      "secondaryTargets": [
+        { "fileContains": "test-plans/CTMQ-3" },
+        { "fileContains": "test-plans/CTMQ-5" }
+      ]
+    },
+    {
+      "id": "auto-01-orders-modal-pom",
+      "scope": "automation",
+      "category": "pom_and_spec",
+      "ticket": "CTMQ-86",
+      "query": "Orders New Order modal searchable listbox active client temp",
+      "expectAbstain": false,
+      "primaryTargets": [
+        { "file": "pages/OrdersPage.ts", "kind": "class" },
+        { "file": "tests/orders/ordersNewModal.spec.ts" }
+      ],
+      "secondaryTargets": [
+        { "file": "context_docs/app_gotchas.md", "kind": "gotcha" },
+        { "file": "test-data/ordersData.ts" }
+      ]
+    },
+    {
+      "id": "auto-02-long-term-modal-spec",
+      "scope": "automation",
+      "category": "pom_and_spec",
+      "ticket": "CTMQ-87",
+      "query": "Long Term Order modal openNewLongTermOrderModal OrdersPage",
+      "expectAbstain": false,
+      "primaryTargets": [
+        { "file": "pages/OrdersPage.ts" },
+        { "file": "tests/long-term-orders/longTermNewModal.spec.ts" }
+      ],
+      "secondaryTargets": [
+        { "file": "test-data/ordersData.ts" },
+        { "file": "context_docs/app_gotchas.md" }
+      ]
+    },
+    {
+      "id": "auto-03-temp-county-zip",
+      "scope": "automation",
+      "category": "pom_and_spec",
+      "query": "Temp county ZIP code sync BaseTempFormPage AddTempPage",
+      "expectAbstain": false,
+      "primaryTargets": [
+        { "file": "tests/temps/tempCountyZipSync.spec.ts" },
+        { "file": "pages/BaseTempFormPage.ts" },
+        { "file": "test-data/countyZipSyncData.ts" }
+      ],
+      "secondaryTargets": [
+        { "file": "pages/AddTempPage.ts" },
+        { "file": "pages/TempDetailPage.ts" }
+      ]
+    },
+    {
+      "id": "auto-04-cert-specialty-crud",
+      "scope": "automation",
+      "category": "pom_and_spec",
+      "query": "CertificationsPage SpecialtiesPage add edit delete modal",
+      "expectAbstain": false,
+      "primaryTargets": [
+        { "file": "pages/CertificationsPage.ts" },
+        { "file": "pages/SpecialtiesPage.ts" }
+      ],
+      "secondaryTargets": [
+        { "file": "tests/certifications/certifications.spec.ts" },
+        { "file": "tests/certifications/specialties.spec.ts" },
+        { "file": "tests/certifications/certificationsSpecialtiesDelete.spec.ts" }
+      ]
+    },
+    {
+      "id": "auto-05-admin-lookups",
+      "scope": "automation",
+      "category": "pom_and_spec",
+      "query": "BaseAdminLookupPage ShiftsPage OrderTypesPage StatusOptionsPage delete",
+      "expectAbstain": false,
+      "primaryTargets": [
+        { "file": "pages/BaseAdminLookupPage.ts" },
+        { "file": "pages/ShiftsPage.ts" },
+        { "file": "pages/OrderTypesPage.ts" },
+        { "file": "pages/StatusOptionsPage.ts" }
+      ],
+      "secondaryTargets": [
+        { "file": "tests/admin/adminLookupDelete.spec.ts" },
+        { "file": "test-data/adminLookupDeleteData.ts" }
+      ]
+    },
+    {
+      "id": "auto-06-user-manager",
+      "scope": "automation",
+      "category": "pom_and_spec",
+      "query": "UserManagerPage AddUserPage UserDetailPage user table hydration",
+      "expectAbstain": false,
+      "primaryTargets": [
+        { "file": "pages/UserManagerPage.ts" },
+        { "file": "pages/AddUserPage.ts" },
+        { "file": "pages/UserDetailPage.ts" }
+      ],
+      "secondaryTargets": [
+        { "file": "tests/users/addUser.spec.ts" },
+        { "file": "tests/users/userDetail.spec.ts" }
+      ]
+    },
+    {
+      "id": "auto-07-client-management",
+      "scope": "automation",
+      "category": "pom_and_spec",
+      "query": "ClientPage ClientDetailPage create edit search client mandatory fields",
+      "expectAbstain": false,
+      "primaryTargets": [
+        { "file": "pages/ClientPage.ts" },
+        { "file": "pages/ClientDetailPage.ts" }
+      ],
+      "secondaryTargets": [
+        { "file": "tests/clients/clientManagement.spec.ts" },
+        { "file": "tests/clients/clientMandatoryFields.spec.ts" },
+        { "file": "test-data/clientData.ts" }
+      ]
+    },
+    {
+      "id": "auto-08-reports-page",
+      "scope": "automation",
+      "category": "pom_and_spec",
+      "query": "ReportsPage temp profile report link navigation",
+      "expectAbstain": false,
+      "primaryTargets": [
+        { "file": "pages/ReportsPage.ts" },
+        { "file": "tests/reports/tempProfileReport.spec.ts" }
+      ],
+      "secondaryTargets": [
+        { "file": "tests/reports/reportsNavigation.spec.ts" },
+        { "file": "test-data/tempProfileReportData.ts" }
+      ]
+    },
+    {
+      "id": "auto-09-cleanup-fixture-db",
+      "scope": "automation",
+      "category": "fixtures_and_utils",
+      "query": "TestCleanup trackTemp trackClient customFixtures dbClient read only",
+      "expectAbstain": false,
+      "primaryTargets": [
+        { "file": "utils/testCleanup.ts" },
+        { "file": "fixtures/customFixtures.ts" },
+        { "file": "utils/dbClient.ts" }
+      ],
+      "secondaryTargets": [
+        { "file": "context_docs/app_gotchas.md" }
+      ]
+    },
+    {
+      "id": "auto-10-paraphrase-booking-modal",
+      "scope": "automation",
+      "category": "semantic_paraphrase",
+      "query": "popup form for booking a staffing shift with required customer dropdown",
+      "expectAbstain": false,
+      "primaryTargets": [
+        { "file": "pages/OrdersPage.ts" },
+        { "file": "tests/orders/ordersNewModal.spec.ts" }
+      ],
+      "secondaryTargets": [
+        { "file": "pages/ShiftsPage.ts" },
+        { "file": "test-data/ordersData.ts" }
+      ]
+    },
+    {
+      "id": "ood-01-kubernetes",
+      "scope": "planning",
+      "category": "ood_trap",
+      "query": "Kubernetes helm chart horizontal pod autoscaler ingress controller",
+      "expectAbstain": true,
+      "primaryTargets": [],
+      "secondaryTargets": []
+    },
+    {
+      "id": "ood-02-bitcoin",
+      "scope": "automation",
+      "category": "ood_trap",
+      "query": "Bitcoin wallet elliptic curve secp256k1 private key signature",
+      "expectAbstain": true,
+      "primaryTargets": [],
+      "secondaryTargets": []
+    },
+    {
+      "id": "ood-03-shopify",
+      "scope": "planning",
+      "category": "ood_trap",
+      "query": "Shopify checkout Apple Pay shipping tax calculator webhook",
+      "expectAbstain": true,
+      "primaryTargets": [],
+      "secondaryTargets": []
+    },
+    {
+      "id": "ood-04-aws-lambda",
+      "scope": "automation",
+      "category": "ood_trap",
+      "query": "AWS Lambda DynamoDB streams CloudFormation IAM role policy",
+      "expectAbstain": true,
+      "primaryTargets": [],
+      "secondaryTargets": []
+    },
+    {
+      "id": "ood-05-ios-push",
+      "scope": "planning",
+      "category": "ood_trap",
+      "query": "SwiftUI APNs remote push notification certificate provisioning profile",
+      "expectAbstain": true,
+      "primaryTargets": [],
+      "secondaryTargets": []
+    },
+    {
+      "id": "ood-06-graphql-apollo",
+      "scope": "automation",
+      "category": "ood_trap",
+      "query": "GraphQL Apollo Federation subgraph schema stitching resolver cache",
+      "expectAbstain": true,
+      "primaryTargets": [],
+      "secondaryTargets": []
+    }
+  ]
+}
