@@ -8,6 +8,7 @@ node_modules/
 .auth_cookies.json
 /blob-report/
 /playwright-merged-report/
+.ci-shard-plan.json
 *.log
 .DS_Store
 /scratch/

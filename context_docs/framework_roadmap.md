@@ -1,7 +1,7 @@
-# CTMQ Antigravity Automation Framework — Master Roadmap (v3.4)
+# CTMQ Antigravity Automation Framework — Master Roadmap (v4.0 — Complete)
 
-> **Current Status — Phases 0–9 ✅ Complete (9.1 + 9.2 + 9.3 + 9.4 ✅) | Phase 10 Final Milestone Ready:**
-> Phases **0–9** are complete and operational — including **Phase 9** (**Worker-Safe Auth `setup` Project & Immutable `.auth/` StorageState + Duration-Balanced Greedy LPT Sharding + Blob Report Merger `merge.config.ts` + Extended `@critical`/`@module:*` Tag Matrix + Dockerized Playwright Runtime**). Final remaining milestone: **Phase 10 (Upgrade `Jenkinsfile` with Docker agent, `ctx:gate` stage, RAG PR Impact selection, parallel shards & notifications)**.
+> **Current Status — All Phases 0–10 ✅ 100% Complete:**
+> Every milestone on the CTMQ Antigravity Roadmap (**Phases 0–10**) is built, verified, and operational — spanning Playwright POM & Hybrid API Seeding (`api/`), 7 specialized Agent Skills & Orchestrators, 3-Corpus Hybrid RAG + ONNX `int8` Vectors + Cross-Encoder Reranker + `ABSTAIN` Gate + Golden Eval Grounding Guard, Mechanical Fail-Closed Gates (`ctx:gate`), Self-Heal Governor + Experience Store + Selector Bandit, QA-SDLC Live Dashboard Intelligence UI (`:5174`), Worker-Safe Auth + LPT Sharding + Docker Runtime, and the full 6-stage **Phase 10 Jenkins CI/CD Pipeline** (Docker, `ctx:gate`, RAG PR Impact selection, parallel shards + blob merge, headless CI triage, and Slack/Jira notifications).
 
 ---
 
@@ -66,7 +66,7 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-    subgraph DONE["COMPLETED (Phases 0–9)"]
+    subgraph DONE["ALL PHASES COMPLETE (Phases 0–10 ✅)"]
         P0["Phase 0\nPlaywright POM"] --> P1["Phase 1\nAgent Skills +\nJira MCP"]
         P1 --> P2["Phase 2\nBlueprint &\nGotchas"]
         P2 --> P3["Phase 3\nTS AST Chunker &\nKeyword Corpus"]
@@ -76,13 +76,8 @@ flowchart LR
         P6 --> P7["Phase 7\nEvals + Grounding Guard,\nexplorer-agent &\nctx:gate Validators"]
         P7 --> P8["Phase 8\nHeal Governor, Bandit,\nCounter-Examples, Intel UI\n& API Seeding"]
         P8 --> P9["Phase 9\nWorker-Safe Auth,\nLPT Sharding, Blob Merge\n& Docker Runtime"]
+        P9 --> P10["Phase 10\nJenkins Docker + ctx:gate,\nRAG PR Impact, Parallel Shards\n& Notifications"]
     end
-
-    subgraph NEXT["FINAL MILESTONE (Phase 10)"]
-        P10["Phase 10 (Partial ✅)\nJenkins Docker + ctx:gate,\nRAG PR Impact, Parallel Shards\n& Notifications"]
-    end
-
-    P9 --> P10
 ```
 
 ---
@@ -195,24 +190,27 @@ flowchart LR
 
 ---
 
-### Phase 10 — 🟨 Partial (~40% Complete): Jenkins CI/CD Pipeline, RAG PR Impact Gating & Unified Reporting
-**Why (Final Milestone):** Automates quality verification on every PR and nightly schedule with fast feedback, parallel execution, and centralized reporting.
+### Phase 10 — ✅ Complete: Jenkins CI/CD Pipeline, RAG PR Impact Gating, Parallel Shards & Unified Notifications
+**Why (Solved):** Every PR, merge, manual run, and nightly regression now runs through a 6-stage fail-closed CI pipeline with fast RAG PR Impact test selection, parallel duration-balanced LPT shards, unified Monocart/JUnit reporting, headless CI failure triage, and Slack/Jira notifications.
 
 ```mermaid
 flowchart TD
-    T["Jenkins Trigger\nPR / Merge to main / Nightly / Manual Params"] --> S1["Stage 1: Docker Agent, Checkout & Auth Setup"]
-    S1 --> S2["Stage 2: Fail-Closed Gate (<30s)\nnpx tsc --noEmit + npm run ctx:gate"]
-    S2 --> S3["Stage 3: Smart Test Selection\nPR: RAG Git-Diff affected-specs + @smoke\nNightly: Full @regression"]
-    S3 --> S4["Stage 4: Parallel Sharded Execution\nShard 1/N .. N/N -> Blob Reports"]
-    S4 --> S5["Stage 5: Unified Merge & AI Triage\nHTML + JUnit XML + Failure Classification"]
-    S5 --> S6["Stage 6: Publish & Notify\nJUnit Trends + HTML Report + Traces + Slack/Jira"]
+    T["Jenkins Trigger\nPR / Merge to main / Nightly / Manual Params"] --> S1["Stage 1: Build Info, npm ci & Optional Docker Image"]
+    S1 --> S2["Stage 2: Fail-Closed Quality Gate (<30s)\ntsc + npm run ctx:gate + npm run triage:check-diff"]
+    S2 --> S3["Stage 3: Staging Wake-Up, auth:setup & Smart Selection\nselect-tests.js (PR Impact git-diff / Tag / Nightly)"]
+    S3 --> S4["Stage 4: Parallel Sharded Execution\nShard 1/N .. N/N (run-shard.js) -> Blob Reports"]
+    S4 --> S5["Stage 5: Unified Blob Merge & Headless CI Triage\nreport:merge + triage:analyze"]
+    S5 --> S6["Stage 6: Safe Post-Order Publish & Notify\nJUnit -> Monocart HTML -> Archive -> notify.js (Slack/Jira)"]
 ```
 
-**Completed Ahead of Schedule:**
-- ✅ Parameterized [`Jenkinsfile`](../Jenkinsfile) (`ENVIRONMENT`, `RUN_MODE`, `TAG`, `SPEC_PATH`, `TEST_FILTER`, `WORKERS`, `RETRIES`, `HEADLESS`) with Render staging wake-up, JUnit XML publishing, Monocart HTML report publishing, and archived `reports/test-summary.md`.
+**Completed Deliverables:**
+1. **✅ Smart CI Test Selector (`scripts/ci/select-tests.js`)**: Resolves `PR Impact (RAG Git-Diff + @smoke)` via `affected-specs.js` + `@critical` guardrails, supports `By Tag`, `By Spec / Folder`, `By Test Name / Ticket (Grep)`, `Nightly Full Regression`, and `All Tests`, and writes duration-balanced `.ci-shard-plan.json`.
+2. **✅ CI Shard Executor (`scripts/ci/run-shard.js`)**: Executes each shard natively or inside the Phase 9 Docker container (`USE_DOCKER=true` with read-only `.auth:ro` mount and `PW_BLOB_REPORT=true`).
+3. **✅ Unified CI Notifier (`scripts/ci/notify.js`)**: Dispatches Slack Block Kit & Jira Cloud ADF summaries combining `reports/test-summary.json` + `reports/triage-report.json` with safe graceful no-op when unconfigured.
+4. **✅ Upgraded 6-Stage [`Jenkinsfile`](../Jenkinsfile)**: Wires Docker toggle, Stage 2 fail-closed `ctx:gate` + `triage:check-diff`, worker-safe `auth:setup`, parallel LPT sharding, unified blob merge, headless CI failure triage, and safe post-action ordering (`junit` → `publishHTML` → `archiveArtifacts` → `notify.js`).
+   - Verified end-to-end by `scripts/verify/verify-phase10.js` (`5/5` checks passed).
 
-**Remaining Deliverables:**
-- Upgrade [`Jenkinsfile`](../Jenkinsfile) with Docker agent execution, fail-closed `npx tsc --noEmit && npm run ctx:gate` stage, RAG git-diff PR impact test selection (`npm run graph:affected -- --git-diff`), parallel sharded stages + blob merge, automated CI failure triage attachment, and Slack/Jira notifications (with safe reporter ordering).
+**Commands:** `npm run ci:select`, `npm run ci:run-shard`, `npm run ci:notify -- --dry-run`, `npm run phase10:verify`
 
 ---
 
@@ -225,4 +223,4 @@ flowchart TD
 | **Milestone 3** | **Phase 7**: Golden Eval Suite + Grounding Guard + `explorer-agent` + `npm run ctx:gate` | ✅ Complete |
 | **Milestone 4** | **Phase 8**: Heal Governor + Headless CI Triage + Selector Bandit + Auto Counter-Examples + Live Dashboard Intelligence + Hybrid API Seeding (`api/`) | ✅ Complete |
 | **Milestone 5** | **Phase 9**: Worker-Safe Auth (`setup` + `.auth/`) + LPT Sharding + Blob Merge + Extended Tags + Docker Runtime | ✅ Complete |
-| **Milestone 6** | **Phase 10**: Jenkins CI/CD (`Jenkinsfile`) upgrades — Docker, `ctx:gate`, RAG PR Impact, Parallel Shards & Notifications | 🟨 Partial (base parameterized `Jenkinsfile` done) |
+| **Milestone 6** | **Phase 10**: Jenkins CI/CD (`Jenkinsfile`) upgrades — Docker, `ctx:gate`, RAG PR Impact, Parallel Shards, Headless Triage & Notifications | ✅ Complete |
