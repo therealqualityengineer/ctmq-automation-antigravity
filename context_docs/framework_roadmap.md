@@ -1,7 +1,7 @@
-# CTMQ Antigravity Automation Framework — Master Roadmap (v3.2)
+# CTMQ Antigravity Automation Framework — Master Roadmap (v3.3)
 
-> **Current Status — Phases 0–7 ✅ Complete (7.1 + 7.2 + 7.3 ✅) | Selected Phase 8–10 Capabilities Pulled Forward:**
-> Phases **0–7** are complete and operational — including **Phase 7** (**24-Query Golden Retrieval Eval Suite + Lexical Grounding Guard + RRF Weight & ABSTAIN Sweeps + Strictly Read-Only `explorer-agent` + Mechanical Fail-Closed Gate `npm run ctx:gate`**), alongside early-delivered Phase 8–10 capabilities (**`triage-agent`**, **Monocart Reporter + `test-summary.json/.md`**, **`@smoke`/`@regression`/`@CTMQ` tag matrix**, **CI-ready `playwright.config.ts`**, **parameterized `Jenkinsfile`**, and **strictly read-only DB guardrails**). Next up: **Phase 8 remaining deliverables (Self-Heal Governor, Selector Bandit, Counter-Examples, Dashboard Analytics & API Seeding)** or **Phase 9 (Worker-Safe Auth, Playwright Sharding & Docker)**.
+> **Current Status — Phases 0–8 ✅ Complete (8.1 + 8.2 + 8.3 + 8.4 ✅) | Selected Phase 9–10 Capabilities Pulled Forward:**
+> Phases **0–8** are complete and operational — including **Phase 8** (**Self-Heal Governor + Assertion-Weakening Diff Guard + Headless CI Failure Triage + Auto-Captured Experience Store & Beta-Binomial Selector Bandit with `merge=union` + Live Dashboard Intelligence Tab + Hybrid REST API Seeding `api/` & `apiSeeder` Fixture**), alongside early-delivered Phase 9–10 capabilities (**`@smoke`/`@regression`/`@CTMQ` tag matrix**, **CI-ready `playwright.config.ts`**, **parameterized `Jenkinsfile`**, and **strictly read-only DB guardrails**). Next up: **Phase 9 (Worker-Safe Auth, Playwright Sharding + Blob Merge & Docker Runtime)** and **Phase 10 (Jenkins CI/CD upgrades)**.
 
 ---
 
@@ -9,10 +9,10 @@
 
 | Layer | What Is Built Today | Live Metrics / Files |
 | :--- | :--- | :--- |
-| **Layer 1 — Playwright Automation** | Domain-organized TypeScript POM (`tests/<module>/`), custom fixtures, test data, selective API-only cleanup, strictly read-only Neon DB guard (`utils/dbClient.ts`), Monocart + JUnit + telemetry reporters, `@smoke`/`@regression`/`@CTMQ-*` tags | `40` specs (`433` tests), `22` Page Objects (`552` methods), `42` fixtures, `7` utils, `33` test-data modules |
-| **Layer 2 — Agents & Skills** | Autonomous [`qa-orchestrator-agent`](../.agents/agents/qa-orchestrator-agent.md) + [`manual-qa-agent`](../.agents/agents/manual-qa-agent.md) + [`triage-agent`](../.agents/agents/triage-agent.md) + skills (`git-agent`, `plan-agent`, `explorer-agent`, `script-agent`, `jira-agent`, `manual-qa-agent`, `triage-agent`) + [`GEMINI.md`](../.agents/rules/GEMINI.md) | Role-scoped Hybrid RAG wired into `plan-agent` (`--scope planning`) & `script-agent` (`--scope automation`) + read-only `explorer-agent` on `ABSTAIN` + live Chrome manual QA + failure triage & Jira Bug reporting via Atlassian MCP |
-| **Layer 3 — Knowledge & Quality Gates (v3.2 — Hybrid RAG + Evals + Fail-Closed Gates)** | 3-Corpus Chunker + Secret Redaction (`redact.js`) + Shared-Tokenizer BM25F + Local ONNX `bge-small-en-v1.5` `int8` Vectors + Partitioned Knowledge Graph (`graph-structural.json`, `graph-tickets.json`) + `affected-specs.js` + 4-Tier RRF Hybrid RAG (`rag-query.js`) + Local ONNX `ms-marco-MiniLM-L-6-v2` Cross-Encoder Reranker + Calibrated `ABSTAIN` Gate + **24-Query Golden Eval Suite & Lexical Grounding Guard** + **Mechanical Fail-Closed Gate (`ctx:gate`)** | `1,858` total chunks (`660` Jira/Test Plans + `34` Docs + `1,164` Code), `1,858` `int8` vectors (`696.8 KB` binary), Graph: `198n/436e` structural + `249n/780e` tickets, Eval: `Recall@8=75.3%`, `nDCG@8=91.2%`, `MRR=89.8%`, `ABSTAIN F1=100%`, `ctx:gate`: `4/4` in `~235ms` |
-| **CI/CD & Observability** | Parameterized [`Jenkinsfile`](../Jenkinsfile) (tag/spec/grep/all modes, Render wake-up, JUnit + Monocart HTML + `test-summary.md` archiving) + real-time SSE **QA-SDLC Live Dashboard** (`http://127.0.0.1:5174`) | [`Jenkinsfile`](../Jenkinsfile), [`utils/monocartReport.ts`](../utils/monocartReport.ts), [`scripts/dashboard/server.js`](../scripts/dashboard/server.js), [`utils/telemetryReporter.ts`](../utils/telemetryReporter.ts) |
+| **Layer 1 — Playwright Automation** | Domain-organized TypeScript POM (`tests/<module>/`), custom fixtures (`apiSeeder` + `cleanup`), typed REST API seeding (`api/`), test data, strictly read-only Neon DB guard (`utils/dbClient.ts`), Monocart + JUnit + telemetry/learning reporters, `@smoke`/`@regression`/`@CTMQ-*` tags | `40` specs (`433` tests), `22` Page Objects (`580` methods), `43` fixtures, `5` `api/` modules, `7` utils, `33` test-data modules |
+| **Layer 2 — Agents & Skills** | Autonomous [`qa-orchestrator-agent`](../.agents/agents/qa-orchestrator-agent.md) + [`manual-qa-agent`](../.agents/agents/manual-qa-agent.md) + [`triage-agent`](../.agents/agents/triage-agent.md) + skills (`git-agent`, `plan-agent`, `explorer-agent`, `script-agent`, `jira-agent`, `manual-qa-agent`, `triage-agent`) + [`GEMINI.md`](../.agents/rules/GEMINI.md) | Role-scoped Hybrid RAG wired into `plan-agent` (`--scope planning`) & `script-agent` (`--scope automation`) + read-only `explorer-agent` on `ABSTAIN` + Self-Heal Governor (`maxHeals=3`, diff guard) + live Chrome manual QA + failure triage & Jira Bug reporting via Atlassian MCP |
+| **Layer 3 — Knowledge, Learning & Quality Gates (v3.3)** | 3-Corpus Chunker + Secret Redaction (`redact.js`) + Shared-Tokenizer BM25F + Local ONNX `bge-small-en-v1.5` `int8` Vectors + Partitioned Knowledge Graph + 4-Tier RRF Hybrid RAG + Cross-Encoder Reranker + Calibrated `ABSTAIN` Gate + **24-Query Golden Eval Suite & Lexical Grounding Guard** + **Mechanical Fail-Closed Gate (`ctx:gate`)** + **Experience Store (Wins + Counter-Examples) & Selector Bandit (`merge=union`)** | `1,907` total chunks (`660` Jira + `34` Docs + `1,213` Code), `1,907` `int8` vectors, Graph: `203n/436e` structural + `249n/780e` tickets, Eval: `Recall@8=75.3%`, `nDCG@8=91.2%`, `MRR=89.8%`, `ABSTAIN F1=100%`, Bandit: `285` indexed selectors (`86` rock-solid), `ctx:gate`: `4/4` |
+| **CI/CD & Observability** | Parameterized [`Jenkinsfile`](../Jenkinsfile) + headless CI triage (`scripts/triage/analyze-failures.js`) + real-time SSE **QA-SDLC Live Dashboard** (`http://127.0.0.1:5174`) with **Intelligence** tab (Jira Coverage, RAG Eval Trends, Flake Leaderboard, Selector Bandit) | [`Jenkinsfile`](../Jenkinsfile), [`utils/monocartReport.ts`](../utils/monocartReport.ts), [`scripts/dashboard/server.js`](../scripts/dashboard/server.js), [`utils/telemetryReporter.ts`](../utils/telemetryReporter.ts) |
 
 ---
 
@@ -66,7 +66,7 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-    subgraph DONE["COMPLETED (Phases 0–7)"]
+    subgraph DONE["COMPLETED (Phases 0–8)"]
         P0["Phase 0\nPlaywright POM"] --> P1["Phase 1\nAgent Skills +\nJira MCP"]
         P1 --> P2["Phase 2\nBlueprint &\nGotchas"]
         P2 --> P3["Phase 3\nTS AST Chunker &\nKeyword Corpus"]
@@ -74,14 +74,14 @@ flowchart LR
         P4 --> P5["Phase 5\n3-Corpus Chunking,\nBM25F & int8 Vectors"]
         P5 --> P6["Phase 6\nRole-Scoped Hybrid RAG,\nCross-Encoder, ABSTAIN\n& Knowledge Graph"]
         P6 --> P7["Phase 7\nEvals + Grounding Guard,\nexplorer-agent &\nctx:gate Validators"]
+        P7 --> P8["Phase 8\nHeal Governor, Bandit,\nCounter-Examples, Intel UI\n& API Seeding"]
     end
 
-    subgraph NEXT["REMAINING BUILD (Phases 8–10)"]
-        P8["Phase 8 (Partial ✅)\nHeal Governor, Bandit,\nCounter-Examples &\nAPI Seeding"] --> P9["Phase 9 (Partial ✅)\nPlaywright Sharding,\nWorker-Safe Auth &\nDocker Runtime"]
-        P9 --> P10["Phase 10 (Partial ✅)\nJenkins RAG PR Impact,\nParallel Shards &\nUnified Notifications"]
+    subgraph NEXT["REMAINING BUILD (Phases 9–10)"]
+        P9["Phase 9 (Partial ✅)\nPlaywright Sharding,\nWorker-Safe Auth &\nDocker Runtime"] --> P10["Phase 10 (Partial ✅)\nJenkins RAG PR Impact,\nParallel Shards &\nUnified Notifications"]
     end
 
-    P7 --> P8
+    P8 --> P9
 ```
 
 ---
@@ -154,17 +154,23 @@ flowchart LR
 
 ---
 
-### Phase 8 — 🟨 Partial (~20% Complete): Self-Heal Governor, Selector Bandit, Auto Counter-Examples & API Seeding
-**Why (Drawback Today):** Healing loops need hard brakes, learning loops need negative counter-examples (not just wins), and UI-only setup slows down large regression suites.
+### Phase 8 — ✅ Complete (8.1 + 8.2 + 8.3 + 8.4): Self-Heal Governor, Selector Bandit, Auto Counter-Examples, Dashboard Intelligence & API Seeding
+**Why (Solved):** Self-healing loops now have hard mechanical circuit-breakers & assertion-integrity guards; every test run captures both winning exemplars and failure counter-examples + Bayesian locator confidence; the live dashboard surfaces Jira coverage, RAG eval trends, flakes, and bandit rankings; and `api/` provides fast REST seeding paired with automatic `cleanup` LIFO teardown.
 
-**Completed Ahead of Schedule:**
-- ✅ Interactive AI Failure Triage & Self-Healing via [`triage-agent`](../.agents/agents/triage-agent.md) + Monocart Reporter failure summary (`reports/test-summary.json` / `reports/test-summary.md`).
+**Completed Deliverables:**
+1. **✅ Self-Heal Governor & Headless CI Failure Triage (`scripts/triage/heal-governor.js`, `scripts/triage/analyze-failures.js`) — *(Phase 8.1 Complete)***:
+   - Enforces `maxHealsPerRun: 3`, `maxHealMsPerRun: 300000`, `noProgressLimit: 2`, `quarantineThreshold: 3`, forbids healing `REAL_APP_BUG`, and mechanically blocks assertion downgrades/deletions, silent `.catch()`, `test.skip`/`fixme`/`only`, and hard sleeps `> 2000ms` via `npm run triage:check-diff`.
+   - `npm run triage:analyze` ingests `reports/test-summary.json`, classifies failures into `AUTOMATION_ISSUE`, `FLAKY_TEST`, `REAL_APP_BUG`, or `ENV_INFRA`, correlates with `graph-structural.json`, `app_gotchas.md`, and Experience Store history, and outputs `reports/triage-report.json` + `reports/triage-report.md`.
+2. **✅ Auto-Captured Experience Store & Selector Bandit (`scripts/triage/experience-store.js`, `utils/telemetryReporter.ts`, `.gitattributes`) — *(Phase 8.2 Complete)***:
+   - Wired into [`utils/telemetryReporter.ts`](../utils/telemetryReporter.ts) to auto-record content-addressed winning exemplars (`kind: 'win'`) AND failure/flake counter-examples (`kind: 'counter_example'`) into `.context/experience-store.jsonl`, plus Beta-Binomial/UCB1 per-page locator reliability into `.context/selector-bandit.jsonl` (`merge=union` in `.gitattributes`, secret-redacted).
+   - Wired `scripts/context-engine/eval-retrieval.js` to append eval history into `.context/rag-eval-history.jsonl`.
+3. **✅ Live Dashboard Intelligence Upgrade (`:5174` — `scripts/dashboard/server.js`, `public/index.html`, `public/app.js`, `public/styles.css`) — *(Phase 8.3 Complete)***:
+   - Added `/api/intelligence` + dedicated 4th **Intelligence** tab with **Jira Corpus Coverage**, **RAG Eval Trends & Grounding Guard**, **Flake Leaderboard & Self-Heal Governor**, and **Selector Bandit Confidence** panels.
+4. **✅ Hybrid REST API Seeding (`api/` + `apiSeeder` Fixture) — *(Phase 8.4 Complete)***:
+   - Added [`api/BaseApiClient.ts`](../api/BaseApiClient.ts), [`api/AdminLookupApi.ts`](../api/AdminLookupApi.ts), [`api/EntitiesApi.ts`](../api/EntitiesApi.ts), [`api/ApiSeeder.ts`](../api/ApiSeeder.ts), and `apiSeeder` fixture in [`fixtures/customFixtures.ts`](../fixtures/customFixtures.ts) (strictly REST API-only per Rule 0, auto-tracked in `TestCleanup`, indexed in Corpus 3 & checked by `lint-arch.js`).
+   - Verified end-to-end by `scripts/verify/verify-phase8.js` (`7/7` positive + negative tamper proofs).
 
-**Remaining Deliverables:**
-1. **Self-Heal Governor**: Enforces `maxHealsPerRun`, `maxHealMsPerRun`, `noProgressLimit`, and `quarantineThreshold: 3` while forbidding assertion weakening.
-2. **Auto-Captured Experience Store & Selector Bandit**: Wired into [`utils/telemetryReporter.ts`](../utils/telemetryReporter.ts) to auto-record **both winning exemplars AND failure counter-examples** + per-page locator reliability rankings (`merge=union`, content-addressed IDs).
-3. **Live Dashboard Intelligence Upgrade (`:5174`)**: Adds **Jira Corpus Coverage**, **RAG Eval Trends**, **Flake Leaderboard**, and **Selector Bandit Confidence** panels.
-4. **Headless CI Failure Triage Script (`scripts/triage/analyze-failures.js`)** + **Hybrid API Seeding (`api/`)** for fast entity setup/teardown (Orders, Temps, Clients, Users).
+**Commands:** `npm run triage:analyze`, `npm run triage:governor`, `npm run triage:check-diff`, `npm run bandit:sync`, `npm run bandit:summary`, `npm run phase8:verify`
 
 ---
 
@@ -213,6 +219,6 @@ flowchart TD
 | **Milestone 1** | **Phase 5**: 3-Corpus Chunker (Jira + Docs + Code) + BM25F + Local `int8` Vectors | ✅ Complete |
 | **Milestone 2** | **Phase 6**: Role-Scoped Hybrid RAG (`plan-agent` vs. `script-agent`) + Reranker + `ABSTAIN` + Knowledge Graph | ✅ Complete |
 | **Milestone 3** | **Phase 7**: Golden Eval Suite + Grounding Guard + `explorer-agent` + `npm run ctx:gate` | ✅ Complete |
-| **Milestone 4** | **Phase 8**: Heal Governor + Selector Bandit + Auto Counter-Examples + Live Dashboard + API Seeding | 🟨 Partial (`triage-agent` + Monocart done) |
+| **Milestone 4** | **Phase 8**: Heal Governor + Headless CI Triage + Selector Bandit + Auto Counter-Examples + Live Dashboard Intelligence + Hybrid API Seeding (`api/`) | ✅ Complete |
 | **Milestone 5** | **Phase 9**: Worker-Safe Auth + Playwright Sharding + Blob Merge + Docker | 🟨 Partial (tags + CI config done) |
 | **Milestone 6** | **Phase 10**: Jenkins CI/CD (`Jenkinsfile`) upgrades — Docker, `ctx:gate`, RAG PR Impact, Parallel Shards & Notifications | 🟨 Partial (base parameterized `Jenkinsfile` done) |

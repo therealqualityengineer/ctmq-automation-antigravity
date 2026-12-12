@@ -10,14 +10,32 @@ import fs from 'fs';
 import path from 'path';
 import { execSync } from 'child_process';
 
+interface ExperienceStoreModule {
+  recordExperience: (entry: Record<string, unknown>) => { written: boolean };
+  recordSelectorObservation: (obs: Record<string, unknown>) => { written: boolean };
+  extractLocatorsFromText: (text: string) => string[];
+}
+
+function loadExperienceStore(rootDir: string): ExperienceStoreModule | null {
+  try {
+    // eslint-disable-next-line @typescript-eslint/no-var-requires
+    return require(path.join(rootDir, 'scripts', 'triage', 'experience-store.js')) as ExperienceStoreModule;
+  } catch {
+    return null;
+  }
+}
+
 /**
- * Playwright Custom Reporter for QA-SDLC Live Dashboard.
+ * Playwright Custom Reporter for QA-SDLC Live Dashboard & Phase 8 Learning Stores.
  * Automatically streams Playwright test execution starts, passes, failures, and retries
- * into .context/telemetry/<TICKET>.jsonl so the Live Flow & Evaluation tabs update in real time.
+ * into .context/telemetry/<TICKET>.jsonl AND auto-captures winning exemplars,
+ * failure counter-examples, and Selector Bandit observations.
  */
 class TelemetryReporter implements Reporter {
   private rootDir: string;
   private telemetryDir: string;
+  private experienceStore: ExperienceStoreModule | null;
+  private runKey: string = '';
   private startTime: number = 0;
   private totalTests: number = 0;
   private passedTests: number = 0;
@@ -31,6 +49,7 @@ class TelemetryReporter implements Reporter {
   constructor() {
     this.rootDir = path.resolve(__dirname, '..');
     this.telemetryDir = path.join(this.rootDir, '.context', 'telemetry');
+    this.experienceStore = loadExperienceStore(this.rootDir);
   }
 
   private resolveBranch(): string {
@@ -80,7 +99,7 @@ class TelemetryReporter implements Reporter {
       if (!fs.existsSync(this.telemetryDir)) {
         fs.mkdirSync(this.telemetryDir, { recursive: true });
       }
-      const event = {
+      const event: Record<string, unknown> = {
         id: `pw_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
         timestamp: new Date().toISOString(),
         ticket: this.detectedTicket,
@@ -116,6 +135,7 @@ class TelemetryReporter implements Reporter {
 
   onBegin(_config: FullConfig, suite: Suite): void {
     this.startTime = Date.now();
+    this.runKey = new Date(this.startTime).toISOString().slice(0, 19);
     this.branch = this.resolveBranch();
     this.detectedTicket = this.resolveTicket(suite);
     const tests = suite.allTests();
@@ -169,6 +189,55 @@ class TelemetryReporter implements Reporter {
       message: `${result.status === 'passed' ? '✓' : '✗'} ${test.title} (${durationSec}s)`,
       artifacts: [relSpec]
     });
+
+    // Phase 8.2: Auto-capture winning exemplars, failure counter-examples & selector bandit signals
+    if (this.experienceStore && result.status !== 'skipped') {
+      try {
+        const errorText = (result.errors || [])
+          .map((e) => [e.message, e.stack].filter(Boolean).join('\n'))
+          .join('\n');
+        const stepTitles = (result.steps || []).map((s) => s.title || '').filter(Boolean);
+        const locators = this.experienceStore.extractLocatorsFromText(
+          `${errorText}\n${stepTitles.join('\n')}`
+        );
+
+        this.experienceStore.recordExperience({
+          spec: relSpec,
+          title: test.title,
+          suite: test.parent?.title || '',
+          tags: Array.isArray(test.tags) ? test.tags : [],
+          outcome: result.status,
+          retries: result.retry || 0,
+          durationMs: result.duration || 0,
+          errorText,
+          failedSteps: stepTitles.slice(-6),
+          locators,
+          runKey: this.runKey,
+          source: 'playwright-reporter'
+        });
+
+        const pageName = path.basename(relSpec, '.spec.ts');
+        const obsOutcome =
+          result.status === 'passed'
+            ? result.retry > 0
+              ? 'retry'
+              : 'success'
+            : 'failure';
+        for (const selector of locators.slice(0, 10)) {
+          this.experienceStore.recordSelectorObservation({
+            page: pageName,
+            spec: relSpec,
+            selector,
+            outcome: obsOutcome,
+            durationMs: result.duration || 0,
+            runKey: this.runKey,
+            source: 'playwright-reporter'
+          });
+        }
+      } catch {
+        // Never fail test run due to learning-store I/O
+      }
+    }
   }
 
   onEnd(result: FullResult): void {

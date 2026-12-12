@@ -41,8 +41,11 @@ These rules govern how AI agents generate test plans and automation code in this
   - **Never use blind global auto-delete**: entities linked to Orders, Long-Term Orders, or Temps are protected by business-rule dependency guards; tests verifying protected-delete behavior must only track records that are safe to delete (or delete child records first).
 
 ## 2. Assertion & Verification Principles
-- **Never weaken assertions**: An assertion must verify genuine business intent. Do not replace strict assertions with loose checks (e.g. `toBeTruthy()`) just to force a pass.
+- **Assertion Integrity & Self-Heal Governor (`scripts/triage/heal-governor.js`)**:
+  - **Never weaken assertions**: An assertion must verify genuine business intent. Do not replace strict assertions with loose checks (e.g. `toBeTruthy()`) just to force a pass.
+  - All self-healing loops (`script-agent`, `triage-agent`) are governed by `maxHealsPerRun: 3`, `maxHealMsPerRun: 300000`, `noProgressLimit: 2`, `quarantineThreshold: 3`, and the mechanical diff guard (`npm run triage:check-diff`).
 - **Explicit Waits**: Prefer web-first assertions (e.g., `await expect(locator).toBeVisible()`) over arbitrary `page.waitForTimeout()`.
+- **Hybrid API Seeding (`api/` + `apiSeeder` Fixture)**: Prefer `apiSeeder` from `fixtures/customFixtures.ts` (`api/ApiSeeder.ts`) for fast REST prerequisite setup paired with automatic `cleanup` LIFO teardown (strictly REST API-only per Rule 0).
 
 ## 3. Locator Best Practices
 - Prefer user-facing locators: `page.getByRole()`, `page.getByLabel()`, `page.getByTestId()`.

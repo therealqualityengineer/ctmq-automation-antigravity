@@ -15,7 +15,8 @@ const TARGET_DIRECTORIES = [
   { dir: 'tests', kind: 'test_spec' },
   { dir: 'fixtures', kind: 'fixture' },
   { dir: 'test-data', kind: 'test_data' },
-  { dir: 'utils', kind: 'utility' }
+  { dir: 'utils', kind: 'utility' },
+  { dir: 'api', kind: 'utility' }
 ];
 
 function computeContentHash(chunk) {

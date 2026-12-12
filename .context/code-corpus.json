@@ -1,19 +1,19 @@
 {
   "metadata": {
     "corpusName": "code",
-    "generatedAt": "2026-12-10T17:10:03.554Z",
+    "generatedAt": "2026-12-12T02:44:33.045Z",
     "generator": "AST Symbol Chunker v2.0 (Phase 5.2)",
-    "totalFilesScanned": 103,
-    "totalChunks": 1164,
+    "totalFilesScanned": 108,
+    "totalChunks": 1213,
     "redactions": 0,
     "stats": {
       "pageObjects": 22,
-      "methods": 552,
+      "methods": 580,
       "tests": 433,
       "testData": 65,
-      "fixtures": 42,
-      "utils": 50,
-      "filesProcessed": 103
+      "fixtures": 43,
+      "utils": 70,
+      "filesProcessed": 108
     }
   },
   "chunks": [
@@ -19556,8 +19556,8 @@
       "kind": "fixture",
       "parent": "FixtureHelper",
       "name": "cookiesMatchStagingHost",
-      "startLine": 30,
-      "endLine": 36,
+      "startLine": 31,
+      "endLine": 37,
       "signature": "function cookiesMatchStagingHost(cookies: any[])",
       "locatorsUsed": [],
       "code": "function cookiesMatchStagingHost(cookies: any[]): boolean {\n  const expectedHost = getStagingHostname().toLowerCase();\n  return cookies.every((c) => {\n    const domain = String(c?.domain || '').replace(/^\\./, '').toLowerCase();\n    return domain === expectedHost || expectedHost.endsWith(`.${domain}`);\n  });\n}",
@@ -19570,8 +19570,8 @@
       "kind": "fixture",
       "parent": "FixtureHelper",
       "name": "ensureAuthenticated",
-      "startLine": 38,
-      "endLine": 110,
+      "startLine": 39,
+      "endLine": 111,
       "signature": "async function ensureAuthenticated(page: any, context: any)",
       "locatorsUsed": [
         "page.locator('header nav, header span').first()",
@@ -19588,8 +19588,8 @@
       "kind": "fixture",
       "parent": "TestFixturesType",
       "name": "TestFixtures",
-      "startLine": 112,
-      "endLine": 152,
+      "startLine": 113,
+      "endLine": 154,
       "properties": [
         "loginPage",
         "userManagerPage",
@@ -19629,7 +19629,8 @@
         "authenticatedLongTermPage",
         "reportsPage",
         "authenticatedReportsPage",
-        "cleanup"
+        "cleanup",
+        "apiSeeder"
       ],
       "fixtures": [
         "loginPage",
@@ -19670,12 +19671,13 @@
         "authenticatedLongTermPage",
         "reportsPage",
         "authenticatedReportsPage",
-        "cleanup"
+        "cleanup",
+        "apiSeeder"
       ],
-      "signature": "type TestFixtures (39 fixtures)",
-      "code": "type TestFixtures = {\n  loginPage: LoginPage;\n  userManagerPage: UserManagerPage;\n  authenticatedUserManagerPage: UserManagerPage;\n  addUserPage: AddUserPage;\n  authenticatedAddUserPage: AddUserPage;\n  navigationPage: NavigationPage;\n  authenticatedNavigationPage: NavigationPage;\n  tempPage: TempPage;\n  authenticatedTempPage: TempPage;\n  addTempPage: AddTempPage;\n  authenticatedAddTempPage: AddTempPage;\n  tempDetailPage: TempDetailPage;\n  authenticatedTempDetailPage: TempDetailPage;\n  clientPage: ClientPage;\n  authenticatedClientPage: ClientPage;\n  clientDetailPage: ClientDetailPage;\n  authenticatedClientDetailPage: ClientDetailPage;\n  layoutPage: LayoutPage;\n  authenticatedLayoutPage: LayoutPage;\n  adminPage: AdminPage;\n  authenticatedAdminPage: AdminPage;\n  specialtiesPage: SpecialtiesPage;\n  authenticatedSpecialtiesPage: SpecialtiesPage;\n  certificationsPage: CertificationsPage;\n  authenticatedCertificationsPage: CertificationsPage;\n  shiftsPage: ShiftsPage;\n  authenticatedShiftsPage: ShiftsPage;\n  orderTypesPage: OrderTypesPage;\n  authenticatedOrderTypesPage: OrderTypesPage;\n  statusOptionsPage: StatusOptionsPage;\n  authenticatedStatusOptionsPage: StatusOptionsPage;\n  userDetailPage: UserDetailPage;\n  authenticatedUserDetailPage: UserDetailPage;\n  ordersPage: OrdersPage;\n  authenticatedOrdersPage: OrdersPage;\n  authenticatedLongTermPage: OrdersPage;\n  reportsPage: ReportsPage;\n  authenticatedReportsPage: ReportsPage;\n  cleanup: TestCleanup;\n};",
+      "signature": "type TestFixtures (40 fixtures)",
+      "code": "type TestFixtures = {\n  loginPage: LoginPage;\n  userManagerPage: UserManagerPage;\n  authenticatedUserManagerPage: UserManagerPage;\n  addUserPage: AddUserPage;\n  authenticatedAddUserPage: AddUserPage;\n  navigationPage: NavigationPage;\n  authenticatedNavigationPage: NavigationPage;\n  tempPage: TempPage;\n  authenticatedTempPage: TempPage;\n  addTempPage: AddTempPage;\n  authenticatedAddTempPage: AddTempPage;\n  tempDetailPage: TempDetailPage;\n  authenticatedTempDetailPage: TempDetailPage;\n  clientPage: ClientPage;\n  authenticatedClientPage: ClientPage;\n  clientDetailPage: ClientDetailPage;\n  authenticatedClientDetailPage: ClientDetailPage;\n  layoutPage: LayoutPage;\n  authenticatedLayoutPage: LayoutPage;\n  adminPage: AdminPage;\n  authenticatedAdminPage: AdminPage;\n  specialtiesPage: SpecialtiesPage;\n  authenticatedSpecialtiesPage: SpecialtiesPage;\n  certificationsPage: CertificationsPage;\n  authenticatedCertificationsPage: CertificationsPage;\n  shiftsPage: ShiftsPage;\n  authenticatedShiftsPage: ShiftsPage;\n  orderTypesPage: OrderTypesPage;\n  authenticatedOrderTypesPage: OrderTypesPage;\n  statusOptionsPage: StatusOptionsPage;\n  authenticatedStatusOptionsPage: StatusOptionsPage;\n  userDetailPage: UserDetailPage;\n  authenticatedUserDetailPage: UserDetailPage;\n  ordersPage: OrdersPage;\n  authenticatedOrdersPage: OrdersPage;\n  authenticatedLongTermPage: OrdersPage;\n  reportsPage: ReportsPage;\n  authenticatedReportsPage: ReportsPage;\n  cleanup: TestCleanup;\n  apiSeeder: ApiSeeder;\n};",
       "corpus": "code",
-      "contentHash": "c619fbab68c9e46c"
+      "contentHash": "6c6d9850561ad1f6"
     },
     {
       "id": "fixtures/customFixtures.ts#fixture.loginPage",
@@ -19683,8 +19685,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "loginPage",
-      "startLine": 155,
-      "endLine": 158,
+      "startLine": 157,
+      "endLine": 160,
       "fixtures": [
         "loginPage"
       ],
@@ -19700,8 +19702,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "userManagerPage",
-      "startLine": 159,
-      "endLine": 162,
+      "startLine": 161,
+      "endLine": 164,
       "fixtures": [
         "userManagerPage"
       ],
@@ -19717,8 +19719,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "addUserPage",
-      "startLine": 163,
-      "endLine": 166,
+      "startLine": 165,
+      "endLine": 168,
       "fixtures": [
         "addUserPage"
       ],
@@ -19734,8 +19736,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedUserManagerPage",
-      "startLine": 167,
-      "endLine": 173,
+      "startLine": 169,
+      "endLine": 175,
       "fixtures": [
         "authenticatedUserManagerPage"
       ],
@@ -19751,8 +19753,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedAddUserPage",
-      "startLine": 174,
-      "endLine": 180,
+      "startLine": 176,
+      "endLine": 182,
       "fixtures": [
         "authenticatedAddUserPage"
       ],
@@ -19768,8 +19770,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "navigationPage",
-      "startLine": 181,
-      "endLine": 184,
+      "startLine": 183,
+      "endLine": 186,
       "fixtures": [
         "navigationPage"
       ],
@@ -19785,8 +19787,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedNavigationPage",
-      "startLine": 185,
-      "endLine": 190,
+      "startLine": 187,
+      "endLine": 192,
       "fixtures": [
         "authenticatedNavigationPage"
       ],
@@ -19802,8 +19804,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "tempPage",
-      "startLine": 191,
-      "endLine": 194,
+      "startLine": 193,
+      "endLine": 196,
       "fixtures": [
         "tempPage"
       ],
@@ -19819,8 +19821,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedTempPage",
-      "startLine": 195,
-      "endLine": 201,
+      "startLine": 197,
+      "endLine": 203,
       "fixtures": [
         "authenticatedTempPage"
       ],
@@ -19836,8 +19838,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "addTempPage",
-      "startLine": 202,
-      "endLine": 205,
+      "startLine": 204,
+      "endLine": 207,
       "fixtures": [
         "addTempPage"
       ],
@@ -19853,8 +19855,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedAddTempPage",
-      "startLine": 206,
-      "endLine": 224,
+      "startLine": 208,
+      "endLine": 226,
       "fixtures": [
         "authenticatedAddTempPage"
       ],
@@ -19870,8 +19872,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "tempDetailPage",
-      "startLine": 225,
-      "endLine": 228,
+      "startLine": 227,
+      "endLine": 230,
       "fixtures": [
         "tempDetailPage"
       ],
@@ -19887,8 +19889,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedTempDetailPage",
-      "startLine": 229,
-      "endLine": 233,
+      "startLine": 231,
+      "endLine": 235,
       "fixtures": [
         "authenticatedTempDetailPage"
       ],
@@ -19904,8 +19906,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "clientPage",
-      "startLine": 234,
-      "endLine": 237,
+      "startLine": 236,
+      "endLine": 239,
       "fixtures": [
         "clientPage"
       ],
@@ -19921,8 +19923,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedClientPage",
-      "startLine": 238,
-      "endLine": 244,
+      "startLine": 240,
+      "endLine": 246,
       "fixtures": [
         "authenticatedClientPage"
       ],
@@ -19938,8 +19940,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "clientDetailPage",
-      "startLine": 245,
-      "endLine": 248,
+      "startLine": 247,
+      "endLine": 250,
       "fixtures": [
         "clientDetailPage"
       ],
@@ -19955,8 +19957,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedClientDetailPage",
-      "startLine": 249,
-      "endLine": 253,
+      "startLine": 251,
+      "endLine": 255,
       "fixtures": [
         "authenticatedClientDetailPage"
       ],
@@ -19972,8 +19974,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "layoutPage",
-      "startLine": 254,
-      "endLine": 257,
+      "startLine": 256,
+      "endLine": 259,
       "fixtures": [
         "layoutPage"
       ],
@@ -19989,8 +19991,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedLayoutPage",
-      "startLine": 258,
-      "endLine": 263,
+      "startLine": 260,
+      "endLine": 265,
       "fixtures": [
         "authenticatedLayoutPage"
       ],
@@ -20006,8 +20008,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "adminPage",
-      "startLine": 264,
-      "endLine": 267,
+      "startLine": 266,
+      "endLine": 269,
       "fixtures": [
         "adminPage"
       ],
@@ -20023,8 +20025,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedAdminPage",
-      "startLine": 268,
-      "endLine": 274,
+      "startLine": 270,
+      "endLine": 276,
       "fixtures": [
         "authenticatedAdminPage"
       ],
@@ -20040,8 +20042,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "specialtiesPage",
-      "startLine": 275,
-      "endLine": 278,
+      "startLine": 277,
+      "endLine": 280,
       "fixtures": [
         "specialtiesPage"
       ],
@@ -20057,8 +20059,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedSpecialtiesPage",
-      "startLine": 279,
-      "endLine": 285,
+      "startLine": 281,
+      "endLine": 287,
       "fixtures": [
         "authenticatedSpecialtiesPage"
       ],
@@ -20074,8 +20076,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "certificationsPage",
-      "startLine": 286,
-      "endLine": 289,
+      "startLine": 288,
+      "endLine": 291,
       "fixtures": [
         "certificationsPage"
       ],
@@ -20091,8 +20093,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedCertificationsPage",
-      "startLine": 290,
-      "endLine": 296,
+      "startLine": 292,
+      "endLine": 298,
       "fixtures": [
         "authenticatedCertificationsPage"
       ],
@@ -20108,8 +20110,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "shiftsPage",
-      "startLine": 297,
-      "endLine": 300,
+      "startLine": 299,
+      "endLine": 302,
       "fixtures": [
         "shiftsPage"
       ],
@@ -20125,8 +20127,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedShiftsPage",
-      "startLine": 301,
-      "endLine": 307,
+      "startLine": 303,
+      "endLine": 309,
       "fixtures": [
         "authenticatedShiftsPage"
       ],
@@ -20142,8 +20144,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "orderTypesPage",
-      "startLine": 308,
-      "endLine": 311,
+      "startLine": 310,
+      "endLine": 313,
       "fixtures": [
         "orderTypesPage"
       ],
@@ -20159,8 +20161,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedOrderTypesPage",
-      "startLine": 312,
-      "endLine": 318,
+      "startLine": 314,
+      "endLine": 320,
       "fixtures": [
         "authenticatedOrderTypesPage"
       ],
@@ -20176,8 +20178,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "statusOptionsPage",
-      "startLine": 319,
-      "endLine": 322,
+      "startLine": 321,
+      "endLine": 324,
       "fixtures": [
         "statusOptionsPage"
       ],
@@ -20193,8 +20195,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedStatusOptionsPage",
-      "startLine": 323,
-      "endLine": 329,
+      "startLine": 325,
+      "endLine": 331,
       "fixtures": [
         "authenticatedStatusOptionsPage"
       ],
@@ -20210,8 +20212,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "userDetailPage",
-      "startLine": 330,
-      "endLine": 333,
+      "startLine": 332,
+      "endLine": 335,
       "fixtures": [
         "userDetailPage"
       ],
@@ -20227,8 +20229,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedUserDetailPage",
-      "startLine": 334,
-      "endLine": 338,
+      "startLine": 336,
+      "endLine": 340,
       "fixtures": [
         "authenticatedUserDetailPage"
       ],
@@ -20244,8 +20246,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "ordersPage",
-      "startLine": 339,
-      "endLine": 342,
+      "startLine": 341,
+      "endLine": 344,
       "fixtures": [
         "ordersPage"
       ],
@@ -20261,8 +20263,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedOrdersPage",
-      "startLine": 343,
-      "endLine": 349,
+      "startLine": 345,
+      "endLine": 351,
       "fixtures": [
         "authenticatedOrdersPage"
       ],
@@ -20278,8 +20280,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedLongTermPage",
-      "startLine": 350,
-      "endLine": 356,
+      "startLine": 352,
+      "endLine": 358,
       "fixtures": [
         "authenticatedLongTermPage"
       ],
@@ -20295,8 +20297,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "reportsPage",
-      "startLine": 357,
-      "endLine": 360,
+      "startLine": 359,
+      "endLine": 362,
       "fixtures": [
         "reportsPage"
       ],
@@ -20312,8 +20314,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedReportsPage",
-      "startLine": 361,
-      "endLine": 367,
+      "startLine": 363,
+      "endLine": 369,
       "fixtures": [
         "authenticatedReportsPage"
       ],
@@ -20329,8 +20331,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "cleanup",
-      "startLine": 368,
-      "endLine": 375,
+      "startLine": 370,
+      "endLine": 377,
       "fixtures": [
         "cleanup"
       ],
@@ -20339,6 +20341,23 @@
       "code": "cleanup: async ({ page }, use) => {\n    const cleanup = new TestCleanup(page);\n    try {\n      await use(cleanup);\n    } finally {\n      await cleanup.teardown();\n    }\n  }",
       "corpus": "code",
       "contentHash": "4a48bc3350670404"
+    },
+    {
+      "id": "fixtures/customFixtures.ts#fixture.apiSeeder",
+      "file": "fixtures/customFixtures.ts",
+      "kind": "fixture",
+      "parent": "customFixtures",
+      "name": "apiSeeder",
+      "startLine": 378,
+      "endLine": 381,
+      "fixtures": [
+        "apiSeeder"
+      ],
+      "signature": "fixture apiSeeder: ApiSeeder",
+      "locatorsUsed": [],
+      "code": "apiSeeder: async ({ page, cleanup }, use) => {\n    const seeder = new ApiSeeder(page.request, cleanup);\n    await use(seeder);\n  }",
+      "corpus": "code",
+      "contentHash": "49e7efe787a242e3"
     },
     {
       "id": "test-data/addTempData.ts#TempPayload",
@@ -22317,11 +22336,13 @@
       "kind": "util",
       "parent": "telemetryReporter",
       "name": "TelemetryReporter",
-      "startLine": 18,
-      "endLine": 196,
+      "startLine": 34,
+      "endLine": 265,
       "properties": [
         "rootDir",
         "telemetryDir",
+        "experienceStore",
+        "runKey",
         "startTime",
         "totalTests",
         "passedTests",
@@ -22337,44 +22358,44 @@
         {
           "name": "resolveBranch",
           "signature": "resolveBranch()",
-          "startLine": 36,
-          "endLine": 47
+          "startLine": 55,
+          "endLine": 66
         },
         {
           "name": "resolveTicket",
           "signature": "resolveTicket(suite: Suite)",
-          "startLine": 49,
-          "endLine": 76
+          "startLine": 68,
+          "endLine": 95
         },
         {
           "name": "appendTelemetry",
           "signature": "appendTelemetry(payload: Record<string, unknown>)",
-          "startLine": 78,
-          "endLine": 115
+          "startLine": 97,
+          "endLine": 134
         },
         {
           "name": "onBegin",
           "signature": "onBegin(_config: FullConfig, suite: Suite)",
-          "startLine": 117,
-          "endLine": 141
+          "startLine": 136,
+          "endLine": 161
         },
         {
           "name": "onTestEnd",
           "signature": "onTestEnd(test: TestCase, result: TestResult)",
-          "startLine": 143,
-          "endLine": 172
+          "startLine": 163,
+          "endLine": 241
         },
         {
           "name": "onEnd",
           "signature": "onEnd(result: FullResult)",
-          "startLine": 174,
-          "endLine": 195
+          "startLine": 243,
+          "endLine": 264
         }
       ],
       "signature": "class TelemetryReporter",
-      "code": "class TelemetryReporter implements Reporter {\n  private rootDir: string;\n  private telemetryDir: string;\n  private startTime: number = 0;\n  private totalTests: number = 0;\n  private passedTests: number = 0;\n  private failedTests: number = 0;\n  private skippedTests: number = 0;\n  private retriedTests: number = 0;\n  private detectedTicket: string = 'CTMQ-LIVE';\n  private branch: string = 'main';\n  p...",
+      "code": "class TelemetryReporter implements Reporter {\n  private rootDir: string;\n  private telemetryDir: string;\n  private experienceStore: ExperienceStoreModule | null;\n  private runKey: string = '';\n  private startTime: number = 0;\n  private totalTests: number = 0;\n  private passedTests: number = 0;\n  private failedTests: number = 0;\n  private skippedTests: number = 0;\n  private retriedTests: number = 0...",
       "corpus": "code",
-      "contentHash": "3d5312d3b97e70f2"
+      "contentHash": "0f3bdbc3ac38e787"
     },
     {
       "id": "utils/telemetryReporter.ts#TelemetryReporter.resolveBranch",
@@ -22382,8 +22403,8 @@
       "kind": "method",
       "parent": "TelemetryReporter",
       "name": "resolveBranch",
-      "startLine": 36,
-      "endLine": 47,
+      "startLine": 55,
+      "endLine": 66,
       "signature": "resolveBranch()",
       "locatorsUsed": [],
       "code": "private resolveBranch(): string {\n    try {\n      return execSync('git rev-parse --abbrev-ref HEAD', {\n        cwd: this.rootDir,\n        stdio: ['ignore', 'pipe', 'ignore']\n      })\n        .toString()\n        .trim();\n    } catch {\n      return 'main';\n    }\n  }",
@@ -22396,8 +22417,8 @@
       "kind": "method",
       "parent": "TelemetryReporter",
       "name": "resolveTicket",
-      "startLine": 49,
-      "endLine": 76,
+      "startLine": 68,
+      "endLine": 95,
       "signature": "resolveTicket(suite: Suite)",
       "locatorsUsed": [],
       "code": "private resolveTicket(suite: Suite): string {\n    if (process.env.TICKET_ID) {\n      return process.env.TICKET_ID.toUpperCase();\n    }\n    const branchMatch = this.branch.match(/([A-Z]+-\\d+)/i);\n    if (branchMatch) {\n      return branchMatch[1].toUpperCase();\n    }\n    const allTests = suite.allTests();\n    for (const test of allTests) {\n      const file = test.location?.file || '';\n      const titleMatch = test.title.match(/(CTMQ-\\d+)/i) || file.match(/(ctmq-\\d+)/i);\n      if (titleMatch) {\n        return titleMatch[1].toUpperCase();\n      }\n    }\n    // Check active-state.json if available\n    try {\n      const stateFile = path.join(this.telemetryDir, 'active-state.json');\n      if (fs.existsSync(stateFile)) {\n        const state = JSON.parse(fs.readFileSync(stateFile, 'utf8'));\n        if (state.activeTicket) return state.activeTicket;\n      }\n    } catch {\n      // ignore\n    }\n    return 'CTMQ-75';\n  }",
@@ -22410,13 +22431,13 @@
       "kind": "method",
       "parent": "TelemetryReporter",
       "name": "appendTelemetry",
-      "startLine": 78,
-      "endLine": 115,
+      "startLine": 97,
+      "endLine": 134,
       "signature": "appendTelemetry(payload: Record<string, unknown>)",
       "locatorsUsed": [],
-      "code": "private appendTelemetry(payload: Record<string, unknown>): void {\n    try {\n      if (!fs.existsSync(this.telemetryDir)) {\n        fs.mkdirSync(this.telemetryDir, { recursive: true });\n      }\n      const event = {\n        id: `pw_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,\n        timestamp: new Date().toISOString(),\n        ticket: this.detectedTicket,\n        branch: this.branch,\n        agent: 'script-agent',\n        ...payload\n      };\n      const ledgerFile = path.join(this.telemetryDir, `${this.detectedTicket}.jsonl`);\n      fs.appendFileSync(ledgerFile, JSON.stringify(event) + '\\n', 'utf8');\n\n      const stateFile = path.join(this.telemetryDir, 'active-state.json');\n      fs.writeFileSync(\n        stateFile,\n        JSON.stringify(\n          {\n            activeTicket: this.detectedTicket,\n            activeBranch: this.branch,\n            lastAgent: 'script-agent',\n            lastStage: event.stage,\n            lastStep: event.step,\n            lastStatus: event.status,\n            updatedAt: event.timestamp\n          },\n          null,\n          2\n        ),\n        'utf8'\n      );\n    } catch {\n      // Never fail test run due to telemetry I/O\n    }\n  }",
+      "code": "private appendTelemetry(payload: Record<string, unknown>): void {\n    try {\n      if (!fs.existsSync(this.telemetryDir)) {\n        fs.mkdirSync(this.telemetryDir, { recursive: true });\n      }\n      const event: Record<string, unknown> = {\n        id: `pw_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,\n        timestamp: new Date().toISOString(),\n        ticket: this.detectedTicket,\n        branch: this.branch,\n        agent: 'script-agent',\n        ...payload\n      };\n      const ledgerFile = path.join(this.telemetryDir, `${this.detectedTicket}.jsonl`);\n      fs.appendFileSync(ledgerFile, JSON.stringify(event) + '\\n', 'utf8');\n\n      const stateFile = path.join(this.telemetryDir, 'active-state.json');\n      fs.writeFileSync(\n        stateFile,\n        JSON.stringify(\n          {\n            activeTicket: this.detectedTicket,\n            activeBranch: this.branch,\n            lastAgent: 'script-agent',\n            lastStage: event.stage,\n            lastStep: event.step,\n            lastStatus: event.status,\n            updatedAt: event.timestamp\n          },\n          null,\n          2\n        ),\n        'utf8'\n      );\n    } catch {\n      // Never fail test run due to telemetry I/O\n    }\n  }",
       "corpus": "code",
-      "contentHash": "8b8cc8d1c78ebd6d"
+      "contentHash": "dc8e94aabbc4b2ac"
     },
     {
       "id": "utils/telemetryReporter.ts#TelemetryReporter.onBegin",
@@ -22424,13 +22445,13 @@
       "kind": "method",
       "parent": "TelemetryReporter",
       "name": "onBegin",
-      "startLine": 117,
-      "endLine": 141,
+      "startLine": 136,
+      "endLine": 161,
       "signature": "onBegin(_config: FullConfig, suite: Suite)",
       "locatorsUsed": [],
-      "code": "onBegin(_config: FullConfig, suite: Suite): void {\n    this.startTime = Date.now();\n    this.branch = this.resolveBranch();\n    this.detectedTicket = this.resolveTicket(suite);\n    const tests = suite.allTests();\n    this.totalTests = tests.length;\n\n    for (const t of tests) {\n      if (t.location?.file) {\n        this.specFiles.add(path.relative(this.rootDir, t.location.file));\n      }\n    }\n\n    this.appendTelemetry({\n      stage: 'VERIFY',\n      step: 'playwright-run',\n      label: 'Playwright Suite Execution',\n      status: 'in_progress',\n      testsTotal: this.totalTests,\n      testsPassed: 0,\n      testsFailed: 0,\n      message: `Executing ${this.totalTests} Playwright tests (${Array.from(this.specFiles).join(', ')})`,\n      artifacts: Array.from(this.specFiles)\n    });\n  }",
+      "code": "onBegin(_config: FullConfig, suite: Suite): void {\n    this.startTime = Date.now();\n    this.runKey = new Date(this.startTime).toISOString().slice(0, 19);\n    this.branch = this.resolveBranch();\n    this.detectedTicket = this.resolveTicket(suite);\n    const tests = suite.allTests();\n    this.totalTests = tests.length;\n\n    for (const t of tests) {\n      if (t.location?.file) {\n        this.specFiles.add(path.relative(this.rootDir, t.location.file));\n      }\n    }\n\n    this.appendTelemetry({\n      stage: 'VERIFY',\n      step: 'playwright-run',\n      label: 'Playwright Suite Execution',\n      status: 'in_progress',\n      testsTotal: this.totalTests,\n      testsPassed: 0,\n      testsFailed: 0,\n      message: `Executing ${this.totalTests} Playwright tests (${Array.from(this.specFiles).join(', ')})`,\n      artifacts: Array.from(this.specFiles)\n    });\n  }",
       "corpus": "code",
-      "contentHash": "a833f7feaeeb2421"
+      "contentHash": "a2ce73f93c1afa5e"
     },
     {
       "id": "utils/telemetryReporter.ts#TelemetryReporter.onTestEnd",
@@ -22438,13 +22459,15 @@
       "kind": "method",
       "parent": "TelemetryReporter",
       "name": "onTestEnd",
-      "startLine": 143,
-      "endLine": 172,
+      "startLine": 163,
+      "endLine": 241,
       "signature": "onTestEnd(test: TestCase, result: TestResult)",
-      "locatorsUsed": [],
-      "code": "onTestEnd(test: TestCase, result: TestResult): void {\n    if (result.status === 'passed') {\n      this.passedTests++;\n      if (result.retry > 0) {\n        this.retriedTests++;\n      }\n    } else if (result.status === 'failed' || result.status === 'timedOut') {\n      this.failedTests++;\n    } else if (result.status === 'skipped') {\n      this.skippedTests++;\n    }\n\n    const durationSec = Math.round((result.duration || 0) / 100) / 10;\n    const relSpec = test.location?.file\n      ? path.relative(this.rootDir, test.location.file)\n      : 'tests/spec.ts';\n\n    this.appendTelemetry({\n      stage: 'VERIFY',\n      step: 'playwright-run',\n      label: 'Playwright Suite Execution',\n      status: this.failedTests > 0 ? 'failed' : 'in_progress',\n      durationSec,\n      testsTotal: this.totalTests,\n      testsPassed: this.passedTests,\n      testsFailed: this.failedTests,\n      message: `${result.status === 'passed' ? '✓' : '✗'} ${test.title} (${durationSec}s)`,\n      artifacts: [relSpec]\n    });\n  }",
+      "locatorsUsed": [
+        "locators.slice(0, 10)"
+      ],
+      "code": "onTestEnd(test: TestCase, result: TestResult): void {\n    if (result.status === 'passed') {\n      this.passedTests++;\n      if (result.retry > 0) {\n        this.retriedTests++;\n      }\n    } else if (result.status === 'failed' || result.status === 'timedOut') {\n      this.failedTests++;\n    } else if (result.status === 'skipped') {\n      this.skippedTests++;\n    }\n\n    const durationSec = Math.round((result.duration || 0) / 100) / 10;\n    const relSpec = test.location?.file\n      ? path.relative(this.rootDir, test.location.file)\n      : 'tests/spec.ts';\n\n    this.appendTelemetry({\n      stage: 'VERIFY',\n      step: 'playwright-run',\n      label: 'Playwright Suite Execution',\n      status: this.failedTests > 0 ? 'failed' : 'in_progress',\n      durationSec,\n      testsTotal: this.totalTests,\n      testsPassed: this.passedTests,\n      testsFailed: this.failedTests,\n      message: `${result.status === 'passed' ? '✓' : '✗'} ${test.title} (${durationSec}s)`,\n      artifacts: [relSpec]\n    });\n\n    // Phase 8.2: Auto-capture winning exemplars, failure counter-examples & selector bandit signals\n    if (this.experienceStore && result.status !== 'skipped') {\n      try {\n        const errorText = (result.errors || [])\n          .map((e) => [e.message, e.stack].filter(Boolean).join('\\n'))\n          .join('\\n');\n        const stepTitles = (result.steps || []).map((s) => s.title || '').filter(Boolean);\n        const locators = this.experienceStore.extractLocatorsFromText(\n          `${errorText}\\n${stepTitles.join('\\n')}`\n        );\n\n        this.experienceStore.recordExperience({\n          spec: relSpec,\n          title: test.title,\n          suite: test.parent?.title || '',\n          tags: Array.isArray(test.tags) ? test.tags : [],\n          outcome: result.status,\n          retries: result.retry || 0,\n          durationMs: result.duration || 0,\n          errorText,\n          failedSteps: stepTitles.slice(-6),\n          locators,\n          runKey: this.runKey,\n          source: 'playwright-reporter'\n        });\n\n        const pageName = path.basename(relSpec, '.spec.ts');\n        const obsOutcome =\n          result.status === 'passed'\n            ? result.retry > 0\n              ? 'retry'\n              : 'success'\n            : 'failure';\n        for (const selector of locators.slice(0, 10)) {\n          this.experienceStore.recordSelectorObservation({\n            page: pageName,\n            spec: relSpec,\n            selector,\n            outcome: obsOutcome,\n            durationMs: result.duration || 0,\n            runKey: this.runKey,\n            source: 'playwright-reporter'\n          });\n        }\n      } catch {\n        // Never fail test run due to learning-store I/O\n      }\n    }\n  }",
       "corpus": "code",
-      "contentHash": "baf07977832bdc66"
+      "contentHash": "d42fb96cc2d6d3ea"
     },
     {
       "id": "utils/telemetryReporter.ts#TelemetryReporter.onEnd",
@@ -22452,13 +22475,44 @@
       "kind": "method",
       "parent": "TelemetryReporter",
       "name": "onEnd",
-      "startLine": 174,
-      "endLine": 195,
+      "startLine": 243,
+      "endLine": 264,
       "signature": "onEnd(result: FullResult)",
       "locatorsUsed": [],
       "code": "onEnd(result: FullResult): void {\n    const totalDurationSec = Math.round((Date.now() - this.startTime) / 100) / 10;\n    const finalStatus =\n      result.status === 'passed' && this.failedTests === 0\n        ? this.retriedTests > 0\n          ? 'repaired'\n          : 'passed'\n        : 'failed';\n\n    this.appendTelemetry({\n      stage: 'VERIFY',\n      step: 'playwright-run',\n      label: 'Playwright Suite Execution',\n      status: finalStatus,\n      durationSec: totalDurationSec,\n      testsTotal: this.totalTests,\n      testsPassed: this.passedTests,\n      testsFailed: this.failedTests,\n      message: `Playwright run ${finalStatus.toUpperCase()}: ${this.passedTests}/${this.totalTests} passed in ${totalDurationSec}s`,\n      artifacts: [...Array.from(this.specFiles), 'reports/index.html', 'reports/test-summary.md']\n    });\n  }",
       "corpus": "code",
       "contentHash": "2f21e8f76e8d291d"
+    },
+    {
+      "id": "utils/telemetryReporter.ts#ExperienceStoreModule",
+      "file": "utils/telemetryReporter.ts",
+      "kind": "util",
+      "parent": "telemetryReporter",
+      "name": "ExperienceStoreModule",
+      "startLine": 13,
+      "endLine": 17,
+      "properties": [
+        "recordExperience",
+        "recordSelectorObservation",
+        "extractLocatorsFromText"
+      ],
+      "signature": "interface ExperienceStoreModule { recordExperience, recordSelectorObservation, extractLocatorsFromText }",
+      "code": "interface ExperienceStoreModule {\n  recordExperience: (entry: Record<string, unknown>) => { written: boolean };\n  recordSelectorObservation: (obs: Record<string, unknown>) => { written: boolean };\n  extractLocatorsFromText: (text: string) => string[];\n}",
+      "corpus": "code",
+      "contentHash": "c15f27dcfb8acd20"
+    },
+    {
+      "id": "utils/telemetryReporter.ts#loadExperienceStore",
+      "file": "utils/telemetryReporter.ts",
+      "kind": "util",
+      "parent": "telemetryReporter",
+      "name": "loadExperienceStore",
+      "startLine": 19,
+      "endLine": 26,
+      "signature": "function loadExperienceStore(rootDir: string)",
+      "code": "function loadExperienceStore(rootDir: string): ExperienceStoreModule | null {\n  try {\n    // eslint-disable-next-line @typescript-eslint/no-var-requires\n    return require(path.join(rootDir, 'scripts', 'triage', 'experience-store.js')) as ExperienceStoreModule;\n  } catch {\n    return null;\n  }\n}",
+      "corpus": "code",
+      "contentHash": "657b11692b2d0807"
     },
     {
       "id": "utils/testCleanup.ts#TestCleanup",
@@ -22467,7 +22521,7 @@
       "parent": "testCleanup",
       "name": "TestCleanup",
       "startLine": 59,
-      "endLine": 269,
+      "endLine": 272,
       "properties": [
         "page",
         "tracked",
@@ -22553,13 +22607,13 @@
           "name": "trackCreated",
           "signature": "trackCreated(...entities: CleanupEntity[])",
           "startLine": 145,
-          "endLine": 200
+          "endLine": 203
         },
         {
           "name": "teardown",
           "signature": "async teardown()",
-          "startLine": 206,
-          "endLine": 268
+          "startLine": 209,
+          "endLine": 271
         }
       ],
       "signature": "class TestCleanup",
@@ -22742,12 +22796,12 @@
       "parent": "TestCleanup",
       "name": "trackCreated",
       "startLine": 145,
-      "endLine": 200,
+      "endLine": 203,
       "signature": "trackCreated(...entities: CleanupEntity[])",
       "locatorsUsed": [],
-      "code": "trackCreated(...entities: CleanupEntity[]): void {\n    for (const entity of entities) {\n      if (this.registeredEntities.has(entity)) continue;\n      this.registeredEntities.add(entity);\n\n      const endpoint = ENTITY_ENDPOINTS[entity];\n      const pattern = `**${endpoint}`;\n\n      const handler = async (route: Route): Promise<void> => {\n        if (route.request().method() !== 'POST') {\n          await route.fallback();\n          return;\n        }\n\n        let pathname: string;\n        try {\n          pathname = new URL(route.request().url()).pathname.replace(/\\/+$/, '');\n        } catch {\n          await route.fallback();\n          return;\n        }\n\n        if (pathname !== endpoint) {\n          await route.fallback();\n          return;\n        }\n\n        try {\n          const response = await route.fetch();\n          const bodyBuf = await response.body();\n\n          if (response.status() >= 200 && response.status() < 300) {\n            try {\n              const parsed = JSON.parse(bodyBuf.toString('utf-8'));\n              const id = parsed?.id ?? parsed?.data?.id;\n              if (id !== null && id !== undefined) {\n                this.track(entity, id);\n              }\n            } catch {\n              // Non-JSON body; ignore\n            }\n          }\n\n          await route.fulfill({ response, body: bodyBuf });\n        } catch {\n          // Page/context closed mid-request; abort/ignore cleanly\n          await route.abort().catch(() => {});\n        }\n      };\n\n      this.registeredRoutes.push({ pattern, handler });\n      this.routeSetupPromises.push(\n        this.page.route(pattern, handler).catch(() => {})\n      );\n    }\n  }",
+      "code": "trackCreated(...entities: CleanupEntity[]): void {\n    for (const entity of entities) {\n      if (this.registeredEntities.has(entity)) continue;\n      this.registeredEntities.add(entity);\n\n      const endpoint = ENTITY_ENDPOINTS[entity];\n      const pattern = `**${endpoint}`;\n\n      const handler = async (route: Route): Promise<void> => {\n        if (route.request().method() !== 'POST') {\n          await route.fallback();\n          return;\n        }\n\n        let pathname: string;\n        try {\n          pathname = new URL(route.request().url()).pathname.replace(/\\/+$/, '');\n        } catch {\n          await route.fallback();\n          return;\n        }\n\n        if (pathname !== endpoint) {\n          await route.fallback();\n          return;\n        }\n\n        try {\n          const response = await route.fetch();\n          const bodyBuf = await response.body();\n\n          if (response.status() >= 200 && response.status() < 300) {\n            try {\n              const parsed = JSON.parse(bodyBuf.toString('utf-8'));\n              const id = parsed?.id ?? parsed?.data?.id;\n              if (id !== null && id !== undefined) {\n                this.track(entity, id);\n              }\n            } catch {\n              // Non-JSON body; ignore\n            }\n          }\n\n          await route.fulfill({ response, body: bodyBuf });\n        } catch {\n          // Page/context closed mid-request; abort/ignore cleanly\n          await route.abort().catch(() => {});\n        }\n      };\n\n      this.registeredRoutes.push({ pattern, handler });\n      this.routeSetupPromises.push(\n        this.page.route(pattern, handler).then(\n          () => {},\n          () => {}\n        )\n      );\n    }\n  }",
       "corpus": "code",
-      "contentHash": "264fe7541dc1f254"
+      "contentHash": "244ec5cf8e276353"
     },
     {
       "id": "utils/testCleanup.ts#TestCleanup.teardown",
@@ -22755,8 +22809,8 @@
       "kind": "method",
       "parent": "TestCleanup",
       "name": "teardown",
-      "startLine": 206,
-      "endLine": 268,
+      "startLine": 209,
+      "endLine": 271,
       "signature": "async teardown()",
       "locatorsUsed": [],
       "code": "async teardown(): Promise<void> {\n    if (this.routeSetupPromises.length > 0) {\n      await Promise.allSettled(this.routeSetupPromises);\n      this.routeSetupPromises.length = 0;\n    }\n\n    for (const { pattern, handler } of this.registeredRoutes) {\n      await this.page.unroute(pattern, handler).catch(() => {});\n    }\n    this.registeredRoutes.length = 0;\n    this.registeredEntities.clear();\n\n    if (this.tracked.length === 0) {\n      return;\n    }\n\n    // Reverse to LIFO order (delete newest/child entities before parent entities)\n    let remaining = [...this.tracked].reverse();\n    this.tracked.length = 0;\n\n    const maxPasses = 3;\n    for (let pass = 0; pass < maxPasses && remaining.length > 0; pass++) {\n      const deferred: TrackedRecord[] = [];\n      let deletedInPass = 0;\n\n      for (const record of remaining) {\n        const endpoint = `${ENTITY_ENDPOINTS[record.entity]}/${record.id}`;\n        try {\n          const response = await this.page.request.delete(endpoint, { timeout: 15000 });\n          const status = response.status();\n\n          if (status >= 200 && status < 300) {\n            deletedInPass++;\n          } else if (status === 405) {\n            // DELETE API endpoint not yet available for this entity; DB is strictly read-only so skip gracefully\n            console.warn(\n              `[TestCleanup] Skipped ${record.entity}#${record.id} — DELETE ${endpoint} returned 405 (API method not yet available; direct DB deletes are strictly forbidden)`\n            );\n          } else if (status === 404) {\n            // Already deleted by the test itself (or endpoint not yet registered)\n            deletedInPass++;\n          } else if (status === 400 || status === 409) {\n            // Possibly blocked by another record in this same test that hasn't been deleted yet\n            deferred.push(record);\n          } else {\n            console.warn(`[TestCleanup] Unexpected status ${status} deleting ${endpoint}`);\n          }\n        } catch (err) {\n          console.warn(`[TestCleanup] Failed deleting ${endpoint}: ${(err as Error).message}`);\n        }\n      }\n\n      remaining = deferred;\n      if (deletedInPass === 0) {\n        break;\n      }\n    }\n\n    if (remaining.length > 0) {\n      const summary = remaining.map((r) => `${r.entity}#${r.id}`).join(', ');\n      console.warn(`[TestCleanup] Skipped protected/linked record(s): ${summary}`);\n    }\n  }",
@@ -22822,6 +22876,897 @@
       "code": "export function delay(ms: number): Promise<void> {\n  return new Promise((resolve) => setTimeout(resolve, ms));\n}",
       "corpus": "code",
       "contentHash": "88fbe3528d49fc0e"
+    },
+    {
+      "id": "api/AdminLookupApi.ts#AdminLookupApi",
+      "file": "api/AdminLookupApi.ts",
+      "kind": "util",
+      "parent": "BaseApiClient",
+      "name": "AdminLookupApi",
+      "startLine": 43,
+      "endLine": 200,
+      "properties": [],
+      "locatorsDefined": [],
+      "methodsSummary": [
+        {
+          "name": "listCertifications",
+          "signature": "async listCertifications()",
+          "startLine": 44,
+          "endLine": 47
+        },
+        {
+          "name": "listSpecialties",
+          "signature": "async listSpecialties()",
+          "startLine": 49,
+          "endLine": 52
+        },
+        {
+          "name": "listShifts",
+          "signature": "async listShifts()",
+          "startLine": 54,
+          "endLine": 57
+        },
+        {
+          "name": "listOrderTypes",
+          "signature": "async listOrderTypes()",
+          "startLine": 59,
+          "endLine": 62
+        },
+        {
+          "name": "seedCertification",
+          "signature": "async seedCertification(overrides: Partial<{ name: string; status: 'Active' | 'Inactive' }> = {})",
+          "startLine": 64,
+          "endLine": 77
+        },
+        {
+          "name": "seedSpecialty",
+          "signature": "async seedSpecialty(overrides: Partial<{ name: string; certificationMapping: string; status: 'Active' | 'Inactive' }> = {})",
+          "startLine": 79,
+          "endLine": 99
+        },
+        {
+          "name": "seedShift",
+          "signature": "async seedShift(overrides: Partial<{ name: string; startTime: string; endTime: string; status: 'Active' | 'Inactive' }> = {})",
+          "startLine": 101,
+          "endLine": 116
+        },
+        {
+          "name": "seedOrderType",
+          "signature": "async seedOrderType(overrides: Partial<{\n      category: 'PerDiem' | 'LongTerm';\n      name: string;\n      status: 'Active' | 'Hidden';\n      isDefault: boolean;\n    }> = {})",
+          "startLine": 118,
+          "endLine": 138
+        },
+        {
+          "name": "seedStatusOption",
+          "signature": "async seedStatusOption(overrides: Partial<{ category: string; name: string; status: 'Active' | 'Inactive' }> = {})",
+          "startLine": 140,
+          "endLine": 154
+        },
+        {
+          "name": "getActiveMappedCertAndSpecialty",
+          "signature": "async getActiveMappedCertAndSpecialty()",
+          "startLine": 159,
+          "endLine": 176
+        },
+        {
+          "name": "getActiveShiftAndOrderTypes",
+          "signature": "async getActiveShiftAndOrderTypes()",
+          "startLine": 181,
+          "endLine": 199
+        }
+      ],
+      "signature": "class AdminLookupApi extends BaseApiClient",
+      "code": "export class AdminLookupApi extends BaseApiClient {\n  async listCertifications(): Promise<SeededCertification[]> {\n    const res = await this.get('/api/admin/certifications');\n    return this.extractItems<SeededCertification>(res.data);\n  }\n\n  async listSpecialties(): Promise<SeededSpecialty[]> {\n    const res = await this.get('/api/admin/specialties');\n    return this.extractItems<SeededSpecialty...",
+      "corpus": "code",
+      "contentHash": "847b659b9fa05afb"
+    },
+    {
+      "id": "api/AdminLookupApi.ts#AdminLookupApi.listCertifications",
+      "file": "api/AdminLookupApi.ts",
+      "kind": "method",
+      "parent": "AdminLookupApi",
+      "name": "listCertifications",
+      "startLine": 44,
+      "endLine": 47,
+      "signature": "async listCertifications()",
+      "locatorsUsed": [],
+      "code": "async listCertifications(): Promise<SeededCertification[]> {\n    const res = await this.get('/api/admin/certifications');\n    return this.extractItems<SeededCertification>(res.data);\n  }",
+      "corpus": "code",
+      "contentHash": "f7d07ff3ed0b5041"
+    },
+    {
+      "id": "api/AdminLookupApi.ts#AdminLookupApi.listSpecialties",
+      "file": "api/AdminLookupApi.ts",
+      "kind": "method",
+      "parent": "AdminLookupApi",
+      "name": "listSpecialties",
+      "startLine": 49,
+      "endLine": 52,
+      "signature": "async listSpecialties()",
+      "locatorsUsed": [],
+      "code": "async listSpecialties(): Promise<SeededSpecialty[]> {\n    const res = await this.get('/api/admin/specialties');\n    return this.extractItems<SeededSpecialty>(res.data);\n  }",
+      "corpus": "code",
+      "contentHash": "1e3f78b2925b2967"
+    },
+    {
+      "id": "api/AdminLookupApi.ts#AdminLookupApi.listShifts",
+      "file": "api/AdminLookupApi.ts",
+      "kind": "method",
+      "parent": "AdminLookupApi",
+      "name": "listShifts",
+      "startLine": 54,
+      "endLine": 57,
+      "signature": "async listShifts()",
+      "locatorsUsed": [],
+      "code": "async listShifts(): Promise<SeededShift[]> {\n    const res = await this.get('/api/admin/shifts');\n    return this.extractItems<SeededShift>(res.data);\n  }",
+      "corpus": "code",
+      "contentHash": "d7f8fb0da9fc1e4e"
+    },
+    {
+      "id": "api/AdminLookupApi.ts#AdminLookupApi.listOrderTypes",
+      "file": "api/AdminLookupApi.ts",
+      "kind": "method",
+      "parent": "AdminLookupApi",
+      "name": "listOrderTypes",
+      "startLine": 59,
+      "endLine": 62,
+      "signature": "async listOrderTypes()",
+      "locatorsUsed": [],
+      "code": "async listOrderTypes(): Promise<SeededOrderType[]> {\n    const res = await this.get('/api/admin/order-types');\n    return this.extractItems<SeededOrderType>(res.data);\n  }",
+      "corpus": "code",
+      "contentHash": "323f42181c8ad50a"
+    },
+    {
+      "id": "api/AdminLookupApi.ts#AdminLookupApi.seedCertification",
+      "file": "api/AdminLookupApi.ts",
+      "kind": "method",
+      "parent": "AdminLookupApi",
+      "name": "seedCertification",
+      "startLine": 64,
+      "endLine": 77,
+      "signature": "async seedCertification(overrides: Partial<{ name: string; status: 'Active' | 'Inactive' }> = {})",
+      "locatorsUsed": [],
+      "code": "async seedCertification(\n    overrides: Partial<{ name: string; status: 'Active' | 'Inactive' }> = {}\n  ): Promise<SeededCertification> {\n    const payload = {\n      name: overrides.name || this.uniqueTag('ApiCert'),\n      status: overrides.status || 'Active'\n    };\n    const res = await this.post<SeededCertification>('/api/admin/certifications', payload);\n    if (!res.ok) {\n      throw new Error(`seedCertification failed (${res.status}): ${JSON.stringify(res.data)}`);\n    }\n    this.track('certification', this.extractId(res.data));\n    return res.data;\n  }",
+      "corpus": "code",
+      "contentHash": "f5123f26e6e21b65"
+    },
+    {
+      "id": "api/AdminLookupApi.ts#AdminLookupApi.seedSpecialty",
+      "file": "api/AdminLookupApi.ts",
+      "kind": "method",
+      "parent": "AdminLookupApi",
+      "name": "seedSpecialty",
+      "startLine": 79,
+      "endLine": 99,
+      "signature": "async seedSpecialty(overrides: Partial<{ name: string; certificationMapping: string; status: 'Active' | 'Inactive' }> = {})",
+      "locatorsUsed": [],
+      "code": "async seedSpecialty(\n    overrides: Partial<{ name: string; certificationMapping: string; status: 'Active' | 'Inactive' }> = {}\n  ): Promise<SeededSpecialty> {\n    let certMapping = overrides.certificationMapping;\n    if (!certMapping) {\n      const certs = await this.listCertifications();\n      const activeCert = certs.find((c) => c.status === 'Active') || (await this.seedCertification());\n      certMapping = activeCert.name;\n    }\n    const payload = {\n      name: overrides.name || this.uniqueTag('ApiSpec'),\n      certificationMapping: certMapping,\n      status: overrides.status || 'Active'\n    };\n    const res = await this.post<SeededSpecialty>('/api/admin/specialties', payload);\n    if (!res.ok) {\n      throw new Error(`seedSpecialty failed (${res.status}): ${JSON.stringify(res.data)}`);\n    }\n    this.track('specialty', this.extractId(res.data));\n    return res.data;\n  }",
+      "corpus": "code",
+      "contentHash": "1b26c90edc8ffe8d"
+    },
+    {
+      "id": "api/AdminLookupApi.ts#AdminLookupApi.seedShift",
+      "file": "api/AdminLookupApi.ts",
+      "kind": "method",
+      "parent": "AdminLookupApi",
+      "name": "seedShift",
+      "startLine": 101,
+      "endLine": 116,
+      "signature": "async seedShift(overrides: Partial<{ name: string; startTime: string; endTime: string; status: 'Active' | 'Inactive' }> = {})",
+      "locatorsUsed": [],
+      "code": "async seedShift(\n    overrides: Partial<{ name: string; startTime: string; endTime: string; status: 'Active' | 'Inactive' }> = {}\n  ): Promise<SeededShift> {\n    const payload = {\n      name: overrides.name || this.uniqueTag('ApiShift'),\n      startTime: overrides.startTime || '07:00',\n      endTime: overrides.endTime || '15:00',\n      status: overrides.status || 'Active'\n    };\n    const res = await this.post<SeededShift>('/api/admin/shifts', payload);\n    if (!res.ok) {\n      throw new Error(`seedShift failed (${res.status}): ${JSON.stringify(res.data)}`);\n    }\n    this.track('shift', this.extractId(res.data));\n    return res.data;\n  }",
+      "corpus": "code",
+      "contentHash": "c60ce8488bf815e2"
+    },
+    {
+      "id": "api/AdminLookupApi.ts#AdminLookupApi.seedOrderType",
+      "file": "api/AdminLookupApi.ts",
+      "kind": "method",
+      "parent": "AdminLookupApi",
+      "name": "seedOrderType",
+      "startLine": 118,
+      "endLine": 138,
+      "signature": "async seedOrderType(overrides: Partial<{\n      category: 'PerDiem' | 'LongTerm';\n      name: string;\n      status: 'Active' | 'Hidden';\n      isDefault: boolean;\n    }> = {})",
+      "locatorsUsed": [],
+      "code": "async seedOrderType(\n    overrides: Partial<{\n      category: 'PerDiem' | 'LongTerm';\n      name: string;\n      status: 'Active' | 'Hidden';\n      isDefault: boolean;\n    }> = {}\n  ): Promise<SeededOrderType> {\n    const payload = {\n      category: overrides.category || 'PerDiem',\n      name: overrides.name || this.uniqueTag('ApiOT'),\n      status: overrides.status || 'Active',\n      isDefault: overrides.isDefault ?? false\n    };\n    const res = await this.post<SeededOrderType>('/api/admin/order-types', payload);\n    if (!res.ok) {\n      throw new Error(`seedOrderType failed (${res.status}): ${JSON.stringify(res.data)}`);\n    }\n    this.track('orderType', this.extractId(res.data));\n    return res.data;\n  }",
+      "corpus": "code",
+      "contentHash": "117082d5104afa9b"
+    },
+    {
+      "id": "api/AdminLookupApi.ts#AdminLookupApi.seedStatusOption",
+      "file": "api/AdminLookupApi.ts",
+      "kind": "method",
+      "parent": "AdminLookupApi",
+      "name": "seedStatusOption",
+      "startLine": 140,
+      "endLine": 154,
+      "signature": "async seedStatusOption(overrides: Partial<{ category: string; name: string; status: 'Active' | 'Inactive' }> = {})",
+      "locatorsUsed": [],
+      "code": "async seedStatusOption(\n    overrides: Partial<{ category: string; name: string; status: 'Active' | 'Inactive' }> = {}\n  ): Promise<SeededStatusOption> {\n    const payload = {\n      category: overrides.category || 'Temp',\n      name: overrides.name || this.uniqueTag('ApiStatus'),\n      status: overrides.status || 'Active'\n    };\n    const res = await this.post<SeededStatusOption>('/api/admin/status-options', payload);\n    if (!res.ok) {\n      throw new Error(`seedStatusOption failed (${res.status}): ${JSON.stringify(res.data)}`);\n    }\n    this.track('statusOption', this.extractId(res.data));\n    return res.data;\n  }",
+      "corpus": "code",
+      "contentHash": "c5c10d5387505d2a"
+    },
+    {
+      "id": "api/AdminLookupApi.ts#AdminLookupApi.getActiveMappedCertAndSpecialty",
+      "file": "api/AdminLookupApi.ts",
+      "kind": "method",
+      "parent": "AdminLookupApi",
+      "name": "getActiveMappedCertAndSpecialty",
+      "startLine": 159,
+      "endLine": 176,
+      "signature": "async getActiveMappedCertAndSpecialty()",
+      "locatorsUsed": [],
+      "code": "async getActiveMappedCertAndSpecialty(): Promise<{ certification: string; specialty: string }> {\n    const [certs, specs] = await Promise.all([this.listCertifications(), this.listSpecialties()]);\n    const activeCertNames = new Set(\n      certs.filter((c) => String(c.status).toLowerCase() === 'active').map((c) => c.name)\n    );\n    const matched = specs.find(\n      (s) =>\n        String(s.status).toLowerCase() === 'active' &&\n        s.certificationMapping &&\n        activeCertNames.has(s.certificationMapping)\n    );\n    if (matched) {\n      return { certification: matched.certificationMapping, specialty: matched.name };\n    }\n    const cert = await this.seedCertification();\n    const spec = await this.seedSpecialty({ certificationMapping: cert.name });\n    return { certification: cert.name, specialty: spec.name };\n  }",
+      "corpus": "code",
+      "contentHash": "0461214314bede09"
+    },
+    {
+      "id": "api/AdminLookupApi.ts#AdminLookupApi.getActiveShiftAndOrderTypes",
+      "file": "api/AdminLookupApi.ts",
+      "kind": "method",
+      "parent": "AdminLookupApi",
+      "name": "getActiveShiftAndOrderTypes",
+      "startLine": 181,
+      "endLine": 199,
+      "signature": "async getActiveShiftAndOrderTypes()",
+      "locatorsUsed": [],
+      "code": "async getActiveShiftAndOrderTypes(): Promise<{\n    shift: SeededShift;\n    perDiemOrderType: SeededOrderType;\n    longTermOrderType: SeededOrderType;\n  }> {\n    const [shifts, orderTypes] = await Promise.all([this.listShifts(), this.listOrderTypes()]);\n    const shift =\n      shifts.find((s) => String(s.status).toLowerCase() === 'active') || (await this.seedShift());\n    const perDiemOrderType =\n      orderTypes.find((o) => o.category === 'PerDiem' && o.status === 'Active' && o.isDefault) ||\n      orderTypes.find((o) => o.category === 'PerDiem' && o.status === 'Active') ||\n      (await this.seedOrderType({ category: 'PerDiem', status: 'Active' }));\n    const longTermOrderType =\n      orderTypes.find((o) => o.category === 'LongTerm' && o.status === 'Active' && o.isDefault) ||\n      orderTypes.find((o) => o.category === 'LongTerm' && o.status === 'Active') ||\n      (await this.seedOrderType({ category: 'LongTerm', status: 'Active' }));\n\n    return { shift, perDiemOrderType, longTermOrderType };\n  }",
+      "corpus": "code",
+      "contentHash": "29a7fd8ca26aace6"
+    },
+    {
+      "id": "api/AdminLookupApi.ts#SeededCertification",
+      "file": "api/AdminLookupApi.ts",
+      "kind": "util",
+      "parent": "AdminLookupApi",
+      "name": "SeededCertification",
+      "startLine": 3,
+      "endLine": 7,
+      "properties": [
+        "id",
+        "name",
+        "status"
+      ],
+      "signature": "interface SeededCertification { id, name, status }",
+      "code": "export interface SeededCertification {\n  id: number;\n  name: string;\n  status: string;\n}",
+      "corpus": "code",
+      "contentHash": "87765aae845d803e"
+    },
+    {
+      "id": "api/AdminLookupApi.ts#SeededSpecialty",
+      "file": "api/AdminLookupApi.ts",
+      "kind": "util",
+      "parent": "AdminLookupApi",
+      "name": "SeededSpecialty",
+      "startLine": 9,
+      "endLine": 14,
+      "properties": [
+        "id",
+        "name",
+        "certificationMapping",
+        "status"
+      ],
+      "signature": "interface SeededSpecialty { id, name, certificationMapping, status }",
+      "code": "export interface SeededSpecialty {\n  id: number;\n  name: string;\n  certificationMapping: string;\n  status: string;\n}",
+      "corpus": "code",
+      "contentHash": "8e26cdb4ae0f87c3"
+    },
+    {
+      "id": "api/AdminLookupApi.ts#SeededShift",
+      "file": "api/AdminLookupApi.ts",
+      "kind": "util",
+      "parent": "AdminLookupApi",
+      "name": "SeededShift",
+      "startLine": 16,
+      "endLine": 22,
+      "properties": [
+        "id",
+        "name",
+        "startTime",
+        "endTime",
+        "status"
+      ],
+      "signature": "interface SeededShift { id, name, startTime, endTime, status }",
+      "code": "export interface SeededShift {\n  id: number;\n  name: string;\n  startTime: string;\n  endTime: string;\n  status: string;\n}",
+      "corpus": "code",
+      "contentHash": "48b7d00ee3285ac6"
+    },
+    {
+      "id": "api/AdminLookupApi.ts#SeededOrderType",
+      "file": "api/AdminLookupApi.ts",
+      "kind": "util",
+      "parent": "AdminLookupApi",
+      "name": "SeededOrderType",
+      "startLine": 24,
+      "endLine": 30,
+      "properties": [
+        "id",
+        "category",
+        "name",
+        "status",
+        "isDefault"
+      ],
+      "signature": "interface SeededOrderType { id, category, name, status, isDefault }",
+      "code": "export interface SeededOrderType {\n  id: number;\n  category: 'PerDiem' | 'LongTerm' | string;\n  name: string;\n  status: string;\n  isDefault: boolean;\n}",
+      "corpus": "code",
+      "contentHash": "8251be622083fd24"
+    },
+    {
+      "id": "api/AdminLookupApi.ts#SeededStatusOption",
+      "file": "api/AdminLookupApi.ts",
+      "kind": "util",
+      "parent": "AdminLookupApi",
+      "name": "SeededStatusOption",
+      "startLine": 32,
+      "endLine": 37,
+      "properties": [
+        "id",
+        "category",
+        "name",
+        "status"
+      ],
+      "signature": "interface SeededStatusOption { id, category, name, status }",
+      "code": "export interface SeededStatusOption {\n  id: number;\n  category: string;\n  name: string;\n  status: string;\n}",
+      "corpus": "code",
+      "contentHash": "86105b73ef2eef56"
+    },
+    {
+      "id": "api/ApiSeeder.ts#ApiSeeder",
+      "file": "api/ApiSeeder.ts",
+      "kind": "util",
+      "parent": "EntitiesApi",
+      "name": "ApiSeeder",
+      "startLine": 23,
+      "endLine": 56,
+      "properties": [],
+      "locatorsDefined": [],
+      "methodsSummary": [
+        {
+          "name": "seedOrderPrerequisites",
+          "signature": "async seedOrderPrerequisites()",
+          "startLine": 32,
+          "endLine": 55
+        }
+      ],
+      "signature": "class ApiSeeder extends EntitiesApi",
+      "code": "export class ApiSeeder extends EntitiesApi {\n  constructor(request: APIRequestContext, cleanup?: TestCleanup) {\n    super(request, cleanup);\n  }\n\n  /**\n   * Seeds a fresh Active Client + Active Temp + resolves active Shift, mapped\n   * Certification/Specialty, and default Order Types in parallel (~300ms vs ~15s via UI).\n   */\n  async seedOrderPrerequisites(): Promise<SeededOrderPrerequisites> {\n  ...",
+      "corpus": "code",
+      "contentHash": "2d459daac4cbe3cd"
+    },
+    {
+      "id": "api/ApiSeeder.ts#ApiSeeder.seedOrderPrerequisites",
+      "file": "api/ApiSeeder.ts",
+      "kind": "method",
+      "parent": "ApiSeeder",
+      "name": "seedOrderPrerequisites",
+      "startLine": 32,
+      "endLine": 55,
+      "signature": "async seedOrderPrerequisites()",
+      "locatorsUsed": [],
+      "code": "async seedOrderPrerequisites(): Promise<SeededOrderPrerequisites> {\n    const [pair, refs, client] = await Promise.all([\n      this.getActiveMappedCertAndSpecialty(),\n      this.getActiveShiftAndOrderTypes(),\n      this.seedClient({ status: 'Active' })\n    ]);\n\n    const temp = await this.seedTemp({\n      status: 'Active',\n      certification: pair.certification,\n      specialty: pair.specialty\n    });\n\n    return {\n      client,\n      temp,\n      certification: pair.certification,\n      specialty: pair.specialty,\n      shiftId: refs.shift.id,\n      shiftName: refs.shift.name,\n      perDiemOrderTypeId: refs.perDiemOrderType.id,\n      longTermOrderTypeId: refs.longTermOrderType.id\n    };\n  }",
+      "corpus": "code",
+      "contentHash": "43c3da335e0e3c0e"
+    },
+    {
+      "id": "api/ApiSeeder.ts#SeededOrderPrerequisites",
+      "file": "api/ApiSeeder.ts",
+      "kind": "util",
+      "parent": "ApiSeeder",
+      "name": "SeededOrderPrerequisites",
+      "startLine": 5,
+      "endLine": 14,
+      "properties": [
+        "client",
+        "temp",
+        "certification",
+        "specialty",
+        "shiftId",
+        "shiftName",
+        "perDiemOrderTypeId",
+        "longTermOrderTypeId"
+      ],
+      "signature": "interface SeededOrderPrerequisites { client, temp, certification, specialty, shiftId, shiftName, perDiemOrderTypeId, longTermOrderTypeId }",
+      "code": "export interface SeededOrderPrerequisites {\n  client: SeededClient;\n  temp: SeededTemp;\n  certification: string;\n  specialty: string;\n  shiftId: number;\n  shiftName: string;\n  perDiemOrderTypeId: number;\n  longTermOrderTypeId: number;\n}",
+      "corpus": "code",
+      "contentHash": "8d00533f966ce549"
+    },
+    {
+      "id": "api/BaseApiClient.ts#BaseApiClient",
+      "file": "api/BaseApiClient.ts",
+      "kind": "util",
+      "parent": "BaseApiClient",
+      "name": "BaseApiClient",
+      "startLine": 18,
+      "endLine": 96,
+      "properties": [
+        "request",
+        "cleanup"
+      ],
+      "locatorsDefined": [],
+      "methodsSummary": [
+        {
+          "name": "track",
+          "signature": "track(entity: CleanupEntity, id: number | string | null | undefined)",
+          "startLine": 27,
+          "endLine": 31
+        },
+        {
+          "name": "send",
+          "signature": "async send(method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE', endpoint: string, payload?: unknown, timeoutMs: number = 15000)",
+          "startLine": 33,
+          "endLine": 63
+        },
+        {
+          "name": "get",
+          "signature": "async get(endpoint: string)",
+          "startLine": 65,
+          "endLine": 67
+        },
+        {
+          "name": "post",
+          "signature": "async post(endpoint: string, payload: unknown)",
+          "startLine": 69,
+          "endLine": 71
+        },
+        {
+          "name": "put",
+          "signature": "async put(endpoint: string, payload: unknown)",
+          "startLine": 73,
+          "endLine": 75
+        },
+        {
+          "name": "delete",
+          "signature": "async delete(endpoint: string)",
+          "startLine": 77,
+          "endLine": 79
+        },
+        {
+          "name": "extractId",
+          "signature": "extractId(data: any)",
+          "startLine": 81,
+          "endLine": 83
+        },
+        {
+          "name": "extractItems",
+          "signature": "extractItems(data: any)",
+          "startLine": 85,
+          "endLine": 90
+        },
+        {
+          "name": "uniqueTag",
+          "signature": "uniqueTag(prefix: string)",
+          "startLine": 92,
+          "endLine": 95
+        }
+      ],
+      "signature": "class BaseApiClient",
+      "code": "export class BaseApiClient {\n  protected readonly request: APIRequestContext;\n  protected readonly cleanup?: TestCleanup;\n\n  constructor(request: APIRequestContext, cleanup?: TestCleanup) {\n    this.request = request;\n    this.cleanup = cleanup;\n  }\n\n  protected track(entity: CleanupEntity, id: number | string | null | undefined): void {\n    if (this.cleanup && id !== null && id !== undefined) {\n ...",
+      "corpus": "code",
+      "contentHash": "0609278976c0cbf3"
+    },
+    {
+      "id": "api/BaseApiClient.ts#BaseApiClient.track",
+      "file": "api/BaseApiClient.ts",
+      "kind": "method",
+      "parent": "BaseApiClient",
+      "name": "track",
+      "startLine": 27,
+      "endLine": 31,
+      "signature": "track(entity: CleanupEntity, id: number | string | null | undefined)",
+      "locatorsUsed": [],
+      "code": "protected track(entity: CleanupEntity, id: number | string | null | undefined): void {\n    if (this.cleanup && id !== null && id !== undefined) {\n      this.cleanup.track(entity, id);\n    }\n  }",
+      "corpus": "code",
+      "contentHash": "96d35e1bfba4d1bc"
+    },
+    {
+      "id": "api/BaseApiClient.ts#BaseApiClient.send",
+      "file": "api/BaseApiClient.ts",
+      "kind": "method",
+      "parent": "BaseApiClient",
+      "name": "send",
+      "startLine": 33,
+      "endLine": 63,
+      "signature": "async send(method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE', endpoint: string, payload?: unknown, timeoutMs: number = 15000)",
+      "locatorsUsed": [],
+      "code": "async send<T = any>(\n    method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE',\n    endpoint: string,\n    payload?: unknown,\n    timeoutMs: number = 15000\n  ): Promise<ApiResponse<T>> {\n    const opts = payload !== undefined ? { data: payload, timeout: timeoutMs } : { timeout: timeoutMs };\n    let response;\n    if (method === 'GET') response = await this.request.get(endpoint, { timeout: timeoutMs });\n    else if (method === 'POST') response = await this.request.post(endpoint, opts);\n    else if (method === 'PUT') response = await this.request.put(endpoint, opts);\n    else if (method === 'PATCH') response = await this.request.patch(endpoint, opts);\n    else response = await this.request.delete(endpoint, { timeout: timeoutMs });\n\n    let data: any = null;\n    try {\n      data = await response.json();\n    } catch {\n      try {\n        data = { rawText: await response.text() };\n      } catch {\n        data = null;\n      }\n    }\n\n    return {\n      status: response.status(),\n      ok: response.status() >= 200 && response.status() < 300,\n      data: data as T\n    };\n  }",
+      "corpus": "code",
+      "contentHash": "64e5e5b7814ab544"
+    },
+    {
+      "id": "api/BaseApiClient.ts#BaseApiClient.get",
+      "file": "api/BaseApiClient.ts",
+      "kind": "method",
+      "parent": "BaseApiClient",
+      "name": "get",
+      "startLine": 65,
+      "endLine": 67,
+      "signature": "async get(endpoint: string)",
+      "locatorsUsed": [],
+      "code": "async get<T = any>(endpoint: string): Promise<ApiResponse<T>> {\n    return this.send<T>('GET', endpoint);\n  }",
+      "corpus": "code",
+      "contentHash": "f829d4cc661af973"
+    },
+    {
+      "id": "api/BaseApiClient.ts#BaseApiClient.post",
+      "file": "api/BaseApiClient.ts",
+      "kind": "method",
+      "parent": "BaseApiClient",
+      "name": "post",
+      "startLine": 69,
+      "endLine": 71,
+      "signature": "async post(endpoint: string, payload: unknown)",
+      "locatorsUsed": [],
+      "code": "async post<T = any>(endpoint: string, payload: unknown): Promise<ApiResponse<T>> {\n    return this.send<T>('POST', endpoint, payload);\n  }",
+      "corpus": "code",
+      "contentHash": "1abe8b283490d01b"
+    },
+    {
+      "id": "api/BaseApiClient.ts#BaseApiClient.put",
+      "file": "api/BaseApiClient.ts",
+      "kind": "method",
+      "parent": "BaseApiClient",
+      "name": "put",
+      "startLine": 73,
+      "endLine": 75,
+      "signature": "async put(endpoint: string, payload: unknown)",
+      "locatorsUsed": [],
+      "code": "async put<T = any>(endpoint: string, payload: unknown): Promise<ApiResponse<T>> {\n    return this.send<T>('PUT', endpoint, payload);\n  }",
+      "corpus": "code",
+      "contentHash": "38d50f4efb9be3a6"
+    },
+    {
+      "id": "api/BaseApiClient.ts#BaseApiClient.delete",
+      "file": "api/BaseApiClient.ts",
+      "kind": "method",
+      "parent": "BaseApiClient",
+      "name": "delete",
+      "startLine": 77,
+      "endLine": 79,
+      "signature": "async delete(endpoint: string)",
+      "locatorsUsed": [],
+      "code": "async delete<T = any>(endpoint: string): Promise<ApiResponse<T>> {\n    return this.send<T>('DELETE', endpoint);\n  }",
+      "corpus": "code",
+      "contentHash": "b8f5af59f2318740"
+    },
+    {
+      "id": "api/BaseApiClient.ts#BaseApiClient.extractId",
+      "file": "api/BaseApiClient.ts",
+      "kind": "method",
+      "parent": "BaseApiClient",
+      "name": "extractId",
+      "startLine": 81,
+      "endLine": 83,
+      "signature": "extractId(data: any)",
+      "locatorsUsed": [],
+      "code": "protected extractId(data: any): number | string | undefined {\n    return data?.id ?? data?.data?.id;\n  }",
+      "corpus": "code",
+      "contentHash": "c357963a28ef5c12"
+    },
+    {
+      "id": "api/BaseApiClient.ts#BaseApiClient.extractItems",
+      "file": "api/BaseApiClient.ts",
+      "kind": "method",
+      "parent": "BaseApiClient",
+      "name": "extractItems",
+      "startLine": 85,
+      "endLine": 90,
+      "signature": "extractItems(data: any)",
+      "locatorsUsed": [],
+      "code": "protected extractItems<T = any>(data: any): T[] {\n    if (Array.isArray(data)) return data;\n    if (Array.isArray(data?.items)) return data.items;\n    if (Array.isArray(data?.data)) return data.data;\n    return [];\n  }",
+      "corpus": "code",
+      "contentHash": "3ef81cff31adeabc"
+    },
+    {
+      "id": "api/BaseApiClient.ts#BaseApiClient.uniqueTag",
+      "file": "api/BaseApiClient.ts",
+      "kind": "method",
+      "parent": "BaseApiClient",
+      "name": "uniqueTag",
+      "startLine": 92,
+      "endLine": 95,
+      "signature": "uniqueTag(prefix: string)",
+      "locatorsUsed": [],
+      "code": "protected uniqueTag(prefix: string): string {\n    const rand = Math.floor(100 + Math.random() * 899);\n    return `${prefix}_${Date.now().toString().slice(-6)}${rand}`;\n  }",
+      "corpus": "code",
+      "contentHash": "ae2b48a3cf2424a5"
+    },
+    {
+      "id": "api/BaseApiClient.ts#ApiResponse",
+      "file": "api/BaseApiClient.ts",
+      "kind": "util",
+      "parent": "BaseApiClient",
+      "name": "ApiResponse",
+      "startLine": 4,
+      "endLine": 8,
+      "properties": [
+        "status",
+        "ok",
+        "data"
+      ],
+      "signature": "interface ApiResponse { status, ok, data }",
+      "code": "export interface ApiResponse<T = any> {\n  status: number;\n  ok: boolean;\n  data: T;\n}",
+      "corpus": "code",
+      "contentHash": "351f350beece06db"
+    },
+    {
+      "id": "api/EntitiesApi.ts#EntitiesApi",
+      "file": "api/EntitiesApi.ts",
+      "kind": "util",
+      "parent": "AdminLookupApi",
+      "name": "EntitiesApi",
+      "startLine": 66,
+      "endLine": 225,
+      "properties": [],
+      "locatorsDefined": [],
+      "methodsSummary": [
+        {
+          "name": "listActiveClients",
+          "signature": "async listActiveClients()",
+          "startLine": 67,
+          "endLine": 70
+        },
+        {
+          "name": "listActiveTemps",
+          "signature": "async listActiveTemps()",
+          "startLine": 72,
+          "endLine": 75
+        },
+        {
+          "name": "seedClient",
+          "signature": "async seedClient(overrides: Partial<ClientPayload> = {})",
+          "startLine": 77,
+          "endLine": 98
+        },
+        {
+          "name": "seedTemp",
+          "signature": "async seedTemp(overrides: Partial<TempPayload> = {})",
+          "startLine": 100,
+          "endLine": 126
+        },
+        {
+          "name": "seedUser",
+          "signature": "async seedUser(overrides: Partial<UserDetailPayload> = {})",
+          "startLine": 128,
+          "endLine": 149
+        },
+        {
+          "name": "seedOrder",
+          "signature": "async seedOrder(overrides: OrderSeedInput = {})",
+          "startLine": 151,
+          "endLine": 185
+        },
+        {
+          "name": "seedLongTermOrder",
+          "signature": "async seedLongTermOrder(overrides: LongTermOrderSeedInput = {})",
+          "startLine": 187,
+          "endLine": 224
+        }
+      ],
+      "signature": "class EntitiesApi extends AdminLookupApi",
+      "code": "export class EntitiesApi extends AdminLookupApi {\n  async listActiveClients(): Promise<SeededClient[]> {\n    const res = await this.get('/api/clients?status=Active&pageSize=200');\n    return this.extractItems<SeededClient>(res.data);\n  }\n\n  async listActiveTemps(): Promise<SeededTemp[]> {\n    const res = await this.get('/api/temps?status=Active&pageSize=200');\n    return this.extractItems<SeededTe...",
+      "corpus": "code",
+      "contentHash": "380e863ec9367934"
+    },
+    {
+      "id": "api/EntitiesApi.ts#EntitiesApi.listActiveClients",
+      "file": "api/EntitiesApi.ts",
+      "kind": "method",
+      "parent": "EntitiesApi",
+      "name": "listActiveClients",
+      "startLine": 67,
+      "endLine": 70,
+      "signature": "async listActiveClients()",
+      "locatorsUsed": [],
+      "code": "async listActiveClients(): Promise<SeededClient[]> {\n    const res = await this.get('/api/clients?status=Active&pageSize=200');\n    return this.extractItems<SeededClient>(res.data);\n  }",
+      "corpus": "code",
+      "contentHash": "a33437971d0edc1a"
+    },
+    {
+      "id": "api/EntitiesApi.ts#EntitiesApi.listActiveTemps",
+      "file": "api/EntitiesApi.ts",
+      "kind": "method",
+      "parent": "EntitiesApi",
+      "name": "listActiveTemps",
+      "startLine": 72,
+      "endLine": 75,
+      "signature": "async listActiveTemps()",
+      "locatorsUsed": [],
+      "code": "async listActiveTemps(): Promise<SeededTemp[]> {\n    const res = await this.get('/api/temps?status=Active&pageSize=200');\n    return this.extractItems<SeededTemp>(res.data);\n  }",
+      "corpus": "code",
+      "contentHash": "791786d675746b08"
+    },
+    {
+      "id": "api/EntitiesApi.ts#EntitiesApi.seedClient",
+      "file": "api/EntitiesApi.ts",
+      "kind": "method",
+      "parent": "EntitiesApi",
+      "name": "seedClient",
+      "startLine": 77,
+      "endLine": 98,
+      "signature": "async seedClient(overrides: Partial<ClientPayload> = {})",
+      "locatorsUsed": [],
+      "code": "async seedClient(overrides: Partial<ClientPayload> = {}): Promise<SeededClient> {\n    const tag = this.uniqueTag('ApiClient');\n    const payload: ClientPayload = {\n      fullName: `${tag} Medical Center`,\n      email: `${tag.toLowerCase()}@example.com`,\n      address: '100 Automation Way',\n      city: 'Beverly Hills',\n      state: 'CA',\n      zip: '90210',\n      county: 'Los Angeles County',\n      status: 'Active',\n      ...overrides\n    };\n\n    const res = await this.post<SeededClient>('/api/clients', payload);\n    if (!res.ok) {\n      throw new Error(`seedClient failed (${res.status}): ${JSON.stringify(res.data)}`);\n    }\n    const id = this.extractId(res.data);\n    this.track('client', id);\n    return { ...payload, ...(res.data || {}), id: Number(id) };\n  }",
+      "corpus": "code",
+      "contentHash": "2f44d9f1e7a440e7"
+    },
+    {
+      "id": "api/EntitiesApi.ts#EntitiesApi.seedTemp",
+      "file": "api/EntitiesApi.ts",
+      "kind": "method",
+      "parent": "EntitiesApi",
+      "name": "seedTemp",
+      "startLine": 100,
+      "endLine": 126,
+      "signature": "async seedTemp(overrides: Partial<TempPayload> = {})",
+      "locatorsUsed": [],
+      "code": "async seedTemp(overrides: Partial<TempPayload> = {}): Promise<SeededTemp> {\n    const tag = this.uniqueTag('ApiTemp');\n    const base = addTempData.generateTemp(tag);\n    let certification = overrides.certification || base.certification;\n    let specialty = overrides.specialty || base.specialty;\n\n    if (!certification || !specialty) {\n      const activePair = await this.getActiveMappedCertAndSpecialty();\n      certification = certification || activePair.certification;\n      specialty = specialty || activePair.specialty;\n    }\n\n    const payload: TempPayload = {\n      ...base,\n      certification,\n      specialty,\n      ...overrides\n    };\n\n    const res = await this.post<SeededTemp>('/api/temps', payload);\n    if (!res.ok) {\n      throw new Error(`seedTemp failed (${res.status}): ${JSON.stringify(res.data)}`);\n    }\n    const id = this.extractId(res.data);\n    this.track('temp', id);\n    return { ...payload, ...(res.data || {}), id: Number(id) };\n  }",
+      "corpus": "code",
+      "contentHash": "03e72537af15663a"
+    },
+    {
+      "id": "api/EntitiesApi.ts#EntitiesApi.seedUser",
+      "file": "api/EntitiesApi.ts",
+      "kind": "method",
+      "parent": "EntitiesApi",
+      "name": "seedUser",
+      "startLine": 128,
+      "endLine": 149,
+      "signature": "async seedUser(overrides: Partial<UserDetailPayload> = {})",
+      "locatorsUsed": [],
+      "code": "async seedUser(overrides: Partial<UserDetailPayload> = {}): Promise<SeededUser> {\n    const tag = this.uniqueTag('apiuser').toLowerCase();\n    const ephemeralPass = overrides.password || `Tmp#${Date.now().toString(36)}Aa1!`;\n    const payload: UserDetailPayload = {\n      fullName: overrides.fullName || `API Seeded ${tag}`,\n      username: overrides.username || tag,\n      title: overrides.title || 'Staffing Coordinator',\n      email: overrides.email || `${tag}@example.com`,\n      password: ephemeralPass,\n      confirmPassword: overrides.confirmPassword || ephemeralPass,\n      isActive: overrides.isActive ?? true,\n      role: overrides.role || 'Staffing Admin'\n    };\n\n    const res = await this.post<SeededUser>('/api/admin/users', payload);\n    if (!res.ok) {\n      throw new Error(`seedUser failed (${res.status}): ${JSON.stringify(res.data)}`);\n    }\n    const id = this.extractId(res.data);\n    this.track('user', id);\n    return { ...payload, ...(res.data || {}), id: Number(id) };\n  }",
+      "corpus": "code",
+      "contentHash": "d4b189fe6b542f93"
+    },
+    {
+      "id": "api/EntitiesApi.ts#EntitiesApi.seedOrder",
+      "file": "api/EntitiesApi.ts",
+      "kind": "method",
+      "parent": "EntitiesApi",
+      "name": "seedOrder",
+      "startLine": 151,
+      "endLine": 185,
+      "signature": "async seedOrder(overrides: OrderSeedInput = {})",
+      "locatorsUsed": [],
+      "code": "async seedOrder(overrides: OrderSeedInput = {}): Promise<SeededOrder> {\n    const [client, pair, refs] = await Promise.all([\n      overrides.clientId ? Promise.resolve({ id: overrides.clientId }) : this.seedClient({ status: 'Active' }),\n      overrides.certification && overrides.specialty\n        ? Promise.resolve({ certification: overrides.certification, specialty: overrides.specialty })\n        : this.getActiveMappedCertAndSpecialty(),\n      this.getActiveShiftAndOrderTypes()\n    ]);\n\n    const futureDate = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);\n    const payload: Record<string, unknown> = {\n      clientId: client.id,\n      jobDate: overrides.jobDate || futureDate,\n      shiftOptionId: overrides.shiftOptionId ?? refs.shift.id,\n      startTime: overrides.startTime || normalizeTo24hTime(refs.shift.startTime, '07:00'),\n      endTime: overrides.endTime || normalizeTo24hTime(refs.shift.endTime, '15:00'),\n      certification: pair.certification,\n      specialty: pair.specialty,\n      orderTypeId: overrides.orderTypeId ?? refs.perDiemOrderType.id\n    };\n    if (overrides.tempId !== undefined && overrides.tempId !== null) {\n      payload.tempId = overrides.tempId;\n    }\n    if (overrides.notes) {\n      payload.notes = overrides.notes;\n    }\n\n    const res = await this.post<SeededOrder>('/api/orders', payload);\n    if (!res.ok) {\n      throw new Error(`seedOrder failed (${res.status}): ${JSON.stringify(res.data)}`);\n    }\n    const id = this.extractId(res.data);\n    this.track('order', id);\n    return { ...(res.data || {}), id: Number(id), clientId: Number(client.id) };\n  }",
+      "corpus": "code",
+      "contentHash": "8c6fe923ff89cf22"
+    },
+    {
+      "id": "api/EntitiesApi.ts#EntitiesApi.seedLongTermOrder",
+      "file": "api/EntitiesApi.ts",
+      "kind": "method",
+      "parent": "EntitiesApi",
+      "name": "seedLongTermOrder",
+      "startLine": 187,
+      "endLine": 224,
+      "signature": "async seedLongTermOrder(overrides: LongTermOrderSeedInput = {})",
+      "locatorsUsed": [],
+      "code": "async seedLongTermOrder(overrides: LongTermOrderSeedInput = {}): Promise<SeededOrder> {\n    const [client, pair, refs] = await Promise.all([\n      overrides.clientId ? Promise.resolve({ id: overrides.clientId }) : this.seedClient({ status: 'Active' }),\n      overrides.certification && overrides.specialty\n        ? Promise.resolve({ certification: overrides.certification, specialty: overrides.specialty })\n        : this.getActiveMappedCertAndSpecialty(),\n      this.getActiveShiftAndOrderTypes()\n    ]);\n\n    const startDate = overrides.startDate || new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);\n    const endDate = overrides.endDate || new Date(Date.now() + 21 * 86400000).toISOString().slice(0, 10);\n\n    const payload: Record<string, unknown> = {\n      clientId: client.id,\n      startDate,\n      endDate,\n      shiftOptionId: overrides.shiftOptionId ?? refs.shift.id,\n      startTime: overrides.startTime || normalizeTo24hTime(refs.shift.startTime, '07:00'),\n      endTime: overrides.endTime || normalizeTo24hTime(refs.shift.endTime, '15:00'),\n      certification: pair.certification,\n      specialty: pair.specialty,\n      orderTypeId: overrides.orderTypeId ?? refs.longTermOrderType.id\n    };\n    if (overrides.tempId !== undefined && overrides.tempId !== null) {\n      payload.tempId = overrides.tempId;\n    }\n    if (overrides.notes) {\n      payload.notes = overrides.notes;\n    }\n\n    const res = await this.post<SeededOrder>('/api/long-term-orders', payload);\n    if (!res.ok) {\n      throw new Error(`seedLongTermOrder failed (${res.status}): ${JSON.stringify(res.data)}`);\n    }\n    const id = this.extractId(res.data);\n    this.track('longTermOrder', id);\n    return { ...(res.data || {}), id: Number(id), clientId: Number(client.id) };\n  }",
+      "corpus": "code",
+      "contentHash": "84e4b6a97a19b8e1"
+    },
+    {
+      "id": "api/EntitiesApi.ts#SeededClient",
+      "file": "api/EntitiesApi.ts",
+      "kind": "util",
+      "parent": "EntitiesApi",
+      "name": "SeededClient",
+      "startLine": 6,
+      "endLine": 8,
+      "properties": [
+        "id"
+      ],
+      "signature": "interface SeededClient { id }",
+      "code": "export interface SeededClient extends ClientPayload {\n  id: number;\n}",
+      "corpus": "code",
+      "contentHash": "b8f048c0d684368c"
+    },
+    {
+      "id": "api/EntitiesApi.ts#SeededTemp",
+      "file": "api/EntitiesApi.ts",
+      "kind": "util",
+      "parent": "EntitiesApi",
+      "name": "SeededTemp",
+      "startLine": 10,
+      "endLine": 12,
+      "properties": [
+        "id"
+      ],
+      "signature": "interface SeededTemp { id }",
+      "code": "export interface SeededTemp extends TempPayload {\n  id: number;\n}",
+      "corpus": "code",
+      "contentHash": "b9977a6984b526ff"
+    },
+    {
+      "id": "api/EntitiesApi.ts#SeededUser",
+      "file": "api/EntitiesApi.ts",
+      "kind": "util",
+      "parent": "EntitiesApi",
+      "name": "SeededUser",
+      "startLine": 14,
+      "endLine": 18,
+      "properties": [
+        "id",
+        "username",
+        "email"
+      ],
+      "signature": "interface SeededUser { id, username, email }",
+      "code": "export interface SeededUser extends Partial<UserDetailPayload> {\n  id: number;\n  username: string;\n  email: string;\n}",
+      "corpus": "code",
+      "contentHash": "52ce65d3648ef314"
+    },
+    {
+      "id": "api/EntitiesApi.ts#OrderSeedInput",
+      "file": "api/EntitiesApi.ts",
+      "kind": "util",
+      "parent": "EntitiesApi",
+      "name": "OrderSeedInput",
+      "startLine": 20,
+      "endLine": 31,
+      "properties": [
+        "clientId",
+        "tempId",
+        "jobDate",
+        "shiftOptionId",
+        "startTime",
+        "endTime",
+        "certification",
+        "specialty",
+        "orderTypeId",
+        "notes"
+      ],
+      "signature": "interface OrderSeedInput { clientId, tempId, jobDate, shiftOptionId, startTime, endTime, certification, specialty, orderTypeId, notes }",
+      "code": "export interface OrderSeedInput {\n  clientId?: number;\n  tempId?: number | null;\n  jobDate?: string;\n  shiftOptionId?: number;\n  startTime?: string;\n  endTime?: string;\n  certification?: string;\n  specialty?: string;\n  orderTypeId?: number;\n  notes?: string;\n}",
+      "corpus": "code",
+      "contentHash": "067ccbbdf9ceddd0"
+    },
+    {
+      "id": "api/EntitiesApi.ts#LongTermOrderSeedInput",
+      "file": "api/EntitiesApi.ts",
+      "kind": "util",
+      "parent": "EntitiesApi",
+      "name": "LongTermOrderSeedInput",
+      "startLine": 33,
+      "endLine": 36,
+      "properties": [
+        "startDate",
+        "endDate"
+      ],
+      "signature": "interface LongTermOrderSeedInput { startDate, endDate }",
+      "code": "export interface LongTermOrderSeedInput extends Omit<OrderSeedInput, 'jobDate'> {\n  startDate?: string;\n  endDate?: string;\n}",
+      "corpus": "code",
+      "contentHash": "3a3fcf5be8676c29"
+    },
+    {
+      "id": "api/EntitiesApi.ts#SeededOrder",
+      "file": "api/EntitiesApi.ts",
+      "kind": "util",
+      "parent": "EntitiesApi",
+      "name": "SeededOrder",
+      "startLine": 38,
+      "endLine": 43,
+      "properties": [
+        "id",
+        "clientId",
+        "tempId"
+      ],
+      "signature": "interface SeededOrder { id, clientId, tempId }",
+      "code": "export interface SeededOrder {\n  id: number;\n  clientId: number;\n  tempId?: number | null;\n  [key: string]: any;\n}",
+      "corpus": "code",
+      "contentHash": "07df80e3ec9a0fb5"
+    },
+    {
+      "id": "api/EntitiesApi.ts#normalizeTo24hTime",
+      "file": "api/EntitiesApi.ts",
+      "kind": "util",
+      "parent": "EntitiesApi",
+      "name": "normalizeTo24hTime",
+      "startLine": 45,
+      "endLine": 57,
+      "signature": "function normalizeTo24hTime(raw: string | undefined, fallback: string)",
+      "code": "function normalizeTo24hTime(raw: string | undefined, fallback: string): string {\n  if (!raw) return fallback;\n  const trimmed = raw.trim();\n  if (/^\\d{2}:\\d{2}/.test(trimmed)) return trimmed.slice(0, 5);\n  const ampm = trimmed.match(/^(\\d{1,2}):(\\d{2})\\s*(AM|PM)$/i);\n  if (!ampm) return fallback;\n  let hh = Number(ampm[1]);\n  const mm = ampm[2];\n  const meridiem = ampm[3].toUpperCase();\n  if (meridiem === 'PM' && hh < 12) hh += 12;\n  if (meridiem === 'AM' && hh === 12) hh = 0;\n  return `${String(hh).padStart(2, '0')}:${mm}`;\n}",
+      "corpus": "code",
+      "contentHash": "af5f7db0dfcd9165"
     }
   ]
 }

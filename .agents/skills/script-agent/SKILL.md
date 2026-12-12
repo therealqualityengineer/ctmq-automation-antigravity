@@ -140,8 +140,9 @@ The architecture strictly follows:
 $$\text{Spec} \longrightarrow \text{Pages} \longrightarrow \text{Utils} \longrightarrow \text{Test Data}$$
 
 #### Golden Rules:
-1. **Fixtures Handle Login & Selective Cleanup**:
+1. **Fixtures Handle Login, Hybrid API Seeding & Selective Cleanup**:
    - Tests must leverage authenticated fixtures so the spec begins directly on the feature page under test.
+   - **Hybrid API Seeding (`apiSeeder` Fixture — Strictly API-Only)**: For fast prerequisite setup (`Client`, `Temp`, `User`, `Order`, `LongTermOrder`, `Certification`, `Specialty`, `Shift`, `OrderType`, `StatusOption`), inject `apiSeeder` from `fixtures/customFixtures.ts` (`api/ApiSeeder.ts`) instead of creating prerequisite records through slow UI forms. Every entity seeded via `apiSeeder` is automatically registered with `cleanup` for LIFO API-only teardown.
    - **Mandatory Opt-In Cleanup (`cleanup` Fixture — Strictly API-Only)**: Every test that creates standalone/deletable records (`Temp`, `Client`, `User`, `Certification`, `Specialty`, `Shift`, `OrderType`, `StatusOption`) **must** inject `cleanup` from `fixtures/customFixtures.ts` (`utils/testCleanup.ts`) and register created entities so DB counts stay clean:
      - For API-seeded or intercepted IDs: call `cleanup.trackTemp(id)`, `cleanup.trackClient(id)`, `cleanup.trackUser(id)`, `cleanup.trackCertification(id)`, `cleanup.trackSpecialty(id)`, `cleanup.trackShift(id)`, `cleanup.trackOrderType(id)`, or `cleanup.trackStatusOption(id)`.
      - For UI-created records (e.g., modal/form saves): call `cleanup.trackCreated('certification')` or `cleanup.trackCreated('certification', 'specialty')` at the top of the test.
