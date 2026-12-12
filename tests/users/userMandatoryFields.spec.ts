@@ -2,7 +2,7 @@ import { test, expect } from '../../fixtures/customFixtures';
 import { addUserData } from '../../test-data/addUserData';
 import { userDetailData } from '../../test-data/userDetailData';
 
-test.describe('CTMQ-82 - Add/Edit User Mandatory Field Indicators, Optional Title Uniformity & Validation', { tag: ['@regression', '@CTMQ-82'] }, () => {
+test.describe('CTMQ-82 - Add/Edit User Mandatory Field Indicators, Optional Title Uniformity & Validation', { tag: ['@regression', '@CTMQ-82', '@module:users'] }, () => {
   test('TC-01 - Verify red asterisk (*) indicator on all 5 mandatory field labels and absence on non-marked fields on Add User (/admin/users/new)', async ({
     authenticatedAddUserPage,
   }) => {

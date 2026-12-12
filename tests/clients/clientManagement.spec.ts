@@ -1,7 +1,7 @@
 import { test, expect } from '../../fixtures/customFixtures';
 import { clientData } from '../../test-data/clientData';
 
-test.describe('CTMQ-18 - Client Creation, Listing, Details, and Editing Suite', { tag: ['@regression', '@CTMQ-18'] }, () => {
+test.describe('CTMQ-18 - Client Creation, Listing, Details, and Editing Suite', { tag: ['@regression', '@CTMQ-18', '@module:clients', '@critical'] }, () => {
 
   test('TC-01 - Navigation to Client Create form with two-panel layout', async ({ authenticatedClientPage, authenticatedClientDetailPage, page }) => {
     await authenticatedClientPage.clickAddClient();

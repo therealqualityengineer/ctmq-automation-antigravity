@@ -1,7 +1,7 @@
 import { test, expect } from '../../fixtures/customFixtures';
 import { layoutData } from '../../test-data/layoutData';
 
-test.describe('CTMQ-10 - Full-Width Application Layout Across All Pages', { tag: ['@regression', '@CTMQ-10'] }, () => {
+test.describe('CTMQ-10 - Full-Width Application Layout Across All Pages', { tag: ['@regression', '@CTMQ-10', '@module:common'] }, () => {
 
   test('TC-01 - Header Layout: Left-aligned logo and primary navigation tabs', async ({ authenticatedLayoutPage }) => {
     await authenticatedLayoutPage.gotoHome();

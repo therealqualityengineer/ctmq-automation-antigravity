@@ -1,7 +1,7 @@
 import { test, expect } from '../../fixtures/customFixtures';
 import { userManagerData } from '../../test-data/userManagerData';
 
-test.describe('CTMQ-5 - User Manager + Add User Button Suite', { tag: ['@regression', '@CTMQ-5'] }, () => {
+test.describe('CTMQ-5 - User Manager + Add User Button Suite', { tag: ['@regression', '@CTMQ-5', '@module:users'] }, () => {
   test('TC-01 - + Add User button visibility and location on User Manager page', async ({
     authenticatedUserManagerPage,
   }) => {

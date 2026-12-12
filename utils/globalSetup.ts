@@ -1,42 +1,15 @@
-import fs from 'fs';
-import path from 'path';
 import { getStagingHostname, getStagingOrigin } from './envConfig';
 import { closeDbPool, verifyDbConnection } from './dbClient';
-
-const COOKIE_FILE = path.resolve(__dirname, '../.auth_cookies.json');
+import { pruneStaleAuthStates } from './authStorage';
 
 /**
- * Clears cached auth cookies if they belong to a different domain
- * (for example, stale localhost cookies left over from earlier runs).
+ * Clears any stale `.auth/*.json` storageState files (or legacy `.auth_cookies.json`)
+ * if they belong to a different domain.
  */
 function pruneMismatchedCookies(expectedHostname: string): void {
-  if (!fs.existsSync(COOKIE_FILE)) {
-    return;
-  }
-
-  try {
-    const raw = fs.readFileSync(COOKIE_FILE, 'utf-8');
-    const cookies = JSON.parse(raw);
-    if (!Array.isArray(cookies) || cookies.length === 0) {
-      fs.unlinkSync(COOKIE_FILE);
-      return;
-    }
-
-    const domainMatches = cookies.every((c: { domain?: string }) => {
-      const normalized = (c.domain || '').replace(/^\./, '').toLowerCase();
-      return normalized === expectedHostname.toLowerCase() || expectedHostname.toLowerCase().endsWith(`.${normalized}`);
-    });
-
-    if (!domainMatches) {
-      fs.unlinkSync(COOKIE_FILE);
-      console.log(`[GlobalSetup] Removed stale auth cookies (domain mismatch for ${expectedHostname}).`);
-    }
-  } catch {
-    try {
-      fs.unlinkSync(COOKIE_FILE);
-    } catch {
-      // ignore
-    }
+  const removed = pruneStaleAuthStates(expectedHostname);
+  if (removed > 0) {
+    console.log(`[GlobalSetup] Pruned ${removed} stale/legacy auth state file(s) for ${expectedHostname}.`);
   }
 }
 

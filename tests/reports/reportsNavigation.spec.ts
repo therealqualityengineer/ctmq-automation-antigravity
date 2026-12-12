@@ -1,7 +1,7 @@
 import { test, expect } from '../../fixtures/customFixtures';
 import { reportsNavData } from '../../test-data/reportsNavData';
 
-test.describe('CTMQ-88 - Reports Primary Navigation Tab', () => {
+test.describe('CTMQ-88 - Reports Primary Navigation Tab', { tag: ['@module:reports'] }, () => {
   test('TC-01 - Reports tab placement next to Client, styling parity, and global chrome preservation', async ({
     authenticatedNavigationPage,
   }) => {

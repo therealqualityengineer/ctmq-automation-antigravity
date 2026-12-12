@@ -3,7 +3,7 @@ import { tempCertSpecialtyData } from '../../test-data/tempCertSpecialtyData';
 import { addTempData } from '../../test-data/addTempData';
 import { authData } from '../../test-data/authData';
 
-test.describe('CTMQ-70 - Add Certification and Specialty fields in Temp page Suite', { tag: ['@regression', '@CTMQ-70'] }, () => {
+test.describe('CTMQ-70 - Add Certification and Specialty fields in Temp page Suite', { tag: ['@regression', '@CTMQ-70', '@module:temps'] }, () => {
   let resolvedCardiology = tempCertSpecialtyData.seedData.specialtyCardiology;
   let altCertName = 'RN';
   let altSpecName = 'ER';

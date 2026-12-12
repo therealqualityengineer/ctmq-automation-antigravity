@@ -1,7 +1,7 @@
-# CTMQ Antigravity Automation Framework — Master Roadmap (v3.3)
+# CTMQ Antigravity Automation Framework — Master Roadmap (v3.4)
 
-> **Current Status — Phases 0–8 ✅ Complete (8.1 + 8.2 + 8.3 + 8.4 ✅) | Selected Phase 9–10 Capabilities Pulled Forward:**
-> Phases **0–8** are complete and operational — including **Phase 8** (**Self-Heal Governor + Assertion-Weakening Diff Guard + Headless CI Failure Triage + Auto-Captured Experience Store & Beta-Binomial Selector Bandit with `merge=union` + Live Dashboard Intelligence Tab + Hybrid REST API Seeding `api/` & `apiSeeder` Fixture**), alongside early-delivered Phase 9–10 capabilities (**`@smoke`/`@regression`/`@CTMQ` tag matrix**, **CI-ready `playwright.config.ts`**, **parameterized `Jenkinsfile`**, and **strictly read-only DB guardrails**). Next up: **Phase 9 (Worker-Safe Auth, Playwright Sharding + Blob Merge & Docker Runtime)** and **Phase 10 (Jenkins CI/CD upgrades)**.
+> **Current Status — Phases 0–9 ✅ Complete (9.1 + 9.2 + 9.3 + 9.4 ✅) | Phase 10 Final Milestone Ready:**
+> Phases **0–9** are complete and operational — including **Phase 9** (**Worker-Safe Auth `setup` Project & Immutable `.auth/` StorageState + Duration-Balanced Greedy LPT Sharding + Blob Report Merger `merge.config.ts` + Extended `@critical`/`@module:*` Tag Matrix + Dockerized Playwright Runtime**). Final remaining milestone: **Phase 10 (Upgrade `Jenkinsfile` with Docker agent, `ctx:gate` stage, RAG PR Impact selection, parallel shards & notifications)**.
 
 ---
 
@@ -66,7 +66,7 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-    subgraph DONE["COMPLETED (Phases 0–8)"]
+    subgraph DONE["COMPLETED (Phases 0–9)"]
         P0["Phase 0\nPlaywright POM"] --> P1["Phase 1\nAgent Skills +\nJira MCP"]
         P1 --> P2["Phase 2\nBlueprint &\nGotchas"]
         P2 --> P3["Phase 3\nTS AST Chunker &\nKeyword Corpus"]
@@ -75,13 +75,14 @@ flowchart LR
         P5 --> P6["Phase 6\nRole-Scoped Hybrid RAG,\nCross-Encoder, ABSTAIN\n& Knowledge Graph"]
         P6 --> P7["Phase 7\nEvals + Grounding Guard,\nexplorer-agent &\nctx:gate Validators"]
         P7 --> P8["Phase 8\nHeal Governor, Bandit,\nCounter-Examples, Intel UI\n& API Seeding"]
+        P8 --> P9["Phase 9\nWorker-Safe Auth,\nLPT Sharding, Blob Merge\n& Docker Runtime"]
     end
 
-    subgraph NEXT["REMAINING BUILD (Phases 9–10)"]
-        P9["Phase 9 (Partial ✅)\nPlaywright Sharding,\nWorker-Safe Auth &\nDocker Runtime"] --> P10["Phase 10 (Partial ✅)\nJenkins RAG PR Impact,\nParallel Shards &\nUnified Notifications"]
+    subgraph NEXT["FINAL MILESTONE (Phase 10)"]
+        P10["Phase 10 (Partial ✅)\nJenkins Docker + ctx:gate,\nRAG PR Impact, Parallel Shards\n& Notifications"]
     end
 
-    P8 --> P9
+    P9 --> P10
 ```
 
 ---
@@ -174,20 +175,23 @@ flowchart LR
 
 ---
 
-### Phase 9 — 🟨 Partial (~25% Complete): Execution Scaling — Playwright Sharding, Worker-Safe Auth & Docker Runtime
-**Why (Drawback Today):** Single-node `workers: 2` and mutable `.auth_cookies.json` won't scale across 500–2,000+ tests in parallel CI containers.
+### Phase 9 — ✅ Complete (9.1 + 9.2 + 9.3 + 9.4): Execution Scaling — Worker-Safe Auth, LPT Sharding, Blob Merge & Docker Runtime
+**Why (Solved):** Parallel CI workers and sharded containers now share immutable per-role `.auth/admin.json` state (zero cookie write races), execute duration-balanced Greedy LPT shards (`1.002x` balance ratio across 4 shards) merged via `merge.config.ts`, slice by `@critical` / `@module:<domain>`, and run reproducibly inside Docker.
 
-**Completed Ahead of Schedule:**
-- ✅ Standardized `@smoke`, `@regression`, and `@CTMQ-*` tagging across all `40` specs + CI-driven `headless: !!process.env.CI`, `WORKERS`, and `RETRIES` in [`playwright.config.ts`](../playwright.config.ts).
+**Completed Deliverables:**
+1. **✅ Worker-Safe Auth `setup` Project (`utils/authStorage.ts`, `tests/setup/auth.setup.ts`, `playwright.config.ts`, `fixtures/customFixtures.ts`) — *(Phase 9.1 Complete)***:
+   - Replaced legacy mutable `.auth_cookies.json` with atomic per-role `storageState` files under `.auth/` (`setup` project runs once before `chromium` workers; workers read immutable `.auth/admin.json` read-only while keeping unauthenticated specs isolated).
+2. **✅ Playwright Sharding, Blob Merging & Duration-Balanced Shard Planner (`merge.config.ts`, `scripts/sharding/shard-planner.js`, `.context/test-timings.json`) — *(Phase 9.2 Complete)***:
+   - Added `PW_BLOB_REPORT=true` mode in `playwright.config.ts` + unified `merge.config.ts` (`npm run report:merge` → Monocart HTML + JUnit + Agent Summary + Playwright HTML + JSON).
+   - Built Greedy LPT bin-packing shard planner backed by EWMA-smoothed `.context/test-timings.json` (auto-updated by `utils/telemetryReporter.ts`), balancing `40` specs (`433` tests) across `4` shards at `1.002x` max/avg ratio.
+   - *(Note on Index Sharding: Even at 2,000+ Jira tickets + 1,000 specs, our `int8` binary vectors stay <10 MB in RAM — index sharding remains intentionally deferred unless multi-repo scale exceeds ~100k chunks.)*
+3. **✅ Extended Tagging Matrix (`scripts/sharding/tag-matrix.js`) — *(Phase 9.3 Complete)***:
+   - Standardized `@module:<domain>` across `40/40` specs and `@critical` across `9` core release-blocking suites on top of `@smoke`, `@regression`, and `@CTMQ-*`.
+4. **✅ Dockerized Playwright Runtime (`Dockerfile`, `.dockerignore`, `docker-compose.yml`, `.env.example`) — *(Phase 9.4 Complete)***:
+   - Built non-root `mcr.microsoft.com/playwright:v1.49.0-noble` runtime + 5-service Compose stack (`auth-setup`, `playwright`, `shard-1`, `shard-2` with read-only `.auth:ro`, and `report-merger`) with clean `.env` secrets contract.
+   - Verified end-to-end by `scripts/verify/verify-phase9.js` (`5/5` checks passed).
 
-**Remaining Deliverables:**
-1. **Extended Tagging Matrix (Optional)**: Add `@critical` and `@module:orders|admin|temp|client|users` tags on top of existing tags.
-2. **Worker-Safe Auth `setup` Project**: Replace mutable `.auth_cookies.json` with immutable per-role `storageState` files in `.auth/`.
-3. **Playwright Execution Sharding + Blob Merging + Duration Balancing**:
-   - `--shard=X/N --reporter=blob` → `npx playwright merge-reports --reporter=html,junit,json` into one unified report.
-   - Historical timing ledger (`.context/test-timings.json`) balances shards by duration.
-   - *(Note on Index Sharding: Even at 2,000+ Jira tickets + 1,000 specs, our `int8` binary vectors stay <10 MB in RAM — index sharding is intentionally deferred unless multi-repo scale exceeds ~100k chunks.)*
-4. **Dockerized Runtime**: `Dockerfile` (`mcr.microsoft.com/playwright:v1.49.0-noble`) + `docker-compose.yml` + clean env/secrets contract.
+**Commands:** `npm run auth:setup`, `npm run shard:sync`, `npm run shard:plan -- --shards 4`, `npm run shard:run -- --shard 1/4`, `npm run report:merge`, `npm run tags:audit`, `npm run phase9:verify`
 
 ---
 
@@ -220,5 +224,5 @@ flowchart TD
 | **Milestone 2** | **Phase 6**: Role-Scoped Hybrid RAG (`plan-agent` vs. `script-agent`) + Reranker + `ABSTAIN` + Knowledge Graph | ✅ Complete |
 | **Milestone 3** | **Phase 7**: Golden Eval Suite + Grounding Guard + `explorer-agent` + `npm run ctx:gate` | ✅ Complete |
 | **Milestone 4** | **Phase 8**: Heal Governor + Headless CI Triage + Selector Bandit + Auto Counter-Examples + Live Dashboard Intelligence + Hybrid API Seeding (`api/`) | ✅ Complete |
-| **Milestone 5** | **Phase 9**: Worker-Safe Auth + Playwright Sharding + Blob Merge + Docker | 🟨 Partial (tags + CI config done) |
+| **Milestone 5** | **Phase 9**: Worker-Safe Auth (`setup` + `.auth/`) + LPT Sharding + Blob Merge + Extended Tags + Docker Runtime | ✅ Complete |
 | **Milestone 6** | **Phase 10**: Jenkins CI/CD (`Jenkinsfile`) upgrades — Docker, `ctx:gate`, RAG PR Impact, Parallel Shards & Notifications | 🟨 Partial (base parameterized `Jenkinsfile` done) |

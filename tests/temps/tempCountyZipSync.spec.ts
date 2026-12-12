@@ -1,7 +1,7 @@
 import { test, expect } from '../../fixtures/customFixtures';
 import { countyZipSyncData } from '../../test-data/countyZipSyncData';
 
-test.describe('CTMQ-25 - County & ZIP Synchronization Suite', { tag: ['@regression', '@CTMQ-25'] }, () => {
+test.describe('CTMQ-25 - County & ZIP Synchronization Suite', { tag: ['@regression', '@CTMQ-25', '@module:temps'] }, () => {
 
   test('TC-01 - Auto-populate County when valid ZIP is entered', async ({ authenticatedAddTempPage }) => {
     await authenticatedAddTempPage.fillZip(countyZipSyncData.validZips.suffolk.zip);

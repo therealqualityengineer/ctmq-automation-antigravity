@@ -1,7 +1,7 @@
 import { test, expect } from '../../fixtures/customFixtures';
 import { tempProfileReportData } from '../../test-data/tempProfileReportData';
 
-test.describe('CTMQ-89 - Reports Temp Profile Link & Placeholder Route', () => {
+test.describe('CTMQ-89 - Reports Temp Profile Link & Placeholder Route', { tag: ['@module:reports'] }, () => {
   test('TC-01 - Reports landing page renders AdminPage-styled category card with exclusive Temp Profile link and no report widgets', async ({
     authenticatedReportsPage,
     adminPage,

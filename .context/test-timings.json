@@ -1,0 +1,327 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-12T03:11:43.186Z",
+  "defaultMsPerTest": 5500,
+  "specs": {
+    "tests/admin/adminGeneralSettings.spec.ts": {
+      "avgDurationMs": 55000,
+      "lastDurationMs": 55000,
+      "testCount": 10,
+      "samples": 0,
+      "source": "estimated",
+      "updatedAt": "2026-12-12T03:09:54.730Z"
+    },
+    "tests/admin/adminGeneralSettingsEdit.spec.ts": {
+      "avgDurationMs": 55000,
+      "lastDurationMs": 55000,
+      "testCount": 10,
+      "samples": 0,
+      "source": "estimated",
+      "updatedAt": "2026-12-12T03:09:54.732Z"
+    },
+    "tests/admin/adminLookupDelete.spec.ts": {
+      "avgDurationMs": 38500,
+      "lastDurationMs": 38500,
+      "testCount": 7,
+      "samples": 0,
+      "source": "estimated",
+      "updatedAt": "2026-12-12T03:09:54.732Z"
+    },
+    "tests/admin/adminModalSubmitReset.spec.ts": {
+      "avgDurationMs": 44000,
+      "lastDurationMs": 44000,
+      "testCount": 8,
+      "samples": 0,
+      "source": "estimated",
+      "updatedAt": "2026-12-12T03:09:54.733Z"
+    },
+    "tests/admin/adminNavigation.spec.ts": {
+      "avgDurationMs": 55000,
+      "lastDurationMs": 55000,
+      "testCount": 10,
+      "samples": 0,
+      "source": "estimated",
+      "updatedAt": "2026-12-12T03:09:54.733Z"
+    },
+    "tests/admin/adminPageHeadings.spec.ts": {
+      "avgDurationMs": 66000,
+      "lastDurationMs": 66000,
+      "testCount": 12,
+      "samples": 0,
+      "source": "estimated",
+      "updatedAt": "2026-12-12T03:09:54.733Z"
+    },
+    "tests/admin/dynamicStatusOptions.spec.ts": {
+      "avgDurationMs": 66000,
+      "lastDurationMs": 66000,
+      "testCount": 12,
+      "samples": 0,
+      "source": "estimated",
+      "updatedAt": "2026-12-12T03:09:54.733Z"
+    },
+    "tests/admin/orderTypes.spec.ts": {
+      "avgDurationMs": 88000,
+      "lastDurationMs": 88000,
+      "testCount": 16,
+      "samples": 0,
+      "source": "estimated",
+      "updatedAt": "2026-12-12T03:09:54.733Z"
+    },
+    "tests/admin/shifts.spec.ts": {
+      "avgDurationMs": 66000,
+      "lastDurationMs": 66000,
+      "testCount": 12,
+      "samples": 0,
+      "source": "estimated",
+      "updatedAt": "2026-12-12T03:09:54.733Z"
+    },
+    "tests/admin/statusOptions.spec.ts": {
+      "avgDurationMs": 82500,
+      "lastDurationMs": 82500,
+      "testCount": 15,
+      "samples": 0,
+      "source": "estimated",
+      "updatedAt": "2026-12-12T03:09:54.734Z"
+    },
+    "tests/auth/login.spec.ts": {
+      "avgDurationMs": 77000,
+      "lastDurationMs": 77000,
+      "testCount": 14,
+      "samples": 0,
+      "source": "estimated",
+      "updatedAt": "2026-12-12T03:09:54.734Z"
+    },
+    "tests/certifications/adminBidirectionalMapping.spec.ts": {
+      "avgDurationMs": 82500,
+      "lastDurationMs": 82500,
+      "testCount": 15,
+      "samples": 0,
+      "source": "estimated",
+      "updatedAt": "2026-12-12T03:09:54.734Z"
+    },
+    "tests/certifications/certifications.spec.ts": {
+      "avgDurationMs": 77000,
+      "lastDurationMs": 77000,
+      "testCount": 14,
+      "samples": 0,
+      "source": "estimated",
+      "updatedAt": "2026-12-12T03:09:54.734Z"
+    },
+    "tests/certifications/certificationsSpecialtiesDelete.spec.ts": {
+      "avgDurationMs": 33000,
+      "lastDurationMs": 33000,
+      "testCount": 6,
+      "samples": 0,
+      "source": "estimated",
+      "updatedAt": "2026-12-12T03:09:54.734Z"
+    },
+    "tests/certifications/specialties.spec.ts": {
+      "avgDurationMs": 77000,
+      "lastDurationMs": 77000,
+      "testCount": 14,
+      "samples": 0,
+      "source": "estimated",
+      "updatedAt": "2026-12-12T03:09:54.734Z"
+    },
+    "tests/certifications/specialtiesCertificationsEdit.spec.ts": {
+      "avgDurationMs": 82500,
+      "lastDurationMs": 82500,
+      "testCount": 15,
+      "samples": 0,
+      "source": "estimated",
+      "updatedAt": "2026-12-12T03:09:54.735Z"
+    },
+    "tests/clients/clientManagement.spec.ts": {
+      "avgDurationMs": 88000,
+      "lastDurationMs": 88000,
+      "testCount": 16,
+      "samples": 0,
+      "source": "estimated",
+      "updatedAt": "2026-12-12T03:09:54.735Z"
+    },
+    "tests/clients/clientMandatoryFields.spec.ts": {
+      "avgDurationMs": 49500,
+      "lastDurationMs": 49500,
+      "testCount": 9,
+      "samples": 0,
+      "source": "estimated",
+      "updatedAt": "2026-12-12T03:09:54.735Z"
+    },
+    "tests/clients/clientNavigation.spec.ts": {
+      "avgDurationMs": 44000,
+      "lastDurationMs": 44000,
+      "testCount": 8,
+      "samples": 0,
+      "source": "estimated",
+      "updatedAt": "2026-12-12T03:09:54.735Z"
+    },
+    "tests/common/deleteConfirmationFeedback.spec.ts": {
+      "avgDurationMs": 82500,
+      "lastDurationMs": 82500,
+      "testCount": 15,
+      "samples": 0,
+      "source": "estimated",
+      "updatedAt": "2026-12-12T03:09:54.736Z"
+    },
+    "tests/common/layoutFullWidth.spec.ts": {
+      "avgDurationMs": 99000,
+      "lastDurationMs": 99000,
+      "testCount": 18,
+      "samples": 0,
+      "source": "estimated",
+      "updatedAt": "2026-12-12T03:09:54.736Z"
+    },
+    "tests/common/postCreateViewMode.spec.ts": {
+      "avgDurationMs": 27500,
+      "lastDurationMs": 27500,
+      "testCount": 5,
+      "samples": 0,
+      "source": "estimated",
+      "updatedAt": "2026-12-12T03:09:54.736Z"
+    },
+    "tests/long-term-orders/longTermNewModal.spec.ts": {
+      "avgDurationMs": 46048,
+      "lastDurationMs": 46048,
+      "testCount": 6,
+      "samples": 1,
+      "source": "measured-experience",
+      "updatedAt": "2026-12-12T03:11:43.185Z"
+    },
+    "tests/long-term-orders/ordersLongTermNavigation.spec.ts": {
+      "avgDurationMs": 22000,
+      "lastDurationMs": 22000,
+      "testCount": 4,
+      "samples": 0,
+      "source": "estimated",
+      "updatedAt": "2026-12-12T03:09:54.737Z"
+    },
+    "tests/orders/ordersList.spec.ts": {
+      "avgDurationMs": 27500,
+      "lastDurationMs": 27500,
+      "testCount": 5,
+      "samples": 0,
+      "source": "estimated",
+      "updatedAt": "2026-12-12T03:09:54.737Z"
+    },
+    "tests/orders/ordersModalActionBar.spec.ts": {
+      "avgDurationMs": 16592,
+      "lastDurationMs": 16592,
+      "testCount": 2,
+      "samples": 1,
+      "source": "measured-experience",
+      "updatedAt": "2026-12-12T03:11:43.185Z"
+    },
+    "tests/orders/ordersNewModal.spec.ts": {
+      "avgDurationMs": 46916,
+      "lastDurationMs": 46916,
+      "testCount": 6,
+      "samples": 1,
+      "source": "measured-experience",
+      "updatedAt": "2026-12-12T03:11:43.185Z"
+    },
+    "tests/reports/reportsNavigation.spec.ts": {
+      "avgDurationMs": 22000,
+      "lastDurationMs": 22000,
+      "testCount": 4,
+      "samples": 0,
+      "source": "estimated",
+      "updatedAt": "2026-12-12T03:09:54.737Z"
+    },
+    "tests/reports/tempProfileReport.spec.ts": {
+      "avgDurationMs": 22000,
+      "lastDurationMs": 22000,
+      "testCount": 4,
+      "samples": 0,
+      "source": "estimated",
+      "updatedAt": "2026-12-12T03:09:54.737Z"
+    },
+    "tests/temps/addTemp.spec.ts": {
+      "avgDurationMs": 115500,
+      "lastDurationMs": 115500,
+      "testCount": 21,
+      "samples": 0,
+      "source": "estimated",
+      "updatedAt": "2026-12-12T03:09:54.738Z"
+    },
+    "tests/temps/tempCertificationSpecialty.spec.ts": {
+      "avgDurationMs": 82500,
+      "lastDurationMs": 82500,
+      "testCount": 15,
+      "samples": 0,
+      "source": "estimated",
+      "updatedAt": "2026-12-12T03:09:54.738Z"
+    },
+    "tests/temps/tempCountyZipSync.spec.ts": {
+      "avgDurationMs": 33000,
+      "lastDurationMs": 33000,
+      "testCount": 6,
+      "samples": 0,
+      "source": "estimated",
+      "updatedAt": "2026-12-12T03:09:54.738Z"
+    },
+    "tests/temps/tempDetail.spec.ts": {
+      "avgDurationMs": 110000,
+      "lastDurationMs": 110000,
+      "testCount": 20,
+      "samples": 0,
+      "source": "estimated",
+      "updatedAt": "2026-12-12T03:09:54.738Z"
+    },
+    "tests/temps/tempMandatoryFields.spec.ts": {
+      "avgDurationMs": 44000,
+      "lastDurationMs": 44000,
+      "testCount": 8,
+      "samples": 0,
+      "source": "estimated",
+      "updatedAt": "2026-12-12T03:09:54.738Z"
+    },
+    "tests/temps/tempNavigation.spec.ts": {
+      "avgDurationMs": 66000,
+      "lastDurationMs": 66000,
+      "testCount": 12,
+      "samples": 0,
+      "source": "estimated",
+      "updatedAt": "2026-12-12T03:09:54.738Z"
+    },
+    "tests/temps/tempSaveFeedbackAndUniqueEmail.spec.ts": {
+      "avgDurationMs": 49500,
+      "lastDurationMs": 49500,
+      "testCount": 9,
+      "samples": 0,
+      "source": "estimated",
+      "updatedAt": "2026-12-12T03:09:54.738Z"
+    },
+    "tests/users/addUser.spec.ts": {
+      "avgDurationMs": 99000,
+      "lastDurationMs": 99000,
+      "testCount": 18,
+      "samples": 0,
+      "source": "estimated",
+      "updatedAt": "2026-12-12T03:09:54.739Z"
+    },
+    "tests/users/userDetail.spec.ts": {
+      "avgDurationMs": 60500,
+      "lastDurationMs": 60500,
+      "testCount": 11,
+      "samples": 0,
+      "source": "estimated",
+      "updatedAt": "2026-12-12T03:09:54.739Z"
+    },
+    "tests/users/userManagerAddUserButton.spec.ts": {
+      "avgDurationMs": 77000,
+      "lastDurationMs": 77000,
+      "testCount": 14,
+      "samples": 0,
+      "source": "estimated",
+      "updatedAt": "2026-12-12T03:09:54.739Z"
+    },
+    "tests/users/userMandatoryFields.spec.ts": {
+      "avgDurationMs": 38500,
+      "lastDurationMs": 38500,
+      "testCount": 7,
+      "samples": 0,
+      "source": "estimated",
+      "updatedAt": "2026-12-12T03:09:54.739Z"
+    }
+  }
+}

@@ -1,7 +1,7 @@
 import { test, expect } from '../../fixtures/customFixtures';
 import { adminNavData } from '../../test-data/adminNavData';
 
-test.describe('CTMQ-43 - Admin Landing Page & Sub-Navigation Suite', { tag: ['@regression', '@CTMQ-43'] }, () => {
+test.describe('CTMQ-43 - Admin Landing Page & Sub-Navigation Suite', { tag: ['@regression', '@CTMQ-43', '@module:admin', '@critical'] }, () => {
 
   test('TC-01 - Verify top-level Admin primary nav navigates to /admin landing page', { tag: '@smoke' }, async ({ authenticatedNavigationPage, page }) => {
     await authenticatedNavigationPage.clickAdmin();

@@ -1,7 +1,7 @@
 import { test, expect } from '../../fixtures/customFixtures';
 import { authData } from '../../test-data/authData';
 
-test.describe('CTMQ-3 - Login Page UI & Authentication Suite', { tag: ['@regression', '@CTMQ-3'] }, () => {
+test.describe('CTMQ-3 - Login Page UI & Authentication Suite', { tag: ['@regression', '@CTMQ-3', '@module:auth', '@critical'] }, () => {
   test('TC-01 - Login page shows CTMQ logo in a centered card', { tag: '@smoke' }, async ({ loginPage }) => {
     await loginPage.gotoLoginPage();
 

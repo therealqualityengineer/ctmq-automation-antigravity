@@ -1,7 +1,7 @@
 import { test, expect } from '../../fixtures/customFixtures';
 import { ordersData } from '../../test-data/ordersData';
 
-test.describe('CTMQ-96 - Orders Paginated List, Descending Order ID, Search & Editable Order Popup', { tag: ['@regression', '@CTMQ-96'] }, () => {
+test.describe('CTMQ-96 - Orders Paginated List, Descending Order ID, Search & Editable Order Popup', { tag: ['@regression', '@CTMQ-96', '@module:orders', '@critical'] }, () => {
   test.describe.configure({ mode: 'serial' });
 
   test('TC-01/TC-02 - Verify Orders list layout, columns, clickable blue Order ID links, descending sort, unassigned Temp & auto-refresh after Save & Done / Save & New / Save & Clone', { tag: '@smoke' }, async ({

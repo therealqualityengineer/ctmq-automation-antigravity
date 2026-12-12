@@ -1,7 +1,7 @@
 import { test, expect } from '../../fixtures/customFixtures';
 import { clientNavData } from '../../test-data/clientNavData';
 
-test.describe('CTMQ-17 - Client Navigation Tab & Add Client Button Suite', { tag: ['@regression', '@CTMQ-17'] }, () => {
+test.describe('CTMQ-17 - Client Navigation Tab & Add Client Button Suite', { tag: ['@regression', '@CTMQ-17', '@module:clients'] }, () => {
 
   test('TC-01 - Primary navigation tab order and visibility', async ({ authenticatedNavigationPage }) => {
     await expect(authenticatedNavigationPage.homeLink).toBeVisible();

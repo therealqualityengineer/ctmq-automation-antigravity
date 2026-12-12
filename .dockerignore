@@ -1,0 +1,23 @@
+# Version control & editor metadata
+.git/
+.gitignore
+.DS_Store
+*.log
+
+# Local dependencies (re-installed cleanly via npm ci inside container)
+node_modules/
+
+# Secrets & local runtime state (MUST be injected at runtime via env_file / CI credentials)
+.env
+.auth/
+.auth_cookies.json
+
+# Generated test outputs & scratch diagnostics
+reports/
+blob-report/
+playwright-report/
+playwright-merged-report/
+test-results/
+scratch/
+.context/telemetry/
+.context/.model-cache/

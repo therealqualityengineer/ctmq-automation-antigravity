@@ -1,7 +1,7 @@
 import { test, expect } from '../../fixtures/customFixtures';
 import { editData } from '../../test-data/specialtiesCertificationsEditData';
 
-test.describe('CTMQ-52 - Specialties and Certifications Edit Functionality in Admin General Settings', { tag: ['@regression', '@CTMQ-52'] }, () => {
+test.describe('CTMQ-52 - Specialties and Certifications Edit Functionality in Admin General Settings', { tag: ['@regression', '@CTMQ-52', '@module:certifications'] }, () => {
 
   // ==========================================
   // Specialties Edit Scenarios

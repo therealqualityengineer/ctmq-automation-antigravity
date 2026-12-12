@@ -1,7 +1,7 @@
 import { test, expect } from '../../fixtures/customFixtures';
 import { tempMandatoryFieldsData } from '../../test-data/tempMandatoryFieldsData';
 
-test.describe('CTMQ-78 - Temp Mandatory Fields & Red Asterisk Indicators', { tag: ['@regression', '@CTMQ-78'] }, () => {
+test.describe('CTMQ-78 - Temp Mandatory Fields & Red Asterisk Indicators', { tag: ['@regression', '@CTMQ-78', '@module:temps'] }, () => {
   test('TC-01 + TC-02 - Red asterisk (*) displayed on all 10 mandatory fields and absent on 5 non-marked fields on Add Temp (/temp/new)', async ({
     authenticatedAddTempPage,
   }) => {

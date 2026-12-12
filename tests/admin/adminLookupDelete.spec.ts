@@ -1,7 +1,7 @@
 import { test, expect } from '../../fixtures/customFixtures';
 import { adminLookupDeleteData } from '../../test-data/adminLookupDeleteData';
 
-test.describe('CTMQ-91 - Admin Lookup Delete with Confirmation Modal & Link Protection', () => {
+test.describe('CTMQ-91 - Admin Lookup Delete with Confirmation Modal & Link Protection', { tag: ['@module:admin'] }, () => {
   test('TC-01 - Verify Actions column, individual row Delete buttons, stopPropagation, and empty-state colSpan across Shifts, Order Types, and Status Options', async ({
     authenticatedShiftsPage,
     orderTypesPage,

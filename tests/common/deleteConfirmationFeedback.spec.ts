@@ -2,7 +2,7 @@ import { test, expect } from '../../fixtures/customFixtures';
 import { deleteConfirmationData } from '../../test-data/deleteConfirmationData';
 import { userDetailData } from '../../test-data/userDetailData';
 
-test.describe('CTMQ-55 - Implement Delete functionality with confirmation modal for Temp, Client, and User', { tag: ['@regression', '@CTMQ-55'] }, () => {
+test.describe('CTMQ-55 - Implement Delete functionality with confirmation modal for Temp, Client, and User', { tag: ['@regression', '@CTMQ-55', '@module:common'] }, () => {
 
   test('TC-01 - Verify Delete button presence and danger styling on Temp, Client, and User detail pages', async ({
     authenticatedTempDetailPage,

@@ -1,7 +1,7 @@
 import { test, expect } from '../../fixtures/customFixtures';
 import { postCreateViewModeData } from '../../test-data/postCreateViewModeData';
 
-test.describe('CTMQ-90 - Temp & Client Post-Create View Mode & Action Buttons', { tag: ['@regression', '@CTMQ-90'] }, () => {
+test.describe('CTMQ-90 - Temp & Client Post-Create View Mode & Action Buttons', { tag: ['@regression', '@CTMQ-90', '@module:common'] }, () => {
   test('TC-01 - Temp Create transitions to View mode and supports immediate Edit, Cancel, Update & Delete', { tag: '@smoke' }, async ({
     authenticatedTempDetailPage,
     cleanup,

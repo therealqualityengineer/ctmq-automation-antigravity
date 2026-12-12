@@ -1,7 +1,7 @@
 import { test, expect } from '../../fixtures/customFixtures';
 import { adminModalSubmitResetData } from '../../test-data/adminModalSubmitResetData';
 
-test.describe('CTMQ-54 - Modal Submit Button Reset and Form Reusability in Admin General Settings', { tag: ['@regression', '@CTMQ-54'] }, () => {
+test.describe('CTMQ-54 - Modal Submit Button Reset and Form Reusability in Admin General Settings', { tag: ['@regression', '@CTMQ-54', '@module:admin'] }, () => {
 
   test('TC-01 - Verify Shifts modal submit button resets to "Save" and remains enabled after successful save', async ({
     authenticatedShiftsPage,

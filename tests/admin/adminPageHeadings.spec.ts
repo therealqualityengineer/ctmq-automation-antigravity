@@ -1,7 +1,7 @@
 import { test, expect } from '../../fixtures/customFixtures';
 import { adminHeadingsData } from '../../test-data/adminHeadingsData';
 
-test.describe('CTMQ-74 - [Admin] Page Headings on Shifts, Order Types, and Status Options', { tag: ['@regression', '@CTMQ-74'] }, () => {
+test.describe('CTMQ-74 - [Admin] Page Headings on Shifts, Order Types, and Status Options', { tag: ['@regression', '@CTMQ-74', '@module:admin'] }, () => {
   test('TC-01 - Verify presence and text content of page heading on Shifts page', async ({
     authenticatedShiftsPage,
   }) => {

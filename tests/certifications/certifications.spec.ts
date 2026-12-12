@@ -1,7 +1,7 @@
 import { test, expect } from '../../fixtures/customFixtures';
 import { certificationsData } from '../../test-data/certificationsData';
 
-test.describe('CTMQ-47 - Certifications Management under Admin General Settings', { tag: ['@regression', '@CTMQ-47'] }, () => {
+test.describe('CTMQ-47 - Certifications Management under Admin General Settings', { tag: ['@regression', '@CTMQ-47', '@module:certifications'] }, () => {
   test('TC-01 - Verify navigation to Certifications page from Admin General Settings card', async ({
     authenticatedAdminPage,
   }) => {

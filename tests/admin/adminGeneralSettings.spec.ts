@@ -1,7 +1,7 @@
 import { test, expect } from '../../fixtures/customFixtures';
 import { adminGeneralSettingsData } from '../../test-data/adminGeneralSettingsData';
 
-test.describe('CTMQ-45 - General Settings Section on Admin Landing Page', { tag: ['@regression', '@CTMQ-45'] }, () => {
+test.describe('CTMQ-45 - General Settings Section on Admin Landing Page', { tag: ['@regression', '@CTMQ-45', '@module:admin'] }, () => {
 
   test('TC-01 - Verify General Settings card container layout and placement on Admin landing page', async ({ authenticatedAdminPage }) => {
     await expect(authenticatedAdminPage.generalSettingsCard).toBeVisible();
