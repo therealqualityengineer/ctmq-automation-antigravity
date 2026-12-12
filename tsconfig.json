@@ -5,6 +5,7 @@
     "moduleResolution": "Node",
     "baseUrl": ".",
     "paths": {
+      "@api/*": ["api/*"],
       "@pages/*": ["pages/*"],
       "@fixtures/*": ["fixtures/*"],
       "@utils/*": ["utils/*"],
@@ -15,5 +16,6 @@
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true
   },
-  "include": ["**/*.ts"]
+  "include": ["**/*.ts"],
+  "exclude": ["node_modules", "scratch", "reports", "blob-report"]
 }

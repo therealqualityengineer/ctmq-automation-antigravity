@@ -1,10 +1,10 @@
 {
   "metadata": {
     "corpusName": "code",
-    "generatedAt": "2026-12-12T04:37:52.437Z",
+    "generatedAt": "2026-12-12T04:50:12.314Z",
     "generator": "AST Symbol Chunker v2.0 (Phase 5.2)",
-    "totalFilesScanned": 110,
-    "totalChunks": 1224,
+    "totalFilesScanned": 109,
+    "totalChunks": 1222,
     "redactions": 0,
     "stats": {
       "pageObjects": 22,
@@ -12,8 +12,8 @@
       "tests": 433,
       "testData": 65,
       "fixtures": 42,
-      "utils": 82,
-      "filesProcessed": 110
+      "utils": 80,
+      "filesProcessed": 109
     }
   },
   "chunks": [
@@ -15610,9 +15610,9 @@
       "endLine": 98,
       "fixtures": [],
       "locatorsUsed": [],
-      "code": "test('TC-05 - Edit existing Client and save changes', { tag: '@smoke' }, async ({ authenticatedClientPage, clientDetailPage }) => {\n    await authenticatedClientPage.gotoClient();\n    await authenticatedClientPage.clickFirstRow();\n\n    await clientDetailPage.clickEdit();\n    const allEnabled = await clientDetailPage.areAllFieldsEnabled();\n    expect(allEnabled).toBe(true);\n\n    const updatedName = `Updated Client ${Date.now()}`;\n    await clientDetailPage.fullNameInput.fill(updatedName);\n\n    const { status, body } = await clientDetailPage.saveAndInterceptPutResponse();\n    expect(status).toBe(200);\n    expect(body.fullName).toBe(updatedName);\n\n    await expect(clientDetailPage.saveSuccessBanner).toBeVisible();\n    await expect(clientDetailPage.pageHeading).toHaveText(clientData.headings.viewClient);\n\n    const allDisabledAfterSave = await clientDetailPage.areAllFieldsDisabled();\n    expect(allDisabledAfterSave).toBe(true);\n  })",
+      "code": "test('TC-05 - Edit existing Client and save changes', { tag: '@smoke' }, async ({ authenticatedClientDetailPage, apiSeeder }) => {\n    const seededClient = await apiSeeder.seedClient({ status: 'Active' });\n    await authenticatedClientDetailPage.gotoClientDetail(seededClient.id);\n\n    await authenticatedClientDetailPage.clickEdit();\n    const allEnabled = await authenticatedClientDetailPage.areAllFieldsEnabled();\n    expect(allEnabled).toBe(true);\n\n    const updatedName = `Updated Client ${Date.now()}`;\n    await authenticatedClientDetailPage.fullNameInput.fill(updatedName);\n\n    const { status, body } = await authenticatedClientDetailPage.saveAndInterceptPutResponse();\n    expect(status).toBe(200);\n    expect(body.fullName).toBe(updatedName);\n\n    await expect(authenticatedClientDetailPage.saveSuccessBanner).toBeVisible();\n    await expect(authenticatedClientDetailPage.pageHeading).toHaveText(clientData.headings.viewClient);\n\n    const allDisabledAfterSave = await authenticatedClientDetailPage.areAllFieldsDisabled();\n    expect(allDisabledAfterSave).toBe(true);\n  })",
       "corpus": "code",
-      "contentHash": "a3b7c5ace8388f13"
+      "contentHash": "21d7f5271863ed9a"
     },
     {
       "id": "tests/clients/clientManagement.spec.ts#TC-06_-_Cancel_in_Edit_mode_discards_unsaved_chang",
@@ -19557,16 +19557,16 @@
       "parent": "FixtureHelper",
       "name": "ensureAuthenticated",
       "startLine": 41,
-      "endLine": 101,
-      "signature": "async function ensureAuthenticated(page: any, context: any, role: AuthRole = 'admin')",
+      "endLine": 106,
+      "signature": "async function ensureAuthenticated(page: any, context: any, role: AuthRole = 'admin', forceRefresh: boolean = false)",
       "locatorsUsed": [
         "page.locator('header nav, header span').first()",
         "page.locator('header nav, header span')",
         "page.locator('#username')"
       ],
-      "code": "async function ensureAuthenticated(page: any, context: any, role: AuthRole = 'admin'): Promise<void> {\n  const expectedHost = getStagingHostname();\n  let cookies = roleCookieCache.get(role) || null;\n\n  if (!cookies) {\n    const stored = readValidRoleStorageState(role, expectedHost);\n    if (stored && stored.cookies.length > 0) {\n      cookies = stored.cookies;\n      roleCookieCache.set(role, cookies);\n    }\n  }\n\n  if (cookies && cookies.length > 0) {\n    await context.addCookies(cookies);\n    if (page.url() !== 'about:blank' && !page.url().includes('/login')) {\n      return;\n    }\n    await page.goto('/', { waitUntil: 'domcontentloaded' });\n    const headerReady = page.locator('header nav, header span').first();\n    const loginFormReady = page.locator('#username');\n    await headerReady\n      .or(loginFormReady)\n      .waitFor({ state: 'visible', timeout: 8000 })\n      .catch(() => {});\n    if (!page.url().includes('/login') && (await headerReady.isVisible())) {\n      return;\n    }\n    // Cached session expired; clear in-memory cache and re-authenticate cleanly\n    roleCookieCache.delete(role);\n  }\n\n  const loginPage = new LoginPage(page);\n  await loginPage.gotoLoginPage();\n\n  for (let attempt = 0; attempt < 3; attempt++) {\n    const loginResponsePromise = page.waitForResponse(\n      (response: any) => response.url().includes('/api/auth/login') && response.request().method() === 'POST',\n      { timeout: 30000 }\n    );\n    await loginPage.login(authData.validUser.username, authData.validUser.password);\n    const response = await loginResponsePromise;\n\n    if (response.status() === 200) {\n      await page.waitForURL(/\\/(?!login).*/);\n      const freshState = (await context.storageState()) as RoleStorageState;\n      roleCookieCache.set(role, freshState.cookies);\n      try {\n        writeRoleStorageStateAtomic(role, freshState);\n      } catch {\n        // non-blocking atomic persist\n      }\n      return;\n    }\n\n    if (response.status() === 429) {\n      await page.waitForTimeout(1000 * (attempt + 1));\n    } else {\n      expect(response.status()).toBe(200);\n    }\n  }\n}",
+      "code": "async function ensureAuthenticated(\n  page: any,\n  context: any,\n  role: AuthRole = 'admin',\n  forceRefresh: boolean = false\n): Promise<void> {\n  const expectedHost = getStagingHostname();\n  let cookies = forceRefresh ? null : roleCookieCache.get(role) || null;\n\n  if (!cookies && !forceRefresh) {\n    const stored = readValidRoleStorageState(role, expectedHost);\n    if (stored && stored.cookies.length > 0) {\n      cookies = stored.cookies;\n      roleCookieCache.set(role, cookies);\n    }\n  }\n\n  if (cookies && cookies.length > 0) {\n    await context.addCookies(cookies);\n    if (page.url() !== 'about:blank' && !page.url().includes('/login')) {\n      return;\n    }\n    await page.goto('/', { waitUntil: 'domcontentloaded' });\n    const headerReady = page.locator('header nav, header span').first();\n    const loginFormReady = page.locator('#username');\n    await headerReady\n      .or(loginFormReady)\n      .waitFor({ state: 'visible', timeout: 8000 })\n      .catch(() => {});\n    if (!page.url().includes('/login') && (await headerReady.isVisible())) {\n      return;\n    }\n    // Cached session expired; clear in-memory cache and re-authenticate cleanly\n    roleCookieCache.delete(role);\n  }\n\n  const loginPage = new LoginPage(page);\n  await loginPage.gotoLoginPage();\n\n  for (let attempt = 0; attempt < 3; attempt++) {\n    const loginResponsePromise = page.waitForResponse(\n      (response: any) => response.url().includes('/api/auth/login') && response.request().method() === 'POST',\n      { timeout: 30000 }\n    );\n    await loginPage.login(authData.validUser.username, authData.validUser.password);\n    const response = await loginResponsePromise;\n\n    if (response.status() === 200) {\n      await page.waitForURL(/\\/(?!login).*/);\n      const freshState = (await context.storageState()) as RoleStorageState;\n      roleCookieCache.set(role, freshState.cookies);\n      try {\n        writeRoleStorageStateAtomic(role, freshState);\n      } catch {\n        // non-blocking atomic persist\n      }\n      return;\n    }\n\n    if (response.status() === 429) {\n      await page.waitForTimeout(1000 * (attempt + 1));\n    } else {\n      expect(response.status()).toBe(200);\n    }\n  }\n}",
       "corpus": "code",
-      "contentHash": "63fbad466f9f4391"
+      "contentHash": "d40fa08c27b13a07"
     },
     {
       "id": "fixtures/customFixtures.ts#TestFixtures",
@@ -19574,8 +19574,8 @@
       "kind": "fixture",
       "parent": "TestFixturesType",
       "name": "TestFixtures",
-      "startLine": 103,
-      "endLine": 144,
+      "startLine": 108,
+      "endLine": 149,
       "properties": [
         "loginPage",
         "userManagerPage",
@@ -19671,8 +19671,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "loginPage",
-      "startLine": 147,
-      "endLine": 150,
+      "startLine": 152,
+      "endLine": 155,
       "fixtures": [
         "loginPage"
       ],
@@ -19688,8 +19688,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "userManagerPage",
-      "startLine": 151,
-      "endLine": 154,
+      "startLine": 156,
+      "endLine": 159,
       "fixtures": [
         "userManagerPage"
       ],
@@ -19705,8 +19705,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "addUserPage",
-      "startLine": 155,
-      "endLine": 158,
+      "startLine": 160,
+      "endLine": 163,
       "fixtures": [
         "addUserPage"
       ],
@@ -19722,8 +19722,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedUserManagerPage",
-      "startLine": 159,
-      "endLine": 165,
+      "startLine": 164,
+      "endLine": 170,
       "fixtures": [
         "authenticatedUserManagerPage"
       ],
@@ -19739,8 +19739,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedAddUserPage",
-      "startLine": 166,
-      "endLine": 172,
+      "startLine": 171,
+      "endLine": 177,
       "fixtures": [
         "authenticatedAddUserPage"
       ],
@@ -19756,8 +19756,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "navigationPage",
-      "startLine": 173,
-      "endLine": 176,
+      "startLine": 178,
+      "endLine": 181,
       "fixtures": [
         "navigationPage"
       ],
@@ -19773,8 +19773,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedNavigationPage",
-      "startLine": 177,
-      "endLine": 182,
+      "startLine": 182,
+      "endLine": 187,
       "fixtures": [
         "authenticatedNavigationPage"
       ],
@@ -19790,8 +19790,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "tempPage",
-      "startLine": 183,
-      "endLine": 186,
+      "startLine": 188,
+      "endLine": 191,
       "fixtures": [
         "tempPage"
       ],
@@ -19807,8 +19807,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedTempPage",
-      "startLine": 187,
-      "endLine": 193,
+      "startLine": 192,
+      "endLine": 198,
       "fixtures": [
         "authenticatedTempPage"
       ],
@@ -19824,8 +19824,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "addTempPage",
-      "startLine": 194,
-      "endLine": 197,
+      "startLine": 199,
+      "endLine": 202,
       "fixtures": [
         "addTempPage"
       ],
@@ -19841,16 +19841,16 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedAddTempPage",
-      "startLine": 198,
-      "endLine": 216,
+      "startLine": 203,
+      "endLine": 214,
       "fixtures": [
         "authenticatedAddTempPage"
       ],
       "signature": "fixture authenticatedAddTempPage: AddTempPage",
       "locatorsUsed": [],
-      "code": "authenticatedAddTempPage: async ({ page, context }, use) => {\n    const addTempPage = new AddTempPage(page);\n    await ensureAuthenticated(page, context);\n    await addTempPage.gotoAddTemp();\n    if (page.url().includes('/login')) {\n      cachedCookies = null;\n      if (fs.existsSync(COOKIE_FILE)) {\n        try {\n          fs.unlinkSync(COOKIE_FILE);\n        } catch {\n          // ignore unlink error\n        }\n      }\n      await ensureAuthenticated(page, context);\n      await addTempPage.gotoAddTemp();\n    }\n    await page.waitForURL(/.*\\/temp\\/new.*/);\n    await use(addTempPage);\n  }",
+      "code": "authenticatedAddTempPage: async ({ page, context }, use) => {\n    const addTempPage = new AddTempPage(page);\n    await ensureAuthenticated(page, context);\n    await addTempPage.gotoAddTemp();\n    if (page.url().includes('/login')) {\n      roleCookieCache.delete('admin');\n      await ensureAuthenticated(page, context, 'admin', true);\n      await addTempPage.gotoAddTemp();\n    }\n    await page.waitForURL(/.*\\/temp\\/new.*/);\n    await use(addTempPage);\n  }",
       "corpus": "code",
-      "contentHash": "617ddf42dbcdf6b0"
+      "contentHash": "4b51900d31dae5ce"
     },
     {
       "id": "fixtures/customFixtures.ts#fixture.tempDetailPage",
@@ -19858,8 +19858,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "tempDetailPage",
-      "startLine": 217,
-      "endLine": 220,
+      "startLine": 215,
+      "endLine": 218,
       "fixtures": [
         "tempDetailPage"
       ],
@@ -19875,8 +19875,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedTempDetailPage",
-      "startLine": 221,
-      "endLine": 225,
+      "startLine": 219,
+      "endLine": 223,
       "fixtures": [
         "authenticatedTempDetailPage"
       ],
@@ -19892,8 +19892,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "clientPage",
-      "startLine": 226,
-      "endLine": 229,
+      "startLine": 224,
+      "endLine": 227,
       "fixtures": [
         "clientPage"
       ],
@@ -19909,8 +19909,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedClientPage",
-      "startLine": 230,
-      "endLine": 236,
+      "startLine": 228,
+      "endLine": 234,
       "fixtures": [
         "authenticatedClientPage"
       ],
@@ -19926,8 +19926,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "clientDetailPage",
-      "startLine": 237,
-      "endLine": 240,
+      "startLine": 235,
+      "endLine": 238,
       "fixtures": [
         "clientDetailPage"
       ],
@@ -19943,8 +19943,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedClientDetailPage",
-      "startLine": 241,
-      "endLine": 245,
+      "startLine": 239,
+      "endLine": 243,
       "fixtures": [
         "authenticatedClientDetailPage"
       ],
@@ -19960,8 +19960,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "layoutPage",
-      "startLine": 246,
-      "endLine": 249,
+      "startLine": 244,
+      "endLine": 247,
       "fixtures": [
         "layoutPage"
       ],
@@ -19977,8 +19977,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedLayoutPage",
-      "startLine": 250,
-      "endLine": 255,
+      "startLine": 248,
+      "endLine": 253,
       "fixtures": [
         "authenticatedLayoutPage"
       ],
@@ -19994,8 +19994,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "adminPage",
-      "startLine": 256,
-      "endLine": 259,
+      "startLine": 254,
+      "endLine": 257,
       "fixtures": [
         "adminPage"
       ],
@@ -20011,8 +20011,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedAdminPage",
-      "startLine": 260,
-      "endLine": 266,
+      "startLine": 258,
+      "endLine": 264,
       "fixtures": [
         "authenticatedAdminPage"
       ],
@@ -20028,8 +20028,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "specialtiesPage",
-      "startLine": 267,
-      "endLine": 270,
+      "startLine": 265,
+      "endLine": 268,
       "fixtures": [
         "specialtiesPage"
       ],
@@ -20045,8 +20045,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedSpecialtiesPage",
-      "startLine": 271,
-      "endLine": 277,
+      "startLine": 269,
+      "endLine": 275,
       "fixtures": [
         "authenticatedSpecialtiesPage"
       ],
@@ -20062,8 +20062,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "certificationsPage",
-      "startLine": 278,
-      "endLine": 281,
+      "startLine": 276,
+      "endLine": 279,
       "fixtures": [
         "certificationsPage"
       ],
@@ -20079,8 +20079,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedCertificationsPage",
-      "startLine": 282,
-      "endLine": 288,
+      "startLine": 280,
+      "endLine": 286,
       "fixtures": [
         "authenticatedCertificationsPage"
       ],
@@ -20096,8 +20096,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "shiftsPage",
-      "startLine": 289,
-      "endLine": 292,
+      "startLine": 287,
+      "endLine": 290,
       "fixtures": [
         "shiftsPage"
       ],
@@ -20113,8 +20113,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedShiftsPage",
-      "startLine": 293,
-      "endLine": 299,
+      "startLine": 291,
+      "endLine": 297,
       "fixtures": [
         "authenticatedShiftsPage"
       ],
@@ -20130,8 +20130,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "orderTypesPage",
-      "startLine": 300,
-      "endLine": 303,
+      "startLine": 298,
+      "endLine": 301,
       "fixtures": [
         "orderTypesPage"
       ],
@@ -20147,8 +20147,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedOrderTypesPage",
-      "startLine": 304,
-      "endLine": 310,
+      "startLine": 302,
+      "endLine": 308,
       "fixtures": [
         "authenticatedOrderTypesPage"
       ],
@@ -20164,8 +20164,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "statusOptionsPage",
-      "startLine": 311,
-      "endLine": 314,
+      "startLine": 309,
+      "endLine": 312,
       "fixtures": [
         "statusOptionsPage"
       ],
@@ -20181,8 +20181,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedStatusOptionsPage",
-      "startLine": 315,
-      "endLine": 321,
+      "startLine": 313,
+      "endLine": 319,
       "fixtures": [
         "authenticatedStatusOptionsPage"
       ],
@@ -20198,8 +20198,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "userDetailPage",
-      "startLine": 322,
-      "endLine": 325,
+      "startLine": 320,
+      "endLine": 323,
       "fixtures": [
         "userDetailPage"
       ],
@@ -20215,8 +20215,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedUserDetailPage",
-      "startLine": 326,
-      "endLine": 330,
+      "startLine": 324,
+      "endLine": 328,
       "fixtures": [
         "authenticatedUserDetailPage"
       ],
@@ -20232,8 +20232,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "ordersPage",
-      "startLine": 331,
-      "endLine": 334,
+      "startLine": 329,
+      "endLine": 332,
       "fixtures": [
         "ordersPage"
       ],
@@ -20249,8 +20249,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedOrdersPage",
-      "startLine": 335,
-      "endLine": 341,
+      "startLine": 333,
+      "endLine": 339,
       "fixtures": [
         "authenticatedOrdersPage"
       ],
@@ -20266,8 +20266,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedLongTermPage",
-      "startLine": 342,
-      "endLine": 348,
+      "startLine": 340,
+      "endLine": 346,
       "fixtures": [
         "authenticatedLongTermPage"
       ],
@@ -20283,8 +20283,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "reportsPage",
-      "startLine": 349,
-      "endLine": 352,
+      "startLine": 347,
+      "endLine": 350,
       "fixtures": [
         "reportsPage"
       ],
@@ -20300,8 +20300,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedReportsPage",
-      "startLine": 353,
-      "endLine": 359,
+      "startLine": 351,
+      "endLine": 357,
       "fixtures": [
         "authenticatedReportsPage"
       ],
@@ -20317,8 +20317,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "cleanup",
-      "startLine": 360,
-      "endLine": 367,
+      "startLine": 358,
+      "endLine": 365,
       "fixtures": [
         "cleanup"
       ],
@@ -20334,8 +20334,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "apiSeeder",
-      "startLine": 368,
-      "endLine": 371,
+      "startLine": 366,
+      "endLine": 369,
       "fixtures": [
         "apiSeeder"
       ],
@@ -23015,32 +23015,6 @@
       "code": "interface RegisteredRoute {\n  pattern: string;\n  handler: (route: Route) => Promise<void>;\n}",
       "corpus": "code",
       "contentHash": "0b8cd605d3e05de7"
-    },
-    {
-      "id": "utils/testHelper.ts#generateRandomEmail",
-      "file": "utils/testHelper.ts",
-      "kind": "util",
-      "parent": "testHelper",
-      "name": "generateRandomEmail",
-      "startLine": 4,
-      "endLine": 8,
-      "signature": "export function generateRandomEmail(prefix: string = 'user')",
-      "code": "export function generateRandomEmail(prefix: string = 'user'): string {\n  const timestamp = Date.now();\n  const random = Math.floor(Math.random() * 1000);\n  return `${prefix}_${timestamp}_${random}@example.com`;\n}",
-      "corpus": "code",
-      "contentHash": "30013b984dd3f28c"
-    },
-    {
-      "id": "utils/testHelper.ts#delay",
-      "file": "utils/testHelper.ts",
-      "kind": "util",
-      "parent": "testHelper",
-      "name": "delay",
-      "startLine": 13,
-      "endLine": 15,
-      "signature": "export function delay(ms: number)",
-      "code": "export function delay(ms: number): Promise<void> {\n  return new Promise((resolve) => setTimeout(resolve, ms));\n}",
-      "corpus": "code",
-      "contentHash": "88fbe3528d49fc0e"
     },
     {
       "id": "api/AdminLookupApi.ts#AdminLookupApi",

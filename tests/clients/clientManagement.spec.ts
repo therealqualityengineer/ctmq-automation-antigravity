@@ -75,25 +75,25 @@ test.describe('CTMQ-18 - Client Creation, Listing, Details, and Editing Suite', 
     expect(allDisabled).toBe(true);
   });
 
-  test('TC-05 - Edit existing Client and save changes', { tag: '@smoke' }, async ({ authenticatedClientPage, clientDetailPage }) => {
-    await authenticatedClientPage.gotoClient();
-    await authenticatedClientPage.clickFirstRow();
+  test('TC-05 - Edit existing Client and save changes', { tag: '@smoke' }, async ({ authenticatedClientDetailPage, apiSeeder }) => {
+    const seededClient = await apiSeeder.seedClient({ status: 'Active' });
+    await authenticatedClientDetailPage.gotoClientDetail(seededClient.id);
 
-    await clientDetailPage.clickEdit();
-    const allEnabled = await clientDetailPage.areAllFieldsEnabled();
+    await authenticatedClientDetailPage.clickEdit();
+    const allEnabled = await authenticatedClientDetailPage.areAllFieldsEnabled();
     expect(allEnabled).toBe(true);
 
     const updatedName = `Updated Client ${Date.now()}`;
-    await clientDetailPage.fullNameInput.fill(updatedName);
+    await authenticatedClientDetailPage.fullNameInput.fill(updatedName);
 
-    const { status, body } = await clientDetailPage.saveAndInterceptPutResponse();
+    const { status, body } = await authenticatedClientDetailPage.saveAndInterceptPutResponse();
     expect(status).toBe(200);
     expect(body.fullName).toBe(updatedName);
 
-    await expect(clientDetailPage.saveSuccessBanner).toBeVisible();
-    await expect(clientDetailPage.pageHeading).toHaveText(clientData.headings.viewClient);
+    await expect(authenticatedClientDetailPage.saveSuccessBanner).toBeVisible();
+    await expect(authenticatedClientDetailPage.pageHeading).toHaveText(clientData.headings.viewClient);
 
-    const allDisabledAfterSave = await clientDetailPage.areAllFieldsDisabled();
+    const allDisabledAfterSave = await authenticatedClientDetailPage.areAllFieldsDisabled();
     expect(allDisabledAfterSave).toBe(true);
   });
 

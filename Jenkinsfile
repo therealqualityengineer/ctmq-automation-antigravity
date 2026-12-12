@@ -149,10 +149,8 @@ pipeline {
             steps {
                 sh '''#!/usr/bin/env bash
                     set -euo pipefail
-                    echo "🚦 Running TypeScript check + Mechanical Fail-Closed Gate (ctx:gate) + Self-Heal Diff Guard..."
-                    npx tsc --noEmit --target es2022 --module commonjs --esModuleInterop --skipLibCheck \
-                        api/index.ts utils/authStorage.ts utils/globalSetup.ts utils/telemetryReporter.ts \
-                        tests/setup/auth.setup.ts playwright.config.ts merge.config.ts
+                    echo "🚦 Running full TypeScript check + Mechanical Fail-Closed Gate (ctx:gate) + Self-Heal Diff Guard..."
+                    npx tsc --noEmit
                     npm run ctx:gate
                     npm run triage:check-diff
                 '''
