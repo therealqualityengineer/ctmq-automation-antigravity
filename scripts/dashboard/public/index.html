@@ -24,6 +24,7 @@
         <button class="tab-btn active" data-tab="live-flow">Live Flow</button>
         <button class="tab-btn" data-tab="evaluation">Evaluation</button>
         <button class="tab-btn" data-tab="readiness">Readiness</button>
+        <button class="tab-btn" data-tab="intelligence">Intelligence</button>
       </nav>
 
       <!-- Ticket & Branch Selectors -->
@@ -321,6 +322,88 @@
           </div>
         </div>
         <div id="gotchasMemoryList" class="gotchas-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ======================================================================= -->
+  <!-- TAB 4: INTELLIGENCE (Phase 8: Jira Coverage, RAG Evals, Flakes, Bandit) -->
+  <!-- ======================================================================= -->
+  <main id="tab-intelligence" class="tab-panel">
+    <!-- SECTION 1: Jira Corpus Coverage & RAG Eval Trends -->
+    <div class="section-heading-row">
+      <span class="section-num">1</span>
+      <div>
+        <h2 class="section-title">Jira Corpus Coverage &amp; RAG Eval Trends</h2>
+        <p class="section-desc">End-to-end ticket automation coverage across modules + 24-query Golden Retrieval Eval &amp; Lexical Grounding Guard</p>
+      </div>
+      <div id="ragEvalGuardBanner" class="velocity-health-badge improving">
+        ● RAG EVAL GUARD: PASSING
+      </div>
+    </div>
+
+    <div id="intelTopKpiGrid" class="kpi-strip-grid"></div>
+
+    <div class="eval-two-col">
+      <section class="card eval-card">
+        <div class="card-header-row">
+          <div>
+            <h3 class="card-title">Jira Corpus Coverage by Module</h3>
+            <p class="card-subtitle">Cached Jira tickets mapped to automated Playwright specs via <code>graph-tickets.json</code></p>
+          </div>
+          <span id="jiraCoverageBadge" class="speedup-badge">Jira Coverage</span>
+        </div>
+        <div id="jiraCoverageModuleChart" class="intel-bars-wrap"></div>
+      </section>
+
+      <section class="card eval-card">
+        <div class="card-header-row">
+          <div>
+            <h3 class="card-title">RAG Eval Trends &amp; Grounding Guard</h3>
+            <p class="card-subtitle">Recall@8, nDCG@8, MRR, Lexical Grounding &amp; ABSTAIN F1 from <code>.context/rag-eval-history.jsonl</code></p>
+          </div>
+          <span id="ragEvalRunCountBadge" class="speedup-badge">0 eval runs</span>
+        </div>
+        <div id="ragEvalTrendsContainer" class="intel-bars-wrap"></div>
+      </section>
+    </div>
+
+    <!-- SECTION 2: Flake Leaderboard, Self-Heal Governor & Selector Bandit -->
+    <div class="section-heading-row">
+      <span class="section-num">2</span>
+      <div>
+        <h2 class="section-title">Flake Leaderboard, Self-Heal Governor &amp; Selector Bandit</h2>
+        <p class="section-desc">Auto-captured wins &amp; counter-examples, governor circuit-breaker limits, and Beta-Binomial locator reliability</p>
+      </div>
+      <div id="governorStatusBanner" class="velocity-health-badge improving">
+        ● SELF-HEAL GOVERNOR: READY
+      </div>
+    </div>
+
+    <div id="intelLearningKpiGrid" class="kpi-strip-grid"></div>
+
+    <div class="eval-two-col">
+      <section class="card eval-card">
+        <div class="card-header-row">
+          <div>
+            <h3 class="card-title">Flake Leaderboard &amp; Counter-Examples</h3>
+            <p class="card-subtitle">Tests ranked by failure/flake incidents (Quarantine threshold &ge; 3) from <code>experience-store.jsonl</code></p>
+          </div>
+          <span id="quarantineCountBadge" class="speedup-badge">0 Quarantined</span>
+        </div>
+        <div id="flakeLeaderboardContainer" class="diagnostic-table-wrap"></div>
+      </section>
+
+      <section class="card eval-card">
+        <div class="card-header-row">
+          <div>
+            <h3 class="card-title">Selector Bandit Confidence</h3>
+            <p class="card-subtitle">Per-page locator Bayesian reliability &amp; strategy mix from <code>selector-bandit.jsonl</code></p>
+          </div>
+          <span id="banditSummaryBadge" class="speedup-badge">0 Selectors</span>
+        </div>
+        <div id="banditStrategyPills" class="intel-pill-row"></div>
+        <div id="selectorBanditTable" class="diagnostic-table-wrap"></div>
       </section>
     </div>
   </main>

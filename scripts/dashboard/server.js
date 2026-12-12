@@ -18,6 +18,11 @@ const {
   TELEMETRY_DIR,
   STEP_LABELS
 } = require('../telemetry/emit');
+const {
+  summarizeExperienceStore,
+  summarizeSelectorBandit
+} = require('../triage/experience-store');
+const { SelfHealGovernor } = require('../triage/heal-governor');
 
 const ROOT_DIR = path.resolve(__dirname, '../..');
 const PUBLIC_DIR = path.join(__dirname, 'public');
@@ -251,6 +256,187 @@ function inspectArchitectureGates() {
     ragStats,
     gotchasItems,
     blueprintModules
+  };
+}
+
+/**
+ * Phase 8.3 — Live Intelligence Analytics:
+ *   1. Jira Corpus Coverage (cached Jira issues vs test plans vs automated specs vs modules)
+ *   2. RAG Eval Trends (latest Golden Eval + Lexical Grounding Guard + rag-eval-history.jsonl)
+ *   3. Flake Leaderboard, Experience Store & Self-Heal Governor
+ *   4. Selector Bandit Confidence (per-page & per-locator reliability rankings)
+ */
+function inspectPhase8Intelligence() {
+  const readJsonSafe = (relPath) => {
+    try {
+      const p = path.join(ROOT_DIR, relPath);
+      if (!fs.existsSync(p)) return null;
+      return JSON.parse(fs.readFileSync(p, 'utf8'));
+    } catch {
+      return null;
+    }
+  };
+
+  // 1. Jira Corpus Coverage
+  const jiraRaw = readJsonSafe('.context/jira-raw-cache.json');
+  const ticketsGraph = readJsonSafe('.context/graph-tickets.json');
+  const jiraCorpus = readJsonSafe('.context/jira-corpus.json');
+  const testPlansDir = path.join(ROOT_DIR, 'test-plans');
+
+  const rawIssuesObj = jiraRaw?.issues || {};
+  const rawIssues = Array.isArray(rawIssuesObj) ? rawIssuesObj : Object.values(rawIssuesObj);
+  const parentIssues = rawIssues.filter((i) => {
+    const t = String(i?.issueType || i?.fields?.issuetype?.name || '').toLowerCase();
+    return !t.includes('sub-task') && !t.includes('subtask');
+  });
+
+  const planFiles = fs.existsSync(testPlansDir)
+    ? fs.readdirSync(testPlansDir).filter((f) => /^CTMQ-\d+\.md$/i.test(f))
+    : [];
+  const manualReportFiles = fs.existsSync(testPlansDir)
+    ? fs.readdirSync(testPlansDir).filter((f) => /-manual-report\.md$/i.test(f))
+    : [];
+
+  const automatedTicketSet = new Set();
+  const plannedTicketSet = new Set(planFiles.map((f) => f.replace(/\.md$/i, '').toUpperCase()));
+  const manualTicketSet = new Set(
+    manualReportFiles.map((f) => f.replace(/-manual-report\.md$/i, '').toUpperCase())
+  );
+
+  if (ticketsGraph && Array.isArray(ticketsGraph.edges)) {
+    for (const e of ticketsGraph.edges) {
+      const rel = e.relation || e.type;
+      const ticketMatch = String(e.from || '').match(/(CTMQ-\d+)/i);
+      if (!ticketMatch) continue;
+      const ticketKey = ticketMatch[1].toUpperCase();
+      if (rel === 'verified_by_spec' || rel === 'AUTOMATED_BY') {
+        automatedTicketSet.add(ticketKey);
+      }
+      if (rel === 'has_test_plan' || rel === 'HAS_TEST_PLAN') {
+        plannedTicketSet.add(ticketKey);
+      }
+      if (rel === 'has_manual_report') {
+        manualTicketSet.add(ticketKey);
+      }
+    }
+  }
+
+  const moduleCoverageMap = new Map();
+  for (const chunk of jiraCorpus?.chunks || []) {
+    const mod = chunk.module || 'general';
+    if (!moduleCoverageMap.has(mod)) {
+      moduleCoverageMap.set(mod, { module: mod, tickets: new Set(), automated: new Set(), chunks: 0 });
+    }
+    const entry = moduleCoverageMap.get(mod);
+    entry.chunks++;
+    if (chunk.ticketKey) {
+      const key = String(chunk.ticketKey).toUpperCase();
+      entry.tickets.add(key);
+      if (automatedTicketSet.has(key)) entry.automated.add(key);
+    }
+  }
+
+  const moduleBreakdown = Array.from(moduleCoverageMap.values())
+    .map((m) => ({
+      module: m.module,
+      totalTickets: m.tickets.size,
+      automatedTickets: m.automated.size,
+      chunks: m.chunks,
+      coveragePct: m.tickets.size > 0 ? Math.round((m.automated.size / m.tickets.size) * 100) : 0
+    }))
+    .sort((a, b) => b.totalTickets - a.totalTickets);
+
+  const totalParentTickets = Math.max(parentIssues.length, plannedTicketSet.size, automatedTicketSet.size);
+  const jiraCoverage = {
+    totalCachedIssues: rawIssues.length,
+    parentStoriesAndBugs: totalParentTickets,
+    plannedTickets: plannedTicketSet.size,
+    automatedTickets: automatedTicketSet.size,
+    manualVerifiedTickets: manualTicketSet.size,
+    planCoveragePct:
+      totalParentTickets > 0 ? Math.round((plannedTicketSet.size / totalParentTickets) * 100) : 0,
+    automationCoveragePct:
+      totalParentTickets > 0 ? Math.round((automatedTicketSet.size / totalParentTickets) * 100) : 0,
+    moduleBreakdown
+  };
+
+  // 2. RAG Eval Trends
+  const latestEval = readJsonSafe('.context/rag-eval-report.json');
+  const evalHistoryPath = path.join(ROOT_DIR, '.context', 'rag-eval-history.jsonl');
+  let evalHistory = [];
+  if (fs.existsSync(evalHistoryPath)) {
+    evalHistory = fs
+      .readFileSync(evalHistoryPath, 'utf8')
+      .split(/\r?\n/)
+      .filter(Boolean)
+      .map((line) => {
+        try {
+          return JSON.parse(line);
+        } catch {
+          return null;
+        }
+      })
+      .filter(Boolean);
+  }
+  if (evalHistory.length === 0 && latestEval?.summary?.metrics) {
+    const m = latestEval.summary.metrics;
+    evalHistory = [
+      {
+        id: 'eval_latest',
+        evaluatedAt: latestEval.summary.evaluatedAt,
+        scope: latestEval.summary.scopeFilter || 'all',
+        recallAt8: m.recallAt8,
+        ndcgAt8: m.ndcgAt8,
+        mrr: m.mrr,
+        meanLexicalGrounding: m.meanLexicalGrounding,
+        abstentionF1: m.abstentionF1,
+        falseAbstainCount: m.falseAbstainCount,
+        oodLeakCount: m.oodLeakCount,
+        planningCodeLeaks: m.planningCodeLeaks,
+        guardPassed: latestEval.guard?.passed ?? true,
+        passedChecks: latestEval.guard?.passedCount ?? 0,
+        totalChecks: latestEval.guard?.totalChecks ?? 0,
+        elapsedMs: latestEval.summary.elapsedMs
+      }
+    ];
+  }
+
+  const ragEval = {
+    available: Boolean(latestEval),
+    evaluatedAt: latestEval?.summary?.evaluatedAt || null,
+    totalQueries: latestEval?.summary?.totalQueries || 0,
+    metrics: latestEval?.summary?.metrics || null,
+    byScope: latestEval?.summary?.byScope || null,
+    guard: latestEval?.guard || null,
+    trend: evalHistory.slice(-12)
+  };
+
+  // 3. Flake Leaderboard, Experience Store & Self-Heal Governor
+  const experience = summarizeExperienceStore();
+  const governor = new SelfHealGovernor();
+  const governorBudget = governor.canAttemptHeal();
+  const quarantine = governor.getQuarantineList();
+  const healGovernor = {
+    policy: governor.policy,
+    runId: governor.state.runId,
+    healsAttempted: governor.state.healsAttempted,
+    healsSucceeded: governor.state.healsSucceeded,
+    totalHealMs: governor.state.totalHealMs,
+    consecutiveNoProgress: governor.state.consecutiveNoProgress,
+    canHealNow: governorBudget.allowed,
+    haltedReason: governor.state.haltedReason,
+    quarantine
+  };
+
+  // 4. Selector Bandit Confidence
+  const selectorBandit = summarizeSelectorBandit();
+
+  return {
+    jiraCoverage,
+    ragEval,
+    experience,
+    healGovernor,
+    selectorBandit
   };
 }
 
@@ -812,6 +998,7 @@ function buildFullDashboardState(requestedTicket) {
   const executionContext = detectExecutionContext(events);
   const evaluation = computeAgentEvaluationMetrics(recentTickets);
   const architecture = inspectArchitectureGates();
+  const intelligence = inspectPhase8Intelligence();
   const gitInfo = getGitInfo();
 
   return {
@@ -825,7 +1012,8 @@ function buildFullDashboardState(requestedTicket) {
     tickets: recentTickets,
     events,
     evaluation,
-    architecture
+    architecture,
+    intelligence
   };
 }
 
@@ -840,10 +1028,10 @@ function broadcastSSE(type, payload) {
   }
 }
 
-// Watch .context/telemetry for real-time updates from CLI or Playwright Reporter
-if (fs.existsSync(TELEMETRY_DIR)) {
+// Watch .context/telemetry for real-time updates when running as the dashboard server
+if (require.main === module && fs.existsSync(TELEMETRY_DIR)) {
   let debounceTimer = null;
-  fs.watch(TELEMETRY_DIR, (_eventType, filename) => {
+  const watcher = fs.watch(TELEMETRY_DIR, (_eventType, filename) => {
     if (!filename) return;
     clearTimeout(debounceTimer);
     debounceTimer = setTimeout(() => {
@@ -863,6 +1051,7 @@ if (fs.existsSync(TELEMETRY_DIR)) {
       });
     }, 80);
   });
+  if (typeof watcher.unref === 'function') watcher.unref();
 }
 
 const MIME_TYPES = {
@@ -906,6 +1095,14 @@ const server = http.createServer((req, res) => {
     const state = buildFullDashboardState(ticket);
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
     res.end(JSON.stringify(state));
+    return;
+  }
+
+  // Phase 8.3 Intelligence Analytics API
+  if (pathname === '/api/intelligence' && req.method === 'GET') {
+    const intelligence = inspectPhase8Intelligence();
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(JSON.stringify(intelligence));
     return;
   }
 
@@ -959,5 +1156,6 @@ if (require.main === module) {
 module.exports = {
   buildFullDashboardState,
   inspectArchitectureGates,
+  inspectPhase8Intelligence,
   buildLiveTicketSummary
 };

@@ -373,6 +373,32 @@ async function main() {
   if (opts.saveReport) {
     fs.mkdirSync(path.dirname(REPORT_OUTPUT_PATH), { recursive: true });
     fs.writeFileSync(REPORT_OUTPUT_PATH, JSON.stringify(report, null, 2), 'utf-8');
+
+    // Phase 8.3: Append compact trend record to .context/rag-eval-history.jsonl (merge=union safe)
+    try {
+      const historyPath = path.join(path.dirname(REPORT_OUTPUT_PATH), 'rag-eval-history.jsonl');
+      const m = report.summary.metrics;
+      const entry = {
+        id: `eval_${report.summary.evaluatedAt.replace(/[^0-9]/g, '').slice(0, 14)}_${opts.scope}`,
+        evaluatedAt: report.summary.evaluatedAt,
+        scope: opts.scope,
+        recallAt8: m.recallAt8,
+        ndcgAt8: m.ndcgAt8,
+        mrr: m.mrr,
+        meanLexicalGrounding: m.meanLexicalGrounding,
+        abstentionF1: m.abstentionF1,
+        falseAbstainCount: m.falseAbstainCount,
+        oodLeakCount: m.oodLeakCount,
+        planningCodeLeaks: m.planningCodeLeaks,
+        guardPassed: report.guard.passed,
+        passedChecks: report.guard.passedCount,
+        totalChecks: report.guard.totalChecks,
+        elapsedMs: report.summary.elapsedMs
+      };
+      fs.appendFileSync(historyPath, JSON.stringify(entry) + '\n', 'utf-8');
+    } catch {
+      // non-blocking history append
+    }
   }
 
   if (opts.json) {

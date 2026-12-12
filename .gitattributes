@@ -1,0 +1,4 @@
+# Phase 8.2 — Union merge for append-only content-addressed JSONL learning stores
+.context/experience-store.jsonl merge=union
+.context/selector-bandit.jsonl merge=union
+.context/rag-eval-history.jsonl merge=union

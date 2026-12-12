@@ -1472,12 +1472,276 @@
     modal.classList.remove('hidden');
   }
 
+  function renderIntelligence(state) {
+    const intel = state.intelligence;
+    if (!intel) return;
+
+    const jc = intel.jiraCoverage || {};
+    const re = intel.ragEval || {};
+    const exp = intel.experience || {};
+    const gov = intel.healGovernor || {};
+    const bandit = intel.selectorBandit || {};
+    const m = re.metrics || {};
+
+    // Top banner for RAG Eval Guard
+    const ragBanner = document.getElementById('ragEvalGuardBanner');
+    if (ragBanner) {
+      const passed = re.guard ? re.guard.passed : false;
+      ragBanner.className = `velocity-health-badge ${passed ? 'improving' : 'lagging'}`;
+      ragBanner.textContent = re.available
+        ? `● RAG EVAL GUARD: ${passed ? 'PASSED' : 'FAILED'} (${re.guard?.passedCount || 0}/${re.guard?.totalChecks || 0})`
+        : '● RAG EVAL GUARD: NOT RUN YET';
+    }
+
+    // Section 1 KPI strip
+    const topKpi = document.getElementById('intelTopKpiGrid');
+    if (topKpi) {
+      topKpi.innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-label">Jira Automation Coverage</div>
+          <div class="kpi-value">${jc.automationCoveragePct ?? 0}%</div>
+          <div class="kpi-trend up">${jc.automatedTickets || 0}/${jc.parentStoriesAndBugs || 0} tickets automated</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Planned / Manual Verified</div>
+          <div class="kpi-value">${jc.plannedTickets || 0} / ${jc.manualVerifiedTickets || 0}</div>
+          <div class="kpi-trend up">${jc.planCoveragePct ?? 0}% test-plan coverage</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">RAG Recall@8 / nDCG@8</div>
+          <div class="kpi-value">${m.recallAt8 != null ? (m.recallAt8 * 100).toFixed(1) + '%' : 'N/A'} / ${m.ndcgAt8 != null ? (m.ndcgAt8 * 100).toFixed(1) + '%' : 'N/A'}</div>
+          <div class="kpi-trend up">MRR ${m.mrr != null ? (m.mrr * 100).toFixed(1) + '%' : 'N/A'} (${re.totalQueries || 0} queries)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Lexical Grounding Guard</div>
+          <div class="kpi-value">${m.meanLexicalGrounding != null ? (m.meanLexicalGrounding * 100).toFixed(1) + '%' : 'N/A'}</div>
+          <div class="kpi-trend up">Code leaks: ${m.planningCodeLeaks ?? 0} • Net calls: ${m.networkViolations ?? 0}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">ABSTAIN Gate F1</div>
+          <div class="kpi-value">${m.abstentionF1 != null ? (m.abstentionF1 * 100).toFixed(1) + '%' : 'N/A'}</div>
+          <div class="kpi-trend up">False abstain: ${m.falseAbstainCount ?? 0} • OOD leaks: ${m.oodLeakCount ?? 0}</div>
+        </div>
+      `;
+    }
+
+    // Jira Coverage by Module
+    const jcBadge = document.getElementById('jiraCoverageBadge');
+    if (jcBadge) {
+      jcBadge.textContent = `${jc.totalCachedIssues || 0} cached issues`;
+    }
+    const jcWrap = document.getElementById('jiraCoverageModuleChart');
+    if (jcWrap) {
+      const mods = jc.moduleBreakdown || [];
+      jcWrap.innerHTML =
+        mods.length === 0
+          ? '<p class="subtle-count">No Jira corpus module breakdown found. Run <code>npm run index:sync</code>.</p>'
+          : mods
+              .map(
+                (mod) => `
+                <div class="intel-bar-row">
+                  <div class="intel-bar-meta">
+                    <strong>${mod.module}</strong>
+                    <span>${mod.automatedTickets}/${mod.totalTickets} tickets (${mod.coveragePct}%) • ${mod.chunks} chunks</span>
+                  </div>
+                  <div class="intel-bar-track">
+                    <div class="intel-bar-fill ${mod.coveragePct >= 70 ? 'good' : mod.coveragePct >= 40 ? 'warn' : 'low'}" style="width:${Math.max(4, mod.coveragePct)}%"></div>
+                  </div>
+                </div>
+              `
+              )
+              .join('');
+    }
+
+    // RAG Eval Trends & Checks
+    const evalTrend = re.trend || [];
+    const evalBadge = document.getElementById('ragEvalRunCountBadge');
+    if (evalBadge) {
+      evalBadge.textContent = `${evalTrend.length} recorded run${evalTrend.length === 1 ? '' : 's'}`;
+    }
+    const evalWrap = document.getElementById('ragEvalTrendsContainer');
+    if (evalWrap) {
+      const checksHtml = (re.guard?.checks || [])
+        .map(
+          (c) => `
+          <tr>
+            <td>${c.name}</td>
+            <td><code>${c.actual}</code></td>
+            <td><code>${c.expected}</code></td>
+            <td><span class="step-badge ${c.pass ? 'passed' : 'failed'}">${c.pass ? 'PASS' : 'FAIL'}</span></td>
+          </tr>
+        `
+        )
+        .join('');
+
+      const trendHtml = evalTrend
+        .slice(-6)
+        .map((pt) => {
+          const ts = pt.evaluatedAt ? pt.evaluatedAt.slice(0, 16).replace('T', ' ') : 'latest';
+          const ndcg = Math.round((pt.ndcgAt8 || 0) * 100);
+          const lex = Math.round((pt.meanLexicalGrounding || 0) * 100);
+          return `
+            <div class="intel-bar-row">
+              <div class="intel-bar-meta">
+                <span><code>${ts}</code> (${pt.scope || 'all'})</span>
+                <span>Recall ${Math.round((pt.recallAt8 || 0) * 100)}% • nDCG ${ndcg}% • Lex ${lex}% • F1 ${Math.round((pt.abstentionF1 || 0) * 100)}%</span>
+              </div>
+              <div class="intel-bar-track">
+                <div class="intel-bar-fill good" style="width:${Math.max(5, ndcg)}%"></div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      evalWrap.innerHTML = `
+        <div class="intel-sublist">${trendHtml || '<p class="subtle-count">Run <code>npm run rag:eval</code> to record trend history.</p>'}</div>
+        ${
+          checksHtml
+            ? `<table class="diag-table" style="margin-top:12px;">
+                <thead><tr><th>Grounding Guard Check</th><th>Actual</th><th>Threshold</th><th>Status</th></tr></thead>
+                <tbody>${checksHtml}</tbody>
+              </table>`
+            : ''
+        }
+      `;
+    }
+
+    // Section 2: Flake Leaderboard, Self-Heal Governor & Selector Bandit
+    const govBanner = document.getElementById('governorStatusBanner');
+    if (govBanner) {
+      govBanner.className = `velocity-health-badge ${gov.canHealNow ? 'improving' : 'lagging'}`;
+      govBanner.textContent = gov.canHealNow
+        ? `● SELF-HEAL GOVERNOR: ARMED (${gov.healsAttempted || 0}/${gov.policy?.maxHealsPerRun || 3} heals used)`
+        : `● SELF-HEAL GOVERNOR: HALTED (${gov.haltedReason || 'Budget Reached'})`;
+    }
+
+    const learningKpi = document.getElementById('intelLearningKpiGrid');
+    if (learningKpi) {
+      learningKpi.innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-label">Experience Store Records</div>
+          <div class="kpi-value">${exp.totalRecords || 0}</div>
+          <div class="kpi-trend up">${exp.wins || 0} wins • ${exp.counterExamples || 0} counter-examples</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Recorded Win Rate</div>
+          <div class="kpi-value">${exp.winRatePct ?? 100}%</div>
+          <div class="kpi-trend ${(exp.counterExamples || 0) === 0 ? 'up' : ''}">Across ${exp.uniqueSpecs || 0} spec suites</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Self-Heal Budget</div>
+          <div class="kpi-value">${gov.healsAttempted || 0}/${gov.policy?.maxHealsPerRun || 3}</div>
+          <div class="kpi-trend up">No-progress limit: ${gov.policy?.noProgressLimit || 2} • Quarantine &ge; ${gov.policy?.quarantineThreshold || 3}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Selector Bandit Coverage</div>
+          <div class="kpi-value">${bandit.uniqueSelectors || 0}</div>
+          <div class="kpi-trend up">${bandit.rockSolidCount || 0} rock-solid • ${bandit.watchCount || 0} watch • ${bandit.fragileCount || 0} fragile</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Avg Locator Reliability</div>
+          <div class="kpi-value">${bandit.overallReliabilityPct ?? 100}%</div>
+          <div class="kpi-trend up">Beta-Binomial posterior mean</div>
+        </div>
+      `;
+    }
+
+    // Flake Leaderboard
+    const qBadge = document.getElementById('quarantineCountBadge');
+    if (qBadge) {
+      qBadge.textContent = `${gov.quarantine?.count || 0} Quarantined`;
+    }
+    const flakeEl = document.getElementById('flakeLeaderboardContainer');
+    if (flakeEl) {
+      const rows = exp.flakeLeaderboard || [];
+      if (rows.length === 0) {
+        flakeEl.innerHTML = `
+          <div class="intel-empty-good">
+            ✅ Zero flaky or failing tests recorded in <code>.context/experience-store.jsonl</code> (${exp.wins || 0} clean winning exemplars captured).
+          </div>
+        `;
+      } else {
+        flakeEl.innerHTML = `
+          <table class="diag-table">
+            <thead>
+              <tr><th>Spec &amp; Test</th><th>Fail</th><th>Flake</th><th>Instability</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              ${rows
+                .slice(0, 10)
+                .map(
+                  (r) => `
+                  <tr>
+                    <td><code>${r.spec}</code><br/><span class="subtle-count">${r.title.slice(0, 75)}</span></td>
+                    <td>${r.failures}</td>
+                    <td>${r.flakes}</td>
+                    <td>${r.instabilityPct}%</td>
+                    <td><span class="step-badge ${r.quarantineRecommended ? 'failed' : 'repaired'}">${r.quarantineRecommended ? 'QUARANTINE' : 'MONITOR'}</span></td>
+                  </tr>
+                `
+                )
+                .join('')}
+            </tbody>
+          </table>
+        `;
+      }
+    }
+
+    // Selector Bandit Confidence
+    const bBadge = document.getElementById('banditSummaryBadge');
+    if (bBadge) {
+      bBadge.textContent = `${bandit.uniqueSelectors || 0} Selectors`;
+    }
+    const pillsEl = document.getElementById('banditStrategyPills');
+    if (pillsEl) {
+      const strat = bandit.strategyCounts || {};
+      pillsEl.innerHTML = Object.entries(strat)
+        .sort((a, b) => b[1] - a[1])
+        .map(([k, v]) => `<span class="strategy-pill purple">${k}: ${v}</span>`)
+        .join('');
+    }
+    const banditEl = document.getElementById('selectorBanditTable');
+    if (banditEl) {
+      const pages = bandit.pageSummaries || [];
+      if (pages.length === 0) {
+        banditEl.innerHTML =
+          '<p class="subtle-count">No selector observations yet. Run <code>npm run bandit:sync</code>.</p>';
+      } else {
+        banditEl.innerHTML = `
+          <table class="diag-table">
+            <thead>
+              <tr><th>Page Object / Spec</th><th>Selectors</th><th>Fragile</th><th>Watch</th><th>Avg Reliability</th></tr>
+            </thead>
+            <tbody>
+              ${pages
+                .slice(0, 12)
+                .map(
+                  (p) => `
+                  <tr>
+                    <td><strong>${p.page}</strong></td>
+                    <td>${p.selectors}</td>
+                    <td>${p.fragile}</td>
+                    <td>${p.watch}</td>
+                    <td><span class="step-badge ${p.fragile > 0 ? 'failed' : p.watch > 0 ? 'repaired' : 'passed'}">${p.avgReliabilityPct}%</span></td>
+                  </tr>
+                `
+                )
+                .join('')}
+            </tbody>
+          </table>
+        `;
+      }
+    }
+  }
+
   function renderAll() {
     if (!currentState) return;
     renderHeader(currentState);
     renderLiveFlow(currentState);
     renderEvaluation(currentState);
     renderReadiness(currentState);
+    renderIntelligence(currentState);
   }
 
   // Event Listeners

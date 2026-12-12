@@ -23,6 +23,7 @@ import { ReportsPage } from '../pages/ReportsPage';
 import { authData } from '../test-data/authData';
 import { TestCleanup } from '../utils/testCleanup';
 import { getStagingHostname } from '../utils/envConfig';
+import { ApiSeeder } from '../api';
 
 const COOKIE_FILE = path.resolve(__dirname, '../.auth_cookies.json');
 let cachedCookies: any[] | null = null;
@@ -149,6 +150,7 @@ type TestFixtures = {
   reportsPage: ReportsPage;
   authenticatedReportsPage: ReportsPage;
   cleanup: TestCleanup;
+  apiSeeder: ApiSeeder;
 };
 
 export const test = baseTest.extend<TestFixtures>({
@@ -372,6 +374,10 @@ export const test = baseTest.extend<TestFixtures>({
     } finally {
       await cleanup.teardown();
     }
+  },
+  apiSeeder: async ({ page, cleanup }, use) => {
+    const seeder = new ApiSeeder(page.request, cleanup);
+    await use(seeder);
   },
 });
 

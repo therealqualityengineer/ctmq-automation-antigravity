@@ -56,7 +56,7 @@ function checkReadOnlyDbRule(rootDir, errors) {
     }
   }
 
-  const dirsToCheck = ['tests', 'pages', 'fixtures', 'test-data', 'utils', 'scripts'];
+  const dirsToCheck = ['tests', 'pages', 'fixtures', 'test-data', 'utils', 'api', 'scripts'];
   const pgImportRe = /(?:from\s+['"]pg['"]|require\s*\(\s*['"]pg['"]\s*\))/;
   const dbQueryCallRe = /\b(?:queryDb|queryOne)\s*(?:<[^>]*>)?\s*\(\s*([`'"])([\s\S]*?)\1/g;
 

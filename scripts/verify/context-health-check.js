@@ -130,7 +130,7 @@ function runContextHealthCheck(options = {}) {
   const SLACK_MS = 2000;
 
   const codeGenMs = Date.parse(corpora.code.metadata?.generatedAt || 0);
-  const newestCode = newestMtimeMs(['pages', 'tests', 'fixtures', 'test-data', 'utils'], rootDir, /\.ts$/);
+  const newestCode = newestMtimeMs(['pages', 'tests', 'fixtures', 'test-data', 'utils', 'api'], rootDir, /\.ts$/);
   if (newestCode.mtimeMs > codeGenMs + SLACK_MS) {
     errors.push({
       check: 'CODE_INDEX_FRESHNESS',

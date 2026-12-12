@@ -194,7 +194,10 @@ export class TestCleanup {
 
       this.registeredRoutes.push({ pattern, handler });
       this.routeSetupPromises.push(
-        this.page.route(pattern, handler).catch(() => {})
+        this.page.route(pattern, handler).then(
+          () => {},
+          () => {}
+        )
       );
     }
   }
