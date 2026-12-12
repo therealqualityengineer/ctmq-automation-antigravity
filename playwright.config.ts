@@ -23,6 +23,23 @@ const configuredWorkers =
     ? Number(process.env.WORKERS)
     : 2;
 
+const useBlobReporter = process.env.PW_BLOB_REPORT === 'true';
+const blobOutputDir = process.env.PW_BLOB_DIR || 'blob-report';
+const skipAuthSetup = process.env.SKIP_AUTH_SETUP === 'true';
+
+const reporters: any[] = useBlobReporter
+  ? [
+      ['list'],
+      ['blob', { outputDir: blobOutputDir }],
+      ['./utils/telemetryReporter.ts'],
+    ]
+  : [
+      ['list'],
+      ['monocart-reporter', createMonocartOptions(stagingOrigin)],
+      ['junit', { outputFile: REPORT_JUNIT_FILE }],
+      ['./utils/telemetryReporter.ts'],
+    ];
+
 export default defineConfig({
   testDir: './tests',
   fullyParallel: true,
@@ -35,12 +52,7 @@ export default defineConfig({
   },
   outputDir: `./${REPORT_ARTIFACTS_DIR}`,
   globalSetup: require.resolve('./utils/globalSetup'),
-  reporter: [
-    ['list'],
-    ['monocart-reporter', createMonocartOptions(stagingOrigin)],
-    ['junit', { outputFile: REPORT_JUNIT_FILE }],
-    ['./utils/telemetryReporter.ts'],
-  ],
+  reporter: reporters,
   use: {
     headless: isHeadless,
     baseURL: stagingOrigin,
@@ -52,7 +64,14 @@ export default defineConfig({
   },
   projects: [
     {
+      name: 'setup',
+      testMatch: /setup\/.*\.setup\.ts/,
+      use: { ...devices['Desktop Chrome'] },
+    },
+    {
       name: 'chromium',
+      testIgnore: /setup\/.*\.setup\.ts/,
+      dependencies: skipAuthSetup ? [] : ['setup'],
       use: { ...devices['Desktop Chrome'] },
     },
   ],

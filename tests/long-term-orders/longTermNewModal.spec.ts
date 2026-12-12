@@ -2,7 +2,7 @@ import { test, expect } from '../../fixtures/customFixtures';
 import { ordersData } from '../../test-data/ordersData';
 
 test.describe('CTMQ-87 - Long Term New Long Term Order Popup Modal & Create Functionality', () => {
-  test('TC-01/TC-06 - Verify modal shell, 9 mandatory red asterisks, Start/End Dates, excluded legacy terms, empty & End Date < Start Date validation & Close dismissal', { tag: '@smoke' }, async ({
+  test('TC-01/TC-06 - Verify modal shell, 9 mandatory red asterisks, Start/End Dates, excluded legacy terms, empty & End Date < Start Date validation & Close dismissal', { tag: ['@smoke', '@module:long-term', '@critical'] }, async ({
     authenticatedLongTermPage,
     cleanup,
   }) => {

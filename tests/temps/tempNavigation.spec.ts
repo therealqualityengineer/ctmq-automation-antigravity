@@ -1,7 +1,7 @@
 import { test, expect } from '../../fixtures/customFixtures';
 import { tempNavData } from '../../test-data/tempNavData';
 
-test.describe('CTMQ-7 - Temp Navigation Tab Suite', { tag: ['@regression', '@CTMQ-7'] }, () => {
+test.describe('CTMQ-7 - Temp Navigation Tab Suite', { tag: ['@regression', '@CTMQ-7', '@module:temps'] }, () => {
 
   test('TC-01 - Primary navigation tab order and visibility', async ({ authenticatedNavigationPage }) => {
     await expect(authenticatedNavigationPage.homeLink).toBeVisible();

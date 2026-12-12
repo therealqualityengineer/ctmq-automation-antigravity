@@ -1,7 +1,7 @@
 import { test, expect } from '../../fixtures/customFixtures';
 import { specialtiesData } from '../../test-data/specialtiesData';
 
-test.describe('CTMQ-46 - Specialties Management under Admin General Settings', { tag: ['@regression', '@CTMQ-46'] }, () => {
+test.describe('CTMQ-46 - Specialties Management under Admin General Settings', { tag: ['@regression', '@CTMQ-46', '@module:certifications'] }, () => {
   test('TC-01 - Verify navigation to Specialties page from Admin General Settings card', async ({
     authenticatedAdminPage,
   }) => {

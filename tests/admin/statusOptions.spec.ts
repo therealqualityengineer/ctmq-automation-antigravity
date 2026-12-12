@@ -1,7 +1,7 @@
 import { test, expect } from '../../fixtures/customFixtures';
 import { statusOptionsData } from '../../test-data/statusOptionsData';
 
-test.describe('CTMQ-48 - Status Options Management under Admin General Settings', { tag: ['@regression', '@CTMQ-48'] }, () => {
+test.describe('CTMQ-48 - Status Options Management under Admin General Settings', { tag: ['@regression', '@CTMQ-48', '@module:admin'] }, () => {
   test('TC-01 - Verify navigation to Status Options page from Admin General Settings card', async ({
     authenticatedAdminPage,
   }) => {

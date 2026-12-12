@@ -3,7 +3,7 @@ import { certificationsSpecialtiesDeleteData as data } from '../../test-data/cer
 
 test.describe(
   'CTMQ-92 - Admin Certifications & Specialties Delete with Confirmation Modal and Link Protection',
-  { tag: ['@regression', '@CTMQ-92'] },
+  { tag: ['@regression', '@CTMQ-92', '@module:certifications'] },
   () => {
     test('TC-01 - Verify Actions column, individual row Delete buttons, stopPropagation, and 4-column empty state across Certifications and Specialties', async ({
       authenticatedCertificationsPage,

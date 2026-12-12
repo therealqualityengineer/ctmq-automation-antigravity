@@ -25,16 +25,36 @@ function loadExperienceStore(rootDir: string): ExperienceStoreModule | null {
   }
 }
 
+interface ShardPlannerModule {
+  recordSpecDuration: (
+    specRel: string,
+    observedMs: number,
+    testCount: number,
+    options?: Record<string, unknown>
+  ) => unknown;
+}
+
+function loadShardPlanner(rootDir: string): ShardPlannerModule | null {
+  try {
+    // eslint-disable-next-line @typescript-eslint/no-var-requires
+    return require(path.join(rootDir, 'scripts', 'sharding', 'shard-planner.js')) as ShardPlannerModule;
+  } catch {
+    return null;
+  }
+}
+
 /**
- * Playwright Custom Reporter for QA-SDLC Live Dashboard & Phase 8 Learning Stores.
+ * Playwright Custom Reporter for QA-SDLC Live Dashboard & Phase 8/9 Learning Stores.
  * Automatically streams Playwright test execution starts, passes, failures, and retries
- * into .context/telemetry/<TICKET>.jsonl AND auto-captures winning exemplars,
- * failure counter-examples, and Selector Bandit observations.
+ * into .context/telemetry/<TICKET>.jsonl, auto-captures winning exemplars, failure
+ * counter-examples, Selector Bandit observations, and EWMA spec timings for sharding.
  */
 class TelemetryReporter implements Reporter {
   private rootDir: string;
   private telemetryDir: string;
   private experienceStore: ExperienceStoreModule | null;
+  private shardPlanner: ShardPlannerModule | null;
+  private specDurations: Map<string, { durationMs: number; count: number }> = new Map();
   private runKey: string = '';
   private startTime: number = 0;
   private totalTests: number = 0;
@@ -50,6 +70,7 @@ class TelemetryReporter implements Reporter {
     this.rootDir = path.resolve(__dirname, '..');
     this.telemetryDir = path.join(this.rootDir, '.context', 'telemetry');
     this.experienceStore = loadExperienceStore(this.rootDir);
+    this.shardPlanner = loadShardPlanner(this.rootDir);
   }
 
   private resolveBranch(): string {
@@ -177,6 +198,15 @@ class TelemetryReporter implements Reporter {
       ? path.relative(this.rootDir, test.location.file)
       : 'tests/spec.ts';
 
+    // Phase 9.2: Track per-spec cumulative duration for historical timing ledger
+    if (result.status !== 'skipped' && result.duration > 0) {
+      const normalizedSpec = relSpec.replace(/\\/g, '/');
+      const curr = this.specDurations.get(normalizedSpec) || { durationMs: 0, count: 0 };
+      curr.durationMs += result.duration;
+      curr.count += 1;
+      this.specDurations.set(normalizedSpec, curr);
+    }
+
     this.appendTelemetry({
       stage: 'VERIFY',
       step: 'playwright-run',
@@ -261,6 +291,18 @@ class TelemetryReporter implements Reporter {
       message: `Playwright run ${finalStatus.toUpperCase()}: ${this.passedTests}/${this.totalTests} passed in ${totalDurationSec}s`,
       artifacts: [...Array.from(this.specFiles), 'reports/index.html', 'reports/test-summary.md']
     });
+    // Phase 9.2: Persist EWMA per-spec durations into .context/test-timings.json
+    if (this.shardPlanner && this.specDurations.size > 0) {
+      try {
+        for (const [specRel, stats] of this.specDurations.entries()) {
+          this.shardPlanner.recordSpecDuration(specRel, stats.durationMs, stats.count, {
+            source: 'playwright-reporter'
+          });
+        }
+      } catch {
+        // non-blocking timing update
+      }
+    }
   }
 }
 

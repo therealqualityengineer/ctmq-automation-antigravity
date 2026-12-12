@@ -1,7 +1,7 @@
 import { test, expect } from '../../fixtures/customFixtures';
 import { addTempData } from '../../test-data/addTempData';
 
-test.describe('CTMQ-9 - Add Temp Details Form & Persistence Suite', { tag: ['@regression', '@CTMQ-9'] }, () => {
+test.describe('CTMQ-9 - Add Temp Details Form & Persistence Suite', { tag: ['@regression', '@CTMQ-9', '@module:temps', '@critical'] }, () => {
 
   test('TC-01 - Navigation to Add Temp form via + Add Temp button', async ({ authenticatedTempPage, addTempPage, page }) => {
     await authenticatedTempPage.clickAddTemp();

@@ -4,7 +4,10 @@ node_modules/
 /playwright-report/
 /playwright/.cache/
 .env
+.auth/
 .auth_cookies.json
+/blob-report/
+/playwright-merged-report/
 *.log
 .DS_Store
 /scratch/

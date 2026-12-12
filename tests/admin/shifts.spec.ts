@@ -1,7 +1,7 @@
 import { test, expect } from '../../fixtures/customFixtures';
 import { shiftsData } from '../../test-data/shiftsData';
 
-test.describe('CTMQ-49 - Shifts Management under Admin General Settings', { tag: ['@regression', '@CTMQ-49'] }, () => {
+test.describe('CTMQ-49 - Shifts Management under Admin General Settings', { tag: ['@regression', '@CTMQ-49', '@module:admin'] }, () => {
   test('TC-01 - Verify navigation to Shifts page from Admin General Settings card', async ({
     authenticatedAdminPage,
   }) => {

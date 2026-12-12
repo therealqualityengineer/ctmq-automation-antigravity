@@ -2,15 +2,15 @@
   "metadata": {
     "version": "1.0.0",
     "partition": "structural",
-    "generatedAt": "2026-12-12T02:44:33.672Z",
+    "generatedAt": "2026-12-12T03:11:43.015Z",
     "totalNodes": 203,
     "totalEdges": 436,
     "nodeCountsByType": {
       "page_object": 22,
       "route": 31,
-      "util": 11,
+      "util": 12,
       "test_data": 33,
-      "fixture": 43,
+      "fixture": 42,
       "spec": 40,
       "gotcha": 23
     }
@@ -683,6 +683,13 @@
       "module": "users",
       "chunkId": "test-data/userManagerData.ts#userManagerData"
     },
+    "util:utils/authStorage.ts": {
+      "id": "util:utils/authStorage.ts",
+      "type": "util",
+      "name": "authStorage",
+      "file": "utils/authStorage.ts",
+      "chunkId": "utils/authStorage.ts#pruneStaleAuthStates"
+    },
     "util:utils/globalSetup.ts": {
       "id": "util:utils/globalSetup.ts",
       "type": "util",
@@ -702,7 +709,7 @@
       "type": "util",
       "name": "telemetryReporter",
       "file": "utils/telemetryReporter.ts",
-      "chunkId": "utils/telemetryReporter.ts#loadExperienceStore"
+      "chunkId": "utils/telemetryReporter.ts#loadShardPlanner"
     },
     "util:utils/testHelper.ts": {
       "id": "util:utils/testHelper.ts",
@@ -739,23 +746,14 @@
       "file": "api/EntitiesApi.ts",
       "chunkId": "api/EntitiesApi.ts#normalizeTo24hTime"
     },
-    "fixture:cookiesMatchStagingHost": {
-      "id": "fixture:cookiesMatchStagingHost",
-      "type": "fixture",
-      "name": "cookiesMatchStagingHost",
-      "file": "fixtures/customFixtures.ts",
-      "chunkId": "fixtures/customFixtures.ts#cookiesMatchStagingHost",
-      "startLine": 31,
-      "endLine": 37
-    },
     "fixture:ensureAuthenticated": {
       "id": "fixture:ensureAuthenticated",
       "type": "fixture",
       "name": "ensureAuthenticated",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#ensureAuthenticated",
-      "startLine": 39,
-      "endLine": 111
+      "startLine": 41,
+      "endLine": 101
     },
     "fixture:TestFixtures": {
       "id": "fixture:TestFixtures",
@@ -763,8 +761,8 @@
       "name": "TestFixtures",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#TestFixtures",
-      "startLine": 113,
-      "endLine": 154
+      "startLine": 103,
+      "endLine": 144
     },
     "fixture:loginPage": {
       "id": "fixture:loginPage",
@@ -772,8 +770,8 @@
       "name": "loginPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.loginPage",
-      "startLine": 157,
-      "endLine": 160
+      "startLine": 147,
+      "endLine": 150
     },
     "fixture:userManagerPage": {
       "id": "fixture:userManagerPage",
@@ -781,8 +779,8 @@
       "name": "userManagerPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.userManagerPage",
-      "startLine": 161,
-      "endLine": 164
+      "startLine": 151,
+      "endLine": 154
     },
     "fixture:addUserPage": {
       "id": "fixture:addUserPage",
@@ -790,8 +788,8 @@
       "name": "addUserPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.addUserPage",
-      "startLine": 165,
-      "endLine": 168
+      "startLine": 155,
+      "endLine": 158
     },
     "fixture:authenticatedUserManagerPage": {
       "id": "fixture:authenticatedUserManagerPage",
@@ -799,8 +797,8 @@
       "name": "authenticatedUserManagerPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedUserManagerPage",
-      "startLine": 169,
-      "endLine": 175
+      "startLine": 159,
+      "endLine": 165
     },
     "fixture:authenticatedAddUserPage": {
       "id": "fixture:authenticatedAddUserPage",
@@ -808,8 +806,8 @@
       "name": "authenticatedAddUserPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedAddUserPage",
-      "startLine": 176,
-      "endLine": 182
+      "startLine": 166,
+      "endLine": 172
     },
     "fixture:navigationPage": {
       "id": "fixture:navigationPage",
@@ -817,8 +815,8 @@
       "name": "navigationPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.navigationPage",
-      "startLine": 183,
-      "endLine": 186
+      "startLine": 173,
+      "endLine": 176
     },
     "fixture:authenticatedNavigationPage": {
       "id": "fixture:authenticatedNavigationPage",
@@ -826,8 +824,8 @@
       "name": "authenticatedNavigationPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedNavigationPage",
-      "startLine": 187,
-      "endLine": 192
+      "startLine": 177,
+      "endLine": 182
     },
     "fixture:tempPage": {
       "id": "fixture:tempPage",
@@ -835,8 +833,8 @@
       "name": "tempPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.tempPage",
-      "startLine": 193,
-      "endLine": 196
+      "startLine": 183,
+      "endLine": 186
     },
     "fixture:authenticatedTempPage": {
       "id": "fixture:authenticatedTempPage",
@@ -844,8 +842,8 @@
       "name": "authenticatedTempPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedTempPage",
-      "startLine": 197,
-      "endLine": 203
+      "startLine": 187,
+      "endLine": 193
     },
     "fixture:addTempPage": {
       "id": "fixture:addTempPage",
@@ -853,8 +851,8 @@
       "name": "addTempPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.addTempPage",
-      "startLine": 204,
-      "endLine": 207
+      "startLine": 194,
+      "endLine": 197
     },
     "fixture:authenticatedAddTempPage": {
       "id": "fixture:authenticatedAddTempPage",
@@ -862,8 +860,8 @@
       "name": "authenticatedAddTempPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedAddTempPage",
-      "startLine": 208,
-      "endLine": 226
+      "startLine": 198,
+      "endLine": 216
     },
     "fixture:tempDetailPage": {
       "id": "fixture:tempDetailPage",
@@ -871,8 +869,8 @@
       "name": "tempDetailPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.tempDetailPage",
-      "startLine": 227,
-      "endLine": 230
+      "startLine": 217,
+      "endLine": 220
     },
     "fixture:authenticatedTempDetailPage": {
       "id": "fixture:authenticatedTempDetailPage",
@@ -880,8 +878,8 @@
       "name": "authenticatedTempDetailPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedTempDetailPage",
-      "startLine": 231,
-      "endLine": 235
+      "startLine": 221,
+      "endLine": 225
     },
     "fixture:clientPage": {
       "id": "fixture:clientPage",
@@ -889,8 +887,8 @@
       "name": "clientPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.clientPage",
-      "startLine": 236,
-      "endLine": 239
+      "startLine": 226,
+      "endLine": 229
     },
     "fixture:authenticatedClientPage": {
       "id": "fixture:authenticatedClientPage",
@@ -898,8 +896,8 @@
       "name": "authenticatedClientPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedClientPage",
-      "startLine": 240,
-      "endLine": 246
+      "startLine": 230,
+      "endLine": 236
     },
     "fixture:clientDetailPage": {
       "id": "fixture:clientDetailPage",
@@ -907,8 +905,8 @@
       "name": "clientDetailPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.clientDetailPage",
-      "startLine": 247,
-      "endLine": 250
+      "startLine": 237,
+      "endLine": 240
     },
     "fixture:authenticatedClientDetailPage": {
       "id": "fixture:authenticatedClientDetailPage",
@@ -916,8 +914,8 @@
       "name": "authenticatedClientDetailPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedClientDetailPage",
-      "startLine": 251,
-      "endLine": 255
+      "startLine": 241,
+      "endLine": 245
     },
     "fixture:layoutPage": {
       "id": "fixture:layoutPage",
@@ -925,8 +923,8 @@
       "name": "layoutPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.layoutPage",
-      "startLine": 256,
-      "endLine": 259
+      "startLine": 246,
+      "endLine": 249
     },
     "fixture:authenticatedLayoutPage": {
       "id": "fixture:authenticatedLayoutPage",
@@ -934,8 +932,8 @@
       "name": "authenticatedLayoutPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedLayoutPage",
-      "startLine": 260,
-      "endLine": 265
+      "startLine": 250,
+      "endLine": 255
     },
     "fixture:adminPage": {
       "id": "fixture:adminPage",
@@ -943,8 +941,8 @@
       "name": "adminPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.adminPage",
-      "startLine": 266,
-      "endLine": 269
+      "startLine": 256,
+      "endLine": 259
     },
     "fixture:authenticatedAdminPage": {
       "id": "fixture:authenticatedAdminPage",
@@ -952,8 +950,8 @@
       "name": "authenticatedAdminPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedAdminPage",
-      "startLine": 270,
-      "endLine": 276
+      "startLine": 260,
+      "endLine": 266
     },
     "fixture:specialtiesPage": {
       "id": "fixture:specialtiesPage",
@@ -961,8 +959,8 @@
       "name": "specialtiesPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.specialtiesPage",
-      "startLine": 277,
-      "endLine": 280
+      "startLine": 267,
+      "endLine": 270
     },
     "fixture:authenticatedSpecialtiesPage": {
       "id": "fixture:authenticatedSpecialtiesPage",
@@ -970,8 +968,8 @@
       "name": "authenticatedSpecialtiesPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedSpecialtiesPage",
-      "startLine": 281,
-      "endLine": 287
+      "startLine": 271,
+      "endLine": 277
     },
     "fixture:certificationsPage": {
       "id": "fixture:certificationsPage",
@@ -979,8 +977,8 @@
       "name": "certificationsPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.certificationsPage",
-      "startLine": 288,
-      "endLine": 291
+      "startLine": 278,
+      "endLine": 281
     },
     "fixture:authenticatedCertificationsPage": {
       "id": "fixture:authenticatedCertificationsPage",
@@ -988,8 +986,8 @@
       "name": "authenticatedCertificationsPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedCertificationsPage",
-      "startLine": 292,
-      "endLine": 298
+      "startLine": 282,
+      "endLine": 288
     },
     "fixture:shiftsPage": {
       "id": "fixture:shiftsPage",
@@ -997,8 +995,8 @@
       "name": "shiftsPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.shiftsPage",
-      "startLine": 299,
-      "endLine": 302
+      "startLine": 289,
+      "endLine": 292
     },
     "fixture:authenticatedShiftsPage": {
       "id": "fixture:authenticatedShiftsPage",
@@ -1006,8 +1004,8 @@
       "name": "authenticatedShiftsPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedShiftsPage",
-      "startLine": 303,
-      "endLine": 309
+      "startLine": 293,
+      "endLine": 299
     },
     "fixture:orderTypesPage": {
       "id": "fixture:orderTypesPage",
@@ -1015,8 +1013,8 @@
       "name": "orderTypesPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.orderTypesPage",
-      "startLine": 310,
-      "endLine": 313
+      "startLine": 300,
+      "endLine": 303
     },
     "fixture:authenticatedOrderTypesPage": {
       "id": "fixture:authenticatedOrderTypesPage",
@@ -1024,8 +1022,8 @@
       "name": "authenticatedOrderTypesPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedOrderTypesPage",
-      "startLine": 314,
-      "endLine": 320
+      "startLine": 304,
+      "endLine": 310
     },
     "fixture:statusOptionsPage": {
       "id": "fixture:statusOptionsPage",
@@ -1033,8 +1031,8 @@
       "name": "statusOptionsPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.statusOptionsPage",
-      "startLine": 321,
-      "endLine": 324
+      "startLine": 311,
+      "endLine": 314
     },
     "fixture:authenticatedStatusOptionsPage": {
       "id": "fixture:authenticatedStatusOptionsPage",
@@ -1042,8 +1040,8 @@
       "name": "authenticatedStatusOptionsPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedStatusOptionsPage",
-      "startLine": 325,
-      "endLine": 331
+      "startLine": 315,
+      "endLine": 321
     },
     "fixture:userDetailPage": {
       "id": "fixture:userDetailPage",
@@ -1051,8 +1049,8 @@
       "name": "userDetailPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.userDetailPage",
-      "startLine": 332,
-      "endLine": 335
+      "startLine": 322,
+      "endLine": 325
     },
     "fixture:authenticatedUserDetailPage": {
       "id": "fixture:authenticatedUserDetailPage",
@@ -1060,8 +1058,8 @@
       "name": "authenticatedUserDetailPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedUserDetailPage",
-      "startLine": 336,
-      "endLine": 340
+      "startLine": 326,
+      "endLine": 330
     },
     "fixture:ordersPage": {
       "id": "fixture:ordersPage",
@@ -1069,8 +1067,8 @@
       "name": "ordersPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.ordersPage",
-      "startLine": 341,
-      "endLine": 344
+      "startLine": 331,
+      "endLine": 334
     },
     "fixture:authenticatedOrdersPage": {
       "id": "fixture:authenticatedOrdersPage",
@@ -1078,8 +1076,8 @@
       "name": "authenticatedOrdersPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedOrdersPage",
-      "startLine": 345,
-      "endLine": 351
+      "startLine": 335,
+      "endLine": 341
     },
     "fixture:authenticatedLongTermPage": {
       "id": "fixture:authenticatedLongTermPage",
@@ -1087,8 +1085,8 @@
       "name": "authenticatedLongTermPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedLongTermPage",
-      "startLine": 352,
-      "endLine": 358
+      "startLine": 342,
+      "endLine": 348
     },
     "fixture:reportsPage": {
       "id": "fixture:reportsPage",
@@ -1096,8 +1094,8 @@
       "name": "reportsPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.reportsPage",
-      "startLine": 359,
-      "endLine": 362
+      "startLine": 349,
+      "endLine": 352
     },
     "fixture:authenticatedReportsPage": {
       "id": "fixture:authenticatedReportsPage",
@@ -1105,8 +1103,8 @@
       "name": "authenticatedReportsPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedReportsPage",
-      "startLine": 363,
-      "endLine": 369
+      "startLine": 353,
+      "endLine": 359
     },
     "fixture:cleanup": {
       "id": "fixture:cleanup",
@@ -1114,8 +1112,8 @@
       "name": "cleanup",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.cleanup",
-      "startLine": 370,
-      "endLine": 377
+      "startLine": 360,
+      "endLine": 367
     },
     "fixture:apiSeeder": {
       "id": "fixture:apiSeeder",
@@ -1123,8 +1121,8 @@
       "name": "apiSeeder",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.apiSeeder",
-      "startLine": 378,
-      "endLine": 381
+      "startLine": 368,
+      "endLine": 371
     },
     "spec:tests/admin/adminGeneralSettings.spec.ts": {
       "id": "spec:tests/admin/adminGeneralSettings.spec.ts",

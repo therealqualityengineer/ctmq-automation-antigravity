@@ -1,0 +1,96 @@
+# Phase 9.4 — CTMQ Playwright Execution Scaling Compose Stack
+#
+# Usage:
+#   1. Single-container run:
+#        docker compose --profile single run --rm playwright
+#   2. Parallel 2-shard run (worker-safe immutable .auth/ + duration-balanced LPT shards):
+#        docker compose run --rm auth-setup
+#        docker compose --profile sharded up --abort-on-container-exit
+#        docker compose --profile merge run --rm report-merger
+#
+# Secrets contract:
+#   All staging credentials & DATABASE_URL are injected at runtime via `.env` (never baked into the image).
+
+x-playwright-common: &playwright-common
+  build:
+    context: .
+    dockerfile: Dockerfile
+  env_file:
+    - .env
+  environment:
+    CI: "true"
+    HEADLESS: "true"
+    WORKERS: "${WORKERS:-2}"
+    RETRIES: "${RETRIES:-1}"
+  ipc: host
+  shm_size: "1gb"
+
+services:
+  # Runs once to generate immutable `.auth/admin.json` storageState for all shards
+  auth-setup:
+    <<: *playwright-common
+    command: ["npx", "playwright", "test", "--project=setup"]
+    volumes:
+      - ./.auth:/app/.auth
+
+  # Standard single-container test runner
+  playwright:
+    <<: *playwright-common
+    profiles: ["single"]
+    depends_on:
+      auth-setup:
+        condition: service_completed_successfully
+    environment:
+      CI: "true"
+      HEADLESS: "true"
+      WORKERS: "${WORKERS:-2}"
+      RETRIES: "${RETRIES:-1}"
+      SKIP_AUTH_SETUP: "true"
+    command: ["sh", "-c", "npx playwright test ${PLAYWRIGHT_ARGS:-}"]
+    volumes:
+      - ./.auth:/app/.auth:ro
+      - ./reports:/app/reports
+
+  # Parallel Duration-Balanced Shard 1/2
+  shard-1:
+    <<: *playwright-common
+    profiles: ["sharded"]
+    environment:
+      CI: "true"
+      HEADLESS: "true"
+      WORKERS: "${WORKERS:-2}"
+      RETRIES: "${RETRIES:-1}"
+      PW_BLOB_REPORT: "true"
+      PW_BLOB_DIR: "/app/blob-report"
+      SKIP_AUTH_SETUP: "true"
+    command: ["node", "scripts/sharding/shard-planner.js", "run", "--shard", "1/2"]
+    volumes:
+      - ./.auth:/app/.auth:ro
+      - ./blob-report:/app/blob-report
+
+  # Parallel Duration-Balanced Shard 2/2
+  shard-2:
+    <<: *playwright-common
+    profiles: ["sharded"]
+    environment:
+      CI: "true"
+      HEADLESS: "true"
+      WORKERS: "${WORKERS:-2}"
+      RETRIES: "${RETRIES:-1}"
+      PW_BLOB_REPORT: "true"
+      PW_BLOB_DIR: "/app/blob-report"
+      SKIP_AUTH_SETUP: "true"
+    command: ["node", "scripts/sharding/shard-planner.js", "run", "--shard", "2/2"]
+    volumes:
+      - ./.auth:/app/.auth:ro
+      - ./blob-report:/app/blob-report
+
+  # Unified Blob Report Merger -> Monocart HTML + JUnit XML + Agent Summary
+  report-merger:
+    <<: *playwright-common
+    profiles: ["merge"]
+    command: ["npx", "playwright", "merge-reports", "--config=merge.config.ts", "/app/blob-report"]
+    volumes:
+      - ./blob-report:/app/blob-report:ro
+      - ./reports:/app/reports
+      - ./playwright-merged-report:/app/playwright-merged-report

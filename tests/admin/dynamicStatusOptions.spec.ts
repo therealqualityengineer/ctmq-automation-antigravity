@@ -3,7 +3,7 @@ import { statusOptionsData } from '../../test-data/statusOptionsData';
 import { addTempData } from '../../test-data/addTempData';
 import { clientData } from '../../test-data/clientData';
 
-test.describe('CTMQ-75 - Dynamically populate Temp and Client Status dropdowns from active Admin Status Options', { tag: ['@regression', '@CTMQ-75'] }, () => {
+test.describe('CTMQ-75 - Dynamically populate Temp and Client Status dropdowns from active Admin Status Options', { tag: ['@regression', '@CTMQ-75', '@module:admin'] }, () => {
   test('TC-01 - API filters active Temp Status Options ordered by DisplayOrder then Name', async ({
     authenticatedStatusOptionsPage,
     cleanup,

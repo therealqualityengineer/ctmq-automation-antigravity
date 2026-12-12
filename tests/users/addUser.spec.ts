@@ -1,7 +1,7 @@
 import { test, expect } from '../../fixtures/customFixtures';
 import { addUserData } from '../../test-data/addUserData';
 
-test.describe('CTMQ-6 - Add User Functionality Suite', { tag: ['@regression', '@CTMQ-6'] }, () => {
+test.describe('CTMQ-6 - Add User Functionality Suite', { tag: ['@regression', '@CTMQ-6', '@module:users', '@critical'] }, () => {
 
   test('TC-01 - Navigation to Add User form via + Add User button', async ({ authenticatedUserManagerPage, page }) => {
     await authenticatedUserManagerPage.clickAddUserButton();

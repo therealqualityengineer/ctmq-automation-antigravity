@@ -1,19 +1,19 @@
 {
   "metadata": {
     "corpusName": "code",
-    "generatedAt": "2026-12-12T02:44:33.045Z",
+    "generatedAt": "2026-12-12T03:11:41.399Z",
     "generator": "AST Symbol Chunker v2.0 (Phase 5.2)",
-    "totalFilesScanned": 108,
-    "totalChunks": 1213,
+    "totalFilesScanned": 110,
+    "totalChunks": 1224,
     "redactions": 0,
     "stats": {
       "pageObjects": 22,
       "methods": 580,
       "tests": 433,
       "testData": 65,
-      "fixtures": 43,
-      "utils": 70,
-      "filesProcessed": 108
+      "fixtures": 42,
+      "utils": 82,
+      "filesProcessed": 110
     }
   },
   "chunks": [
@@ -16706,9 +16706,9 @@
       "endLine": 92,
       "fixtures": [],
       "locatorsUsed": [],
-      "code": "test('TC-01/TC-06 - Verify modal shell, 9 mandatory red asterisks, Start/End Dates, excluded legacy terms, empty & End Date < Start Date validation & Close dismissal', { tag: '@smoke' }, async ({\n    authenticatedLongTermPage,\n    cleanup,\n  }) => {\n    const seed = await authenticatedLongTermPage.seedTestMasterDataViaApi(\n      ordersData.generateRunTag('LTVal'),\n      cleanup\n    );\n\n    await expect(authenticatedLongTermPage.newButton).toBeVisible();\n    await authenticatedLongTermPage.openNewLongTermOrderModal();\n    await expect(authenticatedLongTermPage.modalTitle).toHaveText(ordersData.headings.longTermModal);\n    await expect(authenticatedLongTermPage.modalCloseButton).toBeVisible();\n\n    // Single top action bar (per completed CTMQ-97) with zero duplicate bottom footer\n    const layout = await authenticatedLongTermPage.getModalCardLayout(ordersData.buttons.toolbarActions);\n    expect(layout.directChildCount).toBe(3);\n    expect(layout.hasTrailingSiblingAfterBody).toBe(false);\n    for (const actionLabel of ordersData.buttons.toolbarActions) {\n      expect(layout.buttonCounts[actionLabel], `Expected 1 \"${actionLabel}\" button`).toBe(1);\n    }\n\n    // Start Date & End Date replace single Job Date\n    await expect(authenticatedLongTermPage.startDateInput).toBeVisible();\n    await expect(authenticatedLongTermPage.startDateInput).toHaveAttribute('type', 'date');\n    await expect(authenticatedLongTermPage.endDateInput).toBeVisible();\n    await expect(authenticatedLongTermPage.endDateInput).toHaveAttribute('type', 'date');\n    await expect(authenticatedLongTermPage.jobDateInput).toBeHidden();\n\n    // Loop over all 9 mandatory labels (red asterisk) + optional Temp Name (no asterisk)\n    for (const field of ordersData.longTermFieldIndicators) {\n      const state = await authenticatedLongTermPage.getFieldLabelAsteriskState(field.htmlFor);\n      expect(state.text, `Label for #${field.htmlFor} should contain ${field.labelText}`).toContain(\n        field.labelText\n      );\n      expect(state.hasRedAsterisk, `Red asterisk mismatch for ${field.labelText}`).toBe(field.required);\n    }\n\n    // Excluded legacy controls (including Job Date & Quantity) must not render\n    const foundExcluded = await authenticatedLongTermPage.findExcludedLegacyTerms(\n      ordersData.longTermExcludedLegacyTerms\n    );\n    expect(foundExcluded).toEqual([]);\n\n    // Empty submit triggers FeedbackBanner + 8 inline errors, sends 0 POSTs & keeps buttons enabled\n    const emptyPosts = await authenticatedLongTermPage.countLongTermOrderPostsDuring(async () => {\n      await authenticatedLongTermPage.clickSaveAction('Save & Done');\n      await expect(authenticatedLongTermPage.modalFeedbackBanner).toContainText(\n        ordersData.messages.emptySubmitAlert\n      );\n    });\n    expect(emptyPosts).toBe(0);\n    const inlineErrors = await authenticatedLongTermPage.getInlineValidationErrors();\n    for (const expectedErr of ordersData.messages.longTermExpectedInlineRequiredErrors) {\n      expect(inlineErrors).toContain(expectedErr);\n    }\n    expect(await authenticatedLongTermPage.areSaveButtonsEnabled()).toBe(true);\n\n    // End Date earlier than Start Date is blocked client-side with clear validation error & 0 POSTs\n    await authenticatedLongTermPage.fillLongTermOrderForm({\n      clientSearchTerm: seed.activeClientName,\n      clientFullName: seed.activeClientName,\n      startDate: ordersData.longTermSampleDates.invalidRangeStart,\n      endDate: ordersData.longTermSampleDates.invalidRangeEnd,\n      shiftLabel: seed.shiftName,\n      certification: seed.baseCertName,\n      specialty: seed.baseSpecName,\n    });\n    const invalidDatePosts = await authenticatedLongTermPage.countLongTermOrderPostsDuring(async () => {\n      await authenticatedLongTermPage.clickSaveAction('Save & Done');\n      await expect(authenticatedLongTermPage.modalFeedbackBanner).toContainText(\n        ordersData.messages.longTermDateRangeError\n      );\n    });\n    expect(invalidDatePosts).toBe(0);\n    expect(await authenticatedLongTermPage.getInlineValidationErrors()).toContain(\n      ordersData.messages.longTermDateRangeError\n    );\n    await expect(authenticatedLongTermPage.modalDialog).toBeVisible();\n    expect(await authenticatedLongTermPage.areSaveButtonsEnabled()).toBe(true);\n\n    // Close control dismisses modal cleanly without sending POST\n    const closePosts = await authenticatedLongTermPage.countLongTermOrderPostsDuring(async () => {\n      await authenticatedLongTermPage.closeModal();\n    });\n    expect(closePosts).toBe(0);\n    await expect(authenticatedLongTermPage.modalDialog).toBeHidden();\n  })",
+      "code": "test('TC-01/TC-06 - Verify modal shell, 9 mandatory red asterisks, Start/End Dates, excluded legacy terms, empty & End Date < Start Date validation & Close dismissal', { tag: ['@smoke', '@module:long-term', '@critical'] }, async ({\n    authenticatedLongTermPage,\n    cleanup,\n  }) => {\n    const seed = await authenticatedLongTermPage.seedTestMasterDataViaApi(\n      ordersData.generateRunTag('LTVal'),\n      cleanup\n    );\n\n    await expect(authenticatedLongTermPage.newButton).toBeVisible();\n    await authenticatedLongTermPage.openNewLongTermOrderModal();\n    await expect(authenticatedLongTermPage.modalTitle).toHaveText(ordersData.headings.longTermModal);\n    await expect(authenticatedLongTermPage.modalCloseButton).toBeVisible();\n\n    // Single top action bar (per completed CTMQ-97) with zero duplicate bottom footer\n    const layout = await authenticatedLongTermPage.getModalCardLayout(ordersData.buttons.toolbarActions);\n    expect(layout.directChildCount).toBe(3);\n    expect(layout.hasTrailingSiblingAfterBody).toBe(false);\n    for (const actionLabel of ordersData.buttons.toolbarActions) {\n      expect(layout.buttonCounts[actionLabel], `Expected 1 \"${actionLabel}\" button`).toBe(1);\n    }\n\n    // Start Date & End Date replace single Job Date\n    await expect(authenticatedLongTermPage.startDateInput).toBeVisible();\n    await expect(authenticatedLongTermPage.startDateInput).toHaveAttribute('type', 'date');\n    await expect(authenticatedLongTermPage.endDateInput).toBeVisible();\n    await expect(authenticatedLongTermPage.endDateInput).toHaveAttribute('type', 'date');\n    await expect(authenticatedLongTermPage.jobDateInput).toBeHidden();\n\n    // Loop over all 9 mandatory labels (red asterisk) + optional Temp Name (no asterisk)\n    for (const field of ordersData.longTermFieldIndicators) {\n      const state = await authenticatedLongTermPage.getFieldLabelAsteriskState(field.htmlFor);\n      expect(state.text, `Label for #${field.htmlFor} should contain ${field.labelText}`).toContain(\n        field.labelText\n      );\n      expect(state.hasRedAsterisk, `Red asterisk mismatch for ${field.labelText}`).toBe(field.required);\n    }\n\n    // Excluded legacy controls (including Job Date & Quantity) must not render\n    const foundExcluded = await authenticatedLongTermPage.findExcludedLegacyTerms(\n      ordersData.longTermExcludedLegacyTerms\n    );\n    expect(foundExcluded).toEqual([]);\n\n    // Empty submit triggers FeedbackBanner + 8 inline errors, sends 0 POSTs & keeps buttons enabled\n    const emptyPosts = await authenticatedLongTermPage.countLongTermOrderPostsDuring(async () => {\n      await authenticatedLongTermPage.clickSaveAction('Save & Done');\n      await expect(authenticatedLongTermPage.modalFeedbackBanner).toContainText(\n        ordersData.messages.emptySubmitAlert\n      );\n    });\n    expect(emptyPosts).toBe(0);\n    const inlineErrors = await authenticatedLongTermPage.getInlineValidationErrors();\n    for (const expectedErr of ordersData.messages.longTermExpectedInlineRequiredErrors) {\n      expect(inlineErrors).toContain(expectedErr);\n    }\n    expect(await authenticatedLongTermPage.areSaveButtonsEnabled()).toBe(true);\n\n    // End Date earlier than Start Date is blocked client-side with clear validation error & 0 POSTs\n    await authenticatedLongTermPage.fillLongTermOrderForm({\n      clientSearchTerm: seed.activeClientName,\n      clientFullName: seed.activeClientName,\n      startDate: ordersData.longTermSampleDates.invalidRangeStart,\n      endDate: ordersData.longTermSampleDates.invalidRangeEnd,\n      shiftLabel: seed.shiftName,\n      certification: seed.baseCertName,\n      specialty: seed.baseSpecName,\n    });\n    const invalidDatePosts = await authenticatedLongTermPage.countLongTermOrderPostsDuring(async () => {\n      await authenticatedLongTermPage.clickSaveAction('Save & Done');\n      await expect(authenticatedLongTermPage.modalFeedbackBanner).toContainText(\n        ordersData.messages.longTermDateRangeError\n      );\n    });\n    expect(invalidDatePosts).toBe(0);\n    expect(await authenticatedLongTermPage.getInlineValidationErrors()).toContain(\n      ordersData.messages.longTermDateRangeError\n    );\n    await expect(authenticatedLongTermPage.modalDialog).toBeVisible();\n    expect(await authenticatedLongTermPage.areSaveButtonsEnabled()).toBe(true);\n\n    // Close control dismisses modal cleanly without sending POST\n    const closePosts = await authenticatedLongTermPage.countLongTermOrderPostsDuring(async () => {\n      await authenticatedLongTermPage.closeModal();\n    });\n    expect(closePosts).toBe(0);\n    await expect(authenticatedLongTermPage.modalDialog).toBeHidden();\n  })",
       "corpus": "code",
-      "contentHash": "a9956fda02b6a8fb"
+      "contentHash": "56b0006027b6dfa9"
     },
     {
       "id": "tests/long-term-orders/longTermNewModal.spec.ts#TC-02_-_Verify_Active-only_Client___Temp_Name_look",
@@ -19551,36 +19551,22 @@
       "contentHash": "a96cf78acf54259c"
     },
     {
-      "id": "fixtures/customFixtures.ts#cookiesMatchStagingHost",
-      "file": "fixtures/customFixtures.ts",
-      "kind": "fixture",
-      "parent": "FixtureHelper",
-      "name": "cookiesMatchStagingHost",
-      "startLine": 31,
-      "endLine": 37,
-      "signature": "function cookiesMatchStagingHost(cookies: any[])",
-      "locatorsUsed": [],
-      "code": "function cookiesMatchStagingHost(cookies: any[]): boolean {\n  const expectedHost = getStagingHostname().toLowerCase();\n  return cookies.every((c) => {\n    const domain = String(c?.domain || '').replace(/^\\./, '').toLowerCase();\n    return domain === expectedHost || expectedHost.endsWith(`.${domain}`);\n  });\n}",
-      "corpus": "code",
-      "contentHash": "433ffca3c96f64e9"
-    },
-    {
       "id": "fixtures/customFixtures.ts#ensureAuthenticated",
       "file": "fixtures/customFixtures.ts",
       "kind": "fixture",
       "parent": "FixtureHelper",
       "name": "ensureAuthenticated",
-      "startLine": 39,
-      "endLine": 111,
-      "signature": "async function ensureAuthenticated(page: any, context: any)",
+      "startLine": 41,
+      "endLine": 101,
+      "signature": "async function ensureAuthenticated(page: any, context: any, role: AuthRole = 'admin')",
       "locatorsUsed": [
         "page.locator('header nav, header span').first()",
         "page.locator('header nav, header span')",
         "page.locator('#username')"
       ],
-      "code": "async function ensureAuthenticated(page: any, context: any): Promise<void> {\n  if (cachedCookies && cachedCookies.length > 0 && cookiesMatchStagingHost(cachedCookies)) {\n    await context.addCookies(cachedCookies);\n  } else {\n    cachedCookies = null;\n    if (fs.existsSync(COOKIE_FILE)) {\n      try {\n        const stored = JSON.parse(fs.readFileSync(COOKIE_FILE, 'utf-8'));\n        if (Array.isArray(stored) && stored.length > 0 && cookiesMatchStagingHost(stored)) {\n          cachedCookies = stored;\n          await context.addCookies(cachedCookies);\n        } else {\n          fs.unlinkSync(COOKIE_FILE);\n        }\n      } catch {\n        // ignore and perform login\n      }\n    }\n  }\n\n  if (cachedCookies && cachedCookies.length > 0) {\n    if (page.url() !== 'about:blank' && !page.url().includes('/login')) {\n      return;\n    }\n    await page.goto('/', { waitUntil: 'domcontentloaded' });\n    const headerReady = page.locator('header nav, header span').first();\n    const loginFormReady = page.locator('#username');\n    await headerReady\n      .or(loginFormReady)\n      .waitFor({ state: 'visible', timeout: 8000 })\n      .catch(() => {});\n    if (!page.url().includes('/login') && (await headerReady.isVisible())) {\n      return;\n    }\n    cachedCookies = null;\n    if (fs.existsSync(COOKIE_FILE)) {\n      try {\n        fs.unlinkSync(COOKIE_FILE);\n      } catch {\n        // ignore\n      }\n    }\n  }\n\n  const loginPage = new LoginPage(page);\n  await loginPage.gotoLoginPage();\n\n  for (let attempt = 0; attempt < 3; attempt++) {\n    const loginResponsePromise = page.waitForResponse(\n      (response: any) => response.url().includes('/api/auth/login') && response.request().method() === 'POST',\n      { timeout: 30000 }\n    );\n    await loginPage.login(authData.validUser.username, authData.validUser.password);\n    const response = await loginResponsePromise;\n\n    if (response.status() === 200) {\n      await page.waitForURL(/\\/(?!login).*/);\n      cachedCookies = await context.cookies();\n      try {\n        fs.writeFileSync(COOKIE_FILE, JSON.stringify(cachedCookies), 'utf-8');\n      } catch {\n        // file write non-blocking\n      }\n      return;\n    }\n\n    if (response.status() === 429) {\n      await page.waitForTimeout(1000 * (attempt + 1));\n    } else {\n      expect(response.status()).toBe(200);\n    }\n  }\n}",
+      "code": "async function ensureAuthenticated(page: any, context: any, role: AuthRole = 'admin'): Promise<void> {\n  const expectedHost = getStagingHostname();\n  let cookies = roleCookieCache.get(role) || null;\n\n  if (!cookies) {\n    const stored = readValidRoleStorageState(role, expectedHost);\n    if (stored && stored.cookies.length > 0) {\n      cookies = stored.cookies;\n      roleCookieCache.set(role, cookies);\n    }\n  }\n\n  if (cookies && cookies.length > 0) {\n    await context.addCookies(cookies);\n    if (page.url() !== 'about:blank' && !page.url().includes('/login')) {\n      return;\n    }\n    await page.goto('/', { waitUntil: 'domcontentloaded' });\n    const headerReady = page.locator('header nav, header span').first();\n    const loginFormReady = page.locator('#username');\n    await headerReady\n      .or(loginFormReady)\n      .waitFor({ state: 'visible', timeout: 8000 })\n      .catch(() => {});\n    if (!page.url().includes('/login') && (await headerReady.isVisible())) {\n      return;\n    }\n    // Cached session expired; clear in-memory cache and re-authenticate cleanly\n    roleCookieCache.delete(role);\n  }\n\n  const loginPage = new LoginPage(page);\n  await loginPage.gotoLoginPage();\n\n  for (let attempt = 0; attempt < 3; attempt++) {\n    const loginResponsePromise = page.waitForResponse(\n      (response: any) => response.url().includes('/api/auth/login') && response.request().method() === 'POST',\n      { timeout: 30000 }\n    );\n    await loginPage.login(authData.validUser.username, authData.validUser.password);\n    const response = await loginResponsePromise;\n\n    if (response.status() === 200) {\n      await page.waitForURL(/\\/(?!login).*/);\n      const freshState = (await context.storageState()) as RoleStorageState;\n      roleCookieCache.set(role, freshState.cookies);\n      try {\n        writeRoleStorageStateAtomic(role, freshState);\n      } catch {\n        // non-blocking atomic persist\n      }\n      return;\n    }\n\n    if (response.status() === 429) {\n      await page.waitForTimeout(1000 * (attempt + 1));\n    } else {\n      expect(response.status()).toBe(200);\n    }\n  }\n}",
       "corpus": "code",
-      "contentHash": "8e45f0c7046aa296"
+      "contentHash": "63fbad466f9f4391"
     },
     {
       "id": "fixtures/customFixtures.ts#TestFixtures",
@@ -19588,8 +19574,8 @@
       "kind": "fixture",
       "parent": "TestFixturesType",
       "name": "TestFixtures",
-      "startLine": 113,
-      "endLine": 154,
+      "startLine": 103,
+      "endLine": 144,
       "properties": [
         "loginPage",
         "userManagerPage",
@@ -19685,8 +19671,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "loginPage",
-      "startLine": 157,
-      "endLine": 160,
+      "startLine": 147,
+      "endLine": 150,
       "fixtures": [
         "loginPage"
       ],
@@ -19702,8 +19688,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "userManagerPage",
-      "startLine": 161,
-      "endLine": 164,
+      "startLine": 151,
+      "endLine": 154,
       "fixtures": [
         "userManagerPage"
       ],
@@ -19719,8 +19705,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "addUserPage",
-      "startLine": 165,
-      "endLine": 168,
+      "startLine": 155,
+      "endLine": 158,
       "fixtures": [
         "addUserPage"
       ],
@@ -19736,8 +19722,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedUserManagerPage",
-      "startLine": 169,
-      "endLine": 175,
+      "startLine": 159,
+      "endLine": 165,
       "fixtures": [
         "authenticatedUserManagerPage"
       ],
@@ -19753,8 +19739,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedAddUserPage",
-      "startLine": 176,
-      "endLine": 182,
+      "startLine": 166,
+      "endLine": 172,
       "fixtures": [
         "authenticatedAddUserPage"
       ],
@@ -19770,8 +19756,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "navigationPage",
-      "startLine": 183,
-      "endLine": 186,
+      "startLine": 173,
+      "endLine": 176,
       "fixtures": [
         "navigationPage"
       ],
@@ -19787,8 +19773,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedNavigationPage",
-      "startLine": 187,
-      "endLine": 192,
+      "startLine": 177,
+      "endLine": 182,
       "fixtures": [
         "authenticatedNavigationPage"
       ],
@@ -19804,8 +19790,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "tempPage",
-      "startLine": 193,
-      "endLine": 196,
+      "startLine": 183,
+      "endLine": 186,
       "fixtures": [
         "tempPage"
       ],
@@ -19821,8 +19807,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedTempPage",
-      "startLine": 197,
-      "endLine": 203,
+      "startLine": 187,
+      "endLine": 193,
       "fixtures": [
         "authenticatedTempPage"
       ],
@@ -19838,8 +19824,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "addTempPage",
-      "startLine": 204,
-      "endLine": 207,
+      "startLine": 194,
+      "endLine": 197,
       "fixtures": [
         "addTempPage"
       ],
@@ -19855,8 +19841,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedAddTempPage",
-      "startLine": 208,
-      "endLine": 226,
+      "startLine": 198,
+      "endLine": 216,
       "fixtures": [
         "authenticatedAddTempPage"
       ],
@@ -19872,8 +19858,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "tempDetailPage",
-      "startLine": 227,
-      "endLine": 230,
+      "startLine": 217,
+      "endLine": 220,
       "fixtures": [
         "tempDetailPage"
       ],
@@ -19889,8 +19875,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedTempDetailPage",
-      "startLine": 231,
-      "endLine": 235,
+      "startLine": 221,
+      "endLine": 225,
       "fixtures": [
         "authenticatedTempDetailPage"
       ],
@@ -19906,8 +19892,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "clientPage",
-      "startLine": 236,
-      "endLine": 239,
+      "startLine": 226,
+      "endLine": 229,
       "fixtures": [
         "clientPage"
       ],
@@ -19923,8 +19909,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedClientPage",
-      "startLine": 240,
-      "endLine": 246,
+      "startLine": 230,
+      "endLine": 236,
       "fixtures": [
         "authenticatedClientPage"
       ],
@@ -19940,8 +19926,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "clientDetailPage",
-      "startLine": 247,
-      "endLine": 250,
+      "startLine": 237,
+      "endLine": 240,
       "fixtures": [
         "clientDetailPage"
       ],
@@ -19957,8 +19943,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedClientDetailPage",
-      "startLine": 251,
-      "endLine": 255,
+      "startLine": 241,
+      "endLine": 245,
       "fixtures": [
         "authenticatedClientDetailPage"
       ],
@@ -19974,8 +19960,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "layoutPage",
-      "startLine": 256,
-      "endLine": 259,
+      "startLine": 246,
+      "endLine": 249,
       "fixtures": [
         "layoutPage"
       ],
@@ -19991,8 +19977,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedLayoutPage",
-      "startLine": 260,
-      "endLine": 265,
+      "startLine": 250,
+      "endLine": 255,
       "fixtures": [
         "authenticatedLayoutPage"
       ],
@@ -20008,8 +19994,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "adminPage",
-      "startLine": 266,
-      "endLine": 269,
+      "startLine": 256,
+      "endLine": 259,
       "fixtures": [
         "adminPage"
       ],
@@ -20025,8 +20011,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedAdminPage",
-      "startLine": 270,
-      "endLine": 276,
+      "startLine": 260,
+      "endLine": 266,
       "fixtures": [
         "authenticatedAdminPage"
       ],
@@ -20042,8 +20028,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "specialtiesPage",
-      "startLine": 277,
-      "endLine": 280,
+      "startLine": 267,
+      "endLine": 270,
       "fixtures": [
         "specialtiesPage"
       ],
@@ -20059,8 +20045,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedSpecialtiesPage",
-      "startLine": 281,
-      "endLine": 287,
+      "startLine": 271,
+      "endLine": 277,
       "fixtures": [
         "authenticatedSpecialtiesPage"
       ],
@@ -20076,8 +20062,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "certificationsPage",
-      "startLine": 288,
-      "endLine": 291,
+      "startLine": 278,
+      "endLine": 281,
       "fixtures": [
         "certificationsPage"
       ],
@@ -20093,8 +20079,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedCertificationsPage",
-      "startLine": 292,
-      "endLine": 298,
+      "startLine": 282,
+      "endLine": 288,
       "fixtures": [
         "authenticatedCertificationsPage"
       ],
@@ -20110,8 +20096,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "shiftsPage",
-      "startLine": 299,
-      "endLine": 302,
+      "startLine": 289,
+      "endLine": 292,
       "fixtures": [
         "shiftsPage"
       ],
@@ -20127,8 +20113,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedShiftsPage",
-      "startLine": 303,
-      "endLine": 309,
+      "startLine": 293,
+      "endLine": 299,
       "fixtures": [
         "authenticatedShiftsPage"
       ],
@@ -20144,8 +20130,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "orderTypesPage",
-      "startLine": 310,
-      "endLine": 313,
+      "startLine": 300,
+      "endLine": 303,
       "fixtures": [
         "orderTypesPage"
       ],
@@ -20161,8 +20147,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedOrderTypesPage",
-      "startLine": 314,
-      "endLine": 320,
+      "startLine": 304,
+      "endLine": 310,
       "fixtures": [
         "authenticatedOrderTypesPage"
       ],
@@ -20178,8 +20164,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "statusOptionsPage",
-      "startLine": 321,
-      "endLine": 324,
+      "startLine": 311,
+      "endLine": 314,
       "fixtures": [
         "statusOptionsPage"
       ],
@@ -20195,8 +20181,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedStatusOptionsPage",
-      "startLine": 325,
-      "endLine": 331,
+      "startLine": 315,
+      "endLine": 321,
       "fixtures": [
         "authenticatedStatusOptionsPage"
       ],
@@ -20212,8 +20198,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "userDetailPage",
-      "startLine": 332,
-      "endLine": 335,
+      "startLine": 322,
+      "endLine": 325,
       "fixtures": [
         "userDetailPage"
       ],
@@ -20229,8 +20215,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedUserDetailPage",
-      "startLine": 336,
-      "endLine": 340,
+      "startLine": 326,
+      "endLine": 330,
       "fixtures": [
         "authenticatedUserDetailPage"
       ],
@@ -20246,8 +20232,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "ordersPage",
-      "startLine": 341,
-      "endLine": 344,
+      "startLine": 331,
+      "endLine": 334,
       "fixtures": [
         "ordersPage"
       ],
@@ -20263,8 +20249,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedOrdersPage",
-      "startLine": 345,
-      "endLine": 351,
+      "startLine": 335,
+      "endLine": 341,
       "fixtures": [
         "authenticatedOrdersPage"
       ],
@@ -20280,8 +20266,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedLongTermPage",
-      "startLine": 352,
-      "endLine": 358,
+      "startLine": 342,
+      "endLine": 348,
       "fixtures": [
         "authenticatedLongTermPage"
       ],
@@ -20297,8 +20283,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "reportsPage",
-      "startLine": 359,
-      "endLine": 362,
+      "startLine": 349,
+      "endLine": 352,
       "fixtures": [
         "reportsPage"
       ],
@@ -20314,8 +20300,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedReportsPage",
-      "startLine": 363,
-      "endLine": 369,
+      "startLine": 353,
+      "endLine": 359,
       "fixtures": [
         "authenticatedReportsPage"
       ],
@@ -20331,8 +20317,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "cleanup",
-      "startLine": 370,
-      "endLine": 377,
+      "startLine": 360,
+      "endLine": 367,
       "fixtures": [
         "cleanup"
       ],
@@ -20348,8 +20334,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "apiSeeder",
-      "startLine": 378,
-      "endLine": 381,
+      "startLine": 368,
+      "endLine": 371,
       "fixtures": [
         "apiSeeder"
       ],
@@ -21686,6 +21672,154 @@
       "contentHash": "c91db923f61edf66"
     },
     {
+      "id": "utils/authStorage.ts#StoredCookie",
+      "file": "utils/authStorage.ts",
+      "kind": "util",
+      "parent": "authStorage",
+      "name": "StoredCookie",
+      "startLine": 7,
+      "endLine": 16,
+      "properties": [
+        "name",
+        "value",
+        "domain",
+        "path",
+        "expires",
+        "httpOnly",
+        "secure",
+        "sameSite"
+      ],
+      "signature": "interface StoredCookie { name, value, domain, path, expires, httpOnly, secure, sameSite }",
+      "code": "export interface StoredCookie {\n  name: string;\n  value: string;\n  domain: string;\n  path: string;\n  expires: number;\n  httpOnly: boolean;\n  secure: boolean;\n  sameSite: 'Strict' | 'Lax' | 'None';\n}",
+      "corpus": "code",
+      "contentHash": "c06a2afaef9882f9"
+    },
+    {
+      "id": "utils/authStorage.ts#StoredOrigin",
+      "file": "utils/authStorage.ts",
+      "kind": "util",
+      "parent": "authStorage",
+      "name": "StoredOrigin",
+      "startLine": 18,
+      "endLine": 21,
+      "properties": [
+        "origin",
+        "localStorage"
+      ],
+      "signature": "interface StoredOrigin { origin, localStorage }",
+      "code": "export interface StoredOrigin {\n  origin: string;\n  localStorage: Array<{ name: string; value: string }>;\n}",
+      "corpus": "code",
+      "contentHash": "a730798eea2e990f"
+    },
+    {
+      "id": "utils/authStorage.ts#RoleStorageState",
+      "file": "utils/authStorage.ts",
+      "kind": "util",
+      "parent": "authStorage",
+      "name": "RoleStorageState",
+      "startLine": 23,
+      "endLine": 26,
+      "properties": [
+        "cookies",
+        "origins"
+      ],
+      "signature": "interface RoleStorageState { cookies, origins }",
+      "code": "export interface RoleStorageState {\n  cookies: StoredCookie[];\n  origins: StoredOrigin[];\n}",
+      "corpus": "code",
+      "contentHash": "08c721acd99bdcac"
+    },
+    {
+      "id": "utils/authStorage.ts#AUTH_DIR",
+      "file": "utils/authStorage.ts",
+      "kind": "util",
+      "parent": "authStorage",
+      "name": "AUTH_DIR",
+      "startLine": 28,
+      "endLine": 28,
+      "signature": "export const AUTH_DIR",
+      "code": "export const AUTH_DIR = path.resolve(__dirname, '../.auth');",
+      "corpus": "code",
+      "contentHash": "1fd5eb9a97bdb7c3"
+    },
+    {
+      "id": "utils/authStorage.ts#LEGACY_COOKIE_FILE",
+      "file": "utils/authStorage.ts",
+      "kind": "util",
+      "parent": "authStorage",
+      "name": "LEGACY_COOKIE_FILE",
+      "startLine": 29,
+      "endLine": 29,
+      "signature": "export const LEGACY_COOKIE_FILE",
+      "code": "export const LEGACY_COOKIE_FILE = path.resolve(__dirname, '../.auth_cookies.json');",
+      "corpus": "code",
+      "contentHash": "7a12969a438a21e2"
+    },
+    {
+      "id": "utils/authStorage.ts#getRoleStoragePath",
+      "file": "utils/authStorage.ts",
+      "kind": "util",
+      "parent": "authStorage",
+      "name": "getRoleStoragePath",
+      "startLine": 34,
+      "endLine": 39,
+      "signature": "export function getRoleStoragePath(role: AuthRole = 'admin')",
+      "code": "export function getRoleStoragePath(role: AuthRole = 'admin'): string {\n  const safeRole = String(role || 'admin')\n    .toLowerCase()\n    .replace(/[^a-z0-9_-]/g, '');\n  return path.join(AUTH_DIR, `${safeRole || 'admin'}.json`);\n}",
+      "corpus": "code",
+      "contentHash": "d1de45d80c36d115"
+    },
+    {
+      "id": "utils/authStorage.ts#cookiesMatchHostname",
+      "file": "utils/authStorage.ts",
+      "kind": "util",
+      "parent": "authStorage",
+      "name": "cookiesMatchHostname",
+      "startLine": 41,
+      "endLine": 50,
+      "signature": "export function cookiesMatchHostname(cookies: StoredCookie[], expectedHostname: string)",
+      "code": "export function cookiesMatchHostname(cookies: StoredCookie[], expectedHostname: string): boolean {\n  if (!Array.isArray(cookies) || cookies.length === 0) return false;\n  const expected = expectedHostname.toLowerCase();\n  return cookies.every((c) => {\n    const domain = String(c?.domain || '')\n      .replace(/^\\./, '')\n      .toLowerCase();\n    return Boolean(domain) && (domain === expected || expected.endsWith(`.${domain}`));\n  });\n}",
+      "corpus": "code",
+      "contentHash": "6bb927017ac07465"
+    },
+    {
+      "id": "utils/authStorage.ts#readValidRoleStorageState",
+      "file": "utils/authStorage.ts",
+      "kind": "util",
+      "parent": "authStorage",
+      "name": "readValidRoleStorageState",
+      "startLine": 55,
+      "endLine": 77,
+      "signature": "export function readValidRoleStorageState(role: AuthRole, expectedHostname: string)",
+      "code": "export function readValidRoleStorageState(\n  role: AuthRole,\n  expectedHostname: string\n): RoleStorageState | null {\n  const filePath = getRoleStoragePath(role);\n  if (!fs.existsSync(filePath)) return null;\n\n  try {\n    const parsed = JSON.parse(fs.readFileSync(filePath, 'utf-8')) as RoleStorageState;\n    if (!parsed || !Array.isArray(parsed.cookies) || parsed.cookies.length === 0) {\n      return null;\n    }\n    if (!cookiesMatchHostname(parsed.cookies, expectedHostname)) {\n      return null;\n    }\n    return {\n      cookies: parsed.cookies,\n      origins: Array.isArray(parsed.origins) ? parsed.origins : []\n    };\n  } catch {\n    return null;\n  }\n}",
+      "corpus": "code",
+      "contentHash": "9c3fd08e502211a4"
+    },
+    {
+      "id": "utils/authStorage.ts#writeRoleStorageStateAtomic",
+      "file": "utils/authStorage.ts",
+      "kind": "util",
+      "parent": "authStorage",
+      "name": "writeRoleStorageStateAtomic",
+      "startLine": 83,
+      "endLine": 94,
+      "signature": "export function writeRoleStorageStateAtomic(role: AuthRole, state: RoleStorageState)",
+      "code": "export function writeRoleStorageStateAtomic(role: AuthRole, state: RoleStorageState): string {\n  if (!fs.existsSync(AUTH_DIR)) {\n    fs.mkdirSync(AUTH_DIR, { recursive: true });\n  }\n  const targetPath = getRoleStoragePath(role);\n  const tmpSuffix = `${process.pid}_${Date.now()}_${crypto.randomBytes(4).toString('hex')}`;\n  const tmpPath = `${targetPath}.${tmpSuffix}.tmp`;\n\n  fs.writeFileSync(tmpPath, JSON.stringify(state, null, 2), 'utf-8');\n  fs.renameSync(tmpPath, targetPath);\n  return targetPath;\n}",
+      "corpus": "code",
+      "contentHash": "bc5254f2983e8638"
+    },
+    {
+      "id": "utils/authStorage.ts#pruneStaleAuthStates",
+      "file": "utils/authStorage.ts",
+      "kind": "util",
+      "parent": "authStorage",
+      "name": "pruneStaleAuthStates",
+      "startLine": 100,
+      "endLine": 131,
+      "signature": "export function pruneStaleAuthStates(expectedHostname: string)",
+      "code": "export function pruneStaleAuthStates(expectedHostname: string): number {\n  let removed = 0;\n\n  // Clean up legacy mutable cookie file if present\n  if (fs.existsSync(LEGACY_COOKIE_FILE)) {\n    try {\n      fs.unlinkSync(LEGACY_COOKIE_FILE);\n      removed++;\n    } catch {\n      // ignore\n    }\n  }\n\n  if (!fs.existsSync(AUTH_DIR)) return removed;\n\n  for (const entry of fs.readdirSync(AUTH_DIR)) {\n    if (!entry.endsWith('.json')) continue;\n    const fullPath = path.join(AUTH_DIR, entry);\n    const role = entry.replace(/\\.json$/, '');\n    const valid = readValidRoleStorageState(role, expectedHostname);\n    if (!valid) {\n      try {\n        fs.unlinkSync(fullPath);\n        removed++;\n      } catch {\n        // ignore\n      }\n    }\n  }\n\n  return removed;\n}",
+      "corpus": "code",
+      "contentHash": "950db5d48852453f"
+    },
+    {
       "id": "utils/dbClient.ts#sanitizeSqlForInspection",
       "file": "utils/dbClient.ts",
       "kind": "util",
@@ -21834,12 +21968,12 @@
       "kind": "util",
       "parent": "globalSetup",
       "name": "pruneMismatchedCookies",
-      "startLine": 12,
-      "endLine": 41,
+      "startLine": 9,
+      "endLine": 14,
       "signature": "function pruneMismatchedCookies(expectedHostname: string)",
-      "code": "function pruneMismatchedCookies(expectedHostname: string): void {\n  if (!fs.existsSync(COOKIE_FILE)) {\n    return;\n  }\n\n  try {\n    const raw = fs.readFileSync(COOKIE_FILE, 'utf-8');\n    const cookies = JSON.parse(raw);\n    if (!Array.isArray(cookies) || cookies.length === 0) {\n      fs.unlinkSync(COOKIE_FILE);\n      return;\n    }\n\n    const domainMatches = cookies.every((c: { domain?: string }) => {\n      const normalized = (c.domain || '').replace(/^\\./, '').toLowerCase();\n      return normalized === expectedHostname.toLowerCase() || expectedHostname.toLowerCase().endsWith(`.${normalized}`);\n    });\n\n    if (!domainMatches) {\n      fs.unlinkSync(COOKIE_FILE);\n      console.log(`[GlobalSetup] Removed stale auth cookies (domain mismatch for ${expectedHostname}).`);\n    }\n  } catch {\n    try {\n      fs.unlinkSync(COOKIE_FILE);\n    } catch {\n      // ignore\n    }\n  }\n}",
+      "code": "function pruneMismatchedCookies(expectedHostname: string): void {\n  const removed = pruneStaleAuthStates(expectedHostname);\n  if (removed > 0) {\n    console.log(`[GlobalSetup] Pruned ${removed} stale/legacy auth state file(s) for ${expectedHostname}.`);\n  }\n}",
       "corpus": "code",
-      "contentHash": "f01fee44d428aea4"
+      "contentHash": "ae89d6e972805978"
     },
     {
       "id": "utils/globalSetup.ts#fetchWithTimeout",
@@ -21847,8 +21981,8 @@
       "kind": "util",
       "parent": "globalSetup",
       "name": "fetchWithTimeout",
-      "startLine": 43,
-      "endLine": 55,
+      "startLine": 16,
+      "endLine": 28,
       "signature": "async function fetchWithTimeout(url: string, timeoutMs: number, method: 'GET' | 'POST' = 'GET')",
       "code": "async function fetchWithTimeout(url: string, timeoutMs: number, method: 'GET' | 'POST' = 'GET'): Promise<Response> {\n  const controller = new AbortController();\n  const timer = setTimeout(() => controller.abort(), timeoutMs);\n  try {\n    return await fetch(url, {\n      method,\n      redirect: 'follow',\n      signal: controller.signal,\n    });\n  } finally {\n    clearTimeout(timer);\n  }\n}",
       "corpus": "code",
@@ -21860,8 +21994,8 @@
       "kind": "util",
       "parent": "globalSetup",
       "name": "probeStagingReadiness",
-      "startLine": 62,
-      "endLine": 74,
+      "startLine": 35,
+      "endLine": 47,
       "signature": "async function probeStagingReadiness(origin: string, timeoutMs = 25_000)",
       "code": "async function probeStagingReadiness(origin: string, timeoutMs = 25_000): Promise<{ ready: boolean; detail: string }> {\n  const uiRes = await fetchWithTimeout(`${origin}/login`, timeoutMs);\n  if (uiRes.status < 200 || uiRes.status >= 500) {\n    return { ready: false, detail: `UI /login returned HTTP ${uiRes.status}` };\n  }\n\n  const apiRes = await fetchWithTimeout(`${origin}/api/temps`, timeoutMs);\n  if (apiRes.status >= 500) {\n    return { ready: false, detail: `API /api/temps returned HTTP ${apiRes.status}` };\n  }\n\n  return { ready: true, detail: `UI HTTP ${uiRes.status}, API HTTP ${apiRes.status}` };\n}",
       "corpus": "code",
@@ -21873,8 +22007,8 @@
       "kind": "util",
       "parent": "globalSetup",
       "name": "waitForStagingAwake",
-      "startLine": 76,
-      "endLine": 108,
+      "startLine": 49,
+      "endLine": 81,
       "signature": "async function waitForStagingAwake(origin: string, maxWaitMs: number, phaseLabel: string)",
       "code": "async function waitForStagingAwake(origin: string, maxWaitMs: number, phaseLabel: string): Promise<boolean> {\n  const pollIntervalMs = 4_000;\n  const startedAt = Date.now();\n  let attempt = 0;\n\n  while (Date.now() - startedAt < maxWaitMs) {\n    attempt++;\n    try {\n      const probe = await probeStagingReadiness(origin, 25_000);\n      if (probe.ready) {\n        const elapsedSec = ((Date.now() - startedAt) / 1000).toFixed(1);\n        console.log(\n          `[GlobalSetup] Staging is UP and ready (${probe.detail}) in ${elapsedSec}s [${phaseLabel}, attempt ${attempt}].`\n        );\n        return true;\n      }\n\n      const elapsedSec = ((Date.now() - startedAt) / 1000).toFixed(0);\n      console.log(\n        `[GlobalSetup] Render spinning up (${probe.detail}, ${elapsedSec}s elapsed, attempt ${attempt})...`\n      );\n    } catch (err) {\n      const elapsedSec = ((Date.now() - startedAt) / 1000).toFixed(0);\n      console.log(\n        `[GlobalSetup] Waiting for Render spin-up (${elapsedSec}s elapsed, attempt ${attempt}): ${(err as Error).message}`\n      );\n    }\n\n    await new Promise((resolve) => setTimeout(resolve, pollIntervalMs));\n  }\n\n  return false;\n}",
       "corpus": "code",
@@ -21886,8 +22020,8 @@
       "kind": "util",
       "parent": "globalSetup",
       "name": "ensureStagingReady",
-      "startLine": 121,
-      "endLine": 162,
+      "startLine": 94,
+      "endLine": 135,
       "signature": "export async function ensureStagingReady()",
       "code": "export async function ensureStagingReady(): Promise<void> {\n  const origin = getStagingOrigin();\n  const hostname = getStagingHostname();\n  pruneMismatchedCookies(hostname);\n\n  const wakeTimeoutMs = Number(process.env.STAGING_WAKEUP_TIMEOUT_MS || 120_000);\n  console.log(`[GlobalSetup] Checking staging accessibility: ${origin}`);\n\n  // Fast probe + automatic Render free-tier idle spin-up\n  let isReady = await waitForStagingAwake(origin, wakeTimeoutMs, 'spin-up');\n\n  // Optional fallback: trigger Render Deploy Hook if configured and service stayed down\n  const deployHookUrl = (process.env.RENDER_DEPLOY_HOOK_URL || '').trim();\n  if (!isReady && deployHookUrl) {\n    console.log('[GlobalSetup] Staging remained unreachable. Triggering Render Deploy Hook to rebuild & spin up...');\n    const hookRes = await fetchWithTimeout(deployHookUrl, 20_000, 'POST');\n    if (!hookRes.ok) {\n      throw new Error(\n        `[GlobalSetup] Render Deploy Hook failed with HTTP ${hookRes.status}. Check RENDER_DEPLOY_HOOK_URL in .env.`\n      );\n    }\n    console.log('[GlobalSetup] Render Deploy Hook triggered. Waiting up to 3 minutes for build & spin-up...');\n    isReady = await waitForStagingAwake(origin, 180_000, 'redeploy');\n  }\n\n  if (!isReady) {\n    throw new Error(\n      `[GlobalSetup] Staging environment (${origin}) is not accessible after ${wakeTimeoutMs / 1000}s. ` +\n        `Check Render deploy status (or configure RENDER_DEPLOY_HOOK_URL in .env to auto-trigger a rebuild when down).`\n    );\n  }\n\n  // Wake Neon PostgreSQL serverless compute if DATABASE_URL is present\n  if ((process.env.DATABASE_URL || '').trim()) {\n    try {\n      const dbInfo = await verifyDbConnection();\n      console.log(`[GlobalSetup] Neon PostgreSQL awake (db: ${dbInfo.database}, server time: ${dbInfo.now}).`);\n    } finally {\n      await closeDbPool();\n    }\n  }\n}",
       "corpus": "code",
@@ -22336,12 +22470,14 @@
       "kind": "util",
       "parent": "telemetryReporter",
       "name": "TelemetryReporter",
-      "startLine": 34,
-      "endLine": 265,
+      "startLine": 52,
+      "endLine": 307,
       "properties": [
         "rootDir",
         "telemetryDir",
         "experienceStore",
+        "shardPlanner",
+        "specDurations",
         "runKey",
         "startTime",
         "totalTests",
@@ -22358,44 +22494,44 @@
         {
           "name": "resolveBranch",
           "signature": "resolveBranch()",
-          "startLine": 55,
-          "endLine": 66
+          "startLine": 76,
+          "endLine": 87
         },
         {
           "name": "resolveTicket",
           "signature": "resolveTicket(suite: Suite)",
-          "startLine": 68,
-          "endLine": 95
+          "startLine": 89,
+          "endLine": 116
         },
         {
           "name": "appendTelemetry",
           "signature": "appendTelemetry(payload: Record<string, unknown>)",
-          "startLine": 97,
-          "endLine": 134
+          "startLine": 118,
+          "endLine": 155
         },
         {
           "name": "onBegin",
           "signature": "onBegin(_config: FullConfig, suite: Suite)",
-          "startLine": 136,
-          "endLine": 161
+          "startLine": 157,
+          "endLine": 182
         },
         {
           "name": "onTestEnd",
           "signature": "onTestEnd(test: TestCase, result: TestResult)",
-          "startLine": 163,
-          "endLine": 241
+          "startLine": 184,
+          "endLine": 271
         },
         {
           "name": "onEnd",
           "signature": "onEnd(result: FullResult)",
-          "startLine": 243,
-          "endLine": 264
+          "startLine": 273,
+          "endLine": 306
         }
       ],
       "signature": "class TelemetryReporter",
-      "code": "class TelemetryReporter implements Reporter {\n  private rootDir: string;\n  private telemetryDir: string;\n  private experienceStore: ExperienceStoreModule | null;\n  private runKey: string = '';\n  private startTime: number = 0;\n  private totalTests: number = 0;\n  private passedTests: number = 0;\n  private failedTests: number = 0;\n  private skippedTests: number = 0;\n  private retriedTests: number = 0...",
+      "code": "class TelemetryReporter implements Reporter {\n  private rootDir: string;\n  private telemetryDir: string;\n  private experienceStore: ExperienceStoreModule | null;\n  private shardPlanner: ShardPlannerModule | null;\n  private specDurations: Map<string, { durationMs: number; count: number }> = new Map();\n  private runKey: string = '';\n  private startTime: number = 0;\n  private totalTests: number = 0;\n...",
       "corpus": "code",
-      "contentHash": "0f3bdbc3ac38e787"
+      "contentHash": "70dea37a63f425c1"
     },
     {
       "id": "utils/telemetryReporter.ts#TelemetryReporter.resolveBranch",
@@ -22403,8 +22539,8 @@
       "kind": "method",
       "parent": "TelemetryReporter",
       "name": "resolveBranch",
-      "startLine": 55,
-      "endLine": 66,
+      "startLine": 76,
+      "endLine": 87,
       "signature": "resolveBranch()",
       "locatorsUsed": [],
       "code": "private resolveBranch(): string {\n    try {\n      return execSync('git rev-parse --abbrev-ref HEAD', {\n        cwd: this.rootDir,\n        stdio: ['ignore', 'pipe', 'ignore']\n      })\n        .toString()\n        .trim();\n    } catch {\n      return 'main';\n    }\n  }",
@@ -22417,8 +22553,8 @@
       "kind": "method",
       "parent": "TelemetryReporter",
       "name": "resolveTicket",
-      "startLine": 68,
-      "endLine": 95,
+      "startLine": 89,
+      "endLine": 116,
       "signature": "resolveTicket(suite: Suite)",
       "locatorsUsed": [],
       "code": "private resolveTicket(suite: Suite): string {\n    if (process.env.TICKET_ID) {\n      return process.env.TICKET_ID.toUpperCase();\n    }\n    const branchMatch = this.branch.match(/([A-Z]+-\\d+)/i);\n    if (branchMatch) {\n      return branchMatch[1].toUpperCase();\n    }\n    const allTests = suite.allTests();\n    for (const test of allTests) {\n      const file = test.location?.file || '';\n      const titleMatch = test.title.match(/(CTMQ-\\d+)/i) || file.match(/(ctmq-\\d+)/i);\n      if (titleMatch) {\n        return titleMatch[1].toUpperCase();\n      }\n    }\n    // Check active-state.json if available\n    try {\n      const stateFile = path.join(this.telemetryDir, 'active-state.json');\n      if (fs.existsSync(stateFile)) {\n        const state = JSON.parse(fs.readFileSync(stateFile, 'utf8'));\n        if (state.activeTicket) return state.activeTicket;\n      }\n    } catch {\n      // ignore\n    }\n    return 'CTMQ-75';\n  }",
@@ -22431,8 +22567,8 @@
       "kind": "method",
       "parent": "TelemetryReporter",
       "name": "appendTelemetry",
-      "startLine": 97,
-      "endLine": 134,
+      "startLine": 118,
+      "endLine": 155,
       "signature": "appendTelemetry(payload: Record<string, unknown>)",
       "locatorsUsed": [],
       "code": "private appendTelemetry(payload: Record<string, unknown>): void {\n    try {\n      if (!fs.existsSync(this.telemetryDir)) {\n        fs.mkdirSync(this.telemetryDir, { recursive: true });\n      }\n      const event: Record<string, unknown> = {\n        id: `pw_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,\n        timestamp: new Date().toISOString(),\n        ticket: this.detectedTicket,\n        branch: this.branch,\n        agent: 'script-agent',\n        ...payload\n      };\n      const ledgerFile = path.join(this.telemetryDir, `${this.detectedTicket}.jsonl`);\n      fs.appendFileSync(ledgerFile, JSON.stringify(event) + '\\n', 'utf8');\n\n      const stateFile = path.join(this.telemetryDir, 'active-state.json');\n      fs.writeFileSync(\n        stateFile,\n        JSON.stringify(\n          {\n            activeTicket: this.detectedTicket,\n            activeBranch: this.branch,\n            lastAgent: 'script-agent',\n            lastStage: event.stage,\n            lastStep: event.step,\n            lastStatus: event.status,\n            updatedAt: event.timestamp\n          },\n          null,\n          2\n        ),\n        'utf8'\n      );\n    } catch {\n      // Never fail test run due to telemetry I/O\n    }\n  }",
@@ -22445,8 +22581,8 @@
       "kind": "method",
       "parent": "TelemetryReporter",
       "name": "onBegin",
-      "startLine": 136,
-      "endLine": 161,
+      "startLine": 157,
+      "endLine": 182,
       "signature": "onBegin(_config: FullConfig, suite: Suite)",
       "locatorsUsed": [],
       "code": "onBegin(_config: FullConfig, suite: Suite): void {\n    this.startTime = Date.now();\n    this.runKey = new Date(this.startTime).toISOString().slice(0, 19);\n    this.branch = this.resolveBranch();\n    this.detectedTicket = this.resolveTicket(suite);\n    const tests = suite.allTests();\n    this.totalTests = tests.length;\n\n    for (const t of tests) {\n      if (t.location?.file) {\n        this.specFiles.add(path.relative(this.rootDir, t.location.file));\n      }\n    }\n\n    this.appendTelemetry({\n      stage: 'VERIFY',\n      step: 'playwright-run',\n      label: 'Playwright Suite Execution',\n      status: 'in_progress',\n      testsTotal: this.totalTests,\n      testsPassed: 0,\n      testsFailed: 0,\n      message: `Executing ${this.totalTests} Playwright tests (${Array.from(this.specFiles).join(', ')})`,\n      artifacts: Array.from(this.specFiles)\n    });\n  }",
@@ -22459,15 +22595,15 @@
       "kind": "method",
       "parent": "TelemetryReporter",
       "name": "onTestEnd",
-      "startLine": 163,
-      "endLine": 241,
+      "startLine": 184,
+      "endLine": 271,
       "signature": "onTestEnd(test: TestCase, result: TestResult)",
       "locatorsUsed": [
         "locators.slice(0, 10)"
       ],
-      "code": "onTestEnd(test: TestCase, result: TestResult): void {\n    if (result.status === 'passed') {\n      this.passedTests++;\n      if (result.retry > 0) {\n        this.retriedTests++;\n      }\n    } else if (result.status === 'failed' || result.status === 'timedOut') {\n      this.failedTests++;\n    } else if (result.status === 'skipped') {\n      this.skippedTests++;\n    }\n\n    const durationSec = Math.round((result.duration || 0) / 100) / 10;\n    const relSpec = test.location?.file\n      ? path.relative(this.rootDir, test.location.file)\n      : 'tests/spec.ts';\n\n    this.appendTelemetry({\n      stage: 'VERIFY',\n      step: 'playwright-run',\n      label: 'Playwright Suite Execution',\n      status: this.failedTests > 0 ? 'failed' : 'in_progress',\n      durationSec,\n      testsTotal: this.totalTests,\n      testsPassed: this.passedTests,\n      testsFailed: this.failedTests,\n      message: `${result.status === 'passed' ? '✓' : '✗'} ${test.title} (${durationSec}s)`,\n      artifacts: [relSpec]\n    });\n\n    // Phase 8.2: Auto-capture winning exemplars, failure counter-examples & selector bandit signals\n    if (this.experienceStore && result.status !== 'skipped') {\n      try {\n        const errorText = (result.errors || [])\n          .map((e) => [e.message, e.stack].filter(Boolean).join('\\n'))\n          .join('\\n');\n        const stepTitles = (result.steps || []).map((s) => s.title || '').filter(Boolean);\n        const locators = this.experienceStore.extractLocatorsFromText(\n          `${errorText}\\n${stepTitles.join('\\n')}`\n        );\n\n        this.experienceStore.recordExperience({\n          spec: relSpec,\n          title: test.title,\n          suite: test.parent?.title || '',\n          tags: Array.isArray(test.tags) ? test.tags : [],\n          outcome: result.status,\n          retries: result.retry || 0,\n          durationMs: result.duration || 0,\n          errorText,\n          failedSteps: stepTitles.slice(-6),\n          locators,\n          runKey: this.runKey,\n          source: 'playwright-reporter'\n        });\n\n        const pageName = path.basename(relSpec, '.spec.ts');\n        const obsOutcome =\n          result.status === 'passed'\n            ? result.retry > 0\n              ? 'retry'\n              : 'success'\n            : 'failure';\n        for (const selector of locators.slice(0, 10)) {\n          this.experienceStore.recordSelectorObservation({\n            page: pageName,\n            spec: relSpec,\n            selector,\n            outcome: obsOutcome,\n            durationMs: result.duration || 0,\n            runKey: this.runKey,\n            source: 'playwright-reporter'\n          });\n        }\n      } catch {\n        // Never fail test run due to learning-store I/O\n      }\n    }\n  }",
+      "code": "onTestEnd(test: TestCase, result: TestResult): void {\n    if (result.status === 'passed') {\n      this.passedTests++;\n      if (result.retry > 0) {\n        this.retriedTests++;\n      }\n    } else if (result.status === 'failed' || result.status === 'timedOut') {\n      this.failedTests++;\n    } else if (result.status === 'skipped') {\n      this.skippedTests++;\n    }\n\n    const durationSec = Math.round((result.duration || 0) / 100) / 10;\n    const relSpec = test.location?.file\n      ? path.relative(this.rootDir, test.location.file)\n      : 'tests/spec.ts';\n\n    // Phase 9.2: Track per-spec cumulative duration for historical timing ledger\n    if (result.status !== 'skipped' && result.duration > 0) {\n      const normalizedSpec = relSpec.replace(/\\\\/g, '/');\n      const curr = this.specDurations.get(normalizedSpec) || { durationMs: 0, count: 0 };\n      curr.durationMs += result.duration;\n      curr.count += 1;\n      this.specDurations.set(normalizedSpec, curr);\n    }\n\n    this.appendTelemetry({\n      stage: 'VERIFY',\n      step: 'playwright-run',\n      label: 'Playwright Suite Execution',\n      status: this.failedTests > 0 ? 'failed' : 'in_progress',\n      durationSec,\n      testsTotal: this.totalTests,\n      testsPassed: this.passedTests,\n      testsFailed: this.failedTests,\n      message: `${result.status === 'passed' ? '✓' : '✗'} ${test.title} (${durationSec}s)`,\n      artifacts: [relSpec]\n    });\n\n    // Phase 8.2: Auto-capture winning exemplars, failure counter-examples & selector bandit signals\n    if (this.experienceStore && result.status !== 'skipped') {\n      try {\n        const errorText = (result.errors || [])\n          .map((e) => [e.message, e.stack].filter(Boolean).join('\\n'))\n          .join('\\n');\n        const stepTitles = (result.steps || []).map((s) => s.title || '').filter(Boolean);\n        const locators = this.experienceStore.extractLocatorsFromText(\n          `${errorText}\\n${stepTitles.join('\\n')}`\n        );\n\n        this.experienceStore.recordExperience({\n          spec: relSpec,\n          title: test.title,\n          suite: test.parent?.title || '',\n          tags: Array.isArray(test.tags) ? test.tags : [],\n          outcome: result.status,\n          retries: result.retry || 0,\n          durationMs: result.duration || 0,\n          errorText,\n          failedSteps: stepTitles.slice(-6),\n          locators,\n          runKey: this.runKey,\n          source: 'playwright-reporter'\n        });\n\n        const pageName = path.basename(relSpec, '.spec.ts');\n        const obsOutcome =\n          result.status === 'passed'\n            ? result.retry > 0\n              ? 'retry'\n              : 'success'\n            : 'failure';\n        for (const selector of locators.slice(0, 10)) {\n          this.experienceStore.recordSelectorObservation({\n            page: pageName,\n            spec: relSpec,\n            selector,\n            outcome: obsOutcome,\n            durationMs: result.duration || 0,\n            runKey: this.runKey,\n            source: 'playwright-reporter'\n          });\n        }\n      } catch {\n        // Never fail test run due to learning-store I/O\n      }\n    }\n  }",
       "corpus": "code",
-      "contentHash": "d42fb96cc2d6d3ea"
+      "contentHash": "5318a03ab7f79708"
     },
     {
       "id": "utils/telemetryReporter.ts#TelemetryReporter.onEnd",
@@ -22475,13 +22611,13 @@
       "kind": "method",
       "parent": "TelemetryReporter",
       "name": "onEnd",
-      "startLine": 243,
-      "endLine": 264,
+      "startLine": 273,
+      "endLine": 306,
       "signature": "onEnd(result: FullResult)",
       "locatorsUsed": [],
-      "code": "onEnd(result: FullResult): void {\n    const totalDurationSec = Math.round((Date.now() - this.startTime) / 100) / 10;\n    const finalStatus =\n      result.status === 'passed' && this.failedTests === 0\n        ? this.retriedTests > 0\n          ? 'repaired'\n          : 'passed'\n        : 'failed';\n\n    this.appendTelemetry({\n      stage: 'VERIFY',\n      step: 'playwright-run',\n      label: 'Playwright Suite Execution',\n      status: finalStatus,\n      durationSec: totalDurationSec,\n      testsTotal: this.totalTests,\n      testsPassed: this.passedTests,\n      testsFailed: this.failedTests,\n      message: `Playwright run ${finalStatus.toUpperCase()}: ${this.passedTests}/${this.totalTests} passed in ${totalDurationSec}s`,\n      artifacts: [...Array.from(this.specFiles), 'reports/index.html', 'reports/test-summary.md']\n    });\n  }",
+      "code": "onEnd(result: FullResult): void {\n    const totalDurationSec = Math.round((Date.now() - this.startTime) / 100) / 10;\n    const finalStatus =\n      result.status === 'passed' && this.failedTests === 0\n        ? this.retriedTests > 0\n          ? 'repaired'\n          : 'passed'\n        : 'failed';\n\n    this.appendTelemetry({\n      stage: 'VERIFY',\n      step: 'playwright-run',\n      label: 'Playwright Suite Execution',\n      status: finalStatus,\n      durationSec: totalDurationSec,\n      testsTotal: this.totalTests,\n      testsPassed: this.passedTests,\n      testsFailed: this.failedTests,\n      message: `Playwright run ${finalStatus.toUpperCase()}: ${this.passedTests}/${this.totalTests} passed in ${totalDurationSec}s`,\n      artifacts: [...Array.from(this.specFiles), 'reports/index.html', 'reports/test-summary.md']\n    });\n    // Phase 9.2: Persist EWMA per-spec durations into .context/test-timings.json\n    if (this.shardPlanner && this.specDurations.size > 0) {\n      try {\n        for (const [specRel, stats] of this.specDurations.entries()) {\n          this.shardPlanner.recordSpecDuration(specRel, stats.durationMs, stats.count, {\n            source: 'playwright-reporter'\n          });\n        }\n      } catch {\n        // non-blocking timing update\n      }\n    }\n  }",
       "corpus": "code",
-      "contentHash": "2f21e8f76e8d291d"
+      "contentHash": "dca47c7841b00f20"
     },
     {
       "id": "utils/telemetryReporter.ts#ExperienceStoreModule",
@@ -22513,6 +22649,35 @@
       "code": "function loadExperienceStore(rootDir: string): ExperienceStoreModule | null {\n  try {\n    // eslint-disable-next-line @typescript-eslint/no-var-requires\n    return require(path.join(rootDir, 'scripts', 'triage', 'experience-store.js')) as ExperienceStoreModule;\n  } catch {\n    return null;\n  }\n}",
       "corpus": "code",
       "contentHash": "657b11692b2d0807"
+    },
+    {
+      "id": "utils/telemetryReporter.ts#ShardPlannerModule",
+      "file": "utils/telemetryReporter.ts",
+      "kind": "util",
+      "parent": "telemetryReporter",
+      "name": "ShardPlannerModule",
+      "startLine": 28,
+      "endLine": 35,
+      "properties": [
+        "recordSpecDuration"
+      ],
+      "signature": "interface ShardPlannerModule { recordSpecDuration }",
+      "code": "interface ShardPlannerModule {\n  recordSpecDuration: (\n    specRel: string,\n    observedMs: number,\n    testCount: number,\n    options?: Record<string, unknown>\n  ) => unknown;\n}",
+      "corpus": "code",
+      "contentHash": "186bb46fc2c44060"
+    },
+    {
+      "id": "utils/telemetryReporter.ts#loadShardPlanner",
+      "file": "utils/telemetryReporter.ts",
+      "kind": "util",
+      "parent": "telemetryReporter",
+      "name": "loadShardPlanner",
+      "startLine": 37,
+      "endLine": 44,
+      "signature": "function loadShardPlanner(rootDir: string)",
+      "code": "function loadShardPlanner(rootDir: string): ShardPlannerModule | null {\n  try {\n    // eslint-disable-next-line @typescript-eslint/no-var-requires\n    return require(path.join(rootDir, 'scripts', 'sharding', 'shard-planner.js')) as ShardPlannerModule;\n  } catch {\n    return null;\n  }\n}",
+      "corpus": "code",
+      "contentHash": "a95c63e9a1838a11"
     },
     {
       "id": "utils/testCleanup.ts#TestCleanup",

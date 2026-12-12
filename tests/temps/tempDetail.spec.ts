@@ -1,7 +1,7 @@
 import { test, expect } from '../../fixtures/customFixtures';
 import { tempDetailData } from '../../test-data/tempDetailData';
 
-test.describe('CTMQ-14 - Temp Details View & Edit Mode Suite', { tag: ['@regression', '@CTMQ-14'] }, () => {
+test.describe('CTMQ-14 - Temp Details View & Edit Mode Suite', { tag: ['@regression', '@CTMQ-14', '@module:temps', '@critical'] }, () => {
 
   test('TC-01 - Create mode initial state via + Add Temp button', async ({
     authenticatedTempPage,

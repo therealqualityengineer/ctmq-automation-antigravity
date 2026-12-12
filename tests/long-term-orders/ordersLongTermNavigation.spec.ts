@@ -1,7 +1,7 @@
 import { test, expect } from '../../fixtures/customFixtures';
 import { ordersNavData } from '../../test-data/ordersNavData';
 
-test.describe('CTMQ-85 - Orders and Long Term Primary Navigation Tabs', { tag: ['@regression', '@CTMQ-85'] }, () => {
+test.describe('CTMQ-85 - Orders and Long Term Primary Navigation Tabs', { tag: ['@regression', '@CTMQ-85', '@module:long-term'] }, () => {
   test('TC-01 - Primary navigation tab order, styling parity, and global chrome preservation', { tag: '@smoke' }, async ({
     authenticatedNavigationPage,
   }) => {

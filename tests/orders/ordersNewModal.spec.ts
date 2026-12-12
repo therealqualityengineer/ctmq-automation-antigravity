@@ -1,7 +1,7 @@
 import { test, expect } from '../../fixtures/customFixtures';
 import { ordersData } from '../../test-data/ordersData';
 
-test.describe('CTMQ-86 - Orders New Order Popup Modal & Create Order Functionality', { tag: ['@regression', '@CTMQ-86'] }, () => {
+test.describe('CTMQ-86 - Orders New Order Popup Modal & Create Order Functionality', { tag: ['@regression', '@CTMQ-86', '@module:orders', '@critical'] }, () => {
   test('TC-01/TC-08/TC-09 - Verify modal shell, single top action bar, mandatory asterisks, exclusions, validation recovery & Reset Form', async ({
     authenticatedOrdersPage,
   }) => {

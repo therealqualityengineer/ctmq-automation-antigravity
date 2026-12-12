@@ -1,7 +1,7 @@
 import { test, expect } from '../../fixtures/customFixtures';
 import { adminBidirectionalMappingData as data } from '../../test-data/adminBidirectionalMappingData';
 
-test.describe('CTMQ-72 - Admin General Settings Certification and Specialty Bidirectional Mapping', { tag: ['@regression', '@CTMQ-72'] }, () => {
+test.describe('CTMQ-72 - Admin General Settings Certification and Specialty Bidirectional Mapping', { tag: ['@regression', '@CTMQ-72', '@module:certifications'] }, () => {
 
   // ==========================================
   // Layout & Table Structure Verification
