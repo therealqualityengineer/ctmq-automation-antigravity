@@ -1,0 +1,1 @@
+{"id":"eval_20261212045034_all","evaluatedAt":"2026-12-12T04:50:34.628Z","scope":"all","recallAt8":0.7639,"ndcgAt8":0.9132,"mrr":0.9,"meanLexicalGrounding":0.9377,"abstentionF1":1,"falseAbstainCount":0,"oodLeakCount":0,"planningCodeLeaks":0,"guardPassed":true,"passedChecks":9,"totalChecks":9,"elapsedMs":9392}

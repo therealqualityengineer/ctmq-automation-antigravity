@@ -38,11 +38,16 @@ const roleCookieCache = new Map<AuthRole, StoredCookie[]>();
  * without mutating shared disk files across concurrent workers. Falls back to atomic login
  * only when running standalone without `--deps` or if the session expired mid-suite.
  */
-async function ensureAuthenticated(page: any, context: any, role: AuthRole = 'admin'): Promise<void> {
+async function ensureAuthenticated(
+  page: any,
+  context: any,
+  role: AuthRole = 'admin',
+  forceRefresh: boolean = false
+): Promise<void> {
   const expectedHost = getStagingHostname();
-  let cookies = roleCookieCache.get(role) || null;
+  let cookies = forceRefresh ? null : roleCookieCache.get(role) || null;
 
-  if (!cookies) {
+  if (!cookies && !forceRefresh) {
     const stored = readValidRoleStorageState(role, expectedHost);
     if (stored && stored.cookies.length > 0) {
       cookies = stored.cookies;
@@ -200,15 +205,8 @@ export const test = baseTest.extend<TestFixtures>({
     await ensureAuthenticated(page, context);
     await addTempPage.gotoAddTemp();
     if (page.url().includes('/login')) {
-      cachedCookies = null;
-      if (fs.existsSync(COOKIE_FILE)) {
-        try {
-          fs.unlinkSync(COOKIE_FILE);
-        } catch {
-          // ignore unlink error
-        }
-      }
-      await ensureAuthenticated(page, context);
+      roleCookieCache.delete('admin');
+      await ensureAuthenticated(page, context, 'admin', true);
       await addTempPage.gotoAddTemp();
     }
     await page.waitForURL(/.*\/temp\/new.*/);

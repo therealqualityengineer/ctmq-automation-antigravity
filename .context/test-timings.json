@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-12T03:11:43.186Z",
+  "updatedAt": "2026-12-12T04:50:13.165Z",
   "defaultMsPerTest": 5500,
   "specs": {
     "tests/admin/adminGeneralSettings.spec.ts": {
@@ -185,7 +185,7 @@
       "testCount": 6,
       "samples": 1,
       "source": "measured-experience",
-      "updatedAt": "2026-12-12T03:11:43.185Z"
+      "updatedAt": "2026-12-12T04:50:13.163Z"
     },
     "tests/long-term-orders/ordersLongTermNavigation.spec.ts": {
       "avgDurationMs": 22000,
@@ -209,7 +209,7 @@
       "testCount": 2,
       "samples": 1,
       "source": "measured-experience",
-      "updatedAt": "2026-12-12T03:11:43.185Z"
+      "updatedAt": "2026-12-12T04:50:13.164Z"
     },
     "tests/orders/ordersNewModal.spec.ts": {
       "avgDurationMs": 46916,
@@ -217,7 +217,7 @@
       "testCount": 6,
       "samples": 1,
       "source": "measured-experience",
-      "updatedAt": "2026-12-12T03:11:43.185Z"
+      "updatedAt": "2026-12-12T04:50:13.164Z"
     },
     "tests/reports/reportsNavigation.spec.ts": {
       "avgDurationMs": 22000,

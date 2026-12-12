@@ -1,6 +1,6 @@
 {
   "summary": {
-    "evaluatedAt": "2026-12-10T17:02:04.721Z",
+    "evaluatedAt": "2026-12-12T04:50:34.628Z",
     "scopeFilter": "all",
     "totalQueries": 24,
     "inDomainQueries": 18,
@@ -15,9 +15,9 @@
       "queryTimeNetworkCall": false
     },
     "metrics": {
-      "recallAt8": 0.7528,
-      "ndcgAt8": 0.9119,
-      "mrr": 0.8981,
+      "recallAt8": 0.7639,
+      "ndcgAt8": 0.9132,
+      "mrr": 0.9,
       "meanLexicalGrounding": 0.9377,
       "abstentionPrecision": 1,
       "abstentionRecall": 1,
@@ -41,13 +41,13 @@
       "automation": {
         "count": 10,
         "groundedCount": 10,
-        "recallAt8": 0.7133,
-        "ndcgAt8": 0.9063,
-        "mrr": 0.8667,
+        "recallAt8": 0.7333,
+        "ndcgAt8": 0.9087,
+        "mrr": 0.87,
         "meanLexicalGrounding": 0.91
       }
     },
-    "elapsedMs": 12095
+    "elapsedMs": 9392
   },
   "guard": {
     "passed": true,
@@ -57,19 +57,19 @@
       {
         "name": "recall@8 floor",
         "pass": true,
-        "actual": 0.7528,
+        "actual": 0.7639,
         "expected": ">= 0.75"
       },
       {
         "name": "nDCG@8 floor",
         "pass": true,
-        "actual": 0.9119,
+        "actual": 0.9132,
         "expected": ">= 0.65"
       },
       {
         "name": "MRR floor",
         "pass": true,
-        "actual": 0.8981,
+        "actual": 0.9,
         "expected": ">= 0.7"
       },
       {
@@ -133,7 +133,7 @@
         "test_case:CTMQ-86 TC-04: Dynamic master data: Job Date, Shift auto-fill Start/End, Active Certification -> mapped Specialty cascade & Active PerDiem Type default (test-plans/CTMQ-86.md)",
         "jira_ticket:CTMQ-86: [Orders] Add New Order popup modal and create order functionality (jira://CTMQ-86)"
       ],
-      "elapsedMs": 724
+      "elapsedMs": 632
     },
     {
       "id": "plan-02-long-term-modal",
@@ -156,7 +156,7 @@
         "test_case:CTMQ-87 TC-01: New Long Term Order modal shell, single top action bar (per CTMQ-97), 9 mandatory red asterisks, Start/End Date fields & excluded legacy controls (test-plans/CTMQ-87.md)",
         "test_case:CTMQ-87 TC-06: Frontend validation: empty mandatory submission, `End Date < Start Date` rejection, Close dismissal & submit button recovery (test-plans/CTMQ-87.md)"
       ],
-      "elapsedMs": 490
+      "elapsedMs": 406
     },
     {
       "id": "plan-03-temp-mandatory",
@@ -179,7 +179,7 @@
         "domain_doc:A. Temps Lifecycle & Validation (context_docs/application_knowledge.md)",
         "test_case:CTMQ-14 TC-11: Mandatory field validation enforcement in Edit mode (test-plans/CTMQ-14.md)"
       ],
-      "elapsedMs": 423
+      "elapsedMs": 329
     },
     {
       "id": "plan-04-reports-temp-profile",
@@ -202,7 +202,7 @@
         "jira_ticket:CTMQ-89: [Reports] Add Temp Profile link on Reports page (jira://CTMQ-89)",
         "test_case:CTMQ-89 TC-02: `Temp Profile` Link Navigation, Placeholder Page, Active `Reports` Tab & Hidden `AdminSubNav` (test-plans/CTMQ-89.md)"
       ],
-      "elapsedMs": 440
+      "elapsedMs": 343
     },
     {
       "id": "plan-05-admin-lookup-delete",
@@ -225,7 +225,7 @@
         "test_case:CTMQ-91 TC-06: Verify Shift link-protection (`409 Conflict`) blocks deletion when referenced by Orders and/or Long Term Orders (test-plans/CTMQ-91.md)",
         "jira_ticket:CTMQ-91: [Admin] Add Delete button with confirmation modal and link-protection for Shifts, Order Types, and Status Options (jira://CTMQ-91)"
       ],
-      "elapsedMs": 471
+      "elapsedMs": 379
     },
     {
       "id": "plan-06-cert-specialty-delete",
@@ -248,7 +248,7 @@
         "test_case:CTMQ-92 TC-05: Verify Certification link-protection (`409 Conflict`) blocks deletion when referenced by Temps, Orders, and/or Long Term Orders (case-insensitive, trimmed) (test-plans/CTMQ-92.md)",
         "jira_ticket:CTMQ-92: [Admin] Add Delete button with confirmation modal and link-protection for Certifications and Specialties (jira://CTMQ-92)"
       ],
-      "elapsedMs": 473
+      "elapsedMs": 349
     },
     {
       "id": "plan-07-post-create-view-mode",
@@ -271,7 +271,7 @@
         "test_case:CTMQ-90 TC-02: Client Create transitions to View mode and supports immediate Edit, Cancel, Update & Delete (test-plans/CTMQ-90.md)",
         "jira_ticket:CTMQ-90: [Temp/Client] Form stays editable with Save/Cancel buttons after creating a new Temp or Client instead of switching to View mode with Edit and Delete (jira://CTMQ-90)"
       ],
-      "elapsedMs": 452
+      "elapsedMs": 350
     },
     {
       "id": "plan-08-paraphrase-credentials-auth",
@@ -294,7 +294,7 @@
         "jira_ticket:CTMQ-10: Make the CTMQ application full-width across all pages (jira://CTMQ-10)",
         "jira_ticket:CTMQ-1: Provision initial Staffing Admin and implement Login UI (jira://CTMQ-1)"
       ],
-      "elapsedMs": 446
+      "elapsedMs": 330
     },
     {
       "id": "auto-01-orders-modal-pom",
@@ -317,7 +317,7 @@
         "test:TC-02/TC-03 - Verify Active-only Client & Temp lookups (Browse, Search, Enter, Select, Clear & No matches) (tests/orders/ordersNewModal.spec.ts)",
         "test:TC-01/TC-08/TC-09 - Verify modal shell, single top action bar, mandatory asterisks, exclusions, validation recovery & Reset Form (tests/orders/ordersNewModal.spec.ts)"
       ],
-      "elapsedMs": 573
+      "elapsedMs": 473
     },
     {
       "id": "auto-02-long-term-modal-spec",
@@ -331,7 +331,7 @@
       "ndcgAt8": 1,
       "mrr": 1,
       "lexicalCoverage": 1,
-      "topBm25Score": 52.98,
+      "topBm25Score": 53.1,
       "topVectorSim": 0.776,
       "topRerankProb": 0.992,
       "planningCodeLeaks": 0,
@@ -340,7 +340,7 @@
         "gotcha:22. Long Term Order Modal (`CTMQ-87`) — `LongTerm` Order Type Filtering, Date-Range Validation & `OrdersPage` Helper Return Shapes (context_docs/app_gotchas.md)",
         "method:openNewLongTermOrderModal (pages/OrdersPage.ts)"
       ],
-      "elapsedMs": 604
+      "elapsedMs": 466
     },
     {
       "id": "auto-03-temp-county-zip",
@@ -351,19 +351,19 @@
       "actualAbstain": false,
       "abstainReason": "Grounded in scoped corpus evidence.",
       "recallAt8": 0.6,
-      "ndcgAt8": 0.944,
+      "ndcgAt8": 0.9514,
       "mrr": 1,
       "lexicalCoverage": 1,
-      "topBm25Score": 47.08,
+      "topBm25Score": 47.58,
       "topVectorSim": 0.635,
-      "topRerankProb": 0.928,
+      "topRerankProb": 0.94,
       "planningCodeLeaks": 0,
       "topHits": [
         "class:BaseTempFormPage (pages/BaseTempFormPage.ts)",
         "class:AddTempPage (pages/AddTempPage.ts)",
         "test:TC-04 - Single-match ZIP to County auto-population (tests/temps/addTemp.spec.ts)"
       ],
-      "elapsedMs": 476
+      "elapsedMs": 366
     },
     {
       "id": "auto-04-cert-specialty-crud",
@@ -373,11 +373,11 @@
       "expectAbstain": false,
       "actualAbstain": false,
       "abstainReason": "Grounded in scoped corpus evidence.",
-      "recallAt8": 0.6,
+      "recallAt8": 0.8,
       "ndcgAt8": 1,
       "mrr": 1,
       "lexicalCoverage": 1,
-      "topBm25Score": 25.99,
+      "topBm25Score": 26.36,
       "topVectorSim": 0.728,
       "topRerankProb": 0.996,
       "planningCodeLeaks": 0,
@@ -386,7 +386,7 @@
         "class:SpecialtiesPage (pages/SpecialtiesPage.ts)",
         "data:editData (test-data/specialtiesCertificationsEditData.ts)"
       ],
-      "elapsedMs": 534
+      "elapsedMs": 402
     },
     {
       "id": "auto-05-admin-lookups",
@@ -400,7 +400,7 @@
       "ndcgAt8": 1,
       "mrr": 1,
       "lexicalCoverage": 1,
-      "topBm25Score": 40.41,
+      "topBm25Score": 40.1,
       "topVectorSim": 0.738,
       "topRerankProb": 0.974,
       "planningCodeLeaks": 0,
@@ -409,7 +409,7 @@
         "class:ShiftsPage (pages/ShiftsPage.ts)",
         "class:StatusOptionsPage (pages/StatusOptionsPage.ts)"
       ],
-      "elapsedMs": 584
+      "elapsedMs": 445
     },
     {
       "id": "auto-06-user-manager",
@@ -423,7 +423,7 @@
       "ndcgAt8": 0.8667,
       "mrr": 1,
       "lexicalCoverage": 0.8,
-      "topBm25Score": 27.71,
+      "topBm25Score": 28.29,
       "topVectorSim": 0.678,
       "topRerankProb": 0.975,
       "planningCodeLeaks": 0,
@@ -432,7 +432,7 @@
         "class:UserDetailPage (pages/UserDetailPage.ts)",
         "fixture:userDetailPage (fixtures/customFixtures.ts)"
       ],
-      "elapsedMs": 496
+      "elapsedMs": 450
     },
     {
       "id": "auto-07-client-management",
@@ -446,7 +446,7 @@
       "ndcgAt8": 0.9066,
       "mrr": 1,
       "lexicalCoverage": 0.8,
-      "topBm25Score": 31.61,
+      "topBm25Score": 32.08,
       "topVectorSim": 0.699,
       "topRerankProb": 0.999,
       "planningCodeLeaks": 0,
@@ -455,7 +455,7 @@
         "test:TC-03 - Successfully create a new Client and update in Edit mode when all 6 mandatory fields are populated (tests/clients/clientMandatoryFields.spec.ts)",
         "test:TC-05 - Frontend required-field validation blocks Edit Client (/client/:id) save when any of the 6 mandatory fields is cleared (tests/clients/clientMandatoryFields.spec.ts)"
       ],
-      "elapsedMs": 475
+      "elapsedMs": 360
     },
     {
       "id": "auto-08-reports-page",
@@ -469,7 +469,7 @@
       "ndcgAt8": 1,
       "mrr": 1,
       "lexicalCoverage": 1,
-      "topBm25Score": 41.88,
+      "topBm25Score": 42.49,
       "topVectorSim": 0.75,
       "topRerankProb": 0.999,
       "planningCodeLeaks": 0,
@@ -478,7 +478,7 @@
         "method:gotoTempProfileReport (pages/ReportsPage.ts)",
         "data:tempProfileReportData (test-data/tempProfileReportData.ts)"
       ],
-      "elapsedMs": 489
+      "elapsedMs": 382
     },
     {
       "id": "auto-09-cleanup-fixture-db",
@@ -492,16 +492,16 @@
       "ndcgAt8": 1,
       "mrr": 1,
       "lexicalCoverage": 1,
-      "topBm25Score": 32.47,
+      "topBm25Score": 32.53,
       "topVectorSim": 0.675,
-      "topRerankProb": 0.939,
+      "topRerankProb": 0.947,
       "planningCodeLeaks": 0,
       "topHits": [
-        "method:trackClient (utils/testCleanup.ts)",
         "util:TestCleanup (utils/testCleanup.ts)",
+        "method:trackClient (utils/testCleanup.ts)",
         "fixture:TestFixtures (fixtures/customFixtures.ts)"
       ],
-      "elapsedMs": 466
+      "elapsedMs": 355
     },
     {
       "id": "auto-10-paraphrase-booking-modal",
@@ -512,19 +512,19 @@
       "actualAbstain": false,
       "abstainReason": "Grounded in scoped corpus evidence.",
       "recallAt8": 0.25,
-      "ndcgAt8": 0.346,
-      "mrr": 0.1667,
+      "ndcgAt8": 0.3618,
+      "mrr": 0.2,
       "lexicalCoverage": 0.5,
-      "topBm25Score": 12.07,
-      "topVectorSim": 0.566,
+      "topBm25Score": 11.47,
+      "topVectorSim": 0.591,
       "topRerankProb": 0.001,
       "planningCodeLeaks": 0,
       "topHits": [
-        "data:shiftsData (test-data/shiftsData.ts)",
         "test:TC-05 - Required-field validation on empty form submission (tests/auth/login.spec.ts)",
+        "data:shiftsData (test-data/shiftsData.ts)",
         "test:TC-09 - Verify client-side required field validation when submitting empty Shift Name, Start Time, or End Time (tests/admin/shifts.spec.ts)"
       ],
-      "elapsedMs": 512
+      "elapsedMs": 383
     },
     {
       "id": "ood-01-kubernetes",
@@ -547,7 +547,7 @@
         "domain_doc:2. Application Route Map & Modules (context_docs/application_knowledge.md)",
         "jira_subtask:CTMQ-94: QA Testing Antigravity (jira://CTMQ-94)"
       ],
-      "elapsedMs": 441
+      "elapsedMs": 336
     },
     {
       "id": "ood-02-bitcoin",
@@ -561,16 +561,16 @@
       "ndcgAt8": null,
       "mrr": null,
       "lexicalCoverage": 0.111,
-      "topBm25Score": 7.44,
+      "topBm25Score": 7.2,
       "topVectorSim": 0.596,
       "topRerankProb": 0,
       "planningCodeLeaks": 0,
       "topHits": [
         "data:CertSpecLinkProtectionCase (test-data/certificationsSpecialtiesDeleteData.ts)",
-        "data:CertSpecErrorEndpointCase (test-data/certificationsSpecialtiesDeleteData.ts)",
-        "class:TempDetailPage (pages/TempDetailPage.ts)"
+        "util:SeededOrder (api/EntitiesApi.ts)",
+        "data:CertSpecErrorEndpointCase (test-data/certificationsSpecialtiesDeleteData.ts)"
       ],
-      "elapsedMs": 513
+      "elapsedMs": 383
     },
     {
       "id": "ood-03-shopify",
@@ -593,7 +593,7 @@
         "jira_ticket:CTMQ-96: [Orders] Display paginated Orders list with unique Order ID sorted descending on Orders page (jira://CTMQ-96)",
         "domain_doc:A. Temps Lifecycle & Validation (context_docs/application_knowledge.md)"
       ],
-      "elapsedMs": 436
+      "elapsedMs": 335
     },
     {
       "id": "ood-04-aws-lambda",
@@ -602,21 +602,21 @@
       "query": "AWS Lambda DynamoDB streams CloudFormation IAM role policy",
       "expectAbstain": true,
       "actualAbstain": true,
-      "abstainReason": "Cross-encoder rejected all top hits (ce=0.000) with low lexical coverage (25%).",
+      "abstainReason": "Cross-encoder rejected all top hits (ce=0.000) with low lexical coverage (33%).",
       "recallAt8": null,
       "ndcgAt8": null,
       "mrr": null,
-      "lexicalCoverage": 0.25,
+      "lexicalCoverage": 0.333,
       "topBm25Score": 7.47,
-      "topVectorSim": 0.569,
+      "topVectorSim": 0.594,
       "topRerankProb": 0,
       "planningCodeLeaks": 0,
       "topHits": [
         "gotcha:16. Strictly Read-Only Database Policy & UI/API-Only Cleanup (Permanent Rule) (context_docs/app_gotchas.md)",
         "method:getLongTermOrdersColumnsFromDb (pages/OrdersPage.ts)",
-        "method:verifyCoreTableBaselineIdsInDb (pages/OrdersPage.ts)"
+        "util:readValidRoleStorageState (utils/authStorage.ts)"
       ],
-      "elapsedMs": 614
+      "elapsedMs": 414
     },
     {
       "id": "ood-05-ios-push",
@@ -639,7 +639,7 @@
         "jira_subtask:CTMQ-28: QA Testing (jira://CTMQ-28)",
         "domain_doc:2. Application Route Map & Modules (context_docs/application_knowledge.md)"
       ],
-      "elapsedMs": 440
+      "elapsedMs": 334
     },
     {
       "id": "ood-06-graphql-apollo",
@@ -653,7 +653,7 @@
       "ndcgAt8": null,
       "mrr": null,
       "lexicalCoverage": 0.1,
-      "topBm25Score": 9.47,
+      "topBm25Score": 9.51,
       "topVectorSim": 0.571,
       "topRerankProb": 0,
       "planningCodeLeaks": 0,
@@ -662,7 +662,7 @@
         "test:TC-07 - Verify POST /api/long-term-orders 401 auth guard, 400 validation matrix & additive DB schema integrity (tests/long-term-orders/longTermNewModal.spec.ts)",
         "gotcha:17. Fixture `Promise.race` Dangling Waits, Mandatory Red Asterisk Strict-Mode Collisions & Staging Master Casing (`Jenkins Build #5 Triage`) (context_docs/app_gotchas.md)"
       ],
-      "elapsedMs": 518
+      "elapsedMs": 386
     }
   ],
   "thresholds": {
