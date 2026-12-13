@@ -70,6 +70,56 @@ export interface OrderDbRow {
   certification: string;
   specialty: string;
   order_type_id: string;
+  status?: string;
+}
+
+export interface OrderStatusBadgeSnapshot {
+  found: boolean;
+  tagName: string;
+  text: string;
+  className: string;
+  title: string | null;
+  ariaLabel: string | null;
+  statusColumnIndex: number;
+}
+
+export interface OrderStatusDbAudit {
+  columnName: string;
+  dataType: string;
+  maxLength: number;
+  isNullable: string;
+  totalOrders: number;
+  nullCount: number;
+  invalidCount: number;
+  openWithTempMismatch: number;
+  filledWithoutTempMismatch: number;
+}
+
+export interface OrdersTableStateColSpanSnapshot {
+  headerCount: number;
+  loadingText: string;
+  loadingColSpan: number;
+  emptyText: string;
+  emptyColSpan: number;
+  errorText: string;
+  errorColSpan: number;
+}
+
+export interface ReusablePerDiemMasterData {
+  clientId: number;
+  clientFullName: string;
+  tempId: number;
+  tempFirstName: string;
+  tempLastName: string;
+  tempFullName: string;
+  shiftId: number;
+  shiftName: string;
+  shiftStart24h: string;
+  shiftEnd24h: string;
+  certName: string;
+  specName: string;
+  defaultPerDiemOrderTypeId: number;
+  defaultPerDiemOrderTypeName: string;
 }
 
 export interface LongTermOrderDbRow {
@@ -1049,7 +1099,7 @@ export class OrdersPage extends BasePage {
   async getOrderFromDb(id: number | string): Promise<OrderDbRow | null> {
     return queryOne<OrderDbRow>(
       `SELECT id, client_id, temp_id, to_char(job_date, 'YYYY-MM-DD') AS job_date,
-              shift_option_id, start_time, end_time, certification, specialty, order_type_id
+              shift_option_id, start_time, end_time, certification, specialty, order_type_id, status
        FROM orders
        WHERE id = $1`,
       [id]
@@ -1699,6 +1749,322 @@ export class OrdersPage extends BasePage {
       specName: String(chosenSpec.name),
       defaultLongTermOrderTypeId: Number(defaultLtType.id),
       defaultLongTermOrderTypeName: String(defaultLtType.name),
+    };
+  }
+
+  // ---------------------------------------------------------------------------
+  // Orders Status Column & Lifecycle Helpers (CTMQ-106)
+  // ---------------------------------------------------------------------------
+
+  async getReusableActivePerDiemMasterData(): Promise<ReusablePerDiemMasterData> {
+    const [clientsRes, tempsRes, shiftsRes, certsRes, specsRes, pdTypesRes] = await Promise.all([
+      this.apiJson('GET', '/api/clients?status=Active&page=1&pageSize=100'),
+      this.apiJson('GET', '/api/temps?status=Active&page=1&pageSize=100'),
+      this.apiJson('GET', '/api/admin/shifts'),
+      this.apiJson('GET', '/api/admin/certifications?status=Active'),
+      this.apiJson('GET', '/api/admin/specialties?status=Active'),
+      this.apiJson('GET', '/api/admin/order-types?category=PerDiem'),
+    ]);
+    // Sort oldest-first (id ASC) so parallel-worker transient records (highest IDs) are never selected
+    const byIdAsc = (a: any, b: any) => Number(a?.id ?? 0) - Number(b?.id ?? 0);
+    const clients = [...(Array.isArray(clientsRes.data) ? clientsRes.data : clientsRes.data?.items || [])].sort(byIdAsc);
+    const temps = [...(Array.isArray(tempsRes.data) ? tempsRes.data : tempsRes.data?.items || [])].sort(byIdAsc);
+    const shifts = [...(Array.isArray(shiftsRes.data) ? shiftsRes.data : shiftsRes.data?.items || [])].sort(byIdAsc);
+    const certs = [...(Array.isArray(certsRes.data) ? certsRes.data : certsRes.data?.items || [])].sort(byIdAsc);
+    const specs = [...(Array.isArray(specsRes.data) ? specsRes.data : specsRes.data?.items || [])].sort(byIdAsc);
+    const pdTypes = (Array.isArray(pdTypesRes.data) ? pdTypesRes.data : pdTypesRes.data?.items || [])
+      .filter((t: any) => !t.isHidden && t.status !== 'Hidden')
+      .sort(byIdAsc);
+
+    const activeClient = clients[0];
+    const activeTemp = temps.find((t: any) => t.firstName && t.lastName) || temps[0];
+    const activeShift = shifts[0];
+    const defaultPdType = pdTypes.find((t: any) => t.isDefault) || pdTypes[0];
+
+    let chosenCert: any = null;
+    let chosenSpec: any = null;
+    for (const c of certs) {
+      const mapped = specs.find((s: any) => {
+        const mappedCerts = String(s.certificationMapping || '')
+          .split(',')
+          .map((x) => x.trim().toLowerCase())
+          .filter(Boolean);
+        const mappedSpecs = String(c.mappedSpecialties || c.specialtyMapping || '')
+          .split(',')
+          .map((x) => x.trim().toLowerCase())
+          .filter(Boolean);
+        return (
+          mappedCerts.includes(String(c.name || '').trim().toLowerCase()) ||
+          mappedSpecs.includes(String(s.name || '').trim().toLowerCase())
+        );
+      });
+      if (mapped) {
+        chosenCert = c;
+        chosenSpec = mapped;
+        break;
+      }
+    }
+
+    if (!activeClient || !activeTemp || !activeShift || !chosenCert || !chosenSpec || !defaultPdType) {
+      throw new Error('Missing required active master data on staging for Per Diem Orders status tests.');
+    }
+
+    return {
+      clientId: Number(activeClient.id),
+      clientFullName: String(activeClient.fullName || activeClient.name),
+      tempId: Number(activeTemp.id),
+      tempFirstName: String(activeTemp.firstName),
+      tempLastName: String(activeTemp.lastName),
+      tempFullName: `${activeTemp.firstName} ${activeTemp.lastName}`,
+      shiftId: Number(activeShift.id),
+      shiftName: String(activeShift.name),
+      shiftStart24h: to24HourTime(activeShift.startTime),
+      shiftEnd24h: to24HourTime(activeShift.endTime),
+      certName: String(chosenCert.name),
+      specName: String(chosenSpec.name),
+      defaultPerDiemOrderTypeId: Number(defaultPdType.id),
+      defaultPerDiemOrderTypeName: String(defaultPdType.name),
+    };
+  }
+
+  async getOrderStatusBadge(orderId: number | string): Promise<OrderStatusBadgeSnapshot> {
+    await this.waitForOrdersTableLoaded();
+    return this.page.evaluate((idStr) => {
+      const headers = Array.from(document.querySelectorAll('main table thead th')).map((th) =>
+        (th.textContent || '').trim()
+      );
+      const statusColIdx = headers.indexOf('Status');
+      const rows = Array.from(document.querySelectorAll('main table tbody tr'));
+      for (const row of rows) {
+        const cells = Array.from(row.querySelectorAll('td'));
+        if (cells.length <= Math.max(1, statusColIdx)) continue;
+        const firstText = (cells[0].textContent || '').trim();
+        if (firstText === idStr) {
+          const statusCell = cells[statusColIdx >= 0 ? statusColIdx : 1];
+          const badge = statusCell.querySelector('span') || statusCell;
+          return {
+            found: true,
+            tagName: badge.tagName,
+            text: (badge.textContent || '').trim(),
+            className: badge.getAttribute('class') || '',
+            title: badge.getAttribute('title'),
+            ariaLabel: badge.getAttribute('aria-label'),
+            statusColumnIndex: statusColIdx,
+          };
+        }
+      }
+      return {
+        found: false,
+        tagName: '',
+        text: '',
+        className: '',
+        title: null,
+        ariaLabel: null,
+        statusColumnIndex: statusColIdx,
+      };
+    }, String(orderId));
+  }
+
+  async getOrdersFilterSelectCount(): Promise<number> {
+    return this.page.locator('main select').count();
+  }
+
+  async updateOrderViaApi(orderId: number | string, payload: Record<string, unknown>): Promise<{ status: number; data: any }> {
+    return this.apiJson('PUT', `/api/orders/${orderId}`, payload);
+  }
+
+  async voidOrderViaApi(orderId: number | string): Promise<{ status: number; data: any }> {
+    return this.apiJson('POST', `/api/orders/${orderId}/void`);
+  }
+
+  async getOrdersUnauthenticatedStatuses(sampleId: number | string = 1): Promise<{
+    get: number;
+    post: number;
+    put: number;
+  }> {
+    const origin = getStagingOrigin();
+    const [getRes, postRes, putRes] = await Promise.all([
+      fetch(`${origin}/api/orders`, { method: 'GET' }),
+      fetch(`${origin}/api/orders`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({}),
+      }),
+      fetch(`${origin}/api/orders/${sampleId}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({}),
+      }),
+    ]);
+    return { get: getRes.status, post: postRes.status, put: putRes.status };
+  }
+
+  async verifyVoidedOrderBadgeViaControlledResponse(syntheticOrderId: number): Promise<OrderStatusBadgeSnapshot> {
+    const handler = async (route: any) => {
+      if (route.request().method() === 'GET' && !/\/api\/orders\/\d+/.test(route.request().url())) {
+        const resp = await route.fetch();
+        const data = await resp.json();
+        const template = (Array.isArray(data.items) && data.items[0]) || {
+          id: syntheticOrderId,
+          clientId: 1,
+          clientName: 'Controlled Client',
+          tempId: null,
+          tempName: null,
+          jobDate: '2026-12-20',
+          shiftOptionId: 1,
+          shiftName: '8D',
+          startTime: '07:00 AM',
+          endTime: '03:00 PM',
+          certification: 'RN',
+          specialty: 'ICU',
+          orderTypeId: 1,
+          orderTypeName: 'Per Diem',
+          longTermOrderId: null,
+          status: 'Voided',
+        };
+        data.items = [{ ...template, id: syntheticOrderId, status: 'Voided' }, ...(data.items || [])];
+        data.totalCount = (data.totalCount || 0) + 1;
+        await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(data) });
+      } else {
+        await route.continue();
+      }
+    };
+    await this.page.route('**/api/orders*', handler);
+    try {
+      await this.gotoOrdersAndWaitForList();
+      return await this.getOrderStatusBadge(syntheticOrderId);
+    } finally {
+      await this.page.unroute('**/api/orders*', handler);
+    }
+  }
+
+  async getOrdersTableStateColSpans(emptyQuery: string): Promise<OrdersTableStateColSpanSnapshot> {
+    await this.gotoOrdersAndWaitForList();
+    const headerCount = await this.tableHeaders.count();
+
+    // 1. Empty state via non-matching search
+    await this.searchOrders(emptyQuery);
+    const emptyInfo = await this.page.evaluate(() => {
+      const td = document.querySelector('main table tbody td');
+      return {
+        text: (td?.textContent || '').trim(),
+        colSpan: Number(td?.getAttribute('colspan') || '0'),
+      };
+    });
+
+    // 2. Loading state via delayed GET /api/orders
+    let releaseLoading: (() => void) | null = null;
+    const loadingGate = new Promise<void>((resolve) => {
+      releaseLoading = resolve;
+    });
+    const loadingHandler = async (route: any) => {
+      if (route.request().method() === 'GET') {
+        await loadingGate;
+      }
+      try {
+        await route.continue();
+      } catch {
+        // Ignore if unrouted
+      }
+    };
+    await this.page.route('**/api/orders*', loadingHandler);
+    let loadingInfo = { text: '', colSpan: 0 };
+    try {
+      const reloadPromise = this.page.reload({ waitUntil: 'domcontentloaded' });
+      await this.ordersTable.locator('tbody td', { hasText: ordersData.messages.loadingOrders }).waitFor({
+        state: 'visible',
+        timeout: 10000,
+      });
+      loadingInfo = await this.page.evaluate(() => {
+        const td = document.querySelector('main table tbody td');
+        return {
+          text: (td?.textContent || '').trim(),
+          colSpan: Number(td?.getAttribute('colspan') || '0'),
+        };
+      });
+      releaseLoading!();
+      await reloadPromise;
+    } finally {
+      await this.page.unroute('**/api/orders*', loadingHandler);
+    }
+    await this.waitForOrdersTableLoaded();
+
+    // 3. Error state via mocked 500 response
+    const errorHandler = async (route: any) => {
+      if (route.request().method() === 'GET') {
+        await route.fulfill({
+          status: 500,
+          contentType: 'application/json',
+          body: JSON.stringify({ message: 'Simulated server error' }),
+        });
+      } else {
+        await route.continue();
+      }
+    };
+    await this.page.route('**/api/orders*', errorHandler);
+    let errorInfo = { text: '', colSpan: 0 };
+    try {
+      await this.searchInput.fill('ctmq106_err_colspan');
+      await this.listSearchButton.click();
+      await this.tableErrorCell.waitFor({ state: 'visible', timeout: 8000 });
+      errorInfo = await this.page.evaluate(() => {
+        const td = document.querySelector('main table tbody td.text-red-700');
+        return {
+          text: (td?.textContent || '').trim(),
+          colSpan: Number(td?.getAttribute('colspan') || '0'),
+        };
+      });
+    } finally {
+      await this.page.unroute('**/api/orders*', errorHandler);
+    }
+
+    return {
+      headerCount,
+      loadingText: loadingInfo.text,
+      loadingColSpan: loadingInfo.colSpan,
+      emptyText: emptyInfo.text,
+      emptyColSpan: emptyInfo.colSpan,
+      errorText: errorInfo.text,
+      errorColSpan: errorInfo.colSpan,
+    };
+  }
+
+  async getOrdersStatusDbAudit(): Promise<OrderStatusDbAudit> {
+    const colInfo = await queryOne<{
+      column_name: string;
+      data_type: string;
+      character_maximum_length: number;
+      is_nullable: string;
+    }>(
+      `SELECT column_name, data_type, character_maximum_length, is_nullable
+       FROM information_schema.columns
+       WHERE table_schema = 'public' AND table_name = 'orders' AND column_name = 'status'`
+    );
+    const stats = await queryOne<{
+      total_orders: number;
+      null_count: number;
+      invalid_count: number;
+      open_with_temp_mismatch: number;
+      filled_without_temp_mismatch: number;
+    }>(
+      `SELECT
+         COUNT(*)::int AS total_orders,
+         COUNT(*) FILTER (WHERE status IS NULL)::int AS null_count,
+         COUNT(*) FILTER (WHERE status NOT IN ('Open', 'Filled', 'Voided'))::int AS invalid_count,
+         COUNT(*) FILTER (WHERE status = 'Open' AND temp_id IS NOT NULL)::int AS open_with_temp_mismatch,
+         COUNT(*) FILTER (WHERE status = 'Filled' AND temp_id IS NULL)::int AS filled_without_temp_mismatch
+       FROM orders`
+    );
+    return {
+      columnName: colInfo?.column_name || '',
+      dataType: colInfo?.data_type || '',
+      maxLength: Number(colInfo?.character_maximum_length || 0),
+      isNullable: colInfo?.is_nullable || '',
+      totalOrders: stats?.total_orders ?? 0,
+      nullCount: stats?.null_count ?? -1,
+      invalidCount: stats?.invalid_count ?? -1,
+      openWithTempMismatch: stats?.open_with_temp_mismatch ?? -1,
+      filledWithoutTempMismatch: stats?.filled_without_temp_mismatch ?? -1,
     };
   }
 }

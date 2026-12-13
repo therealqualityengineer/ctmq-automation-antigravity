@@ -294,7 +294,21 @@ This living register records practical DOM quirks, timing workarounds, locator p
 
 ---
 
-## 24. How to Add New Learnings Here
+## 24. Orders Status Column Badges, Parallel-Worker Reusable Master Data & Voided Order Edit Guard (`CTMQ-106`)
+- **Symptom / Quirk**:
+  1. When querying `GET /api/clients?status=Active`, `GET /api/admin/certifications?status=Active`, etc. to reuse existing master data without seeding fresh entities, the API returns records newest-first (`id DESC`). Under 2-worker parallel Playwright execution, index `[0]` can pick an ephemeral record (e.g., `Api_3862359_CertB`) that a sibling worker's `TestCleanup` deletes mid-test, causing `POST /api/orders` to fail with `400 Certification '...' not found`.
+  2. On `/orders`, the `Status` column sits immediately after `Order ID` (column index `1`), and subsequent deployed ticket `CTMQ-111` added `LT Order ID` at column index `2` (total `10` columns), so `Loading…`, `No records found.`, and `Could not load orders. Please try again.` cells render with `colSpan="10"` (`colSpan === headerCount >= 9`).
+  3. On `Edit Order #<id>`, both Client (`#order-client`) and Temp (`#order-temp`) render a `Clear` button; clicking a dialog-wide `Clear` without scoping to `#order-temp`'s parent container risks clearing Client instead of Temp.
+  4. Because `CTMQ-107` is deployed alongside `CTMQ-106`, `PUT /api/orders/{id}` on a `Voided` order returns `400 {"message":"Voided orders cannot be edited."}` while preserving `status = 'Voided'` in the database.
+- **Solution**:
+  - In `OrdersPage.getReusableActivePerDiemMasterData()`, sort fetched `clients`, `temps`, `shifts`, `certs`, `specs`, and `pdTypes` by `id ASC` (oldest permanent baseline records first) so parallel-worker transient records (highest IDs) are never chosen.
+  - Assert `colSpan` dynamically against `headerCount` (`expect(colSpan).toBe(headerCount)` and `expect(headerCount).toBeGreaterThanOrEqual(9)`) via `OrdersPage.getOrdersTableStateColSpans()`, and resolve the `Status` cell by header index in `OrdersPage.getOrderStatusBadge()`.
+  - Use `OrdersPage.clearTemp()` (scoped to `#order-temp`'s container) after `OrdersPage.openEditOrderModalById(orderId)`.
+- **Reference Probe**: [scratch/probe-ctmq106-manual.ts](file:///Users/arunramalingam/Documents/GitHub/ctmq-automation-antigravity/scratch/probe-ctmq106-manual.ts)
+
+---
+
+## 25. How to Add New Learnings Here
 When you complete RCA on a failed test or discover an application quirk:
 1. Provide a clear **Symptom / Quirk** description.
 2. Provide the verified **Solution / Workaround** implemented in Page Objects or fixtures.
