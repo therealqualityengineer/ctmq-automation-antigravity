@@ -34,7 +34,7 @@
         <div id="branchBadge" class="pill-badge branch-pill" title="Active Git Branch">CTMQ-75-Testing</div>
         <button id="refreshBtn" class="icon-btn" title="Refresh Telemetry Snapshot">↻</button>
         <div id="modeBadge" class="pill-badge snapshot-pill">⑂ snapshot</div>
-        <div class="pill-badge approach-pill">Auto • HYBRID RAG</div>
+        <div class="pill-badge approach-pill">Auto • PHASES 0–10 HYBRID RAG</div>
       </div>
     </div>
 
@@ -89,13 +89,32 @@
         <!-- Delivery Flow Card -->
         <section class="card delivery-flow-card">
           <div class="card-header-row">
-            <h2 class="card-title">Delivery flow</h2>
+            <div>
+              <h2 class="card-title">Delivery flow — Phases 0–10 Detailed Architecture</h2>
+              <span class="flow-click-hint">Click any stage box, sub-engine pill, or Layer 3 engine box to inspect what it does, why it exists &amp; live outputs</span>
+            </div>
             <div class="flow-header-actions">
-              <button id="focusModeToggleBtn" class="focus-toggle-btn hidden" type="button" title="Toggle between active skill stages and all 5 stages">
-                Show all 5 stages
+              <button id="detailModeToggleBtn" class="focus-toggle-btn active-detail" type="button" title="Toggle between Detailed Phases 0–10 boxes and Compact view">
+                🔬 Detailed (P0–10)
+              </button>
+              <button id="focusModeToggleBtn" class="focus-toggle-btn hidden" type="button" title="Toggle between active skill stages and all 6 stages">
+                Show all 6 stages
               </button>
               <span id="ticketSubtitle" class="ticket-subtitle"></span>
             </div>
+          </div>
+
+          <!-- INTERACTIVE PHASE HIGHLIGHT FILTER BAR (Phases 0–10) -->
+          <div id="phaseFilterBar" class="phase-filter-bar" role="toolbar" aria-label="Highlight Phase Components">
+            <span class="phase-filter-label">Highlight Phase:</span>
+            <button type="button" class="phase-pill-btn active" data-phase="all">All (P0–10)</button>
+            <button type="button" class="phase-pill-btn" data-phase="p0-4">P0–4 Core &amp; Agents</button>
+            <button type="button" class="phase-pill-btn" data-phase="p5">P5 3-Corpus, BM25F &amp; int8 Vectors</button>
+            <button type="button" class="phase-pill-btn" data-phase="p6">P6 Hybrid RAG, CE Rerank &amp; Graph</button>
+            <button type="button" class="phase-pill-btn" data-phase="p7">P7 Golden Eval, Explorer &amp; ctx:gate</button>
+            <button type="button" class="phase-pill-btn" data-phase="p8">P8 Governor, Bandit &amp; API Seeding</button>
+            <button type="button" class="phase-pill-btn" data-phase="p9">P9 Auth, LPT Shards, Tags &amp; Docker</button>
+            <button type="button" class="phase-pill-btn" data-phase="p10">P10 Jenkins CI/CD &amp; PR Impact</button>
           </div>
 
           <!-- FLOW DIAGRAM VIEW -->
@@ -115,18 +134,28 @@
                     <span id="orchStateBadge" class="orch-state-badge">○ Waiting</span>
                   </div>
                   <div id="orchSubtext" class="orch-subtext">
-                    ↓ Autonomous E2E workflow coordinating git-agent ⇢ plan-agent ⇢ script-agent ⇢ jira-agent
+                    ↓ Autonomous E2E workflow coordinating git-agent ⇢ plan-agent ⇢ manual-qa-agent ⇢ script-agent ⇢ jira-agent
                   </div>
                   <div id="orchDelegationChain" class="orch-delegation-chain"></div>
                 </div>
               </div>
             </div>
 
-            <!-- DOTTED ARROW ROUTING TREE FROM QA ORCHESTRATOR AGENT TO 5 STAGES -->
+            <!-- DOTTED ARROW ROUTING TREE FROM QA ORCHESTRATOR AGENT TO 6 STAGES -->
             <div id="orchestratorConnectorTree" class="orch-connector-tree"></div>
 
-            <!-- 5 SWIMLANE COLUMNS -->
+            <!-- 6 SWIMLANE COLUMNS (PHASES 0–10 EXTENDED BOXES) -->
             <div id="swimlanesContainer" class="swimlanes-grid"></div>
+
+            <!-- SHARED LAYER 3 ENGINE ARCHITECTURE STRIP (CONNECTED UNDER SWIMLANES) -->
+            <div id="engineArchitectureSection" class="engine-strip-section">
+              <div class="engine-strip-connector">
+                <span class="engine-connector-line"></span>
+                <span class="engine-connector-label">⇣ LAYER 3 SHARED KNOWLEDGE, EVALUATION, LEARNING &amp; CI/CD ENGINES (PHASES 5–10) — CLICK ANY BOX TO INSPECT LIVE OUTPUTS ⇣</span>
+                <span class="engine-connector-line"></span>
+              </div>
+              <div id="engineArchitectureStrip" class="engine-strip-grid"></div>
+            </div>
           </div>
 
           <!-- SEQUENCE VIEW (Alternative toggle) -->
@@ -408,17 +437,21 @@
     </div>
   </main>
 
-  <!-- STEP EVIDENCE MODAL -->
+  <!-- STEP & ENGINE TECHNICAL INSPECTOR MODAL -->
   <div id="stepModal" class="modal-backdrop hidden">
-    <div class="modal-card">
+    <div class="modal-card modal-wide">
       <div class="modal-header">
-        <h3 id="modalTitle" class="modal-title">Step Telemetry Evidence</h3>
-        <button id="modalCloseBtn" class="icon-btn">✕</button>
+        <div class="modal-title-group">
+          <h3 id="modalTitle" class="modal-title">Step Telemetry Evidence</h3>
+          <div id="modalBadges" class="modal-phase-badges"></div>
+        </div>
+        <button id="modalCloseBtn" class="icon-btn" aria-label="Close modal">✕</button>
       </div>
       <div id="modalBody" class="modal-body"></div>
     </div>
   </div>
 
+  <script src="/phase-catalog.js"></script>
   <script src="/app.js"></script>
 </body>
 </html>

@@ -1,8 +1,21 @@
-/* global EventSource */
+/* global EventSource, window */
 (function () {
   let currentState = null;
   let selectedTicketId = null;
   let showAllStagesOverride = false;
+  let selectedPhaseFilter = 'all';
+  let isDetailedMode = true;
+
+  const CATALOG = window.QA_PHASE_CATALOG || {};
+  const PHASE_BADGE_LABELS = CATALOG.PHASE_BADGE_LABELS || {};
+  const escHtml =
+    CATALOG.esc ||
+    ((v) =>
+      String(v === undefined || v === null ? '' : v)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;'));
 
   const SKILL_META = {
     'plan-agent': {
@@ -97,91 +110,26 @@
     };
   }
 
-  const SWIMLANE_SCHEMA = [
-    {
-      stage: 'DEFINE',
-      title: 'DEFINE (plan-agent)',
-      steps: [
-        { step: 'jira-fetch', label: 'Jira Fetch & Story', agent: 'plan-agent' },
-        {
-          step: 'rag-plan-query',
-          fallbackStep: 'blueprint-read',
-          label: 'Hybrid RAG (Planning)',
-          agent: 'plan-agent',
-          ragBadge: '🧠 RAG • Jira + Docs + Graph'
-        },
-        { step: 'testcase-design', label: 'Test Case Design', agent: 'plan-agent' },
-        {
-          step: 'subtask-sync',
-          label: 'Sub-task & RAG Sync',
-          agent: 'plan-agent',
-          ragBadge: '🔄 index:sync'
-        }
-      ]
-    },
-    {
-      stage: 'BRANCH',
-      title: 'BRANCH (git-agent)',
-      steps: [
-        { step: 'branch-create', label: 'Create Branch (CB)', agent: 'git-agent' }
-      ]
-    },
-    {
-      stage: 'MANUAL_QA',
-      title: 'MANUAL QA (manual-qa-agent)',
-      steps: [
-        { step: 'manual-exec', label: 'Live Browser Test', agent: 'manual-qa-agent' },
-        { step: 'findings-sync', label: 'Ground-Truth Report', agent: 'manual-qa-agent' }
-      ]
-    },
-    {
-      stage: 'BUILD',
-      title: 'BUILD (script-agent)',
-      steps: [
-        {
-          step: 'corpus-query',
-          label: 'Hybrid RAG (Automation)',
-          agent: 'script-agent',
-          ragBadge: '🧠 RAG • Code + Graph + Dup'
-        },
-        { step: 'gotchas-check', label: 'Gotchas Memory Check', agent: 'script-agent' },
-        { step: 'code-author', label: 'PO & Spec Authoring', agent: 'script-agent' }
-      ]
-    },
-    {
-      stage: 'VERIFY',
-      title: 'VERIFY, HEAL & GATE',
-      steps: [
-        { step: 'playwright-run', label: 'Playwright Suite', agent: 'script-agent' },
-        {
-          step: 'rca-heal',
-          label: 'RCA & Governor Heal',
-          agent: 'script-agent',
-          ragBadge: '🛡️ triage:analyze + check-diff'
-        },
-        {
-          step: 'corpus-sync',
-          label: 'RAG Index, Graph & Tags',
-          agent: 'script-agent',
-          ragBadge: '🔄 index:sync + tags:sync'
-        },
-        {
-          step: 'ctx-gate',
-          label: 'Fail-Closed Gate & Eval',
-          agent: 'script-agent',
-          ragBadge: '🚦 ctx:gate --with-eval'
-        }
-      ]
-    },
-    {
-      stage: 'SHIP',
-      title: 'SHIP & CLOSE',
-      steps: [
-        { step: 'raise-pr', label: 'Commit & Raise PR', agent: 'git-agent' },
-        { step: 'jira-close', label: 'Audit & Close (CL)', agent: 'jira-agent' }
-      ]
+  const SWIMLANE_SCHEMA = CATALOG.SWIMLANE_SCHEMA || [];
+
+  function resolveStepStatus(state, sDef, stepMap, ev) {
+    if (typeof sDef.deriveStatus === 'function') {
+      return sDef.deriveStatus(state, ev, stepMap);
     }
-  ];
+    return ev ? ev.status : 'waiting';
+  }
+
+  function matchesPhaseFilter(phases) {
+    if (!selectedPhaseFilter || selectedPhaseFilter === 'all') return true;
+    return Array.isArray(phases) && phases.includes(selectedPhaseFilter);
+  }
+
+  function renderPhaseBadgesHtml(phases) {
+    if (!Array.isArray(phases) || phases.length === 0) return '';
+    return `<div class="step-phase-row">${phases
+      .map((p) => `<span class="phase-tag ${p}">${escHtml(PHASE_BADGE_LABELS[p] || p.toUpperCase())}</span>`)
+      .join('')}</div>`;
+  }
 
   function resolveStepEvent(stepMap, sDef) {
     if (stepMap[sDef.step]) return stepMap[sDef.step];
@@ -512,17 +460,21 @@
         : `⇢ All ${execCtx.activeAgents.length || 4} skills completed step-by-step (${t.testsAutomated}/${t.testsTotal} tests passed in ${t.totalAgentMin} min • ${t.dryReusePct}% corpus reuse)`;
     }
 
-    // Compute per-swimlane status
+    // Compute per-swimlane status (honoring derived statuses for gate/conditional/CI boxes)
     const anyLaneHasInProgress = baseSchema.some((lane) =>
-      lane.steps.some((s) => resolveStepEvent(stepMap, s)?.status === 'in_progress')
+      lane.steps.some((s) => resolveStepStatus(state, s, stepMap, resolveStepEvent(stepMap, s)) === 'in_progress')
     );
 
     const laneStates = baseSchema.map((lane, idx) => {
-      const laneEvents = lane.steps.map((s) => resolveStepEvent(stepMap, s)).filter(Boolean);
-      const anyFailed = laneEvents.some((e) => e.status === 'failed');
-      const anyInProgress = laneEvents.some((e) => e.status === 'in_progress');
-      const allDone = laneEvents.length === lane.steps.length && !anyInProgress && !anyFailed;
-      const someDone = laneEvents.length > 0 && !anyInProgress && !anyFailed && !allDone;
+      const stepStatuses = lane.steps.map((s) =>
+        resolveStepStatus(state, s, stepMap, resolveStepEvent(stepMap, s))
+      );
+      const anyFailed = stepStatuses.some((st) => st === 'failed');
+      const anyInProgress = stepStatuses.some((st) => st === 'in_progress');
+      const doneStatuses = new Set(['passed', 'repaired', 'skipped']);
+      const doneCount = stepStatuses.filter((st) => doneStatuses.has(st)).length;
+      const allDone = doneCount === lane.steps.length && !anyInProgress && !anyFailed;
+      const someDone = doneCount > 0 && !anyInProgress && !anyFailed && !allDone;
       // In standalone mode, if a lane belongs to the skill and all emitted steps finished (e.g. git-agent raise-pr in SHIP without jira-close), mark stage passed
       const standalonePartialPass =
         isStandalone &&
@@ -585,8 +537,8 @@
             ? [{ label: 'manual-qa-agent (Live QA)', stage: 'MANUAL_QA', status: laneByStage.MANUAL_QA?.status || 'waiting' }]
             : []),
           { label: 'script-agent (RAG + Build)', stage: 'BUILD', status: laneByStage.BUILD?.status || 'waiting' },
-          { label: 'script-agent (Verify + Sync)', stage: 'VERIFY', status: laneByStage.VERIFY?.status || 'waiting' },
-          { label: 'git & jira-agent (PR & Close)', stage: 'SHIP', status: laneByStage.SHIP?.status || 'waiting' }
+          { label: 'script-agent (Verify, Gate & Eval)', stage: 'VERIFY', status: laneByStage.VERIFY?.status || 'waiting' },
+          { label: 'git, jira & Jenkins (Ship & CI)', stage: 'SHIP', status: laneByStage.SHIP?.status || 'waiting' }
         ];
         chainNodes =
           isManualChain && activeStageSet.size < baseSchema.length
@@ -750,19 +702,23 @@
       const cardsHtml = lane.steps
         .map((sDef, stepIdx) => {
           const ev = resolveStepEvent(stepMap, sDef);
-          const status = ev ? ev.status : 'waiting';
+          const status = resolveStepStatus(state, sDef, stepMap, ev);
           const execOrder = resolveStepOrder(stepOrderMap, sDef);
           const orderPill = execOrder
             ? `<span class="step-order-pill status-${status}" title="Execution order #${execOrder}">#${execOrder}</span>`
-            : `<span class="step-order-pill status-waiting">•</span>`;
+            : `<span class="step-order-pill status-${status === 'passed' ? 'passed' : 'waiting'}">${
+                status === 'passed' ? '✓' : '•'
+              }</span>`;
 
           const badgeText =
             status === 'passed'
               ? '✓ Passed'
               : status === 'repaired'
-              ? '✓ Passed'
+              ? '✓ Repaired'
               : status === 'skipped'
-              ? '⏭ Skipped'
+              ? sDef.step === 'explorer-check'
+                ? '✓ Standby'
+                : '⏭ Skipped'
               : status === 'in_progress'
               ? '⟳ Running'
               : status === 'failed'
@@ -773,33 +729,82 @@
             ev && ev.durationSec !== undefined && ev.durationSec !== null
               ? `~${ev.durationSec}s`
               : status === 'skipped'
-              ? '0s (skipped)'
+              ? sDef.step === 'explorer-check'
+                ? 'grounded'
+                : '0s (skipped)'
               : status === 'in_progress'
               ? 'running...'
               : status === 'passed' || status === 'repaired'
-              ? 'completed'
+              ? 'verified'
               : 'waiting';
+
+          const phaseBadgesHtml = renderPhaseBadgesHtml(sDef.phases);
+          const liveSummaryText =
+            typeof sDef.liveSummary === 'function' ? sDef.liveSummary(state, ev) : '';
+          const liveSummaryHtml = liveSummaryText
+            ? `<div class="step-live-output">${escHtml(liveSummaryText)}</div>`
+            : '';
 
           const ragChipText =
             ev && ev.ragHits !== undefined
               ? `🧠 RAG • ${ev.ragHits} hits${ev.ragAbstain ? ' (ABSTAIN)' : ''}`
               : sDef.ragBadge || '';
           const ragChip = ragChipText
-            ? `<div class="rag-step-chip ${status === 'passed' || status === 'in_progress' ? 'active' : ''}">${ragChipText}</div>`
+            ? `<div class="rag-step-chip ${status === 'passed' || status === 'in_progress' ? 'active' : ''}">${escHtml(
+                ragChipText
+              )}</div>`
             : '';
 
           const repairChip =
             status === 'repaired'
-              ? `<div class="repaired-chip">⚡ repaired +${ev.rcaAttempt || 1}</div>`
-              : status === 'skipped'
-              ? `<div class="repaired-chip" style="background:#f1f5f9;color:#475569;border-color:#cbd5e1;">⏭ ${
+              ? `<div class="repaired-chip">⚡ repaired +${ev?.rcaAttempt || 1}</div>`
+              : status === 'skipped' && sDef.step !== 'explorer-check'
+              ? `<div class="repaired-chip" style="background:#f1f5f9;color:#475569;border-color:#cbd5e1;">⏭ ${escHtml(
                   ev?.reason || 'Skipped (not needed)'
-                }</div>`
+                )}</div>`
               : status === 'failed'
-              ? `<div class="repaired-chip" style="background:#fef2f2;color:#dc2626;border-color:#fca5a5;">✗ ${
+              ? `<div class="repaired-chip" style="background:#fef2f2;color:#dc2626;border-color:#fca5a5;">✗ ${escHtml(
                   ev?.message || 'Halted on failure'
-                }</div>`
+                )}</div>`
               : '';
+
+          const subBoxItems = typeof sDef.subBoxes === 'function' ? sDef.subBoxes(state, ev) : [];
+          const subBoxesHtml =
+            subBoxItems.length > 0
+              ? `<div class="sub-boxes-grid">${subBoxItems
+                  .map((sb) => {
+                    const sbFilterCls =
+                      selectedPhaseFilter === 'all'
+                        ? ''
+                        : matchesPhaseFilter(sb.phases || sDef.phases)
+                        ? 'phase-highlighted'
+                        : 'phase-dimmed';
+                    const toneCls = sb.tone ? `sub-${sb.tone}` : '';
+                    return `
+                      <button type="button" class="sub-box-pill ${toneCls} ${sbFilterCls}" data-node-id="${escHtml(
+                        sb.id
+                      )}" data-parent-step="${escHtml(sDef.step)}" title="Click to inspect ${escHtml(sb.title)}">
+                        <span class="sub-box-left">
+                          <span class="sub-box-dot ${escHtml(sb.status || 'waiting')}"></span>
+                          <span class="sub-box-title">${escHtml(sb.title)}</span>
+                        </span>
+                        <span class="sub-box-metric">${escHtml(sb.metric)}</span>
+                      </button>
+                    `;
+                  })
+                  .join('')}</div>`
+              : '';
+
+          const cardMatchesPhase =
+            selectedPhaseFilter === 'all' ||
+            matchesPhaseFilter(sDef.phases) ||
+            subBoxItems.some((sb) => matchesPhaseFilter(sb.phases));
+          const phaseFilterCls =
+            selectedPhaseFilter === 'all'
+              ? ''
+              : cardMatchesPhase
+              ? 'phase-highlighted'
+              : 'phase-dimmed';
 
           const payloadJson = encodeURIComponent(
             JSON.stringify(
@@ -808,8 +813,8 @@
                 label: sDef.label,
                 agent: sDef.agent,
                 stage: lane.stage,
-                status: 'waiting',
-                message: 'Step has not executed yet in this session.'
+                status,
+                message: liveSummaryText || 'Step has not executed yet in this session.'
               }
             )
           );
@@ -819,7 +824,7 @@
           if (stepIdx < lane.steps.length - 1) {
             const nextStepDef = lane.steps[stepIdx + 1];
             const nextEv = resolveStepEvent(stepMap, nextStepDef);
-            const nextStatus = nextEv ? nextEv.status : 'waiting';
+            const nextStatus = resolveStepStatus(state, nextStepDef, stepMap, nextEv);
             const connStatus =
               nextStatus === 'in_progress'
                 ? 'in_progress'
@@ -829,7 +834,9 @@
                 ? 'failed'
                 : 'waiting';
             nextConnectorHtml = `
-              <div class="step-dotted-connector status-${connStatus}" title="Next step: ${nextStepDef.label}">
+              <div class="step-dotted-connector status-${connStatus}" title="Next step: ${escHtml(
+                nextStepDef.label
+              )}">
                 <span class="dotted-stem"></span>
                 <span class="dotted-arrowhead">▾</span>
               </div>
@@ -837,20 +844,25 @@
           }
 
           return `
-            <div class="step-card status-${status} ${sDef.ragBadge ? 'rag-enabled-card' : ''}" data-step-payload="${payloadJson}">
+            <div class="step-card status-${status} ${sDef.ragBadge ? 'rag-enabled-card' : ''} ${phaseFilterCls}" data-node-id="${escHtml(
+              sDef.step
+            )}" data-step-payload="${payloadJson}">
               <div class="step-top">
                 <div class="step-name-wrap">
                   ${orderPill}
-                  <span class="step-name">${sDef.label}</span>
+                  <span class="step-name">${escHtml(sDef.label)}</span>
                 </div>
                 <span class="step-badge ${status}">${badgeText}</span>
               </div>
               <div class="step-meta">
-                <span>⚙ ${sDef.agent}</span>
+                <span>⚙ ${escHtml(sDef.agent)}</span>
                 <span>⏱ ${durText}</span>
               </div>
+              ${phaseBadgesHtml}
+              ${liveSummaryHtml}
               ${ragChip}
               ${repairChip}
+              ${subBoxesHtml}
             </div>
             ${nextConnectorHtml}
           `;
@@ -870,7 +882,7 @@
             : ''
         }">
           <div class="swimlane-header">
-            <span class="swimlane-title">${lane.title}</span>
+            <span class="swimlane-title">${escHtml(lane.title)}</span>
             <span class="stage-pill ${inactive ? 'waiting' : stageStatus}">${stageLabel}</span>
           </div>
           ${cardsHtml}
@@ -878,14 +890,70 @@
       `;
     }).join('');
 
-    // Attach click listeners for step cards
+    // Apply Compact vs Detailed mode class on flow canvas
+    const flowCanvasEl = document.getElementById('flowCanvasView');
+    if (flowCanvasEl) {
+      flowCanvasEl.classList.toggle('compact-mode', !isDetailedMode);
+    }
+
+    // Attach click listeners for step cards AND inline sub-engine micro-boxes
     swimlanesEl.querySelectorAll('.step-card').forEach((card) => {
       card.addEventListener('click', () => {
+        const nodeId = card.getAttribute('data-node-id');
         const raw = card.getAttribute('data-step-payload');
-        if (!raw) return;
-        openStepModal(JSON.parse(decodeURIComponent(raw)));
+        const evObj = raw ? JSON.parse(decodeURIComponent(raw)) : null;
+        openTechnicalModal(nodeId || evObj?.step, evObj);
       });
     });
+
+    swimlanesEl.querySelectorAll('.sub-box-pill').forEach((pill) => {
+      pill.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const nodeId = pill.getAttribute('data-node-id');
+        const parentStep = pill.getAttribute('data-parent-step');
+        const evObj = parentStep ? stepMap[parentStep] || null : null;
+        openTechnicalModal(nodeId, evObj);
+      });
+    });
+
+    // Render Layer 3 Shared Engine Architecture Strip (8 Phase 5–10 Engine Boxes)
+    const engineStripEl = document.getElementById('engineArchitectureStrip');
+    if (engineStripEl && typeof CATALOG.buildEngineArchitectureBoxes === 'function') {
+      const engineBoxes = CATALOG.buildEngineArchitectureBoxes(state);
+      engineStripEl.innerHTML = engineBoxes
+        .map((box) => {
+          const filterCls =
+            selectedPhaseFilter === 'all'
+              ? ''
+              : matchesPhaseFilter(box.phases)
+              ? 'phase-highlighted'
+              : 'phase-dimmed';
+          return `
+            <div class="engine-box ${filterCls}" data-engine-id="${escHtml(box.id)}" title="Click to inspect ${escHtml(
+              box.title
+            )}">
+              <div class="engine-box-top">
+                <span class="engine-box-title">${box.icon} ${escHtml(box.title)}</span>
+              </div>
+              ${renderPhaseBadgesHtml(box.phases)}
+              <div class="engine-box-desc">${escHtml(box.desc)}</div>
+              <div class="engine-box-stats">
+                ${(box.stats || [])
+                  .map((st) => `<span class="engine-stat-chip ${st.cls || ''}">${escHtml(st.text)}</span>`)
+                  .join('')}
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      engineStripEl.querySelectorAll('.engine-box').forEach((el) => {
+        el.addEventListener('click', () => {
+          const engineId = el.getAttribute('data-engine-id');
+          openTechnicalModal(engineId, null);
+        });
+      });
+    }
 
     // Render Sequence View
     const seqEl = document.getElementById('sequenceCanvasView');
@@ -1007,11 +1075,12 @@
       `;
     }
 
-    // Live Events Right Sidebar
+    // Live Events Right Sidebar (clickable to inspect step technical details)
     const reversedEvents = events.slice().reverse();
     document.getElementById('eventsCountBadge').textContent = `${reversedEvents.length} events`;
-    document.getElementById('liveEventsList').innerHTML = reversedEvents
-      .map((e) => {
+    const eventsListEl = document.getElementById('liveEventsList');
+    eventsListEl.innerHTML = reversedEvents
+      .map((e, idx) => {
         const icon =
           e.status === 'passed'
             ? '✓'
@@ -1023,17 +1092,24 @@
             ? '⏭'
             : '⟳';
         return `
-          <div class="event-item">
+          <div class="event-item" data-rev-idx="${idx}" style="cursor:pointer;" title="Click to inspect step & technical details">
             <span class="event-time">${formatTimeShort(e.timestamp)}</span>
             <span class="event-icon ${e.status}">${icon}</span>
             <div>
-              <div style="font-weight:700;color:var(--text-main);">${e.label || e.step}</div>
-              <div style="color:var(--text-secondary);font-size:11.5px;">${e.message}</div>
+              <div style="font-weight:700;color:var(--text-main);">${escHtml(e.label || e.step)}</div>
+              <div style="color:var(--text-secondary);font-size:11.5px;">${escHtml(e.message)}</div>
             </div>
           </div>
         `;
       })
       .join('');
+    eventsListEl.querySelectorAll('.event-item').forEach((row) => {
+      row.addEventListener('click', () => {
+        const idx = Number(row.getAttribute('data-rev-idx'));
+        const evObj = reversedEvents[idx];
+        if (evObj) openTechnicalModal(evObj.step, evObj);
+      });
+    });
 
     // Artifacts Right Sidebar
     const artifacts = t.artifacts && t.artifacts.length > 0 ? t.artifacts : [];
@@ -1466,21 +1542,180 @@
       .join('');
   }
 
-  function openStepModal(ev) {
+  function openTechnicalModal(nodeId, ev) {
+    if (!currentState) return;
     const modal = document.getElementById('stepModal');
-    document.getElementById('modalTitle').textContent = `${ev.stage} • ${ev.label || ev.step}`;
-    document.getElementById('modalBody').innerHTML = `
-      <div><strong>Agent:</strong> <code>${ev.agent}</code></div>
-      <div><strong>Status:</strong> <span class="step-badge ${ev.status}">${ev.status.toUpperCase()}</span></div>
-      <div><strong>Duration:</strong> ${ev.durationSec !== undefined ? ev.durationSec + ' seconds' : 'N/A'}</div>
-      <div><strong>Detail / Evidence:</strong> ${ev.message || ev.reason || 'Completed'}</div>
-      ${
-        ev.artifacts && ev.artifacts.length
-          ? `<div><strong>Artifacts Touched:</strong> <code>${ev.artifacts.join(', ')}</code></div>`
-          : ''
+    const detail =
+      typeof CATALOG.getNodeTechnicalDetails === 'function'
+        ? CATALOG.getNodeTechnicalDetails(nodeId, currentState, ev)
+        : null;
+
+    if (!detail) {
+      openStepModal(ev || { stage: 'STEP', label: nodeId, agent: 'agent', status: 'waiting' });
+      return;
+    }
+
+    const st = detail.status || ev?.status || 'ready';
+    const stBadgeCls = st === 'ready' ? 'passed' : st;
+    document.getElementById('modalTitle').textContent = detail.title;
+
+    const badgesEl = document.getElementById('modalBadges');
+    if (badgesEl) {
+      const phasePills = (detail.phases || [])
+        .map((p) => `<span class="phase-tag ${p}">${escHtml(PHASE_BADGE_LABELS[p] || p.toUpperCase())}</span>`)
+        .join('');
+      badgesEl.innerHTML = `
+        ${phasePills}
+        <span class="step-badge ${stBadgeCls}">${escHtml(st.toUpperCase())}</span>
+        <span class="phase-tag p0-4">⚙ ${escHtml(detail.agent || ev?.agent || 'agent')}</span>
+        ${
+          ev && ev.durationSec !== undefined && ev.durationSec !== null
+            ? `<span class="phase-tag p0-4">⏱ ${ev.durationSec}s</span>`
+            : ''
+        }
+      `;
+    }
+
+    const kvHtml =
+      detail.liveMetrics && detail.liveMetrics.length > 0
+        ? `<div class="modal-kv-grid">${detail.liveMetrics
+            .map(
+              (m) => `
+              <div class="modal-kv-card">
+                <div class="modal-kv-label">${escHtml(m.label)}</div>
+                <div class="modal-kv-value">${escHtml(m.value)}</div>
+                ${m.sub ? `<div class="modal-kv-sub">${escHtml(m.sub)}</div>` : ''}
+              </div>
+            `
+            )
+            .join('')}</div>`
+        : '';
+
+    const tableHtml =
+      detail.liveTable && Array.isArray(detail.liveTable.rows) && detail.liveTable.rows.length > 0
+        ? `
+          <div style="margin-top:8px;">
+            <div style="font-size:11px;font-weight:700;color:var(--text-secondary);margin-bottom:5px;">${escHtml(
+              detail.liveTable.title || 'Live Details'
+            )}</div>
+            <div class="diagnostic-table-wrap">
+              <table class="diag-table">
+                <thead>
+                  <tr>${(detail.liveTable.headers || []).map((h) => `<th>${escHtml(h)}</th>`).join('')}</tr>
+                </thead>
+                <tbody>
+                  ${detail.liveTable.rows
+                    .map(
+                      (row) =>
+                        `<tr>${row.map((cell) => `<td>${escHtml(cell)}</td>`).join('')}</tr>`
+                    )
+                    .join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+        : '';
+
+    const paramsHtml =
+      detail.technicalParams && detail.technicalParams.length > 0
+        ? `
+          <div class="modal-section">
+            <div class="modal-section-title">Technical Parameters, Models &amp; Guardrails</div>
+            <div class="modal-params-list">
+              ${detail.technicalParams
+                .map(
+                  (p) => `
+                  <div class="modal-param-item">
+                    <strong>${escHtml(p.name)}:</strong> <code>${escHtml(p.value)}</code>
+                  </div>
+                `
+                )
+                .join('')}
+            </div>
+          </div>
+        `
+        : '';
+
+    const mergedOutputs = [...(detail.outputs || [])];
+    if (ev && Array.isArray(ev.artifacts)) {
+      for (const a of ev.artifacts) {
+        if (a && !mergedOutputs.includes(a)) mergedOutputs.push(a);
       }
+    }
+
+    const ioHtml =
+      (detail.inputs && detail.inputs.length) || mergedOutputs.length || detail.cliCommand
+        ? `
+          <div class="modal-section">
+            <div class="modal-section-title">Inputs ⇢ Outputs &amp; CLI Execution</div>
+            <div class="modal-io-grid">
+              <div class="modal-info-box">
+                <strong class="box-lbl">Inputs</strong>
+                <ul class="modal-list">
+                  ${(detail.inputs || ['Active Ticket Telemetry'])
+                    .map((i) => `<li><code>${escHtml(i)}</code></li>`)
+                    .join('')}
+                </ul>
+              </div>
+              <div class="modal-info-box">
+                <strong class="box-lbl">Outputs &amp; Artifacts</strong>
+                <ul class="modal-list">
+                  ${(mergedOutputs.length ? mergedOutputs : ['Live Telemetry Event'])
+                    .map((o) => `<li><code>${escHtml(o)}</code></li>`)
+                    .join('')}
+                </ul>
+              </div>
+            </div>
+            ${
+              detail.cliCommand
+                ? `<div class="modal-cmd-bar">$ ${escHtml(detail.cliCommand)}</div>`
+                : ''
+            }
+          </div>
+        `
+        : '';
+
+    document.getElementById('modalBody').innerHTML = `
+      <div class="modal-section">
+        <div class="modal-section-title">What It Does &amp; Why We Added It</div>
+        <div class="modal-why-grid">
+          <div class="modal-info-box">
+            <strong class="box-lbl">How It Works (Technicality)</strong>
+            ${escHtml(detail.whatItDoes)}
+          </div>
+          <div class="modal-info-box">
+            <strong class="box-lbl">Why We Built It (Problem Solved)</strong>
+            ${escHtml(detail.whyWeBuiltIt)}
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">
+          <span>Live Run Output (${escHtml(currentState.selectedTicket?.ticket || 'Active')})</span>
+          ${
+            ev && ev.timestamp
+              ? `<span style="font-weight:600;color:var(--text-muted);text-transform:none;">${escHtml(
+                  formatTimeShort(ev.timestamp)
+                )}</span>`
+              : ''
+          }
+        </div>
+        <div class="modal-live-banner status-${st}">${escHtml(detail.liveSummary)}</div>
+        ${kvHtml}
+        ${tableHtml}
+      </div>
+
+      ${paramsHtml}
+      ${ioHtml}
     `;
+
     modal.classList.remove('hidden');
+  }
+
+  function openStepModal(ev) {
+    openTechnicalModal(ev?.step || 'step', ev);
   }
 
   function renderIntelligence(state) {
@@ -1797,6 +2032,27 @@
     });
   }
 
+  const detailToggleBtn = document.getElementById('detailModeToggleBtn');
+  if (detailToggleBtn) {
+    detailToggleBtn.addEventListener('click', () => {
+      isDetailedMode = !isDetailedMode;
+      detailToggleBtn.classList.toggle('active-detail', isDetailedMode);
+      detailToggleBtn.textContent = isDetailedMode ? '🔬 Detailed (P0–10)' : '📦 Compact View';
+      if (currentState) renderLiveFlow(currentState);
+    });
+  }
+
+  document.querySelectorAll('#phaseFilterBar .phase-pill-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document
+        .querySelectorAll('#phaseFilterBar .phase-pill-btn')
+        .forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      selectedPhaseFilter = btn.getAttribute('data-phase') || 'all';
+      if (currentState) renderLiveFlow(currentState);
+    });
+  });
+
   document.getElementById('refreshBtn').addEventListener('click', () => {
     fetchDashboardState(selectedTicketId);
   });
@@ -1808,6 +2064,15 @@
   document.getElementById('stepModal').addEventListener('click', (e) => {
     if (e.target.id === 'stepModal') {
       document.getElementById('stepModal').classList.add('hidden');
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      const m = document.getElementById('stepModal');
+      if (m && !m.classList.contains('hidden')) {
+        m.classList.add('hidden');
+      }
     }
   });
 

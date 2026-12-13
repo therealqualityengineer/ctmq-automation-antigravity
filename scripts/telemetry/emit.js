@@ -29,24 +29,28 @@ const STEP_LABELS = {
   'orchestrator-complete': 'QA Orchestrator Agent Completed E2E',
   'jira-fetch': 'Jira Fetch & Story Analysis',
   'rag-plan-query': 'Hybrid RAG Query (--scope planning)',
+  'explorer-check': 'Explorer Agent (Read-Only Fallback)',
   'blueprint-read': 'Hybrid RAG (Planning) & Blueprint',
   'testcase-design': 'QA Test Case Design (EP/BVA)',
   'subtask-sync': 'Sync Sub-task & RAG Index',
   'branch-create': 'Safe Branch Creation (CB)',
+  'staging-check': 'Staging Wake-Up & Read-Only DB Guard',
   'manual-exec': 'Live Manual QA Verification (Browser)',
   'findings-sync': 'Save Live Ground-Truth Report',
   'corpus-query': 'Hybrid RAG Query (--scope automation)',
-  'gotchas-check': 'Gotchas Memory Check',
-  'code-author': 'Page Object & Spec Authoring',
-  'playwright-run': 'Playwright Suite Execution',
+  'gotchas-check': 'Gotchas Memory & Selector Bandit Check',
+  'code-author': 'Triage, POM, apiSeeder & Spec Authoring',
+  'playwright-run': 'Auth Setup & Playwright Suite Execution',
   'triage-ingest': 'Ingest Monocart Failure Report',
   'triage-verify': 'Live Failure Reproduction & Verification',
-  'rca-heal': 'RCA, Governor & Diff Guard Heal',
+  'rca-heal': 'RCA, Triage, Governor & Diff Guard Heal',
   'bug-report': 'Real Bug Report & Jira Filing',
-  'corpus-sync': '3-Corpus + Vectors + Graph + Tags Sync',
-  'ctx-gate': 'Fail-Closed Gate, Diff Guard & RAG Eval',
+  'corpus-sync': '3-Corpus + BM25F + Vectors + Graph + Tags Sync',
+  'ctx-gate': 'Fail-Closed Gate (5/5) & RAG Golden Eval',
+  'ci-select': 'LPT Sharding & RAG PR Impact Preview',
   'raise-pr': 'Commit & Raise Pull Request',
-  'jira-close': 'Complete Sub-task & Close Ticket (CL)'
+  'jira-close': 'Complete Sub-task & Close Ticket (CL)',
+  'jenkins-ci': 'Jenkins 6-Stage Docker CI/CD Pipeline'
 };
 
 function parseArgs(argv) {
@@ -117,9 +121,19 @@ function sliceLatestRun(rawEvents) {
   // 2. If a previous run finished (orchestrator-complete or jira-close passed) and
   //    new run events were appended afterward without orchestrator-start (e.g. standalone re-run),
   //    start the active run right after that completed closure event.
-  //    NOTE: Never split between `jira-close` and the immediately following `orchestrator-complete`
-  //    (they are the final two closure events of the SAME run!).
+  //    NOTE: Never split between `jira-close` and the immediately following `orchestrator-complete`,
+  //    and ignore trailing auth.setup.ts-only utility checks (1-test setup smoke) so completed E2E runs stay intact.
   const CLOSURE_STEPS = new Set(['orchestrator-complete', 'orchestrator-halt', 'jira-close']);
+  const isAuthSetupOnlyEvent = (te) =>
+    te.step === 'playwright-run' &&
+    (te.testsTotal === undefined || te.testsTotal <= 1) &&
+    Array.isArray(te.artifacts) &&
+    te.artifacts.length > 0 &&
+    te.artifacts.every(
+      (a) =>
+        a.includes('auth.setup.ts') ||
+        a.startsWith('reports/')
+    );
   for (let i = sliced.length - 1; i >= 0; i--) {
     const e = sliced[i];
     if (
@@ -128,9 +142,15 @@ function sliceLatestRun(rawEvents) {
       i < sliced.length - 1
     ) {
       const trailingEvents = sliced.slice(i + 1);
-      const hasNonClosureTrailing = trailingEvents.some((te) => !CLOSURE_STEPS.has(te.step));
+      const hasNonClosureTrailing = trailingEvents.some(
+        (te) => !CLOSURE_STEPS.has(te.step) && !isAuthSetupOnlyEvent(te)
+      );
       if (hasNonClosureTrailing) {
         sliced = trailingEvents;
+        break;
+      } else {
+        // Trim auth.setup.ts-only utility noise off the end of a completed E2E run
+        sliced = sliced.slice(0, i + 1);
         break;
       }
     }
@@ -246,6 +266,18 @@ function emitEvent(rawInput = {}) {
     ragHits: rawInput.ragHits !== undefined ? Number(rawInput.ragHits) : undefined,
     ragAbstain: rawInput.ragAbstain !== undefined ? Boolean(rawInput.ragAbstain) : undefined,
     ragDuplicates: rawInput.ragDuplicates !== undefined ? Number(rawInput.ragDuplicates) : undefined,
+    meta:
+      rawInput.meta && typeof rawInput.meta === 'object'
+        ? rawInput.meta
+        : typeof rawInput.meta === 'string'
+        ? (() => {
+            try {
+              return JSON.parse(rawInput.meta);
+            } catch {
+              return undefined;
+            }
+          })()
+        : undefined,
     artifacts: rawInput.artifact
       ? String(rawInput.artifact)
           .split(',')
