@@ -167,24 +167,21 @@ $$\text{Spec} \longrightarrow \text{Pages} \longrightarrow \text{Utils} \longrig
 ### Step 5: Execute Tests, Root Cause Analysis & Auto-Fix Loop
 Once the test spec, page objects, fixtures, and test data are written:
 
-1. **Execute Completed Tests**:
-   - Run the newly authored or modified test spec:
+1. **Execute Completed Tests & Affected Regression Suite**:
+   - Run the newly authored or modified test spec AND all graph-linked affected specs (`npm run graph:affected -- <changed files>`):
      ```bash
-     npx playwright test tests/{module}/{feature}.spec.ts
+     npx playwright test tests/{module}/{feature}.spec.ts <affected-regression-specs>
      ```
-2. **Verify All Tests Pass**:
-   - Confirm all scenarios pass completely.
-3. **Diagnose and Fix Failures**:
-   - If any test fails, perform **Root Cause Analysis (RCA)**:
-     - Check error logs, stack traces, and failure output.
-     - Inspect locator matches, timing/state transitions, fixture initialization, or test data mismatches.
-     - *(Optional)* Use a quick probe script in `scratch/` to isolate and test failing selectors or inspect dynamic DOM states live.
-     - **Never weaken assertions** (e.g. replacing strict checks with loose assertions just to pass).
-     - Fix the root cause in the Page Object, spec, fixture, or test data.
-     - Re-run the test command to verify the fix.
-4. **Escalate Unfixable Failures**:
-   - If a failure is **not fixable** in automation code (e.g., actual application defect/bug, unavailable backend/environment, missing authentication/permission, or broken third-party dependency):
-     - **Immediately stop and inform the user**.
+2. **Verify All Executed Tests Pass (100%)**:
+   - Confirm **every** test in both the current ticket's spec and all affected regression specs passes completely.
+3. **Mandatory Suite-Wide RCA & Auto-Fix (Never Skip on Any Failure)**:
+   - If **any** test fails — whether in the **current ticket's spec** OR in **any affected/regression spec** — emit `VERIFY:rca-heal --status in_progress` and perform live **Root Cause Analysis (RCA)**:
+     - Check error logs, stack traces, failure output, and run a live DOM/API probe if needed to distinguish **Automation / Test Suite Issue** (stale locator, evolved UI from newer deployed tickets, parallel-worker DB/count race, timing/hydration, fixture state, test data) from a **Real Application Bug**.
+     - **Never weaken assertions** (e.g. replacing strict checks with loose assertions just to pass) and **never** emit `rca-heal: skipped` or proceed to PR / Jira closure while any executed suite test is failing.
+     - If **Automation / Test Suite Issue**: fix the root cause in the Page Object, spec, fixture, or test data, re-run the **full** ticket + affected regression suite until **100% pass**, and emit `VERIFY:rca-heal --status repaired`.
+4. **Escalate Real Application Bugs / Unfixable Failures**:
+   - If RCA proves the failure is a **real application defect/bug**, unavailable backend/environment, missing authentication/permission, or broken third-party dependency:
+     - **Immediately stop (`VERIFY:rca-heal --status failed`) and inform the user directly** before proceeding further.
      - Provide a clear failure breakdown:
        - Ticket & Failing Scenario ID / Name
        - Error message and failure point

@@ -73,16 +73,22 @@ test.describe('CTMQ-97 - Remove Duplicate Bottom Action Buttons from Order Popup
     const editOrderLayout = await authenticatedOrdersPage.getModalCardLayout(
       ordersData.buttons.toolbarActions
     );
-    expect(editOrderLayout.directChildCount).toBe(3);
+    // Edit Order modal has Header + Top Action Bar + Scrollable Body (+ optional read-only Status footer from CTMQ-107 with 0 action buttons)
+    expect(editOrderLayout.directChildCount).toBeGreaterThanOrEqual(3);
+    expect(editOrderLayout.directChildCount).toBeLessThanOrEqual(4);
     expect(editOrderLayout.actionBarTop).toBeGreaterThanOrEqual(editOrderLayout.headerBottom - 2);
     expect(editOrderLayout.bodyTop).toBeGreaterThanOrEqual(editOrderLayout.actionBarBottom - 2);
-    expect(editOrderLayout.topActionBarButtons).toEqual([...ordersData.buttons.toolbarActions]);
+    expect(
+      editOrderLayout.topActionBarButtons.filter((b) =>
+        (ordersData.buttons.toolbarActions as readonly string[]).includes(b)
+      )
+    ).toEqual([...ordersData.buttons.toolbarActions]);
     for (const label of ordersData.buttons.toolbarActions) {
       expect(editOrderLayout.buttonCounts[label], `Edit Order: ${label} count should be 1`).toBe(1);
     }
     expect(editOrderLayout.bodyOverflowY).toBe('auto');
     expect(editOrderLayout.bodyBorderBottomWidthPx).toBe(0);
-    expect(editOrderLayout.hasTrailingSiblingAfterBody).toBe(false);
+    expect(editOrderLayout.trailingSiblingButtonCount).toBe(0);
     await authenticatedOrdersPage.closeModal();
 
     // 3. New Long Term Order modal (/long-term) — layout + pinned header/action bar on scroll

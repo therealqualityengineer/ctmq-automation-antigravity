@@ -206,24 +206,25 @@ Emit milestone check-in:
      ```bash
      npm run telemetry:emit -- --ticket {TicketNumber} --agent script-agent --stage BUILD --step code-author --status passed --artifact "tests/<feature>.spec.ts" --message "Authored Page Objects and Playwright spec"
      ```
-5. **Mandatory Test Execution & RCA Auto-Fix Loop (`playwright-run` & `rca-heal`)**:
-   - Run the Playwright spec (`utils/telemetryReporter.ts` automatically streams `VERIFY:playwright-run` telemetry in real time):
+5. **Mandatory Test Execution & Suite-Wide RCA Auto-Fix Loop (`playwright-run` & `rca-heal`)**:
+   - Run the ticket Playwright spec AND any graph-linked affected regression specs (`npm run graph:affected -- <changed files>`) (`utils/telemetryReporter.ts` automatically streams `VERIFY:playwright-run` telemetry in real time):
      ```bash
-     npx playwright test tests/<feature>.spec.ts
+     npx playwright test tests/<module>/<feature>.spec.ts <affected-regression-specs>
      ```
-   - If any test fails due to an automation bug (locator mismatch, timing, fixture state, test data):
+   - **Suite-Wide RCA Rule (Never Skip on Any Failure)**: If **any** test fails — whether in the **current ticket's spec** OR in **any affected/regression spec** — you **MUST** run `VERIFY:rca-heal` (never mark `rca-heal` as `skipped` and never proceed to Phase 4/5 with a failing suite):
      - Emit `in_progress` for `rca-heal`:
        ```bash
-       npm run telemetry:emit -- --ticket {TicketNumber} --agent script-agent --stage VERIFY --step rca-heal --status in_progress --message "Running RCA diagnosis & auto-healing automation failure"
+       npm run telemetry:emit -- --ticket {TicketNumber} --agent script-agent --stage VERIFY --step rca-heal --status in_progress --message "Running live RCA & probe diagnosis on suite failure"
        ```
-     - Diagnose the root cause (using `scratch/` probes if helpful), fix the automation code without weakening assertions, and re-run the test suite.
-     - Once repaired and passing, emit `repaired` for `rca-heal`:
+     - Determine via live probe / error logs whether the failure is an **Automation / Test Suite Issue** (locator mismatch, evolved UI from newer deployed tickets, parallel-worker DB/count race, timing, fixture state, test data) or a **Real Application Bug**.
+     - If **Automation / Test Suite Issue**: fix the root cause without weakening assertions, re-run the **entire** ticket + affected regression suite until **100% pass**, and emit `repaired` for `rca-heal`:
        ```bash
-       npm run telemetry:emit -- --ticket {TicketNumber} --agent script-agent --stage VERIFY --step rca-heal --status repaired --rcaAttempt 1 --message "Diagnosed and fixed failure; verified 100% pass"
+       npm run telemetry:emit -- --ticket {TicketNumber} --agent script-agent --stage VERIFY --step rca-heal --status repaired --rcaAttempt 1 --message "Diagnosed and fixed suite failure; verified 100% pass across ticket + regression suite"
        ```
-   - If 100% of tests pass on the first run, emit `skipped` for `rca-heal`:
+     - If **Real Application Bug**: immediately execute Step 6 (CRITICAL HALT GATE) and report exact defect evidence directly to the user.
+   - Emit `skipped` for `rca-heal` **ONLY** when **100%** of all executed tests (both the ticket spec and any affected regression specs run) passed on the first run with zero failures:
      ```bash
-     npm run telemetry:emit -- --ticket {TicketNumber} --agent script-agent --stage VERIFY --step rca-heal --status skipped --reason "Skipped: 100% first-run pass rate"
+     npm run telemetry:emit -- --ticket {TicketNumber} --agent script-agent --stage VERIFY --step rca-heal --status skipped --reason "Skipped: 100% first-run pass rate across ticket + affected suite"
      ```
 6. **CRITICAL HALT GATE — Application Bug or Unfixable Test Failure**:
    - If a test continues to fail because of an **application bug/defect**, missing backend behavior, broken staging environment (Render / Neon unreachable after warm-up), or any issue that cannot be resolved without weakening business assertions:

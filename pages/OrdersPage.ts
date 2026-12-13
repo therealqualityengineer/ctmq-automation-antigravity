@@ -36,6 +36,7 @@ export interface ModalCardLayoutSnapshot {
   bodyPaddingBottomPx: number;
   bodyBorderBottomWidthPx: number;
   hasTrailingSiblingAfterBody: boolean;
+  trailingSiblingButtonCount: number;
   topActionBarButtons: string[];
   buttonCounts: Record<string, number>;
 }
@@ -112,6 +113,40 @@ export interface EditFormValuesSnapshot {
   allFieldsEditable: boolean;
 }
 
+export interface LongTermEditFormValuesSnapshot {
+  client: string;
+  temp: string;
+  startDate: string;
+  endDate: string;
+  shiftValue: string;
+  startTime: string;
+  endTime: string;
+  certificationText: string;
+  specialtyText: string;
+  orderTypeValue: string;
+  allFieldsEditable: boolean;
+}
+
+export interface ReusableLongTermMasterData {
+  clientId: number;
+  clientFullName: string;
+  tempId: number;
+  tempFirstName: string;
+  tempLastName: string;
+  tempFullName: string;
+  shiftId: number;
+  shiftName: string;
+  shiftDisplayLabel: string;
+  shiftStart24h: string;
+  shiftEnd24h: string;
+  shiftStartDisplay: string;
+  shiftEndDisplay: string;
+  certName: string;
+  specName: string;
+  defaultLongTermOrderTypeId: number;
+  defaultLongTermOrderTypeName: string;
+}
+
 function to24HourTime(raw: string): string {
   const trimmed = String(raw || '').trim();
   const ampmMatch = /^(\d{1,2}):(\d{2})\s*(AM|PM)$/i.exec(trimmed);
@@ -174,7 +209,7 @@ export class OrdersPage extends BasePage {
     this.heading = page.locator('main h1').first();
     this.newButton = page.getByRole('button', { name: ordersData.buttons.newOrder, exact: true });
     this.pageFeedbackBanner = page.locator('main [role="status"], main [role="alert"]').first();
-    this.searchInput = page.getByPlaceholder(ordersData.list.searchPlaceholder);
+    this.searchInput = page.locator('main form input').first();
     this.listSearchButton = page.locator('main form button[type="submit"]').first();
     this.ordersTable = page.locator('main table').first();
     this.tableHeaders = this.ordersTable.locator('thead th');
@@ -304,6 +339,9 @@ export class OrdersPage extends BasePage {
         bodyPaddingBottomPx: parseFloat(bodyStyle.paddingBottom) || 0,
         bodyBorderBottomWidthPx: parseFloat(bodyStyle.borderBottomWidth) || 0,
         hasTrailingSiblingAfterBody: body.nextElementSibling !== null,
+        trailingSiblingButtonCount: body.nextElementSibling
+          ? body.nextElementSibling.querySelectorAll('button').length
+          : 0,
         topActionBarButtons,
         buttonCounts,
       };
@@ -1351,5 +1389,316 @@ export class OrdersPage extends BasePage {
     }
     cleanup.trackClient(res.data.id);
     return { id: Number(res.data.id), fullName };
+  }
+
+  // --- Long Term Orders List, Search, Pagination & Edit Modal Helpers (CTMQ-105) ---
+
+  async gotoLongTermAndWaitForList(): Promise<void> {
+    await this.gotoLongTerm();
+    await this.waitForOrdersTableLoaded();
+  }
+
+  async openEditLongTermOrderModalById(orderId: number | string): Promise<{ status: number; body: any }> {
+    const orderIdButton = this.page
+      .locator('tbody tr td:first-child')
+      .getByRole('button', { name: String(orderId), exact: true })
+      .first();
+    await orderIdButton.waitFor({ state: 'visible', timeout: 10000 });
+    const [response] = await Promise.all([
+      this.page.waitForResponse(
+        (res) =>
+          new RegExp(`/api/long-term-orders/${escapeRegExp(String(orderId))}(?:\\?|$)`).test(res.url()) &&
+          res.request().method() === 'GET'
+      ),
+      orderIdButton.click(),
+    ]);
+    await this.modalDialog.waitFor({ state: 'visible', timeout: 10000 });
+    await this.orderTypeSelect.locator('option').nth(1).waitFor({ state: 'attached', timeout: 10000 });
+    await this.page.waitForFunction(
+      () => {
+        const startEl = document.querySelector<HTMLInputElement>('#order-start-date');
+        const endEl = document.querySelector<HTMLInputElement>('#order-end-date');
+        const shiftEl = document.querySelector<HTMLSelectElement>('#order-shift');
+        return Boolean(startEl?.value && endEl?.value && shiftEl?.value);
+      },
+      null,
+      { timeout: 10000 }
+    );
+    // Allow React hydration effects after GET /api/long-term-orders/:id to settle
+    await this.page.waitForTimeout(300);
+    let body: any = null;
+    try {
+      body = await response.json();
+    } catch {
+      body = await response.text();
+    }
+    return { status: response.status(), body };
+  }
+
+  async getLongTermEditFormValuesSnapshot(): Promise<LongTermEditFormValuesSnapshot> {
+    return this.modalDialog.evaluate((el) => {
+      const clientEl = el.querySelector<HTMLInputElement>('#order-client');
+      const tempEl = el.querySelector<HTMLInputElement>('#order-temp');
+      const startDateEl = el.querySelector<HTMLInputElement>('#order-start-date');
+      const endDateEl = el.querySelector<HTMLInputElement>('#order-end-date');
+      const shiftEl = el.querySelector<HTMLSelectElement>('#order-shift');
+      const startEl = el.querySelector<HTMLInputElement>('#order-start-time');
+      const endEl = el.querySelector<HTMLInputElement>('#order-end-time');
+      const certEl = el.querySelector<HTMLButtonElement>('#order-certification');
+      const specEl = el.querySelector<HTMLButtonElement>('#order-specialty');
+      const typeEl = el.querySelector<HTMLSelectElement>('#order-type');
+      const controls = [clientEl, tempEl, startDateEl, endDateEl, shiftEl, startEl, endEl, certEl, specEl, typeEl];
+      return {
+        client: clientEl?.value || '',
+        temp: tempEl?.value || '',
+        startDate: startDateEl?.value || '',
+        endDate: endDateEl?.value || '',
+        shiftValue: shiftEl?.value || '',
+        startTime: startEl?.value || '',
+        endTime: endEl?.value || '',
+        certificationText: (certEl?.textContent || '').replace(/×/g, '').trim(),
+        specialtyText: (specEl?.textContent || '').replace(/×/g, '').trim(),
+        orderTypeValue: typeEl?.value || '',
+        allFieldsEditable: controls.every((c) => Boolean(c) && !c!.disabled),
+      };
+    });
+  }
+
+  async fillLongTermEndDate(endDateIso: string): Promise<void> {
+    await this.endDateInput.fill(endDateIso);
+  }
+
+  async submitEditLongTermActionAndCaptureResponse(
+    action: OrderSaveAction
+  ): Promise<{ status: number; method: string; body: any }> {
+    const [response] = await Promise.all([
+      this.page.waitForResponse(
+        (res) =>
+          /\/api\/long-term-orders\/\d+/.test(res.url()) &&
+          (res.request().method() === 'PUT' || res.request().method() === 'PATCH')
+      ),
+      this.getToolbarButton(action).click(),
+    ]);
+    let body: any = null;
+    try {
+      body = await response.json();
+    } catch {
+      body = await response.text();
+    }
+    return { status: response.status(), method: response.request().method(), body };
+  }
+
+  async getRowByOrderIdAsMap(orderId: number | string): Promise<Record<string, string>> {
+    const headers = (await this.tableHeaders.allTextContents()).map((h) => h.trim());
+    const cells = await this.getRowCellsByOrderId(orderId);
+    const map: Record<string, string> = {};
+    headers.forEach((h, idx) => {
+      map[h] = cells[idx] ?? '';
+    });
+    return map;
+  }
+
+  async searchLongTermOrders(query: string): Promise<void> {
+    await this.searchInput.fill(query);
+    await Promise.all([
+      this.page.waitForResponse(
+        (res) => res.url().includes('/api/long-term-orders') && res.request().method() === 'GET'
+      ),
+      this.listSearchButton.click(),
+    ]);
+    await this.waitForOrdersTableLoaded();
+  }
+
+  async goToNextLongTermPage(): Promise<void> {
+    await Promise.all([
+      this.page.waitForResponse(
+        (res) => res.url().includes('/api/long-term-orders') && res.request().method() === 'GET'
+      ),
+      this.nextPageButton.click(),
+    ]);
+    await this.waitForOrdersTableLoaded();
+  }
+
+  async goToPreviousLongTermPage(): Promise<void> {
+    await Promise.all([
+      this.page.waitForResponse(
+        (res) => res.url().includes('/api/long-term-orders') && res.request().method() === 'GET'
+      ),
+      this.previousPageButton.click(),
+    ]);
+    await this.waitForOrdersTableLoaded();
+  }
+
+  async observeDelayedLongTermLoadingState(delayMs: number = 800): Promise<boolean> {
+    let sawLoading = false;
+    const handler = async (route: any) => {
+      await new Promise((r) => setTimeout(r, delayMs));
+      try {
+        await route.continue();
+      } catch {
+        // Ignore if route was already unrouted
+      }
+    };
+    await this.page.route('**/api/long-term-orders?*', handler);
+    try {
+      const responsePromise = this.page.waitForResponse(
+        (res) => res.url().includes('/api/long-term-orders') && res.request().method() === 'GET'
+      );
+      await this.searchInput.fill('');
+      await this.listSearchButton.click();
+      await this.page.waitForTimeout(200);
+      const tbodyText = (await this.ordersTable.locator('tbody').innerText()).trim();
+      sawLoading = tbodyText.includes(ordersData.messages.loadingOrders);
+      await responsePromise;
+    } finally {
+      await this.page.unroute('**/api/long-term-orders?*', handler);
+    }
+    await this.waitForOrdersTableLoaded();
+    return sawLoading;
+  }
+
+  async triggerLongTermFetchErrorAndGetText(): Promise<string> {
+    const handler = async (route: any) => {
+      await route.fulfill({
+        status: 500,
+        contentType: 'application/json',
+        body: JSON.stringify({ message: 'Simulated server error' }),
+      });
+    };
+    await this.page.route('**/api/long-term-orders?*', handler);
+    try {
+      await this.searchInput.fill('ctmq105_err_check');
+      await this.listSearchButton.click();
+      await this.tableErrorCell.waitFor({ state: 'visible', timeout: 8000 });
+      return (await this.tableErrorCell.textContent())?.trim() || '';
+    } finally {
+      await this.page.unroute('**/api/long-term-orders?*', handler);
+    }
+  }
+
+  async triggerLongTermFetch401AndWaitForLogin(): Promise<string> {
+    const handler = async (route: any) => {
+      await route.fulfill({
+        status: 401,
+        contentType: 'application/json',
+        body: JSON.stringify({ message: 'Unauthorized' }),
+      });
+    };
+    await this.page.route('**/api/long-term-orders?*', handler);
+    try {
+      await this.searchInput.fill('ctmq105_unauth_check');
+      await this.listSearchButton.click();
+      await this.page.waitForURL('**/login', { timeout: 8000 });
+      return this.page.url();
+    } finally {
+      await this.page.unroute('**/api/long-term-orders?*', handler);
+    }
+  }
+
+  async listLongTermOrdersViaApi(queryString: string = ''): Promise<{ status: number; data: any }> {
+    return this.apiJson('GET', `/api/long-term-orders${queryString}`);
+  }
+
+  async getLongTermOrderViaApi(orderId: number | string): Promise<{ status: number; data: any }> {
+    return this.apiJson('GET', `/api/long-term-orders/${orderId}`);
+  }
+
+  async updateLongTermOrderViaApi(
+    orderId: number | string,
+    payload: Record<string, unknown>
+  ): Promise<{ status: number; data: any }> {
+    return this.apiJson('PUT', `/api/long-term-orders/${orderId}`, payload);
+  }
+
+  async getLongTermOrdersUnauthenticatedStatuses(
+    sampleId: number | string = 1
+  ): Promise<{ listStatus: number; getByIdStatus: number; putStatus: number }> {
+    const origin = getStagingOrigin();
+    const [listRes, getRes, putRes] = await Promise.all([
+      fetch(`${origin}/api/long-term-orders`, { method: 'GET' }),
+      fetch(`${origin}/api/long-term-orders/${sampleId}`, { method: 'GET' }),
+      fetch(`${origin}/api/long-term-orders/${sampleId}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({}),
+      }),
+    ]);
+    return {
+      listStatus: listRes.status,
+      getByIdStatus: getRes.status,
+      putStatus: putRes.status,
+    };
+  }
+
+  async getReusableActiveLongTermMasterData(): Promise<ReusableLongTermMasterData> {
+    const [clientsRes, tempsRes, shiftsRes, certsRes, specsRes, ltTypesRes] = await Promise.all([
+      this.apiJson('GET', '/api/clients?status=Active&page=1&pageSize=100'),
+      this.apiJson('GET', '/api/temps?status=Active&page=1&pageSize=100'),
+      this.apiJson('GET', '/api/admin/shifts'),
+      this.apiJson('GET', '/api/admin/certifications?status=Active'),
+      this.apiJson('GET', '/api/admin/specialties?status=Active'),
+      this.apiJson('GET', '/api/admin/order-types?category=LongTerm'),
+    ]);
+    const clients = Array.isArray(clientsRes.data) ? clientsRes.data : clientsRes.data?.items || [];
+    const temps = Array.isArray(tempsRes.data) ? tempsRes.data : tempsRes.data?.items || [];
+    const shifts = Array.isArray(shiftsRes.data) ? shiftsRes.data : shiftsRes.data?.items || [];
+    const certs = Array.isArray(certsRes.data) ? certsRes.data : certsRes.data?.items || [];
+    const specs = Array.isArray(specsRes.data) ? specsRes.data : specsRes.data?.items || [];
+    const ltTypes = (Array.isArray(ltTypesRes.data) ? ltTypesRes.data : ltTypesRes.data?.items || []).filter(
+      (t: any) => !t.isHidden && t.status !== 'Hidden'
+    );
+
+    const activeClient = clients[0];
+    const activeTemp = temps.find((t: any) => t.firstName && t.lastName) || temps[0];
+    const activeShift = shifts[0];
+    const defaultLtType = ltTypes.find((t: any) => t.isDefault) || ltTypes[0];
+
+    let chosenCert: any = null;
+    let chosenSpec: any = null;
+    for (const c of certs) {
+      const mapped = specs.find((s: any) => {
+        const mappedCerts = String(s.certificationMapping || '')
+          .split(',')
+          .map((x) => x.trim().toLowerCase())
+          .filter(Boolean);
+        const mappedSpecs = String(c.mappedSpecialties || c.specialtyMapping || '')
+          .split(',')
+          .map((x) => x.trim().toLowerCase())
+          .filter(Boolean);
+        return (
+          mappedCerts.includes(String(c.name || '').trim().toLowerCase()) ||
+          mappedSpecs.includes(String(s.name || '').trim().toLowerCase())
+        );
+      });
+      if (mapped) {
+        chosenCert = c;
+        chosenSpec = mapped;
+        break;
+      }
+    }
+
+    if (!activeClient || !activeTemp || !activeShift || !chosenCert || !chosenSpec || !defaultLtType) {
+      throw new Error('Missing required active master data on staging for Long Term Orders tests.');
+    }
+
+    return {
+      clientId: Number(activeClient.id),
+      clientFullName: String(activeClient.fullName || activeClient.name),
+      tempId: Number(activeTemp.id),
+      tempFirstName: String(activeTemp.firstName),
+      tempLastName: String(activeTemp.lastName),
+      tempFullName: `${activeTemp.firstName} ${activeTemp.lastName}`,
+      shiftId: Number(activeShift.id),
+      shiftName: String(activeShift.name),
+      shiftDisplayLabel: `${activeShift.name} (${activeShift.startTime} - ${activeShift.endTime})`,
+      shiftStart24h: to24HourTime(activeShift.startTime),
+      shiftEnd24h: to24HourTime(activeShift.endTime),
+      shiftStartDisplay: String(activeShift.startTime),
+      shiftEndDisplay: String(activeShift.endTime),
+      certName: String(chosenCert.name),
+      specName: String(chosenSpec.name),
+      defaultLongTermOrderTypeId: Number(defaultLtType.id),
+      defaultLongTermOrderTypeName: String(defaultLtType.name),
+    };
   }
 }

@@ -61,8 +61,9 @@ export const ordersData = {
     page: 'Orders',
     modal: 'New Order',
     editOrderModalPrefix: 'Edit Order #',
-    longTermPage: 'Long Term',
+    longTermPage: 'Long Term Orders',
     longTermModal: 'New Long Term Order',
+    editLongTermOrderModalPrefix: 'Edit Long Term Order #',
   },
   constrainedViewport: {
     width: 1280,
@@ -154,9 +155,17 @@ export const ordersData = {
       `Order #${orderId} updated successfully. Form values retained for cloning.`,
     orderUpdatedSaveNew: (orderId: number | string) =>
       `Order #${orderId} updated successfully. Ready for next order.`,
+    longTermOrderUpdatedOnPage: (orderId: number | string) =>
+      `Long term order #${orderId} updated successfully.`,
+    longTermOrderUpdatedSaveClone: (orderId: number | string) =>
+      `Long term order #${orderId} updated successfully. Form values retained for cloning.`,
+    longTermOrderUpdatedSaveNew: (orderId: number | string) =>
+      `Long term order #${orderId} updated successfully. Ready for next order.`,
     noRecordsFound: 'No records found.',
     loadingOrders: 'Loading…',
     ordersLoadError: 'Could not load orders. Please try again.',
+    longTermOrdersLoadError: 'Could not load long term orders. Please try again.',
+    longTermOrderNotFound: 'Long term order not found.',
     savingIndicator: 'Saving...',
     noMatches: 'No matches found.',
     emptySubmitAlert: 'Client is required.',
@@ -270,6 +279,32 @@ export const ordersData = {
         expectedExactPageSize: 100,
       },
     ] as OrdersListApiBoundaryCase[],
+  },
+  longTermList: {
+    requiredColumnsInOrder: [
+      'Long Term Order ID',
+      'Client',
+      'Temp',
+      'Job Start Date',
+      'Job End Date',
+      'Shift',
+      'Certification',
+      'Specialty',
+      'Order Type',
+    ] as const,
+    searchPlaceholderPattern: /Search by Long Term Order ID, client, temp, certification, (?:or )?specialty/i,
+    nonexistentListSearchQuery: 'NoSuchLongTermOrder_CTMQ105_XYZ_99999',
+    nonexistentOrderId: 999999999,
+    editDates: {
+      initialStart: '2026-12-20',
+      initialEnd: '2026-12-25',
+      resetCandidateEnd: '2026-12-29',
+      savedEnd: '2026-12-28',
+      savedEndDisplay: '12/28/2026',
+      saveNewEnd: '2026-12-30',
+      saveCloneEnd: '2027-01-02',
+      invalidEndBeforeStart: '2026-12-18',
+    },
   },
   nonexistentSearchQuery: 'NonExistent_CTMQ86_XYZ_99999',
   generateRunTag(prefix: string = 'OrdQA'): string {

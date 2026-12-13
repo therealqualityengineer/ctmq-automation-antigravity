@@ -2,17 +2,17 @@
   "metadata": {
     "version": "1.0.0",
     "partition": "structural",
-    "generatedAt": "2026-12-12T04:50:13.006Z",
-    "totalNodes": 202,
-    "totalEdges": 436,
+    "generatedAt": "2026-12-13T06:06:46.927Z",
+    "totalNodes": 204,
+    "totalEdges": 441,
     "nodeCountsByType": {
       "page_object": 22,
       "route": 31,
       "util": 11,
       "test_data": 33,
       "fixture": 42,
-      "spec": 40,
-      "gotcha": 23
+      "spec": 41,
+      "gotcha": 24
     }
   },
   "nodes": {
@@ -153,8 +153,8 @@
       "file": "pages/OrdersPage.ts",
       "module": "orders",
       "chunkId": "pages/OrdersPage.ts#OrdersPage",
-      "startLine": 134,
-      "endLine": 1355
+      "startLine": 169,
+      "endLine": 1704
     },
     "page:pages/ReportsPage.ts": {
       "id": "page:pages/ReportsPage.ts",
@@ -1689,6 +1689,24 @@
         "tests/common/postCreateViewMode.spec.ts#TC-06___TC-07_-_Reload_and_browser_Back_Forward_on"
       ]
     },
+    "spec:tests/long-term-orders/longTermList.spec.ts": {
+      "id": "spec:tests/long-term-orders/longTermList.spec.ts",
+      "type": "spec",
+      "name": "longTermList.spec.ts",
+      "file": "tests/long-term-orders/longTermList.spec.ts",
+      "module": "long-term-orders",
+      "testCount": 5,
+      "describes": [
+        "CTMQ-105 - Long Term Orders Paginated List, Descending ID, Search & Edit Modal"
+      ],
+      "chunkIds": [
+        "tests/long-term-orders/longTermList.spec.ts#TC-01_TC-02_-_Verify_Long_Term_list_layout__9_colu",
+        "tests/long-term-orders/longTermList.spec.ts#TC-03_-_Verify_clickable_blue_Long_Term_Order_ID_o",
+        "tests/long-term-orders/longTermList.spec.ts#TC-04_-_Verify_Edit_Long_Term_Order_validation_par",
+        "tests/long-term-orders/longTermList.spec.ts#TC-05_TC-06_-_Verify_20_page_pagination__Page_2_to",
+        "tests/long-term-orders/longTermList.spec.ts#TC-07_TC-08_-_Verify_UI_Loading_Empty_500_401_stat"
+      ]
+    },
     "spec:tests/long-term-orders/longTermNewModal.spec.ts": {
       "id": "spec:tests/long-term-orders/longTermNewModal.spec.ts",
       "type": "spec",
@@ -2337,16 +2355,27 @@
       "startLine": 267,
       "endLine": 279
     },
-    "gotcha:context_docs/app_gotchas.md#23_how_to_add_new_learnings_here": {
-      "id": "gotcha:context_docs/app_gotchas.md#23_how_to_add_new_learnings_here",
+    "gotcha:context_docs/app_gotchas.md#23_long_term_orders_list_edit_modal_ctmq_105_async_get_hydra": {
+      "id": "gotcha:context_docs/app_gotchas.md#23_long_term_orders_list_edit_modal_ctmq_105_async_get_hydra",
       "type": "gotcha",
-      "name": "23. How to Add New Learnings Here",
+      "name": "23. Long Term Orders List & Edit Modal (`CTMQ-105`) — Async `GET` Hydration Overwrite, Column Index Shift & Search-Triggered `500`",
       "file": "context_docs/app_gotchas.md",
-      "module": "general",
-      "chunkId": "context_docs/app_gotchas.md#23_how_to_add_new_learnings_here",
+      "module": "admin",
+      "chunkId": "context_docs/app_gotchas.md#23_long_term_orders_list_edit_modal_ctmq_105_async_get_hydra",
       "evidenceTier": "Active",
       "startLine": 280,
-      "endLine": 285
+      "endLine": 296
+    },
+    "gotcha:context_docs/app_gotchas.md#24_how_to_add_new_learnings_here": {
+      "id": "gotcha:context_docs/app_gotchas.md#24_how_to_add_new_learnings_here",
+      "type": "gotcha",
+      "name": "24. How to Add New Learnings Here",
+      "file": "context_docs/app_gotchas.md",
+      "module": "general",
+      "chunkId": "context_docs/app_gotchas.md#24_how_to_add_new_learnings_here",
+      "evidenceTier": "Active",
+      "startLine": 297,
+      "endLine": 302
     }
   },
   "edges": [
@@ -2738,6 +2767,11 @@
     {
       "from": "page:pages/AdminPage.ts",
       "relation": "has_gotcha",
+      "to": "gotcha:context_docs/app_gotchas.md#23_long_term_orders_list_edit_modal_ctmq_105_async_get_hydra"
+    },
+    {
+      "from": "page:pages/AdminPage.ts",
+      "relation": "has_gotcha",
       "to": "gotcha:context_docs/app_gotchas.md#3_admin_status_options_modal_dialogs"
     },
     {
@@ -3099,6 +3133,11 @@
       "from": "page:pages/OrdersPage.ts",
       "relation": "has_gotcha",
       "to": "gotcha:context_docs/app_gotchas.md#22_long_term_order_modal_ctmq_87_longterm_order_type_filteri"
+    },
+    {
+      "from": "page:pages/OrdersPage.ts",
+      "relation": "has_gotcha",
+      "to": "gotcha:context_docs/app_gotchas.md#23_long_term_orders_list_edit_modal_ctmq_105_async_get_hydra"
     },
     {
       "from": "page:pages/OrdersPage.ts",
@@ -4146,6 +4185,21 @@
       "to": "fixture:tempDetailPage"
     },
     {
+      "from": "spec:tests/long-term-orders/longTermList.spec.ts",
+      "relation": "imports_data",
+      "to": "data:test-data/ordersData.ts"
+    },
+    {
+      "from": "spec:tests/long-term-orders/longTermList.spec.ts",
+      "relation": "uses_fixture",
+      "to": "fixture:authenticatedLongTermPage"
+    },
+    {
+      "from": "spec:tests/long-term-orders/longTermList.spec.ts",
+      "relation": "uses_fixture",
+      "to": "fixture:cleanup"
+    },
+    {
       "from": "spec:tests/long-term-orders/longTermNewModal.spec.ts",
       "relation": "imports_data",
       "to": "data:test-data/ordersData.ts"
@@ -4929,6 +4983,10 @@
       },
       {
         "relation": "has_gotcha",
+        "to": "gotcha:context_docs/app_gotchas.md#23_long_term_orders_list_edit_modal_ctmq_105_async_get_hydra"
+      },
+      {
+        "relation": "has_gotcha",
         "to": "gotcha:context_docs/app_gotchas.md#3_admin_status_options_modal_dialogs"
       },
       {
@@ -5238,6 +5296,10 @@
       {
         "relation": "has_gotcha",
         "to": "gotcha:context_docs/app_gotchas.md#22_long_term_order_modal_ctmq_87_longterm_order_type_filteri"
+      },
+      {
+        "relation": "has_gotcha",
+        "to": "gotcha:context_docs/app_gotchas.md#23_long_term_orders_list_edit_modal_ctmq_105_async_get_hydra"
       },
       {
         "relation": "imports_data",
@@ -6142,6 +6204,20 @@
       {
         "relation": "uses_fixture",
         "to": "fixture:tempDetailPage"
+      }
+    ],
+    "spec:tests/long-term-orders/longTermList.spec.ts": [
+      {
+        "relation": "imports_data",
+        "to": "data:test-data/ordersData.ts"
+      },
+      {
+        "relation": "uses_fixture",
+        "to": "fixture:authenticatedLongTermPage"
+      },
+      {
+        "relation": "uses_fixture",
+        "to": "fixture:cleanup"
       }
     ],
     "spec:tests/long-term-orders/longTermNewModal.spec.ts": [
@@ -7100,6 +7176,16 @@
         "from": "page:pages/OrdersPage.ts"
       }
     ],
+    "gotcha:context_docs/app_gotchas.md#23_long_term_orders_list_edit_modal_ctmq_105_async_get_hydra": [
+      {
+        "relation": "has_gotcha",
+        "from": "page:pages/AdminPage.ts"
+      },
+      {
+        "relation": "has_gotcha",
+        "from": "page:pages/OrdersPage.ts"
+      }
+    ],
     "gotcha:context_docs/app_gotchas.md#3_admin_status_options_modal_dialogs": [
       {
         "relation": "has_gotcha",
@@ -7539,6 +7625,10 @@
       },
       {
         "relation": "imports_data",
+        "from": "spec:tests/long-term-orders/longTermList.spec.ts"
+      },
+      {
+        "relation": "imports_data",
         "from": "spec:tests/long-term-orders/longTermNewModal.spec.ts"
       },
       {
@@ -7846,6 +7936,10 @@
       {
         "relation": "uses_fixture",
         "from": "spec:tests/common/postCreateViewMode.spec.ts"
+      },
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/long-term-orders/longTermList.spec.ts"
       },
       {
         "relation": "uses_fixture",
@@ -8403,6 +8497,10 @@
       }
     ],
     "fixture:authenticatedLongTermPage": [
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/long-term-orders/longTermList.spec.ts"
+      },
       {
         "relation": "uses_fixture",
         "from": "spec:tests/long-term-orders/longTermNewModal.spec.ts"
