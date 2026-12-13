@@ -980,6 +980,18 @@ async function runCli() {
         : `Hybrid RAG (${packet.scope}) [${provStr}] → ${packet.results.length} grounded hits` +
           (dupCount > 0 ? ` (${dupCount} dup alert${dupCount > 1 ? 's' : ''})` : '') +
           (topNames ? ` | Top: ${topNames.slice(0, 120)}` : '');
+      const topHitsMeta = (packet.results || []).slice(0, 5).map(r => ({
+        name: (r.chunk.name || r.chunk.id || '').slice(0, 80),
+        kind: r.chunk.kind || '',
+        corpus: r.chunk.corpus || '',
+        file: r.chunk.file || '',
+        startLine: r.chunk.startLine || null,
+        endLine: r.chunk.endLine || null,
+        finalScore: Number((r.finalScore || 0).toFixed(4)),
+        bm25Score: Number((r.bm25Score || 0).toFixed(3)),
+        vectorScore: Number((r.vectorScore || 0).toFixed(3)),
+        rerankProb: r.rerankProb !== undefined && r.rerankProb !== null ? Number(r.rerankProb.toFixed(3)) : null
+      }));
       emitEvent({
         ticket: args.ticket,
         agent: isPlanning ? 'plan-agent' : 'script-agent',
@@ -996,7 +1008,24 @@ async function runCli() {
         ragProviders: provStr,
         ragHits: packet.results.length,
         ragAbstain: packet.abstain,
-        ragDuplicates: dupCount
+        ragDuplicates: dupCount,
+        meta: {
+          query: String(args.query || '').slice(0, 140),
+          elapsedMs: packet.elapsedMs || 0,
+          rrfK: RRF_K,
+          weights: TIER_WEIGHTS,
+          lexicalCoverage: packet.diagnostics?.lexicalCoverage ?? null,
+          topCeScore: packet.diagnostics?.topCeScore ?? null,
+          topVectorScore: packet.diagnostics?.topVectorScore ?? null,
+          topBm25Score: packet.diagnostics?.topBm25Score ?? null,
+          affectedSpecs: (packet.affectedSpecs || []).slice(0, 8),
+          duplicateAlerts: (packet.duplicateAlerts || []).slice(0, 3).map(d => ({
+            name: d.name || d.id,
+            file: d.file || '',
+            cosine: Number((d.cosine || d.score || 0).toFixed(3))
+          })),
+          topHits: topHitsMeta
+        }
       });
     } catch {
       // Telemetry emission must never break RAG retrieval
