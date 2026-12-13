@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-12T04:50:13.165Z",
+  "updatedAt": "2026-12-13T05:41:01.774Z",
   "defaultMsPerTest": 5500,
   "specs": {
     "tests/admin/adminGeneralSettings.spec.ts": {
@@ -180,20 +180,20 @@
       "updatedAt": "2026-12-12T03:09:54.736Z"
     },
     "tests/long-term-orders/longTermNewModal.spec.ts": {
-      "avgDurationMs": 46048,
-      "lastDurationMs": 46048,
+      "avgDurationMs": 46902,
+      "lastDurationMs": 48895,
       "testCount": 6,
-      "samples": 1,
-      "source": "measured-experience",
-      "updatedAt": "2026-12-12T04:50:13.163Z"
+      "samples": 2,
+      "source": "playwright-reporter",
+      "updatedAt": "2026-12-13T05:41:01.774Z"
     },
     "tests/long-term-orders/ordersLongTermNavigation.spec.ts": {
-      "avgDurationMs": 22000,
-      "lastDurationMs": 22000,
+      "avgDurationMs": 17585,
+      "lastDurationMs": 7283,
       "testCount": 4,
-      "samples": 0,
-      "source": "estimated",
-      "updatedAt": "2026-12-12T03:09:54.737Z"
+      "samples": 1,
+      "source": "playwright-reporter",
+      "updatedAt": "2026-12-13T05:41:01.774Z"
     },
     "tests/orders/ordersList.spec.ts": {
       "avgDurationMs": 27500,
@@ -204,12 +204,12 @@
       "updatedAt": "2026-12-12T03:09:54.737Z"
     },
     "tests/orders/ordersModalActionBar.spec.ts": {
-      "avgDurationMs": 16592,
-      "lastDurationMs": 16592,
+      "avgDurationMs": 16477,
+      "lastDurationMs": 16209,
       "testCount": 2,
-      "samples": 1,
-      "source": "measured-experience",
-      "updatedAt": "2026-12-12T04:50:13.164Z"
+      "samples": 2,
+      "source": "playwright-reporter",
+      "updatedAt": "2026-12-13T05:41:01.774Z"
     },
     "tests/orders/ordersNewModal.spec.ts": {
       "avgDurationMs": 46916,
@@ -322,6 +322,14 @@
       "samples": 0,
       "source": "estimated",
       "updatedAt": "2026-12-12T03:09:54.739Z"
+    },
+    "tests/long-term-orders/longTermList.spec.ts": {
+      "avgDurationMs": 31949,
+      "lastDurationMs": 31949,
+      "testCount": 5,
+      "samples": 1,
+      "source": "playwright-reporter",
+      "updatedAt": "2026-12-13T05:40:03.933Z"
     }
   }
 }

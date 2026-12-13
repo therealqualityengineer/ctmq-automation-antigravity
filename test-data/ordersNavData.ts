@@ -32,7 +32,7 @@ export const ordersNavData = {
       name: 'Long Term',
       route: '/long-term',
       urlPattern: /\/long-term$/,
-      expectedHeading: 'Long Term',
+      expectedHeading: 'Long Term Orders',
     },
   ] as PrimaryNavTabCase[],
   styles: {

@@ -277,7 +277,21 @@ This living register records practical DOM quirks, timing workarounds, locator p
 
 ---
 
-## 23. How to Add New Learnings Here
+## 23. Long Term Orders List & Edit Modal (`CTMQ-105`) — Async `GET` Hydration Overwrite, Column Index Shift & Search-Triggered `500`
+- **Symptom / Quirk**:
+  1. Clicking a blue `Long Term Order ID` button opens `Edit Long Term Order #<id>` with initial row props immediately visible while `GET /api/long-term-orders/{id}` + Admin lookups fetch asynchronously. Filling `#order-end-date` (or other inputs) before `GET /api/long-term-orders/{id}` resolves causes the returning response to overwrite the edit back to the pre-edit value.
+  2. Sibling tickets (`CTMQ-107` / `CTMQ-108`) deployed alongside `CTMQ-105` insert a `Status` column (`O`/`F`/`V`) at index `1` on `/long-term` and append `, or status` to the search placeholder (`Search by Long Term Order ID, client, temp, certification, specialty, or status`), shifting hardcoded cell indices (`Job End Date` becomes index `5`, not `4`) and breaking exact-placeholder locators.
+  3. On `GET /api/long-term-orders` `500` failure, `/long-term` renders `<td class="px-4 py-6 text-center text-red-700">Could not load long term orders. Please try again.</td>` (no `role="alert"`), and submitting `Search` with an unchanged query (`""` while already on page 1) does not trigger a new API request.
+  4. Page heading on `/long-term` changed from `"Long Term"` to `"Long Term Orders"` in `CTMQ-105`, requiring `ordersData.headings.longTermPage` and `ordersNavData` to reflect `"Long Term Orders"`.
+- **Solution**:
+  - Use `OrdersPage.openEditLongTermOrderModalById(orderId)` which awaits the `GET /api/long-term-orders/{id}` response, verifies `#order-start-date`, `#order-end-date`, and `#order-shift` hydration, and allows React hydration effects to settle before edits.
+  - Use `OrdersPage.searchInput = page.locator('main form input').first()` (shared across `/orders` and `/long-term`) and `OrdersPage.getRowByOrderIdAsMap(orderId)` to assert table cells by column header name instead of brittle numeric indices.
+  - Use `OrdersPage.triggerLongTermFetchErrorAndGetText()` (submits a distinct search query while mocking `500`) and assert via `OrdersPage.tableErrorCell`.
+- **Reference Probe**: [scratch/probe-ctmq105-manual.ts](file:///Users/arunramalingam/Documents/GitHub/ctmq-automation-antigravity/scratch/probe-ctmq105-manual.ts)
+
+---
+
+## 24. How to Add New Learnings Here
 When you complete RCA on a failed test or discover an application quirk:
 1. Provide a clear **Symptom / Quirk** description.
 2. Provide the verified **Solution / Workaround** implemented in Page Objects or fixtures.
