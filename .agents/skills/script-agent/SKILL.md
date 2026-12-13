@@ -174,11 +174,12 @@ Once the test spec, page objects, fixtures, and test data are written:
      ```
 2. **Verify All Executed Tests Pass (100%)**:
    - Confirm **every** test in both the current ticket's spec and all affected regression specs passes completely.
-3. **Mandatory Suite-Wide RCA & Auto-Fix (Never Skip on Any Failure)**:
+3. **Mandatory Suite-Wide RCA, Phase 8 Self-Heal Governor & Auto-Fix (Never Skip on Any Failure)**:
    - If **any** test fails — whether in the **current ticket's spec** OR in **any affected/regression spec** — emit `VERIFY:rca-heal --status in_progress` and perform live **Root Cause Analysis (RCA)**:
-     - Check error logs, stack traces, failure output, and run a live DOM/API probe if needed to distinguish **Automation / Test Suite Issue** (stale locator, evolved UI from newer deployed tickets, parallel-worker DB/count race, timing/hydration, fixture state, test data) from a **Real Application Bug**.
+     - Run `npm run triage:analyze` (Phase 8.1 headless classifier) and `npm run triage:governor` (budget check: `maxHealsPerRun: 3`, `maxHealMsPerRun: 300000`, `noProgressLimit: 2`).
+     - Check `reports/triage-report.md`, error logs, stack traces, and run a live DOM/API probe if needed to distinguish **Automation / Test Suite Issue** (stale locator, evolved UI from newer deployed tickets, parallel-worker DB/count race, timing/hydration, fixture state, test data) from a **Real Application Bug**.
      - **Never weaken assertions** (e.g. replacing strict checks with loose assertions just to pass) and **never** emit `rca-heal: skipped` or proceed to PR / Jira closure while any executed suite test is failing.
-     - If **Automation / Test Suite Issue**: fix the root cause in the Page Object, spec, fixture, or test data, re-run the **full** ticket + affected regression suite until **100% pass**, and emit `VERIFY:rca-heal --status repaired`.
+     - If **Automation / Test Suite Issue**: fix the root cause in the Page Object, spec, fixture, or test data, run `npm run triage:check-diff` mechanically to verify zero assertion weakening, re-run the **full** ticket + affected regression suite until **100% pass**, and emit `VERIFY:rca-heal --status repaired`.
 4. **Escalate Real Application Bugs / Unfixable Failures**:
    - If RCA proves the failure is a **real application defect/bug**, unavailable backend/environment, missing authentication/permission, or broken third-party dependency:
      - **Immediately stop (`VERIFY:rca-heal --status failed`) and inform the user directly** before proceeding further.
@@ -206,8 +207,16 @@ Only after tests pass successfully (or after explicit user resolution):
    - Add a comment or update description with the **Automation Triage & Execution Summary**:
      - Total Jira TCs reviewed vs. lean Playwright tests authored (with breakdown of Bundled/Loop, Skipped Duplicates, and Manual/One-Time).
      - Spec file path, test execution pass status, and PR/branch reference.
-4. **Auto-Update 3-Corpus Index, Local `int8` Vectors & Knowledge Graph**:
-   - Execute `npm run index:sync` (~0.8s incremental offline sync) to immediately synchronize all newly created or updated Page Objects, methods, test scenarios, test plans, `app_gotchas.md`, `int8` vector stores (`.i8`), and partitioned Knowledge Graph (`graph-structural.json` & `graph-tickets.json`).
+4. **Auto-Update Tag Matrix, 3-Corpus Index, Local `int8` Vectors, Knowledge Graph & Fail-Closed Gate + Eval**:
+   - Ensure every new/updated spec carries `{ tag: ['@regression', '@{JiraTicket}', '@module:<domain>'] }` and run:
+     ```bash
+     npm run tags:sync && npm run tags:audit && npm run index:sync
+     ```
+   - Run the full Phase 7/8/9/10 mechanical verification gate before concluding or raising a PR:
+     ```bash
+     npm run ctx:gate -- --with-eval && npm run triage:check-diff && npm run bandit:summary && npm run ci:select -- --mode "PR Impact (RAG Git-Diff + @smoke)" --shards 4 --base origin/main --out /tmp/ci-shard-plan-preview.json
+     ```
+   - Emit `VERIFY:corpus-sync` (`passed`) and `VERIFY:ctx-gate` (`passed`) telemetry.
 
 ---
 

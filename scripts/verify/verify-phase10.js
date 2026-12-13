@@ -16,6 +16,7 @@ const assert = require('assert');
 
 const REPO_ROOT = path.resolve(__dirname, '../../');
 const { selectTestsForCI } = require('../ci/select-tests');
+const { collectSpecFiles } = require('../sharding/shard-planner');
 const { buildShardCommand } = require('../ci/run-shard');
 const {
   detectTicketKey,
@@ -74,7 +75,9 @@ async function main() {
 
     // Nightly Full Regression across 4 shards
     const nightlyPlan = selectTestsForCI({ mode: 'Nightly Full Regression', shards: 4 });
-    assert.strictEqual(nightlyPlan.totalSpecs, 40);
+    const actualSpecCount = collectSpecFiles().length;
+    assert.ok(actualSpecCount >= 40, `Expected >= 40 specs, got ${actualSpecCount}`);
+    assert.strictEqual(nightlyPlan.totalSpecs, actualSpecCount);
     assert.strictEqual(nightlyPlan.effectiveShards, 4);
     assert.ok(nightlyPlan.balanceRatio <= 1.15);
 

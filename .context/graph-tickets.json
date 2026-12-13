@@ -2,7 +2,7 @@
   "metadata": {
     "version": "1.0.0",
     "partition": "tickets",
-    "generatedAt": "2026-12-13T07:29:43.856Z",
+    "generatedAt": "2026-12-13T08:02:01.538Z",
     "totalNodes": 264,
     "totalEdges": 845,
     "nodeCountsByType": {
@@ -607,7 +607,7 @@
       "type": "ticket",
       "ticketKey": "CTMQ-107",
       "name": "CTMQ-107",
-      "status": "QA Testing",
+      "status": "Completed",
       "issueType": "Story",
       "module": "long-term",
       "chunkId": "jira#CTMQ-107"
@@ -1059,7 +1059,7 @@
       "type": "subtask",
       "ticketKey": "CTMQ-114",
       "name": "CTMQ-114: QA Testing Antigravity",
-      "status": "To Do",
+      "status": "Completed",
       "parentTicket": "CTMQ-107",
       "chunkId": "jira#CTMQ-114"
     },

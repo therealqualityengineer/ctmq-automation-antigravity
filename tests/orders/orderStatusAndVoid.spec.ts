@@ -1,7 +1,7 @@
 import { test, expect } from '../../fixtures/customFixtures';
 import { ordersData } from '../../test-data/ordersData';
 
-test.describe('CTMQ-107 - Order Status (Open, Filled, Voided) Modal Box, List Column & Void Workflow', () => {
+test.describe('CTMQ-107 - Order Status (Open, Filled, Voided) Modal Box, List Column & Void Workflow', { tag: ['@regression', '@CTMQ-107', '@module:orders'] }, () => {
   test('TC-01 - Verify Long Term Order automatic status (Open vs Filled) on Create and Edit with DB & list badge sync', async ({
     authenticatedLongTermPage,
     cleanup,

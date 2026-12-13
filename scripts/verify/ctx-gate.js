@@ -32,8 +32,11 @@ async function runCtxGate(options = {}) {
   ];
 
   if (options.withEval) {
-    const { evaluateGoldenSet } = require('../context-engine/eval-retrieval');
+    const { evaluateGoldenSet, persistEvalReport } = require('../context-engine/eval-retrieval');
     const evalOut = await evaluateGoldenSet();
+    if (!options.noSave) {
+      persistEvalReport(evalOut, 'all');
+    }
     checks.push({
       validator: 'rag-eval-guard',
       passed: evalOut.guard.passed,
