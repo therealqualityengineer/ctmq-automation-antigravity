@@ -2,12 +2,12 @@
   "metadata": {
     "version": "1.0.0",
     "partition": "tickets",
-    "generatedAt": "2026-12-13T05:41:53.233Z",
-    "totalNodes": 254,
-    "totalEdges": 799,
+    "generatedAt": "2026-12-13T06:06:46.929Z",
+    "totalNodes": 255,
+    "totalEdges": 797,
     "nodeCountsByType": {
       "spec": 41,
-      "ticket": 89,
+      "ticket": 90,
       "module": 9,
       "subtask": 50,
       "test_plan": 42,
@@ -543,7 +543,7 @@
       "type": "ticket",
       "ticketKey": "CTMQ-105",
       "name": "CTMQ-105",
-      "status": "QA Testing",
+      "status": "Completed",
       "issueType": "Story",
       "module": "long-term",
       "chunkId": "jira#CTMQ-105"
@@ -619,6 +619,12 @@
       "file": "tests/orders/ordersModalActionBar.spec.ts",
       "module": "orders",
       "testCount": 2
+    },
+    "ticket:CTMQ-107": {
+      "id": "ticket:CTMQ-107",
+      "type": "ticket",
+      "ticketKey": "CTMQ-107",
+      "name": "CTMQ-107"
     },
     "spec:tests/orders/ordersNewModal.spec.ts": {
       "id": "spec:tests/orders/ordersNewModal.spec.ts",
@@ -1000,7 +1006,7 @@
       "type": "subtask",
       "ticketKey": "CTMQ-112",
       "name": "CTMQ-112: QA Testing Antigravity",
-      "status": "To Do",
+      "status": "Completed",
       "parentTicket": "CTMQ-105",
       "chunkId": "jira#CTMQ-112"
     },
@@ -1629,7 +1635,7 @@
       "module": "long-term",
       "chunkId": "test-plans/CTMQ-105.md#overview",
       "startLine": 1,
-      "endLine": 58
+      "endLine": 62
     },
     "plan:test-plans/CTMQ-12.md": {
       "id": "plan:test-plans/CTMQ-12.md",
@@ -2432,16 +2438,6 @@
       "to": "spec:tests/long-term-orders/longTermList.spec.ts"
     },
     {
-      "from": "plan:test-plans/CTMQ-105.md",
-      "relation": "verified_by_spec",
-      "to": "spec:tests/long-term-orders/longTermNewModal.spec.ts"
-    },
-    {
-      "from": "plan:test-plans/CTMQ-105.md",
-      "relation": "verified_by_spec",
-      "to": "spec:tests/long-term-orders/ordersLongTermNavigation.spec.ts"
-    },
-    {
       "from": "plan:test-plans/CTMQ-12.md",
       "relation": "verified_by_spec",
       "to": "spec:tests/temps/tempSaveFeedbackAndUniqueEmail.spec.ts"
@@ -2768,18 +2764,18 @@
     },
     {
       "from": "ticket:CTMQ-105",
+      "relation": "links_to",
+      "to": "ticket:CTMQ-96"
+    },
+    {
+      "from": "ticket:CTMQ-105",
       "relation": "verified_by_spec",
       "to": "spec:tests/long-term-orders/longTermList.spec.ts"
     },
     {
-      "from": "ticket:CTMQ-105",
+      "from": "ticket:CTMQ-107",
       "relation": "verified_by_spec",
-      "to": "spec:tests/long-term-orders/longTermNewModal.spec.ts"
-    },
-    {
-      "from": "ticket:CTMQ-105",
-      "relation": "verified_by_spec",
-      "to": "spec:tests/long-term-orders/ordersLongTermNavigation.spec.ts"
+      "to": "spec:tests/orders/ordersModalActionBar.spec.ts"
     },
     {
       "from": "ticket:CTMQ-11",
@@ -6429,14 +6425,6 @@
       {
         "relation": "verified_by_spec",
         "to": "spec:tests/long-term-orders/longTermList.spec.ts"
-      },
-      {
-        "relation": "verified_by_spec",
-        "to": "spec:tests/long-term-orders/longTermNewModal.spec.ts"
-      },
-      {
-        "relation": "verified_by_spec",
-        "to": "spec:tests/long-term-orders/ordersLongTermNavigation.spec.ts"
       }
     ],
     "plan:test-plans/CTMQ-12.md": [
@@ -6785,16 +6773,18 @@
         "to": "plan:test-plans/CTMQ-105.md"
       },
       {
+        "relation": "links_to",
+        "to": "ticket:CTMQ-96"
+      },
+      {
         "relation": "verified_by_spec",
         "to": "spec:tests/long-term-orders/longTermList.spec.ts"
-      },
+      }
+    ],
+    "ticket:CTMQ-107": [
       {
         "relation": "verified_by_spec",
-        "to": "spec:tests/long-term-orders/longTermNewModal.spec.ts"
-      },
-      {
-        "relation": "verified_by_spec",
-        "to": "spec:tests/long-term-orders/ordersLongTermNavigation.spec.ts"
+        "to": "spec:tests/orders/ordersModalActionBar.spec.ts"
       }
     ],
     "ticket:CTMQ-11": [
@@ -10061,6 +10051,10 @@
       {
         "relation": "references_ticket",
         "from": "doc:context_docs/application_knowledge.md#e_orders_lifecycle_creation_orders_post_api_orders"
+      },
+      {
+        "relation": "links_to",
+        "from": "ticket:CTMQ-105"
       }
     ],
     "ticket:CTMQ-97": [
@@ -10229,94 +10223,6 @@
       {
         "relation": "verified_by_spec",
         "from": "ticket:TC-08"
-      }
-    ],
-    "spec:tests/long-term-orders/longTermNewModal.spec.ts": [
-      {
-        "relation": "verified_by_spec",
-        "from": "plan:test-plans/CTMQ-105.md"
-      },
-      {
-        "relation": "verified_by_spec",
-        "from": "plan:test-plans/CTMQ-87.md"
-      },
-      {
-        "relation": "verified_by_spec",
-        "from": "ticket:CTMQ-105"
-      },
-      {
-        "relation": "verified_by_spec",
-        "from": "ticket:CTMQ-87"
-      },
-      {
-        "relation": "verified_by_spec",
-        "from": "ticket:CTMQ-97"
-      },
-      {
-        "relation": "verified_by_spec",
-        "from": "ticket:TC-01"
-      },
-      {
-        "relation": "verified_by_spec",
-        "from": "ticket:TC-02"
-      },
-      {
-        "relation": "verified_by_spec",
-        "from": "ticket:TC-03"
-      },
-      {
-        "relation": "verified_by_spec",
-        "from": "ticket:TC-04"
-      },
-      {
-        "relation": "verified_by_spec",
-        "from": "ticket:TC-05"
-      },
-      {
-        "relation": "verified_by_spec",
-        "from": "ticket:TC-06"
-      },
-      {
-        "relation": "verified_by_spec",
-        "from": "ticket:TC-07"
-      }
-    ],
-    "spec:tests/long-term-orders/ordersLongTermNavigation.spec.ts": [
-      {
-        "relation": "verified_by_spec",
-        "from": "plan:test-plans/CTMQ-105.md"
-      },
-      {
-        "relation": "verified_by_spec",
-        "from": "plan:test-plans/CTMQ-85.md"
-      },
-      {
-        "relation": "verified_by_spec",
-        "from": "ticket:CTMQ-105"
-      },
-      {
-        "relation": "verified_by_spec",
-        "from": "ticket:CTMQ-85"
-      },
-      {
-        "relation": "verified_by_spec",
-        "from": "ticket:TC-01"
-      },
-      {
-        "relation": "verified_by_spec",
-        "from": "ticket:TC-02"
-      },
-      {
-        "relation": "verified_by_spec",
-        "from": "ticket:TC-03"
-      },
-      {
-        "relation": "verified_by_spec",
-        "from": "ticket:TC-04"
-      },
-      {
-        "relation": "verified_by_spec",
-        "from": "ticket:TC-05"
       }
     ],
     "spec:tests/temps/tempSaveFeedbackAndUniqueEmail.spec.ts": [
@@ -12047,6 +11953,36 @@
         "from": "ticket:TC-07"
       }
     ],
+    "spec:tests/long-term-orders/ordersLongTermNavigation.spec.ts": [
+      {
+        "relation": "verified_by_spec",
+        "from": "plan:test-plans/CTMQ-85.md"
+      },
+      {
+        "relation": "verified_by_spec",
+        "from": "ticket:CTMQ-85"
+      },
+      {
+        "relation": "verified_by_spec",
+        "from": "ticket:TC-01"
+      },
+      {
+        "relation": "verified_by_spec",
+        "from": "ticket:TC-02"
+      },
+      {
+        "relation": "verified_by_spec",
+        "from": "ticket:TC-03"
+      },
+      {
+        "relation": "verified_by_spec",
+        "from": "ticket:TC-04"
+      },
+      {
+        "relation": "verified_by_spec",
+        "from": "ticket:TC-05"
+      }
+    ],
     "spec:tests/orders/ordersNewModal.spec.ts": [
       {
         "relation": "verified_by_spec",
@@ -12125,6 +12061,48 @@
         "from": "ticket:TC-11"
       }
     ],
+    "spec:tests/long-term-orders/longTermNewModal.spec.ts": [
+      {
+        "relation": "verified_by_spec",
+        "from": "plan:test-plans/CTMQ-87.md"
+      },
+      {
+        "relation": "verified_by_spec",
+        "from": "ticket:CTMQ-87"
+      },
+      {
+        "relation": "verified_by_spec",
+        "from": "ticket:CTMQ-97"
+      },
+      {
+        "relation": "verified_by_spec",
+        "from": "ticket:TC-01"
+      },
+      {
+        "relation": "verified_by_spec",
+        "from": "ticket:TC-02"
+      },
+      {
+        "relation": "verified_by_spec",
+        "from": "ticket:TC-03"
+      },
+      {
+        "relation": "verified_by_spec",
+        "from": "ticket:TC-04"
+      },
+      {
+        "relation": "verified_by_spec",
+        "from": "ticket:TC-05"
+      },
+      {
+        "relation": "verified_by_spec",
+        "from": "ticket:TC-06"
+      },
+      {
+        "relation": "verified_by_spec",
+        "from": "ticket:TC-07"
+      }
+    ],
     "spec:tests/orders/ordersModalActionBar.spec.ts": [
       {
         "relation": "verified_by_spec",
@@ -12137,6 +12115,10 @@
       {
         "relation": "verified_by_spec",
         "from": "plan:test-plans/CTMQ-97.md"
+      },
+      {
+        "relation": "verified_by_spec",
+        "from": "ticket:CTMQ-107"
       },
       {
         "relation": "verified_by_spec",

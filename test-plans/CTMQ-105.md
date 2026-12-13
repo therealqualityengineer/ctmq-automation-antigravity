@@ -35,9 +35,13 @@ Verify that the `/long-term` page displays a searchable, paginated list of creat
 
 ### Automation Triage & Execution Summary
 - **Manual Verification**: `8/8` passed live in external Chrome on Render staging ([CTMQ-105-manual-report.md](CTMQ-105-manual-report.md), `0` bugs).
-- **Playwright Suite Execution**: `6/6` passed (`5/5` CTMQ-105 tests + auth setup; `100%` first-run pass rate, `39.0s`, `0` RCA retries):
+- **Playwright Full Suite Execution (Ticket + All 5 Graph-Linked Regression Specs)**: **`29/29` passed (`100%` pass rate in `1m 49s` across `2` parallel workers after suite-wide RCA auto-heal)**:
   - New Spec: `tests/long-term-orders/longTermList.spec.ts` — `5/5` passed
-  - Graph-Linked Long Term Regression Specs: `tests/long-term-orders/longTermNewModal.spec.ts` (`6/6`) + `tests/long-term-orders/ordersLongTermNavigation.spec.ts` (`4/4`) — `10/10` passed
+  - All Graph-Linked Regression Specs: `longTermNewModal.spec.ts` (`6/6`), `ordersLongTermNavigation.spec.ts` (`4/4`), `ordersModalActionBar.spec.ts` (`2/2`), `ordersList.spec.ts` (`5/5`), `ordersNewModal.spec.ts` (`6/6`), plus `auth.setup.ts` (`1/1`) — `24/24` passed
+- **Suite-Wide RCA & Auto-Heal Fixes Applied**:
+  - `ordersModalActionBar.spec.ts` & `pages/OrdersPage.ts`: Added `trailingSiblingButtonCount === 0` check and core-toolbar filtering for Edit Order modal to accommodate deployed `CTMQ-107` read-only `Status` footer (`0` buttons) & `Void Order` top button without weakening zero-duplicate-bottom-bar assertions.
+  - `ordersList.spec.ts`: Switched column header & cell assertions to relative-order + `getRowByOrderIdAsMap()` (accommodating deployed `CTMQ-106`/`CTMQ-111` `Status` and `LT Order ID` columns) and client-scoped in-place `PUT` verification for parallel-worker safety.
+  - `longTermList.spec.ts`: Replaced global `getCoreTableCountsFromDb()` / `totalCount` checks with parallel-safe `verifyCoreTableBaselineIdsInDb()` and ID-scoped in-place `PUT` verification.
 
 | Scenario ID | Disposition | Spec / Coverage Reference |
 | :--- | :--- | :--- |

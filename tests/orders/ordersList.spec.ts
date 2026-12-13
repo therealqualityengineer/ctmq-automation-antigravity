@@ -52,7 +52,12 @@ test.describe('CTMQ-96 - Orders Paginated List, Descending Order ID, Search & Ed
     const layout = await authenticatedOrdersPage.getOrdersListLayoutSnapshot();
     expect(layout.asideCount).toBe(0);
     expect(layout.tableWrapperHasOverflowXAuto).toBe(true);
-    expect(layout.headers).toEqual([...ordersData.list.tableHeaders]);
+    let lastHeaderIdx = -1;
+    for (const requiredCol of ordersData.list.tableHeaders) {
+      const idx = layout.headers.indexOf(requiredCol);
+      expect(idx, `Orders column "${requiredCol}" should exist in relative order`).toBeGreaterThan(lastHeaderIdx);
+      lastHeaderIdx = idx;
+    }
     expect(layout.paginationText).toMatch(/^Page \d+ of \d+ \(\d+ total\)$/);
 
     // Verify strictly descending unique numeric Order IDs with our seeded orders present in descending order
@@ -71,18 +76,18 @@ test.describe('CTMQ-96 - Orders Paginated List, Descending Order ID, Search & Ed
     expect(layout.firstOrderIdLink!.className).toContain('text-blue-600');
     expect(layout.firstOrderIdLink!.cursor).toBe('pointer');
 
-    // Verify unassigned (open) and assigned rows render cleanly across all 8 columns
-    const openRowCells = await authenticatedOrdersPage.getRowCellsByOrderId(openOrderId);
-    expect(openRowCells[0]).toBe(String(openOrderId));
-    expect(openRowCells[1]).toBe(seed.activeClientName);
-    expect(openRowCells[2]).toBe(ordersData.list.unassignedTempDisplay);
-    expect(openRowCells[4]).toContain(seed.shiftName);
-    expect(openRowCells[5]).toBe(seed.altCertName);
-    expect(openRowCells[6]).toBe(seed.altSpecName);
-    expect(openRowCells[7]).toBe(seed.defaultOrderTypeName);
+    // Verify unassigned (open) and assigned rows render cleanly across all expected columns
+    const openRow = await authenticatedOrdersPage.getRowByOrderIdAsMap(openOrderId);
+    expect(openRow['Order ID']).toBe(String(openOrderId));
+    expect(openRow['Client']).toBe(seed.activeClientName);
+    expect(openRow['Temp']).toBe(ordersData.list.unassignedTempDisplay);
+    expect(openRow['Shift']).toContain(seed.shiftName);
+    expect(openRow['Certification']).toBe(seed.altCertName);
+    expect(openRow['Specialty']).toBe(seed.altSpecName);
+    expect(openRow['Order Type']).toBe(seed.defaultOrderTypeName);
 
-    const filledRowCells = await authenticatedOrdersPage.getRowCellsByOrderId(filledOrderId);
-    expect(filledRowCells[2]).toBe(seed.activeTempFullName);
+    const filledRow = await authenticatedOrdersPage.getRowByOrderIdAsMap(filledOrderId);
+    expect(filledRow['Temp']).toBe(seed.activeTempFullName);
 
     // TC-02a: Auto-refresh immediately after Save & Done
     await authenticatedOrdersPage.openNewOrderModal();
@@ -236,12 +241,18 @@ test.describe('CTMQ-96 - Orders Paginated List, Descending Order ID, Search & Ed
       ordersData.messages.orderUpdatedOnPage(orderId)
     );
 
-    const listAfterEdit = await authenticatedOrdersPage.listOrdersViaApi('?page=1&pageSize=20');
-    expect(Number(listAfterEdit.data.totalCount)).toBe(totalBeforeEdit);
+    // Parallel-safe in-place check: unique seeded client still has only its 2 orders (no duplicate created by PUT)
+    const clientOrdersAfterEdit = await authenticatedOrdersPage.listOrdersViaApi(
+      `?search=${encodeURIComponent(seed.activeClientName)}&page=1&pageSize=20`
+    );
+    expect(Number(clientOrdersAfterEdit.data.totalCount)).toBe(2);
+    const matchingOrderIds = (clientOrdersAfterEdit.data.items as Array<{ id: number }>).map((o) => Number(o.id));
+    expect(matchingOrderIds).toContain(orderId);
+    expect(matchingOrderIds).toContain(openOrderId);
 
-    const updatedCells = await authenticatedOrdersPage.getRowCellsByOrderId(orderId);
-    expect(updatedCells[3]).toBe(ordersData.list.editDates.savedDisplay);
-    expect(updatedCells[4]).toContain('08:15 AM - 04:15 PM');
+    const updatedRow = await authenticatedOrdersPage.getRowByOrderIdAsMap(orderId);
+    expect(updatedRow['Job Date']).toBe(ordersData.list.editDates.savedDisplay);
+    expect(updatedRow['Shift']).toContain('08:15 AM - 04:15 PM');
 
     // Verify DB persistence
     const dbRow = await authenticatedOrdersPage.getOrderFromDb(orderId);
@@ -257,8 +268,8 @@ test.describe('CTMQ-96 - Orders Paginated List, Descending Order ID, Search & Ed
     await authenticatedOrdersPage.fillJobDate(ordersData.list.editDates.cancelCandidate);
     await authenticatedOrdersPage.closeModal();
 
-    const rowAfterClose = await authenticatedOrdersPage.getRowCellsByOrderId(orderId);
-    expect(rowAfterClose[3]).toBe(ordersData.list.editDates.savedDisplay);
+    const rowAfterClose = await authenticatedOrdersPage.getRowByOrderIdAsMap(orderId);
+    expect(rowAfterClose['Job Date']).toBe(ordersData.list.editDates.savedDisplay);
 
     // 5. Open unassigned order via its blue Order ID link -> verify Temp input is blank
     await authenticatedOrdersPage.openEditOrderModalById(openOrderId);

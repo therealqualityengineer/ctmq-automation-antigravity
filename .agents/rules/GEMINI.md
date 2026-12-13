@@ -117,9 +117,10 @@ These rules govern how AI agents generate test plans and automation code in this
   - Halts and immediately alerts the user if any sibling sub-tasks remain open or in progress.
 
 ## 6. Test Execution & Failure Handling
-- **Mandatory Test Execution**: Once test writing is completed for a ticket, `script-agent` must run the tests (`npx playwright test <spec>`) and verify that all tests pass.
-- **Root Cause Analysis & Auto-Fix**: If a test fails, diagnose the root cause (locators, synchronization, fixture, test data) and fix it. Never weaken assertions to force a pass.
-- **Escalate Unfixable Failures**: If a test cannot be fixed due to an application bug, environment/service outage, or missing permissions, stop immediately and inform the user with a detailed failure report.
+- **Mandatory Test Execution (Current Ticket + Affected Regression Suite)**: Once test writing is completed for a ticket, `script-agent` must run the ticket spec AND all graph-linked affected specs (`npm run graph:affected -- <changed files>`) and verify **100% pass** across the entire executed suite.
+- **Mandatory Suite-Wide RCA & Probe Auto-Heal (Never Skip on Any Failure)**: Whenever **any** test fails during execution — whether in the **current ticket's spec** OR in **any affected/regression spec** — `script-agent` / `qa-orchestrator-agent` **MUST** trigger the `VERIFY:rca-heal` loop (`in_progress`) and diagnose the exact root cause via live probe / error logs. Never emit `rca-heal: skipped` or proceed to PR / Jira closure while any executed test is failing:
+  - **Automation / Test Suite Issue** (stale locators, evolved UI from newer deployed tickets, parallel-worker count races, synchronization, fixture, or test data): Fix the automation code without weakening assertions, re-run the **full** ticket + affected regression suite until **100% pass**, and emit `VERIFY:rca-heal --status repaired`.
+  - **Real Application Bug / Environment Blocker**: Stop immediately (`VERIFY:rca-heal --status failed` + `ORCHESTRATOR:orchestrator-halt --status failed`), do **not** raise PR or close Jira, and report the exact defect evidence directly to the user so they can decide how to proceed.
 
 ## 7. Continuous Learning & Knowledge Retention
 To ensure agents build compound intelligence between Ticket #1 and Ticket #100:

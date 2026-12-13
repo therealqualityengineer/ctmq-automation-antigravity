@@ -36,6 +36,7 @@ export interface ModalCardLayoutSnapshot {
   bodyPaddingBottomPx: number;
   bodyBorderBottomWidthPx: number;
   hasTrailingSiblingAfterBody: boolean;
+  trailingSiblingButtonCount: number;
   topActionBarButtons: string[];
   buttonCounts: Record<string, number>;
 }
@@ -338,6 +339,9 @@ export class OrdersPage extends BasePage {
         bodyPaddingBottomPx: parseFloat(bodyStyle.paddingBottom) || 0,
         bodyBorderBottomWidthPx: parseFloat(bodyStyle.borderBottomWidth) || 0,
         hasTrailingSiblingAfterBody: body.nextElementSibling !== null,
+        trailingSiblingButtonCount: body.nextElementSibling
+          ? body.nextElementSibling.querySelectorAll('button').length
+          : 0,
         topActionBarButtons,
         buttonCounts,
       };

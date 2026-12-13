@@ -2,7 +2,7 @@
   "metadata": {
     "version": "1.0.0",
     "partition": "structural",
-    "generatedAt": "2026-12-13T05:41:53.232Z",
+    "generatedAt": "2026-12-13T06:06:46.927Z",
     "totalNodes": 204,
     "totalEdges": 441,
     "nodeCountsByType": {
@@ -153,8 +153,8 @@
       "file": "pages/OrdersPage.ts",
       "module": "orders",
       "chunkId": "pages/OrdersPage.ts#OrdersPage",
-      "startLine": 168,
-      "endLine": 1700
+      "startLine": 169,
+      "endLine": 1704
     },
     "page:pages/ReportsPage.ts": {
       "id": "page:pages/ReportsPage.ts",
@@ -2364,7 +2364,7 @@
       "chunkId": "context_docs/app_gotchas.md#23_long_term_orders_list_edit_modal_ctmq_105_async_get_hydra",
       "evidenceTier": "Active",
       "startLine": 280,
-      "endLine": 293
+      "endLine": 296
     },
     "gotcha:context_docs/app_gotchas.md#24_how_to_add_new_learnings_here": {
       "id": "gotcha:context_docs/app_gotchas.md#24_how_to_add_new_learnings_here",
@@ -2374,8 +2374,8 @@
       "module": "general",
       "chunkId": "context_docs/app_gotchas.md#24_how_to_add_new_learnings_here",
       "evidenceTier": "Active",
-      "startLine": 294,
-      "endLine": 299
+      "startLine": 297,
+      "endLine": 302
     }
   },
   "edges": [

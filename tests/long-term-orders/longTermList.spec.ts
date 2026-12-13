@@ -205,12 +205,11 @@ test.describe('CTMQ-105 - Long Term Orders Paginated List, Descending ID, Search
     expect(afterReset.endDate).toBe(ordersData.longTermList.editDates.initialEnd);
 
     // Save & Done updates in-place (PUT 200), closes modal, shows FeedbackBanner & refreshes row
-    const totalBeforeEdit = (await authenticatedLongTermPage.listLongTermOrdersViaApi('?page=1&pageSize=1')).data
-      .totalCount;
     await authenticatedLongTermPage.fillLongTermEndDate(ordersData.longTermList.editDates.savedEnd);
     const saveDonePut = await authenticatedLongTermPage.submitEditLongTermActionAndCaptureResponse('Save & Done');
     expect(saveDonePut.status).toBe(200);
     expect(saveDonePut.method).toBe('PUT');
+    expect(Number(saveDonePut.body.id)).toBe(targetId);
 
     await expect(authenticatedLongTermPage.modalDialog).toBeHidden();
     await expect(authenticatedLongTermPage.pageFeedbackBanner).toContainText(
@@ -218,9 +217,14 @@ test.describe('CTMQ-105 - Long Term Orders Paginated List, Descending ID, Search
     );
     await authenticatedLongTermPage.waitForOrdersTableLoaded();
 
-    const totalAfterEdit = (await authenticatedLongTermPage.listLongTermOrdersViaApi('?page=1&pageSize=1')).data
-      .totalCount;
-    expect(totalAfterEdit).toBe(totalBeforeEdit);
+    // Parallel-safe in-place check: exact ID appears once (no duplicate created by PUT)
+    const idSearchAfterEdit = await authenticatedLongTermPage.listLongTermOrdersViaApi(
+      `?search=${encodeURIComponent(String(targetId))}&page=1&pageSize=20`
+    );
+    const matchingTargetRows = (idSearchAfterEdit.data.items as Array<{ id: number }>).filter(
+      (item) => Number(item.id) === targetId
+    );
+    expect(matchingTargetRows).toHaveLength(1);
     const updatedRow = await authenticatedLongTermPage.getRowByOrderIdAsMap(targetId);
     expect(updatedRow['Job End Date']).toBe(ordersData.longTermList.editDates.savedEndDisplay);
     const dbAfterSaveDone = await authenticatedLongTermPage.getLongTermOrderFromDb(targetId);
@@ -409,7 +413,7 @@ test.describe('CTMQ-105 - Long Term Orders Paginated List, Descending ID, Search
   test('TC-07/TC-08 - Verify UI Loading/Empty/500/401 states & Backend API 401/404/boundary clamping/zero data loss', async ({
     authenticatedLongTermPage,
   }) => {
-    const baselineCounts = await authenticatedLongTermPage.getCoreTableCountsFromDb();
+    const baselineIds = await authenticatedLongTermPage.getCoreTableBaselineIdsFromDb();
     const master = await authenticatedLongTermPage.getReusableActiveLongTermMasterData();
 
     await authenticatedLongTermPage.gotoLongTermAndWaitForList();
@@ -490,8 +494,10 @@ test.describe('CTMQ-105 - Long Term Orders Paginated List, Descending ID, Search
     const redirectedUrl = await authenticatedLongTermPage.triggerLongTermFetch401AndWaitForLogin();
     expect(redirectedUrl).toContain('/login');
 
-    // Zero data loss across core DB tables
-    const finalCounts = await authenticatedLongTermPage.getCoreTableCountsFromDb();
-    expect(finalCounts).toEqual(baselineCounts);
+    // Parallel-safe zero data loss across core DB tables (baseline permanent rows preserved)
+    const baselineIntegrity = await authenticatedLongTermPage.verifyCoreTableBaselineIdsInDb(baselineIds);
+    for (const [tableName, stillPresent] of Object.entries(baselineIntegrity)) {
+      expect(stillPresent, `Baseline record in "${tableName}" must be preserved`).toBe(true);
+    }
   });
 });
