@@ -306,6 +306,44 @@ export const ordersData = {
       invalidEndBeforeStart: '2026-12-18',
     },
   },
+  statusColumn: {
+    headerName: 'Status',
+    placedAfterHeader: 'Order ID',
+    canonicalStatuses: ['Open', 'Filled', 'Voided'] as const,
+    badges: {
+      Open: {
+        code: 'O',
+        tooltip: 'Open',
+        bgClass: 'bg-green-100',
+        textClass: 'text-green-700',
+      },
+      Filled: {
+        code: 'F',
+        tooltip: 'Filled',
+        bgClass: 'bg-blue-100',
+        textClass: 'text-blue-700',
+      },
+      Voided: {
+        code: 'V',
+        tooltip: 'Voided',
+        bgClass: 'bg-red-100',
+        textClass: 'text-red-700',
+      },
+    } as const,
+    syntheticVoidedOrderId: 999901,
+    emptySearchQuery: 'NoSuchStatusOrder_CTMQ106_XYZ_9999',
+    sampleDates: {
+      createOpen: '2026-12-20',
+      createFilled: '2026-12-21',
+      nonTempEdit: '2026-12-23',
+    },
+    dbColumnExpected: {
+      columnName: 'status',
+      dataType: 'character varying',
+      maxLength: 20,
+      isNullable: 'NO',
+    },
+  },
   nonexistentSearchQuery: 'NonExistent_CTMQ86_XYZ_99999',
   generateRunTag(prefix: string = 'OrdQA'): string {
     const unique = `${Date.now().toString().slice(-5)}${Math.floor(10 + Math.random() * 89)}`;
