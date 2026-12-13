@@ -41,9 +41,10 @@ const STEP_LABELS = {
   'playwright-run': 'Playwright Suite Execution',
   'triage-ingest': 'Ingest Monocart Failure Report',
   'triage-verify': 'Live Failure Reproduction & Verification',
-  'rca-heal': 'RCA & Probe Auto-Fix',
+  'rca-heal': 'RCA, Governor & Diff Guard Heal',
   'bug-report': 'Real Bug Report & Jira Filing',
-  'corpus-sync': '3-Corpus + Vectors + Graph Sync',
+  'corpus-sync': '3-Corpus + Vectors + Graph + Tags Sync',
+  'ctx-gate': 'Fail-Closed Gate, Diff Guard & RAG Eval',
   'raise-pr': 'Commit & Raise Pull Request',
   'jira-close': 'Complete Sub-task & Close Ticket (CL)'
 };

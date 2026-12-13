@@ -201,27 +201,36 @@ Emit milestone check-in:
      npm run telemetry:emit -- --ticket {TicketNumber} --agent script-agent --stage BUILD --step code-author --status in_progress --message "Authoring Page Objects, test data, and Playwright spec"
      ```
 4. **Layered Automation Implementation (`code-author`)**:
-   - Extend or create Page Objects under `pages/` (extending `BasePage`), register fixtures in `fixtures/customFixtures.ts`, place test data in `test-data/`, and author clean Playwright specs in `tests/*.spec.ts`.
+   - Extend or create Page Objects under `pages/` (extending `BasePage`), register fixtures in `fixtures/customFixtures.ts`, place test data in `test-data/`, and author clean Playwright specs under `tests/<module>/*.spec.ts` carrying Phase 9.3 tags (`{ tag: ['@regression', '@{TicketNumber}', '@module:<domain>'] }`).
+   - Run `npm run tags:sync && npm run tags:audit` to verify 100% Tag Matrix compliance across all domain specs.
    - Emit `passed` for `code-author`:
      ```bash
-     npm run telemetry:emit -- --ticket {TicketNumber} --agent script-agent --stage BUILD --step code-author --status passed --artifact "tests/<feature>.spec.ts" --message "Authored Page Objects and Playwright spec"
+     npm run telemetry:emit -- --ticket {TicketNumber} --agent script-agent --stage BUILD --step code-author --status passed --artifact "tests/<module>/<feature>.spec.ts" --message "Authored Page Objects, tagged Playwright spec & verified tags:audit"
      ```
 5. **Mandatory Test Execution & Suite-Wide RCA Auto-Fix Loop (`playwright-run` & `rca-heal`)**:
-   - Run the ticket Playwright spec AND any graph-linked affected regression specs (`npm run graph:affected -- <changed files>`) (`utils/telemetryReporter.ts` automatically streams `VERIFY:playwright-run` telemetry in real time):
+   - Run the ticket Playwright spec AND any graph-linked affected regression specs (`npm run graph:affected -- <changed files>`) (`utils/telemetryReporter.ts` automatically streams `VERIFY:playwright-run` telemetry, updates `.context/experience-store.jsonl`, `.context/selector-bandit.jsonl`, and `.context/test-timings.json` in real time):
      ```bash
      npx playwright test tests/<module>/<feature>.spec.ts <affected-regression-specs>
      ```
-   - **Suite-Wide RCA Rule (Never Skip on Any Failure)**: If **any** test fails — whether in the **current ticket's spec** OR in **any affected/regression spec** — you **MUST** run `VERIFY:rca-heal` (never mark `rca-heal` as `skipped` and never proceed to Phase 4/5 with a failing suite):
+   - **Suite-Wide RCA + Phase 8 Self-Heal Governor Rule (Never Skip on Any Failure)**: If **any** test fails — whether in the **current ticket's spec** OR in **any affected/regression spec** — you **MUST** run `VERIFY:rca-heal` (never mark `rca-heal` as `skipped` and never proceed to Phase 4/5 with a failing suite):
      - Emit `in_progress` for `rca-heal`:
        ```bash
-       npm run telemetry:emit -- --ticket {TicketNumber} --agent script-agent --stage VERIFY --step rca-heal --status in_progress --message "Running live RCA & probe diagnosis on suite failure"
+       npm run telemetry:emit -- --ticket {TicketNumber} --agent script-agent --stage VERIFY --step rca-heal --status in_progress --message "Running triage:analyze, Self-Heal Governor check & live RCA on suite failure"
        ```
-     - Determine via live probe / error logs whether the failure is an **Automation / Test Suite Issue** (locator mismatch, evolved UI from newer deployed tickets, parallel-worker DB/count race, timing, fixture state, test data) or a **Real Application Bug**.
-     - If **Automation / Test Suite Issue**: fix the root cause without weakening assertions, re-run the **entire** ticket + affected regression suite until **100% pass**, and emit `repaired` for `rca-heal`:
+     - Run the Phase 8.1 headless failure classifier and check Governor budget:
        ```bash
-       npm run telemetry:emit -- --ticket {TicketNumber} --agent script-agent --stage VERIFY --step rca-heal --status repaired --rcaAttempt 1 --message "Diagnosed and fixed suite failure; verified 100% pass across ticket + regression suite"
+       npm run triage:analyze && npm run triage:governor
        ```
-     - If **Real Application Bug**: immediately execute Step 6 (CRITICAL HALT GATE) and report exact defect evidence directly to the user.
+     - Determine via `reports/triage-report.md`, live probe, and error logs whether the failure is an **Automation / Test Suite Issue** (locator mismatch, evolved UI from newer deployed tickets, parallel-worker DB/count race, timing, fixture state, test data) or a **Real Application Bug**.
+     - If **Automation / Test Suite Issue**: fix the root cause without weakening assertions, run the mechanical assertion-integrity diff guard:
+       ```bash
+       npm run triage:check-diff
+       ```
+       then re-run the **entire** ticket + affected regression suite until **100% pass**, and emit `repaired` for `rca-heal`:
+       ```bash
+       npm run telemetry:emit -- --ticket {TicketNumber} --agent script-agent --stage VERIFY --step rca-heal --status repaired --rcaAttempt 1 --message "Diagnosed via triage:analyze, passed triage:check-diff & verified 100% pass across ticket + regression suite"
+       ```
+     - If **Real Application Bug** or Governor blocks healing: immediately execute Step 6 (CRITICAL HALT GATE) and report exact defect evidence directly to the user.
    - Emit `skipped` for `rca-heal` **ONLY** when **100%** of all executed tests (both the ticket spec and any affected regression specs run) passed on the first run with zero failures:
      ```bash
      npm run telemetry:emit -- --ticket {TicketNumber} --agent script-agent --stage VERIFY --step rca-heal --status skipped --reason "Skipped: 100% first-run pass rate across ticket + affected suite"
@@ -240,15 +249,28 @@ Emit milestone check-in:
         - **Expected vs. Actual Behavior**: Business expectation from Jira vs. observed application behavior
         - **Root Cause Analysis & Evidence**: Error output, DOM state, or API failure details
         - **Next Options**: Ask the user how they would like to proceed (e.g., log a defect, skip the blocked scenario, or re-run after an app fix).
-7. **Post-Pass Knowledge Sync (`corpus-sync`)** (Only when 100% of tests pass):
+7. **Post-Pass Knowledge Sync, Fail-Closed Gate + RAG Eval & CI Readiness (`corpus-sync` & `ctx-gate`)** (Only when 100% of tests pass):
    - Update `test-plans/{TicketNumber}.md` and `context_docs/app_gotchas.md`.
-   - Sync all 3 corpora, BM25F indexes, local `int8` vector stores, and Partitioned Knowledge Graph (~0.8s offline):
+   - Sync tags, 3 corpora, BM25F indexes, local `int8` vector stores, and Partitioned Knowledge Graph (~1–4s offline):
      ```bash
-     npm run index:sync
+     npm run tags:sync && npm run tags:audit && npm run index:sync
      ```
    - Emit `VERIFY:corpus-sync`:
      ```bash
-     npm run telemetry:emit -- --ticket {TicketNumber} --agent script-agent --stage VERIFY --step corpus-sync --status passed --artifact ".context/code-corpus.json" --message "Synchronized 3-corpus BM25F, int8 vectors, Knowledge Graph, and app_gotchas.md"
+     npm run telemetry:emit -- --ticket {TicketNumber} --agent script-agent --stage VERIFY --step corpus-sync --status passed --artifact ".context/code-corpus.json" --message "Synchronized 3-corpus BM25F, int8 vectors, Knowledge Graph, tags:audit & app_gotchas.md"
+     ```
+   - Emit `VERIFY:ctx-gate` (`in_progress`) and execute ALL mechanical Phase 7, 8, 9 & 10 pre-PR gates:
+     ```bash
+     npm run telemetry:emit -- --ticket {TicketNumber} --agent script-agent --stage VERIFY --step ctx-gate --status in_progress --message "Running ctx:gate --with-eval (5/5), triage:check-diff, bandit:summary & ci:select PR impact preview"
+     npm run ctx:gate -- --with-eval
+     npm run triage:check-diff
+     npm run bandit:summary
+     npm run ci:select -- --mode "PR Impact (RAG Git-Diff + @smoke)" --shards 4 --base origin/main --out /tmp/ci-shard-plan-preview.json
+     ```
+     - **Halt Condition**: If `ctx:gate -- --with-eval` (any of the 5 validators: `secret-scan`, `verify-anchors`, `lint-arch`, `context-health-check`, `rag-eval-guard`) OR `triage:check-diff` fails, emit `--step ctx-gate --status failed`, fix the violation, re-run, and never proceed to Phase 4 while failing.
+   - Emit `VERIFY:ctx-gate` (`passed`):
+     ```bash
+     npm run telemetry:emit -- --ticket {TicketNumber} --agent script-agent --stage VERIFY --step ctx-gate --status passed --artifact ".context/rag-eval-report.json" --message "Passed 5/5 ctx:gate (--with-eval), triage:check-diff, tags:audit, bandit:summary & CI shard plan"
      ```
 
 ---
@@ -322,34 +344,58 @@ Emit milestone check-in:
 
 ## Final Executive Summary Format
 
-Conclude every `Implement Test {TicketNumber}` execution with a comprehensive end-to-end summary:
+Conclude every `Implement Test {TicketNumber}` execution with a comprehensive, detailed end-to-end summary covering **every QA-SDLC stage and Phases 0–10 intelligence/governance results**:
 
 ```markdown
-## End-to-End QA Implementation Summary: {TicketNumber}
+## End-to-End QA Implementation & Phases 0–10 Intelligence Summary: {TicketNumber}
 
 ### 1. Branch & Git Workflow (`git-agent`)
 - **Active Branch**: `{branch-name}` (based on `origin/main`)
 - **Commit SHA**: `{commit-sha}`
 - **Pull Request**: [{PR Title / Link}]({PR-URL})
 
-### 2. Test Plan & Jira Sub-task (`plan-agent`)
+### 2. Test Plan, Plan-Scoped RAG & Jira Sub-task (`plan-agent` — Phase 6)
 - **Parent Ticket**: [{TicketNumber}]({Jira-Ticket-URL}) — {Ticket Summary}
 - **QA Sub-task**: [{SubtaskKey} - QA Testing Antigravity]({Jira-Subtask-URL})
+- **Plan-Scoped Hybrid RAG (`--scope planning`)**: `{Hits}` grounded hits (`lexicalCoverage={X}%`, `topCE={Y}`, `ABSTAIN=false`, `0` code leaks) — key related tickets & dedup insights
 - **Local Test Plan**: `test-plans/{TicketNumber}.md` ({Total} scenarios designed)
 
-### 3. Automation & Verification (`script-agent`)
+### 3. Live Manual QA Verification (`manual-qa-agent`)
+- **Environment**: Render + Neon Staging (`npm run staging:check` ready)
+- **Result**: `{Passed}/{Total}` scenarios passed in external Google Chrome (`0` bugs)
+- **Ground-Truth Report**: `test-plans/{TicketNumber}-manual-report.md`
+
+### 4. Automation Triage, Script-Scoped RAG, Graph Impact & Playwright Execution (`script-agent` — Phases 6 & 9)
+- **Script-Scoped Hybrid RAG (`--scope automation`)**: `{Hits}` grounded hits (`lexicalCoverage={X}%`, `topCE={Y}`) — reused `{N}` existing methods/fixtures
+- **Knowledge Graph Impact (`graph:affected`)**: Identified `{K}` affected regression specs
 - **Assets Modified**:
-  - Specs: `tests/{feature}.spec.ts`
+  - Specs: `tests/{module}/{feature}.spec.ts` (tags: `@regression`, `@{TicketNumber}`, `@module:{domain}`)
   - Page Objects: `pages/{Feature}Page.ts`
   - Fixtures / Test Data: `fixtures/customFixtures.ts`, `test-data/{feature}Data.ts`
-- **Corpus Reusability**: Reused {N} existing methods/locators; `.context/code-corpus.json` synced
-- **Playwright Execution**: `{Passed}/{Total}` tests passed ({Duration}s)
+- **Worker-Safe Execution (Phase 9)**: `auth.setup.ts` (`.auth/admin.json`) + `{Passed}/{Total}` Playwright tests passed (`100%`, `0` flaky, `{Duration}`)
 
-### 4. Jira Lifecycle Closure (`jira-agent`)
+### 5. Self-Heal Governor, Experience Store & Selector Bandit (`Phase 8`)
+- **RCA & Self-Heal**: `{First-run pass (skipped) | Repaired in N attempt(s) via triage:analyze + probe}`
+- **Assertion-Integrity Diff Guard (`npm run triage:check-diff`)**: `PASSED` (zero assertion downgrades/deletions/bypasses)
+- **Experience Store (`.context/experience-store.jsonl`)**: `{CounterExamples}` counter-examples + `{Wins}` wins auto-captured
+- **Selector Bandit (`npm run bandit:summary`)**: `{TotalSelectors}` tracked selectors (`{HighConfidence}` rock-solid, `{Penalized}` flagged/updated)
+- **Gotchas Memory**: Updated `context_docs/app_gotchas.md`
+
+### 6. Mechanical Fail-Closed Gate, RAG Golden Eval & CI/Shard Readiness (`Phases 7, 9 & 10`)
+- **`npm run ctx:gate -- --with-eval` (5/5 PASSED)**:
+  - `secret-scan`: `{Files}` files scanned, `0` leaks
+  - `verify-anchors`: `{Anchors}` anchors + `{Links}` doc links, `0` broken
+  - `lint-arch`: `{Specs}` specs + `{Pages}` pages, `0` errors (Rule 0 Read-Only DB + `@module:*` tags enforced)
+  - `context-health-check`: `0` errors, `0` warnings (`{Chunks}` chunks, `{Vectors}` `int8` vectors, partitioned graphs fresh)
+  - `rag-eval-guard`: `{PassedChecks}/{TotalChecks}` checks (`Recall@8={R}%`, `nDCG@8={N}%`, `MRR={M}%`, `ABSTAIN F1={A}%`, `Lexical Grounding={G}%`) — trend appended to `.context/rag-eval-history.jsonl`
+- **Tag Matrix (`npm run tags:audit`)**: `{Tagged}/{Total}` specs compliant (`YES`)
+- **LPT Shard & Jenkins PR Impact Preview (`npm run ci:select -- --mode "PR Impact (RAG Git-Diff + @smoke)" --shards 4 --base origin/main`)**: `{SelectedSpecs}` specs balanced across `4` shards (`test-timings.json` updated; ready for Jenkins 6-stage CI pipeline)
+
+### 7. Jira Lifecycle Closure (`jira-agent`)
 - **Sub-task (`QA Testing Antigravity`)**: Completed
 - **Sibling Sub-tasks Audit**: {All Completed / Blocked by Open Siblings}
 - **Parent Ticket (`{TicketNumber}`)**: {Completed / Open}
 
-### 5. Live Dashboard & Audit Trail
-- **QA-SDLC Live Dashboard**: http://127.0.0.1:5174/?ticket={TicketNumber}
+### 8. Live Dashboard & Intelligence Audit Trail
+- **QA-SDLC Live Dashboard**: http://127.0.0.1:5174/?ticket={TicketNumber} *(open **Pipeline** + **Intelligence** tabs to inspect live telemetry, RAG Eval Trends, Experience Store & Selector Bandit)*
 ```

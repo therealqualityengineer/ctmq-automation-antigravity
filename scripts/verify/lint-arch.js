@@ -24,6 +24,19 @@ const REPO_ROOT = path.resolve(__dirname, '../../');
 
 const WRITE_SQL_RE = /\b(INSERT\s+INTO|UPDATE\s+\w+\s+SET|DELETE\s+FROM|TRUNCATE\s+|DROP\s+(?:TABLE|DATABASE|INDEX|SCHEMA|VIEW)|ALTER\s+TABLE|CREATE\s+(?:TABLE|INDEX|VIEW|DATABASE)|GRANT\s+|REVOKE\s+|VACUUM\b|FOR\s+UPDATE\b|FOR\s+SHARE\b)/i;
 
+const FOLDER_TO_MODULE_TAG = Object.freeze({
+  auth: '@module:auth',
+  orders: '@module:orders',
+  'long-term-orders': '@module:long-term',
+  temps: '@module:temps',
+  clients: '@module:clients',
+  users: '@module:users',
+  admin: '@module:admin',
+  certifications: '@module:certifications',
+  reports: '@module:reports',
+  common: '@module:common'
+});
+
 function walkFiles(dir, extFilter, out = []) {
   if (!fs.existsSync(dir)) return out;
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -139,6 +152,19 @@ function checkTestSpecs(rootDir, errors, warnings, stats) {
         file: r,
         message: 'Spec does not import `fixtures/customFixtures`.'
       });
+    }
+
+    // 2b. Phase 9.3 Tag Matrix compliance: domain specs must include their @module:<domain> tag
+    const relParts = r.split('/');
+    if (relParts.length >= 3 && relParts[0] === 'tests' && relParts[1] !== 'setup') {
+      const expectedModuleTag = FOLDER_TO_MODULE_TAG[relParts[1]] || `@module:${relParts[1]}`;
+      if (!content.includes(expectedModuleTag)) {
+        errors.push({
+          rule: 'MODULE_TAG_REQUIRED',
+          file: r,
+          message: `Spec is missing required Phase 9.3 module tag \`${expectedModuleTag}\` (run \`npm run tags:sync\`).`
+        });
+      }
     }
 
     // 3. No test.only / test.describe.only

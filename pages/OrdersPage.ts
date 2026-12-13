@@ -134,6 +134,27 @@ export interface LongTermOrderDbRow {
   certification: string;
   specialty: string;
   order_type_id: string;
+  status?: string;
+}
+
+export interface ModalStatusBoxSnapshot {
+  visible: boolean;
+  text: string;
+  className: string;
+  fontWeight: number;
+  inLowerHalf: boolean;
+  inRightHalf: boolean;
+}
+
+export interface VoidedModalLockoutSnapshot {
+  saveDoneDisabled: boolean;
+  saveNewDisabled: boolean;
+  saveCloneDisabled: boolean;
+  resetFormDisabled: boolean;
+  voidButtonCount: number;
+  closeButtonDisabled: boolean;
+  allInputsDisabled: boolean;
+  allLookupButtonsDisabled: boolean;
 }
 
 export interface OrdersListLayoutSnapshot {
@@ -233,6 +254,11 @@ export class OrdersPage extends BasePage {
   readonly modalTitle: Locator;
   readonly modalCloseButton: Locator;
   readonly modalFeedbackBanner: Locator;
+  readonly modalStatusBox: Locator;
+  readonly voidOrderButton: Locator;
+  readonly voidConfirmDialog: Locator;
+  readonly voidConfirmCancelButton: Locator;
+  readonly voidConfirmSubmitButton: Locator;
 
   readonly clientInput: Locator;
   readonly clientSearchButton: Locator;
@@ -272,6 +298,20 @@ export class OrdersPage extends BasePage {
     this.modalTitle = this.modalDialog.locator('#order-form-modal-title');
     this.modalCloseButton = this.modalDialog.locator('button[aria-label="Close"]');
     this.modalFeedbackBanner = this.modalDialog.locator('[role="status"], [role="alert"]').first();
+    this.modalStatusBox = this.modalDialog.getByTestId('order-status-box');
+    this.voidOrderButton = this.modalDialog.getByRole('button', {
+      name: ordersData.orderStatusModal.voidButtonLabel,
+      exact: true,
+    });
+    this.voidConfirmDialog = page.locator('[role="dialog"][aria-labelledby="void-order-confirm-title"]');
+    this.voidConfirmCancelButton = this.voidConfirmDialog.getByRole('button', {
+      name: ordersData.orderStatusModal.cancelButtonLabel,
+      exact: true,
+    });
+    this.voidConfirmSubmitButton = this.voidConfirmDialog.getByRole('button', {
+      name: ordersData.orderStatusModal.voidButtonLabel,
+      exact: true,
+    });
 
     this.clientInput = this.modalDialog.locator('#order-client');
     this.clientSearchButton = this.modalDialog.getByRole('button', { name: ordersData.buttons.search, exact: true }).nth(0);
@@ -1111,7 +1151,7 @@ export class OrdersPage extends BasePage {
       `SELECT id, client_id, temp_id,
               to_char(start_date, 'YYYY-MM-DD') AS start_date,
               to_char(end_date, 'YYYY-MM-DD') AS end_date,
-              shift_option_id, start_time, end_time, certification, specialty, order_type_id
+              shift_option_id, start_time, end_time, certification, specialty, order_type_id, status
        FROM long_term_orders
        WHERE id = $1`,
       [id]
@@ -1689,14 +1729,17 @@ export class OrdersPage extends BasePage {
       this.apiJson('GET', '/api/admin/specialties?status=Active'),
       this.apiJson('GET', '/api/admin/order-types?category=LongTerm'),
     ]);
-    const clients = Array.isArray(clientsRes.data) ? clientsRes.data : clientsRes.data?.items || [];
-    const temps = Array.isArray(tempsRes.data) ? tempsRes.data : tempsRes.data?.items || [];
-    const shifts = Array.isArray(shiftsRes.data) ? shiftsRes.data : shiftsRes.data?.items || [];
-    const certs = Array.isArray(certsRes.data) ? certsRes.data : certsRes.data?.items || [];
-    const specs = Array.isArray(specsRes.data) ? specsRes.data : specsRes.data?.items || [];
-    const ltTypes = (Array.isArray(ltTypesRes.data) ? ltTypesRes.data : ltTypesRes.data?.items || []).filter(
-      (t: any) => !t.isHidden && t.status !== 'Hidden'
+    const byIdAsc = (a: any, b: any) => Number(a?.id ?? 0) - Number(b?.id ?? 0);
+    const clients = [...(Array.isArray(clientsRes.data) ? clientsRes.data : clientsRes.data?.items || [])].sort(
+      byIdAsc
     );
+    const temps = [...(Array.isArray(tempsRes.data) ? tempsRes.data : tempsRes.data?.items || [])].sort(byIdAsc);
+    const shifts = [...(Array.isArray(shiftsRes.data) ? shiftsRes.data : shiftsRes.data?.items || [])].sort(byIdAsc);
+    const certs = [...(Array.isArray(certsRes.data) ? certsRes.data : certsRes.data?.items || [])].sort(byIdAsc);
+    const specs = [...(Array.isArray(specsRes.data) ? specsRes.data : specsRes.data?.items || [])].sort(byIdAsc);
+    const ltTypes = (Array.isArray(ltTypesRes.data) ? ltTypesRes.data : ltTypesRes.data?.items || [])
+      .filter((t: any) => !t.isHidden && t.status !== 'Hidden')
+      .sort(byIdAsc);
 
     const activeClient = clients[0];
     const activeTemp = temps.find((t: any) => t.firstName && t.lastName) || temps[0];
@@ -2054,6 +2097,290 @@ export class OrdersPage extends BasePage {
          COUNT(*) FILTER (WHERE status = 'Open' AND temp_id IS NOT NULL)::int AS open_with_temp_mismatch,
          COUNT(*) FILTER (WHERE status = 'Filled' AND temp_id IS NULL)::int AS filled_without_temp_mismatch
        FROM orders`
+    );
+    return {
+      columnName: colInfo?.column_name || '',
+      dataType: colInfo?.data_type || '',
+      maxLength: Number(colInfo?.character_maximum_length || 0),
+      isNullable: colInfo?.is_nullable || '',
+      totalOrders: stats?.total_orders ?? 0,
+      nullCount: stats?.null_count ?? -1,
+      invalidCount: stats?.invalid_count ?? -1,
+      openWithTempMismatch: stats?.open_with_temp_mismatch ?? -1,
+      filledWithoutTempMismatch: stats?.filled_without_temp_mismatch ?? -1,
+    };
+  }
+
+  // ---------------------------------------------------------------------------
+  // Order Modal Status Box, Void Order & Long Term Status Helpers (CTMQ-107)
+  // ---------------------------------------------------------------------------
+
+  async getModalStatusBoxSnapshot(): Promise<ModalStatusBoxSnapshot> {
+    const count = await this.modalStatusBox.count();
+    if (count === 0) {
+      return {
+        visible: false,
+        text: '',
+        className: '',
+        fontWeight: 0,
+        inLowerHalf: false,
+        inRightHalf: false,
+      };
+    }
+    const visible = await this.modalStatusBox.isVisible();
+    if (!visible) {
+      return {
+        visible: false,
+        text: '',
+        className: '',
+        fontWeight: 0,
+        inLowerHalf: false,
+        inRightHalf: false,
+      };
+    }
+    return this.modalDialog.evaluate((dialog) => {
+      const box = dialog.querySelector('[data-testid="order-status-box"]') as HTMLElement | null;
+      if (!box) {
+        return {
+          visible: false,
+          text: '',
+          className: '',
+          fontWeight: 0,
+          inLowerHalf: false,
+          inRightHalf: false,
+        };
+      }
+      const dRect = dialog.getBoundingClientRect();
+      const bRect = box.getBoundingClientRect();
+      const cs = window.getComputedStyle(box);
+      return {
+        visible: true,
+        text: (box.textContent || '').trim(),
+        className: box.getAttribute('class') || '',
+        fontWeight: Number(cs.fontWeight) || 0,
+        inLowerHalf: bRect.top >= dRect.top + dRect.height * 0.5,
+        inRightHalf: bRect.left >= dRect.left + dRect.width * 0.4,
+      };
+    });
+  }
+
+  async submitEditAndCaptureUpdate(
+    kind: 'perDiem' | 'longTerm',
+    orderId: number | string,
+    action: OrderSaveAction
+  ): Promise<{ status: number; body: any }> {
+    const endpoint = kind === 'perDiem' ? `/api/orders/${orderId}` : `/api/long-term-orders/${orderId}`;
+    const responsePromise = this.page.waitForResponse(
+      (res) => res.url().includes(endpoint) && res.request().method() === 'PUT'
+    );
+    await this.clickSaveAction(action);
+    const res = await responsePromise;
+    let body: any = null;
+    try {
+      body = await res.json();
+    } catch {
+      body = null;
+    }
+    return { status: res.status(), body };
+  }
+
+  async clickVoidOrderAndCancel(): Promise<{ dialogText: string }> {
+    await this.voidOrderButton.click();
+    await this.voidConfirmDialog.waitFor({ state: 'visible', timeout: 8000 });
+    const dialogText = ((await this.voidConfirmDialog.textContent()) || '').trim();
+    await this.voidConfirmCancelButton.click();
+    await this.voidConfirmDialog.waitFor({ state: 'hidden', timeout: 8000 });
+    return { dialogText };
+  }
+
+  async clickVoidOrderAndConfirm(
+    kind: 'perDiem' | 'longTerm',
+    orderId: number | string
+  ): Promise<{ status: number; body: any }> {
+    const endpoint =
+      kind === 'perDiem' ? `/api/orders/${orderId}/void` : `/api/long-term-orders/${orderId}/void`;
+    await this.voidOrderButton.click();
+    await this.voidConfirmDialog.waitFor({ state: 'visible', timeout: 8000 });
+    const responsePromise = this.page.waitForResponse(
+      (res) => res.url().includes(endpoint) && res.request().method() === 'POST'
+    );
+    await this.voidConfirmSubmitButton.click();
+    const res = await responsePromise;
+    let body: any = null;
+    try {
+      body = await res.json();
+    } catch {
+      body = null;
+    }
+    await this.voidConfirmDialog.waitFor({ state: 'hidden', timeout: 8000 });
+    return { status: res.status(), body };
+  }
+
+  async getVoidedModalLockoutSnapshot(): Promise<VoidedModalLockoutSnapshot> {
+    const saveDoneDisabled = await this.getToolbarButton(ordersData.buttons.saveAndDone).isDisabled();
+    const saveNewDisabled = await this.getToolbarButton(ordersData.buttons.saveAndNew).isDisabled();
+    const saveCloneDisabled = await this.getToolbarButton(ordersData.buttons.saveAndClone).isDisabled();
+    const resetFormDisabled = await this.getToolbarButton(ordersData.buttons.resetForm).isDisabled();
+    const voidButtonCount = await this.voidOrderButton.count();
+    const closeButtonDisabled = await this.modalCloseButton.isDisabled();
+
+    const fieldChecks = await this.modalDialog.evaluate((dialog) => {
+      const inputs = Array.from(dialog.querySelectorAll('input, select, textarea')) as HTMLInputElement[];
+      const allInputsDisabled = inputs.length > 0 && inputs.every((el) => el.disabled);
+      const lookupButtons = Array.from(dialog.querySelectorAll('button')).filter((btn) =>
+        ['Search', 'Browse', 'Clear'].includes((btn.textContent || '').trim())
+      ) as HTMLButtonElement[];
+      const allLookupButtonsDisabled =
+        lookupButtons.length > 0 && lookupButtons.every((btn) => btn.disabled);
+      return { allInputsDisabled, allLookupButtonsDisabled };
+    });
+
+    return {
+      saveDoneDisabled,
+      saveNewDisabled,
+      saveCloneDisabled,
+      resetFormDisabled,
+      voidButtonCount,
+      closeButtonDisabled,
+      allInputsDisabled: fieldChecks.allInputsDisabled,
+      allLookupButtonsDisabled: fieldChecks.allLookupButtonsDisabled,
+    };
+  }
+
+  async voidLongTermOrderViaApi(orderId: number | string): Promise<{ status: number; data: any }> {
+    return this.apiJson('POST', `/api/long-term-orders/${orderId}/void`);
+  }
+
+  async getVoidEndpointsUnauthenticatedStatuses(
+    perDiemId: number | string = 1,
+    longTermId: number | string = 1
+  ): Promise<{ perDiemVoidStatus: number; longTermVoidStatus: number }> {
+    const origin = getStagingOrigin();
+    const [pdRes, ltRes] = await Promise.all([
+      fetch(`${origin}/api/orders/${perDiemId}/void`, { method: 'POST' }),
+      fetch(`${origin}/api/long-term-orders/${longTermId}/void`, { method: 'POST' }),
+    ]);
+    return {
+      perDiemVoidStatus: pdRes.status,
+      longTermVoidStatus: ltRes.status,
+    };
+  }
+
+  async getLongTermTableStateColSpans(emptyQuery: string): Promise<OrdersTableStateColSpanSnapshot> {
+    await this.gotoLongTermAndWaitForList();
+    const headerCount = await this.tableHeaders.count();
+
+    // 1. Loading state colSpan (delayed list GET)
+    let releaseLoading!: () => void;
+    const loadingGate = new Promise<void>((resolve) => {
+      releaseLoading = resolve;
+    });
+    const loadingHandler = async (route: any) => {
+      if (route.request().method() === 'GET' && !/\/api\/long-term-orders\/\d+/.test(route.request().url())) {
+        await loadingGate;
+        await route.continue();
+        return;
+      }
+      await route.continue();
+    };
+    await this.page.route('**/api/long-term-orders*', loadingHandler);
+    let loadingInfo = { text: '', colSpan: 0 };
+    try {
+      const navPromise = this.page.goto(ordersData.longTermRoute, { waitUntil: 'domcontentloaded' });
+      await this.ordersTable.locator('tbody td', { hasText: /Loading/i }).waitFor({
+        state: 'visible',
+        timeout: 10000,
+      });
+      loadingInfo = await this.ordersTable.evaluate((table) => {
+        const td = table.querySelector('tbody tr td');
+        return {
+          text: (td?.textContent || '').trim(),
+          colSpan: Number(td?.getAttribute('colspan') || 0),
+        };
+      });
+      releaseLoading();
+      await navPromise;
+      await this.waitForOrdersTableLoaded();
+    } finally {
+      releaseLoading();
+      await this.page.unroute('**/api/long-term-orders*', loadingHandler);
+    }
+
+    // 2. Empty state colSpan (non-matching search)
+    await this.searchLongTermOrders(emptyQuery);
+    const emptyInfo = await this.ordersTable.evaluate((table) => {
+      const td = table.querySelector('tbody tr td');
+      return {
+        text: (td?.textContent || '').trim(),
+        colSpan: Number(td?.getAttribute('colspan') || 0),
+      };
+    });
+
+    // 3. Error state colSpan (HTTP 500)
+    const errorHandler = async (route: any) => {
+      if (route.request().method() === 'GET' && !/\/api\/long-term-orders\/\d+/.test(route.request().url())) {
+        await route.fulfill({
+          status: 500,
+          contentType: 'application/json',
+          body: JSON.stringify({ message: 'Simulated long term orders 500' }),
+        });
+        return;
+      }
+      await route.continue();
+    };
+    await this.page.route('**/api/long-term-orders*', errorHandler);
+    let errorInfo = { text: '', colSpan: 0 };
+    try {
+      await this.searchInput.fill(`${emptyQuery}_err`);
+      await this.listSearchButton.click();
+      await this.tableErrorCell.waitFor({ state: 'visible', timeout: 10000 });
+      errorInfo = await this.ordersTable.evaluate((table) => {
+        const td = table.querySelector('tbody tr td');
+        return {
+          text: (td?.textContent || '').trim(),
+          colSpan: Number(td?.getAttribute('colspan') || 0),
+        };
+      });
+    } finally {
+      await this.page.unroute('**/api/long-term-orders*', errorHandler);
+    }
+
+    return {
+      headerCount,
+      loadingText: loadingInfo.text,
+      loadingColSpan: loadingInfo.colSpan,
+      emptyText: emptyInfo.text,
+      emptyColSpan: emptyInfo.colSpan,
+      errorText: errorInfo.text,
+      errorColSpan: errorInfo.colSpan,
+    };
+  }
+
+  async getLongTermStatusDbAudit(): Promise<OrderStatusDbAudit> {
+    const colInfo = await queryOne<{
+      column_name: string;
+      data_type: string;
+      character_maximum_length: number;
+      is_nullable: string;
+    }>(
+      `SELECT column_name, data_type, character_maximum_length, is_nullable
+       FROM information_schema.columns
+       WHERE table_schema = 'public' AND table_name = 'long_term_orders' AND column_name = 'status'`
+    );
+    const stats = await queryOne<{
+      total_orders: number;
+      null_count: number;
+      invalid_count: number;
+      open_with_temp_mismatch: number;
+      filled_without_temp_mismatch: number;
+    }>(
+      `SELECT
+         COUNT(*)::int AS total_orders,
+         COUNT(*) FILTER (WHERE status IS NULL)::int AS null_count,
+         COUNT(*) FILTER (WHERE status NOT IN ('Open', 'Filled', 'Voided'))::int AS invalid_count,
+         COUNT(*) FILTER (WHERE status = 'Open' AND temp_id IS NOT NULL)::int AS open_with_temp_mismatch,
+         COUNT(*) FILTER (WHERE status = 'Filled' AND temp_id IS NULL)::int AS filled_without_temp_mismatch
+       FROM long_term_orders`
     );
     return {
       columnName: colInfo?.column_name || '',

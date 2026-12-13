@@ -1,7 +1,7 @@
 import { test, expect } from '../../fixtures/customFixtures';
 import { ordersData } from '../../test-data/ordersData';
 
-test.describe('CTMQ-106 - Orders Status Column (Open, Filled, Voided) & Color-Coded Badges', () => {
+test.describe('CTMQ-106 - Orders Status Column (Open, Filled, Voided) & Color-Coded Badges', { tag: ['@module:orders'] }, () => {
   test('TC-01/TC-02 - Verify Status column placement, Open/Filled automatic assignment on create, badge colors & tooltips', async ({
     authenticatedOrdersPage,
     cleanup,

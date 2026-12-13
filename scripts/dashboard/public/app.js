@@ -150,15 +150,26 @@
     },
     {
       stage: 'VERIFY',
-      title: 'VERIFY & HEAL',
+      title: 'VERIFY, HEAL & GATE',
       steps: [
         { step: 'playwright-run', label: 'Playwright Suite', agent: 'script-agent' },
-        { step: 'rca-heal', label: 'RCA & Probe Heal', agent: 'script-agent' },
+        {
+          step: 'rca-heal',
+          label: 'RCA & Governor Heal',
+          agent: 'script-agent',
+          ragBadge: '🛡️ triage:analyze + check-diff'
+        },
         {
           step: 'corpus-sync',
-          label: 'RAG Index & Graph Sync',
+          label: 'RAG Index, Graph & Tags',
           agent: 'script-agent',
-          ragBadge: '🔄 3-Corpus + int8 Vectors'
+          ragBadge: '🔄 index:sync + tags:sync'
+        },
+        {
+          step: 'ctx-gate',
+          label: 'Fail-Closed Gate & Eval',
+          agent: 'script-agent',
+          ragBadge: '🚦 ctx:gate --with-eval'
         }
       ]
     },

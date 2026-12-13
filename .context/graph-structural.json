@@ -2,17 +2,17 @@
   "metadata": {
     "version": "1.0.0",
     "partition": "structural",
-    "generatedAt": "2026-12-13T06:56:03.589Z",
-    "totalNodes": 206,
-    "totalEdges": 445,
+    "generatedAt": "2026-12-13T08:02:01.537Z",
+    "totalNodes": 208,
+    "totalEdges": 450,
     "nodeCountsByType": {
       "page_object": 22,
       "route": 31,
       "util": 11,
       "test_data": 33,
       "fixture": 42,
-      "spec": 42,
-      "gotcha": 25
+      "spec": 43,
+      "gotcha": 26
     }
   },
   "nodes": {
@@ -153,8 +153,8 @@
       "file": "pages/OrdersPage.ts",
       "module": "orders",
       "chunkId": "pages/OrdersPage.ts#OrdersPage",
-      "startLine": 219,
-      "endLine": 2070
+      "startLine": 240,
+      "endLine": 2397
     },
     "page:pages/ReportsPage.ts": {
       "id": "page:pages/ReportsPage.ts",
@@ -1743,6 +1743,23 @@
         "tests/long-term-orders/ordersLongTermNavigation.spec.ts#TC-04_-_Unauthenticated_direct_access_to__orders_a"
       ]
     },
+    "spec:tests/orders/orderStatusAndVoid.spec.ts": {
+      "id": "spec:tests/orders/orderStatusAndVoid.spec.ts",
+      "type": "spec",
+      "name": "orderStatusAndVoid.spec.ts",
+      "file": "tests/orders/orderStatusAndVoid.spec.ts",
+      "module": "orders",
+      "testCount": 4,
+      "describes": [
+        "CTMQ-107 - Order Status (Open, Filled, Voided) Modal Box, List Column & Void Workflow"
+      ],
+      "chunkIds": [
+        "tests/orders/orderStatusAndVoid.spec.ts#TC-01_-_Verify_Long_Term_Order_automatic_status__O",
+        "tests/orders/orderStatusAndVoid.spec.ts#TC-02_-_Verify_bottom-right_bold_Status_Box_visibi",
+        "tests/orders/orderStatusAndVoid.spec.ts#TC-03_TC-04_-_Verify_Void_Order_cancel_confirm_wor",
+        "tests/orders/orderStatusAndVoid.spec.ts#TC-05_TC-06_-_Verify_Long_Term_colSpan_states__cas"
+      ]
+    },
     "spec:tests/orders/ordersList.spec.ts": {
       "id": "spec:tests/orders/ordersList.spec.ts",
       "type": "spec",
@@ -2394,16 +2411,27 @@
       "startLine": 297,
       "endLine": 310
     },
-    "gotcha:context_docs/app_gotchas.md#25_how_to_add_new_learnings_here": {
-      "id": "gotcha:context_docs/app_gotchas.md#25_how_to_add_new_learnings_here",
+    "gotcha:context_docs/app_gotchas.md#25_order_modal_status_box_nested_void_confirmation_dialog_ct": {
+      "id": "gotcha:context_docs/app_gotchas.md#25_order_modal_status_box_nested_void_confirmation_dialog_ct",
       "type": "gotcha",
-      "name": "25. How to Add New Learnings Here",
+      "name": "25. Order Modal Status Box & Nested Void Confirmation Dialog (`CTMQ-107`)",
       "file": "context_docs/app_gotchas.md",
-      "module": "general",
-      "chunkId": "context_docs/app_gotchas.md#25_how_to_add_new_learnings_here",
+      "module": "orders",
+      "chunkId": "context_docs/app_gotchas.md#25_order_modal_status_box_nested_void_confirmation_dialog_ct",
       "evidenceTier": "Active",
       "startLine": 311,
-      "endLine": 316
+      "endLine": 322
+    },
+    "gotcha:context_docs/app_gotchas.md#26_how_to_add_new_learnings_here": {
+      "id": "gotcha:context_docs/app_gotchas.md#26_how_to_add_new_learnings_here",
+      "type": "gotcha",
+      "name": "26. How to Add New Learnings Here",
+      "file": "context_docs/app_gotchas.md",
+      "module": "general",
+      "chunkId": "context_docs/app_gotchas.md#26_how_to_add_new_learnings_here",
+      "evidenceTier": "Active",
+      "startLine": 323,
+      "endLine": 328
     }
   },
   "edges": [
@@ -3171,6 +3199,11 @@
       "from": "page:pages/OrdersPage.ts",
       "relation": "has_gotcha",
       "to": "gotcha:context_docs/app_gotchas.md#24_orders_status_column_badges_parallel_worker_reusable_mast"
+    },
+    {
+      "from": "page:pages/OrdersPage.ts",
+      "relation": "has_gotcha",
+      "to": "gotcha:context_docs/app_gotchas.md#25_order_modal_status_box_nested_void_confirmation_dialog_ct"
     },
     {
       "from": "page:pages/OrdersPage.ts",
@@ -4323,6 +4356,26 @@
       "to": "fixture:cleanup"
     },
     {
+      "from": "spec:tests/orders/orderStatusAndVoid.spec.ts",
+      "relation": "imports_data",
+      "to": "data:test-data/ordersData.ts"
+    },
+    {
+      "from": "spec:tests/orders/orderStatusAndVoid.spec.ts",
+      "relation": "uses_fixture",
+      "to": "fixture:authenticatedLongTermPage"
+    },
+    {
+      "from": "spec:tests/orders/orderStatusAndVoid.spec.ts",
+      "relation": "uses_fixture",
+      "to": "fixture:authenticatedOrdersPage"
+    },
+    {
+      "from": "spec:tests/orders/orderStatusAndVoid.spec.ts",
+      "relation": "uses_fixture",
+      "to": "fixture:cleanup"
+    },
+    {
       "from": "spec:tests/reports/reportsNavigation.spec.ts",
       "relation": "imports_data",
       "to": "data:test-data/reportsNavData.ts"
@@ -5354,6 +5407,10 @@
         "to": "gotcha:context_docs/app_gotchas.md#24_orders_status_column_badges_parallel_worker_reusable_mast"
       },
       {
+        "relation": "has_gotcha",
+        "to": "gotcha:context_docs/app_gotchas.md#25_order_modal_status_box_nested_void_confirmation_dialog_ct"
+      },
+      {
         "relation": "imports_data",
         "to": "data:test-data/ordersData.ts"
       },
@@ -6346,6 +6403,24 @@
       {
         "relation": "imports_data",
         "to": "data:test-data/ordersData.ts"
+      },
+      {
+        "relation": "uses_fixture",
+        "to": "fixture:authenticatedOrdersPage"
+      },
+      {
+        "relation": "uses_fixture",
+        "to": "fixture:cleanup"
+      }
+    ],
+    "spec:tests/orders/orderStatusAndVoid.spec.ts": [
+      {
+        "relation": "imports_data",
+        "to": "data:test-data/ordersData.ts"
+      },
+      {
+        "relation": "uses_fixture",
+        "to": "fixture:authenticatedLongTermPage"
       },
       {
         "relation": "uses_fixture",
@@ -7690,6 +7765,12 @@
         "from": "page:pages/OrdersPage.ts"
       }
     ],
+    "gotcha:context_docs/app_gotchas.md#25_order_modal_status_box_nested_void_confirmation_dialog_ct": [
+      {
+        "relation": "has_gotcha",
+        "from": "page:pages/OrdersPage.ts"
+      }
+    ],
     "data:test-data/ordersData.ts": [
       {
         "relation": "imports_data",
@@ -7718,6 +7799,10 @@
       {
         "relation": "imports_data",
         "from": "spec:tests/orders/ordersStatus.spec.ts"
+      },
+      {
+        "relation": "imports_data",
+        "from": "spec:tests/orders/orderStatusAndVoid.spec.ts"
       }
     ],
     "util:utils/envConfig.ts": [
@@ -8036,6 +8121,10 @@
       {
         "relation": "uses_fixture",
         "from": "spec:tests/orders/ordersStatus.spec.ts"
+      },
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/orders/orderStatusAndVoid.spec.ts"
       },
       {
         "relation": "uses_fixture",
@@ -8584,6 +8673,10 @@
       {
         "relation": "uses_fixture",
         "from": "spec:tests/long-term-orders/longTermNewModal.spec.ts"
+      },
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/orders/orderStatusAndVoid.spec.ts"
       }
     ],
     "data:test-data/ordersNavData.ts": [
@@ -8608,6 +8701,10 @@
       {
         "relation": "uses_fixture",
         "from": "spec:tests/orders/ordersStatus.spec.ts"
+      },
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/orders/orderStatusAndVoid.spec.ts"
       }
     ],
     "data:test-data/reportsNavData.ts": [

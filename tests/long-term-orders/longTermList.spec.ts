@@ -1,7 +1,7 @@
 import { test, expect } from '../../fixtures/customFixtures';
 import { ordersData } from '../../test-data/ordersData';
 
-test.describe('CTMQ-105 - Long Term Orders Paginated List, Descending ID, Search & Edit Modal', () => {
+test.describe('CTMQ-105 - Long Term Orders Paginated List, Descending ID, Search & Edit Modal', { tag: ['@module:long-term'] }, () => {
   test.describe.configure({ mode: 'serial' });
 
   test('TC-01/TC-02 - Verify Long Term list layout, 9 columns, MM/DD/YYYY dates, unassigned Temp, blue ID links DESC & auto-refresh on create', async ({

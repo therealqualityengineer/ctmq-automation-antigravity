@@ -308,7 +308,19 @@ This living register records practical DOM quirks, timing workarounds, locator p
 
 ---
 
-## 25. How to Add New Learnings Here
+## 25. Order Modal Status Box & Nested Void Confirmation Dialog (`CTMQ-107`)
+- **Symptom / Quirk**:
+  1. Clicking **Void Order** inside `Edit Order #<id>` or `Edit Long Term Order #<id>` renders the confirmation modal (`role="dialog"`, `aria-labelledby="void-order-confirm-title"`) **nested inside** the outer `OrderFormModal` (`role="dialog"`, `aria-labelledby="order-form-modal-title"`). Using `page.getByRole('dialog').filter({ hasText: /Confirm Void/i })` triggers a Playwright strict-mode violation matching both the outer and inner dialogs.
+  2. In `OrderFormModal`, the saved-order bottom-right bold status box exposes `data-testid="order-status-box"` (`Status: Open` amber, `Status: Filled` emerald, `Status: Voided` red) when `editingOrderId !== null`, and is removed from the DOM in Create mode and after `Save & New` / `Save & Clone`. On a `Voided` order, `Void Order` is removed from the DOM (`count === 0`) and all save/reset/lookup buttons plus form inputs are `disabled`, while `Close` remains enabled.
+  3. `OrdersPage.getReusableActiveLongTermMasterData()` previously did not sort fetched active records by `id ASC` (unlike `getReusableActivePerDiemMasterData()`), risking parallel-worker collisions with transient newly-seeded records.
+- **Solution**:
+  - Target the Void confirmation dialog uniquely via `page.locator('[role="dialog"][aria-labelledby="void-order-confirm-title"]')` (`OrdersPage.voidConfirmDialog`) and the bottom-right status box via `this.modalDialog.getByTestId('order-status-box')` (`OrdersPage.modalStatusBox`).
+  - Sort all master arrays by `id ASC` in `OrdersPage.getReusableActiveLongTermMasterData()`.
+- **Reference Probe**: [scratch/probe-ctmq107-manual.ts](file:///Users/arunramalingam/Documents/GitHub/ctmq-automation-antigravity/scratch/probe-ctmq107-manual.ts)
+
+---
+
+## 26. How to Add New Learnings Here
 When you complete RCA on a failed test or discover an application quirk:
 1. Provide a clear **Symptom / Quirk** description.
 2. Provide the verified **Solution / Workaround** implemented in Page Objects or fixtures.
