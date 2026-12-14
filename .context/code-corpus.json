@@ -1,19 +1,19 @@
 {
   "metadata": {
     "corpusName": "code",
-    "generatedAt": "2026-12-13T08:02:00.986Z",
+    "generatedAt": "2026-12-13T09:13:30.048Z",
     "generator": "AST Symbol Chunker v2.0 (Phase 5.2)",
-    "totalFilesScanned": 112,
-    "totalChunks": 1270,
+    "totalFilesScanned": 113,
+    "totalChunks": 1272,
     "redactions": 0,
     "stats": {
       "pageObjects": 22,
       "methods": 615,
-      "tests": 446,
+      "tests": 448,
       "testData": 65,
       "fixtures": 42,
       "utils": 80,
-      "filesProcessed": 112
+      "filesProcessed": 113
     }
   },
   "chunks": [
@@ -17607,6 +17607,40 @@
       "contentHash": "74e22eb39df21e82"
     },
     {
+      "id": "tests/long-term-orders/longTermStatusParity.spec.ts#TC-01_-_Verify__long-term_10-column_placement__O_F",
+      "file": "tests/long-term-orders/longTermStatusParity.spec.ts",
+      "kind": "test",
+      "parent": "CTMQ-108 - Long Term Order Status Parity (O/F/V Badges, Column Placement & Popup Status)",
+      "name": "TC-01 - Verify /long-term 10-column placement, O/F/V pill badges with title & aria-label, layout & /orders parity",
+      "startLine": 8,
+      "endLine": 175,
+      "fixtures": [
+        "authenticatedLongTermPage",
+        "cleanup"
+      ],
+      "locatorsUsed": [],
+      "code": "test('TC-01 - Verify /long-term 10-column placement, O/F/V pill badges with title & aria-label, layout & /orders parity', async ({\n      authenticatedLongTermPage,\n      cleanup,\n    }) => {\n      const ltMaster = await authenticatedLongTermPage.getReusableActiveLongTermMasterData();\n      const pdMaster = await authenticatedLongTermPage.getReusableActivePerDiemMasterData();\n\n      // Seed deterministic Open, Filled, and Voided Long Term orders via API\n      const ltOpenRes = await authenticatedLongTermPage.createLongTermOrderViaApi({\n        clientId: ltMaster.clientId,\n        tempId: null,\n        startDate: ordersData.orderStatusModal.sampleDates.ltOpenStart,\n        endDate: ordersData.orderStatusModal.sampleDates.ltOpenEnd,\n        shiftOptionId: ltMaster.shiftId,\n        startTime: ltMaster.shiftStart24h,\n        endTime: ltMaster.shiftEnd24h,\n        certification: ltMaster.certName,\n        specialty: ltMaster.specName,\n        orderTypeId: ltMaster.defaultLongTermOrderTypeId,\n      });\n      expect(ltOpenRes.status).toBe(201);\n      const ltOpenId = Number(ltOpenRes.data.id);\n      cleanup.trackLongTermOrder(ltOpenId);\n\n      const ltFilledRes = await authenticatedLongTermPage.createLongTermOrderViaApi({\n        clientId: ltMaster.clientId,\n        tempId: ltMaster.tempId,\n        startDate: ordersData.orderStatusModal.sampleDates.ltFilledStart,\n        endDate: ordersData.orderStatusModal.sampleDates.ltFilledEnd,\n        shiftOptionId: ltMaster.shiftId,\n        startTime: ltMaster.shiftStart24h,\n        endTime: ltMaster.shiftEnd24h,\n        certification: ltMaster.certName,\n        specialty: ltMaster.specName,\n        orderTypeId: ltMaster.defaultLongTermOrderTypeId,\n      });\n      expect(ltFilledRes.status).toBe(201);\n      const ltFilledId = Number(ltFilledRes.data.id);\n      cleanup.trackLongTermOrder(ltFilledId);\n\n      const ltVoidSourceRes = await authenticatedLongTermPage.createLongTermOrderViaApi({\n        clientId: ltMaster.clientId,\n        tempId: null,\n        startDate: ordersData.orderStatusModal.sampleDates.ltOpenStart,\n        endDate: ordersData.orderStatusModal.sampleDates.ltOpenEnd,\n        shiftOptionId: ltMaster.shiftId,\n        startTime: ltMaster.shiftStart24h,\n        endTime: ltMaster.shiftEnd24h,\n        certification: ltMaster.certName,\n        specialty: ltMaster.specName,\n        orderTypeId: ltMaster.defaultLongTermOrderTypeId,\n      });\n      expect(ltVoidSourceRes.status).toBe(201);\n      const ltVoidedId = Number(ltVoidSourceRes.data.id);\n      cleanup.trackLongTermOrder(ltVoidedId);\n      const ltVoidRes = await authenticatedLongTermPage.voidLongTermOrderViaApi(ltVoidedId);\n      expect(ltVoidRes.status).toBe(200);\n      expect(ltVoidRes.data?.status).toBe('Voided');\n\n      // Seed matching Open, Filled, and Voided Per Diem orders to verify 1-to-1 /orders badge parity\n      const pdOpenRes = await authenticatedLongTermPage.createOrderViaApi({\n        clientId: pdMaster.clientId,\n        tempId: null,\n        jobDate: ordersData.orderStatusModal.sampleDates.pdOpenDate,\n        shiftOptionId: pdMaster.shiftId,\n        startTime: pdMaster.shiftStart24h,\n        endTime: pdMaster.shiftEnd24h,\n        certification: pdMaster.certName,\n        specialty: pdMaster.specName,\n        orderTypeId: pdMaster.defaultPerDiemOrderTypeId,\n      });\n      expect(pdOpenRes.status).toBe(201);\n      const pdOpenId = Number(pdOpenRes.data.id);\n      cleanup.trackOrder(pdOpenId);\n\n      const pdFilledRes = await authenticatedLongTermPage.createOrderViaApi({\n        clientId: pdMaster.clientId,\n        tempId: pdMaster.tempId,\n        jobDate: ordersData.orderStatusModal.sampleDates.pdOpenDate,\n        shiftOptionId: pdMaster.shiftId,\n        startTime: pdMaster.shiftStart24h,\n        endTime: pdMaster.shiftEnd24h,\n        certification: pdMaster.certName,\n        specialty: pdMaster.specName,\n        orderTypeId: pdMaster.defaultPerDiemOrderTypeId,\n      });\n      expect(pdFilledRes.status).toBe(201);\n      const pdFilledId = Number(pdFilledRes.data.id);\n      cleanup.trackOrder(pdFilledId);\n\n      const pdVoidSourceRes = await authenticatedLongTermPage.createOrderViaApi({\n        clientId: pdMaster.clientId,\n        tempId: null,\n        jobDate: ordersData.orderStatusModal.sampleDates.pdOpenDate,\n        shiftOptionId: pdMaster.shiftId,\n        startTime: pdMaster.shiftStart24h,\n        endTime: pdMaster.shiftEnd24h,\n        certification: pdMaster.certName,\n        specialty: pdMaster.specName,\n        orderTypeId: pdMaster.defaultPerDiemOrderTypeId,\n      });\n      expect(pdVoidSourceRes.status).toBe(201);\n      const pdVoidedId = Number(pdVoidSourceRes.data.id);\n      cleanup.trackOrder(pdVoidedId);\n      const pdVoidRes = await authenticatedLongTermPage.voidOrderViaApi(pdVoidedId);\n      expect(pdVoidRes.status).toBe(200);\n\n      // 1. Inspect /long-term exact 10-column placement & layout\n      await authenticatedLongTermPage.gotoLongTermAndWaitForList();\n      const layout = await authenticatedLongTermPage.getOrdersListLayoutSnapshot();\n      expect(layout.headers).toEqual([...ordersData.longTermList.expectedColumnsWithStatus]);\n      expect(layout.headers.indexOf(ordersData.statusColumn.headerName)).toBe(\n        layout.headers.indexOf(ordersData.statusColumn.longTermPlacedAfterHeader) + 1\n      );\n      expect(layout.headers.indexOf(ordersData.statusColumn.longTermPlacedBeforeHeader)).toBe(\n        layout.headers.indexOf(ordersData.statusColumn.headerName) + 1\n      );\n      expect(layout.asideCount).toBe(0);\n      expect(layout.tableWrapperHasOverflowXAuto).toBe(true);\n      expect(layout.paginationText).toMatch(/^Page 1 of \\d+ \\(\\d+ total\\)$/);\n      expect(await authenticatedLongTermPage.getOrdersFilterSelectCount()).toBe(0);\n      await expect(authenticatedLongTermPage.newButton).toBeVisible();\n      await expect(authenticatedLongTermPage.searchInput).toHaveAttribute(\n        'placeholder',\n        ordersData.longTermList.searchPlaceholderPattern\n      );\n\n      // 2. Verify all 3 compact O/F/V pill badges (text, pill styling, title & aria-label) on /long-term\n      const ltBadgeTargets = [\n        { status: 'Open' as const, orderId: ltOpenId },\n        { status: 'Filled' as const, orderId: ltFilledId },\n        { status: 'Voided' as const, orderId: ltVoidedId },\n      ];\n      const ltBadgesByStatus: Record<string, Awaited<ReturnType<typeof authenticatedLongTermPage.getOrderStatusBadge>>> = {};\n\n      for (const target of ltBadgeTargets) {\n        const expected = ordersData.statusColumn.badges[target.status];\n        const badge = await authenticatedLongTermPage.getOrderStatusBadge(target.orderId);\n        expect(badge.found, `/long-term row #${target.orderId} (${target.status}) should be visible`).toBe(true);\n        expect(badge.statusColumnIndex).toBe(1);\n        expect(badge.tagName).toBe(ordersData.statusColumn.badgeTagName);\n        expect(badge.text).toBe(expected.code);\n        expect(badge.title).toBe(expected.tooltip);\n        expect(badge.ariaLabel).toBe(expected.tooltip);\n        expect(badge.className).toContain(ordersData.statusColumn.pillClass);\n        expect(badge.className).toContain(expected.bgClass);\n        expect(badge.className).toContain(expected.textClass);\n        ltBadgesByStatus[target.status] = badge;\n      }\n\n      // 3. Verify 1-to-1 pill badge rendering parity with /orders\n      await authenticatedLongTermPage.gotoOrdersAndWaitForList();\n      const pdBadgeTargets = [\n        { status: 'Open' as const, orderId: pdOpenId },\n        { status: 'Filled' as const, orderId: pdFilledId },\n        { status: 'Voided' as const, orderId: pdVoidedId },\n      ];\n      for (const target of pdBadgeTargets) {\n        const pdBadge = await authenticatedLongTermPage.getOrderStatusBadge(target.orderId);\n        const ltBadge = ltBadgesByStatus[target.status];\n        expect(pdBadge.found, `/orders row #${target.orderId} (${target.status}) should be visible`).toBe(true);\n        expect(ltBadge.tagName).toBe(pdBadge.tagName);\n        expect(ltBadge.text).toBe(pdBadge.text);\n        expect(ltBadge.title).toBe(pdBadge.title);\n        expect(ltBadge.ariaLabel).toBe(pdBadge.ariaLabel);\n        expect(ltBadge.className).toBe(pdBadge.className);\n      }\n    })",
+      "corpus": "code",
+      "contentHash": "ceeed62837f21adf"
+    },
+    {
+      "id": "tests/long-term-orders/longTermStatusParity.spec.ts#TC-02_TC-03_-_Verify__long-term_modal_status_box__",
+      "file": "tests/long-term-orders/longTermStatusParity.spec.ts",
+      "kind": "test",
+      "parent": "CTMQ-108 - Long Term Order Status Parity (O/F/V Badges, Column Placement & Popup Status)",
+      "name": "TC-02/TC-03 - Verify /long-term modal status box & compact O/F/V badge sync across Open <-> Filled edits and Void Order lockout",
+      "startLine": 177,
+      "endLine": 324,
+      "fixtures": [
+        "authenticatedLongTermPage",
+        "cleanup"
+      ],
+      "locatorsUsed": [],
+      "code": "test('TC-02/TC-03 - Verify /long-term modal status box & compact O/F/V badge sync across Open <-> Filled edits and Void Order lockout', async ({\n      authenticatedLongTermPage,\n      cleanup,\n    }) => {\n      const master = await authenticatedLongTermPage.getReusableActiveLongTermMasterData();\n\n      // Seed Open & Filled Long Term orders via API\n      const openCreated = await authenticatedLongTermPage.createLongTermOrderViaApi({\n        clientId: master.clientId,\n        tempId: null,\n        startDate: ordersData.orderStatusModal.sampleDates.ltOpenStart,\n        endDate: ordersData.orderStatusModal.sampleDates.ltOpenEnd,\n        shiftOptionId: master.shiftId,\n        startTime: master.shiftStart24h,\n        endTime: master.shiftEnd24h,\n        certification: master.certName,\n        specialty: master.specName,\n        orderTypeId: master.defaultLongTermOrderTypeId,\n      });\n      expect(openCreated.status).toBe(201);\n      expect(openCreated.data?.status).toBe('Open');\n      const openOrderId = Number(openCreated.data.id);\n      cleanup.trackLongTermOrder(openOrderId);\n\n      const filledCreated = await authenticatedLongTermPage.createLongTermOrderViaApi({\n        clientId: master.clientId,\n        tempId: master.tempId,\n        startDate: ordersData.orderStatusModal.sampleDates.ltFilledStart,\n        endDate: ordersData.orderStatusModal.sampleDates.ltFilledEnd,\n        shiftOptionId: master.shiftId,\n        startTime: master.shiftStart24h,\n        endTime: master.shiftEnd24h,\n        certification: master.certName,\n        specialty: master.specName,\n        orderTypeId: master.defaultLongTermOrderTypeId,\n      });\n      expect(filledCreated.status).toBe(201);\n      expect(filledCreated.data?.status).toBe('Filled');\n      const filledOrderId = Number(filledCreated.data.id);\n      cleanup.trackLongTermOrder(filledOrderId);\n\n      await authenticatedLongTermPage.gotoLongTermAndWaitForList();\n\n      // Verify Create mode hides the bottom-right saved-order status box\n      await authenticatedLongTermPage.openNewLongTermOrderModal();\n      const createBox = await authenticatedLongTermPage.getModalStatusBoxSnapshot();\n      expect(createBox.visible).toBe(false);\n      await authenticatedLongTermPage.closeModal();\n\n      // Verify initial Open & Filled modal status boxes in a loop\n      const initialChecks = [\n        { orderId: openOrderId, status: 'Open' as const },\n        { orderId: filledOrderId, status: 'Filled' as const },\n      ];\n      for (const item of initialChecks) {\n        await authenticatedLongTermPage.openEditLongTermOrderModalById(item.orderId);\n        const box = await authenticatedLongTermPage.getModalStatusBoxSnapshot();\n        expect(box.visible).toBe(true);\n        expect(box.text).toBe(ordersData.orderStatusModal.boxText[item.status]);\n        expect(box.text).not.toContain(ordersData.orderStatusModal.forbiddenOpenText);\n        expect(box.fontWeight).toBeGreaterThanOrEqual(700);\n        expect(box.inLowerHalf).toBe(true);\n        expect(box.inRightHalf).toBe(true);\n        await authenticatedLongTermPage.closeModal();\n      }\n\n      // Transition 1: Open -> Filled (assign Active Temp & save)\n      await authenticatedLongTermPage.openEditLongTermOrderModalById(openOrderId);\n      await authenticatedLongTermPage.searchTemp(master.tempFullName);\n      await authenticatedLongTermPage.selectTempMatch(master.tempFullName);\n      const toFilled = await authenticatedLongTermPage.submitEditAndCaptureUpdate(\n        'longTerm',\n        openOrderId,\n        ordersData.buttons.saveAndDone\n      );\n      expect(toFilled.status).toBe(200);\n      expect(toFilled.body?.status).toBe('Filled');\n      await expect(authenticatedLongTermPage.modalDialog).toBeHidden();\n\n      const filledBadge = await authenticatedLongTermPage.getOrderStatusBadge(openOrderId);\n      expect(filledBadge.text).toBe(ordersData.statusColumn.badges.Filled.code);\n      expect(filledBadge.title).toBe(ordersData.statusColumn.badges.Filled.tooltip);\n      expect(filledBadge.ariaLabel).toBe(ordersData.statusColumn.badges.Filled.tooltip);\n      expect(filledBadge.className).toContain(ordersData.statusColumn.badges.Filled.bgClass);\n      expect(filledBadge.className).toContain(ordersData.statusColumn.badges.Filled.textClass);\n\n      // Re-open to verify modal status box updated to Status: Filled, then Transition 2: Filled -> Open (clear Temp)\n      await authenticatedLongTermPage.openEditLongTermOrderModalById(openOrderId);\n      const boxAfterFilled = await authenticatedLongTermPage.getModalStatusBoxSnapshot();\n      expect(boxAfterFilled.visible).toBe(true);\n      expect(boxAfterFilled.text).toBe(ordersData.orderStatusModal.boxText.Filled);\n      expect(boxAfterFilled.fontWeight).toBeGreaterThanOrEqual(700);\n\n      await authenticatedLongTermPage.clearTemp();\n      const toOpen = await authenticatedLongTermPage.submitEditAndCaptureUpdate(\n        'longTerm',\n        openOrderId,\n        ordersData.buttons.saveAndDone\n      );\n      expect(toOpen.status).toBe(200);\n      expect(toOpen.body?.status).toBe('Open');\n      await expect(authenticatedLongTermPage.modalDialog).toBeHidden();\n\n      const openBadge = await authenticatedLongTermPage.getOrderStatusBadge(openOrderId);\n      expect(openBadge.text).toBe(ordersData.statusColumn.badges.Open.code);\n      expect(openBadge.title).toBe(ordersData.statusColumn.badges.Open.tooltip);\n      expect(openBadge.ariaLabel).toBe(ordersData.statusColumn.badges.Open.tooltip);\n      expect(openBadge.className).toContain(ordersData.statusColumn.badges.Open.bgClass);\n      expect(openBadge.className).toContain(ordersData.statusColumn.badges.Open.textClass);\n\n      // Re-open to verify modal status box reverted to Status: Open, then Transition 3: Void Order\n      await authenticatedLongTermPage.openEditLongTermOrderModalById(openOrderId);\n      const boxAfterOpen = await authenticatedLongTermPage.getModalStatusBoxSnapshot();\n      expect(boxAfterOpen.visible).toBe(true);\n      expect(boxAfterOpen.text).toBe(ordersData.orderStatusModal.boxText.Open);\n\n      const voidResult = await authenticatedLongTermPage.clickVoidOrderAndConfirm('longTerm', openOrderId);\n      expect(voidResult.status).toBe(200);\n      expect(voidResult.body?.status).toBe('Voided');\n\n      const boxAfterVoid = await authenticatedLongTermPage.getModalStatusBoxSnapshot();\n      expect(boxAfterVoid.visible).toBe(true);\n      expect(boxAfterVoid.text).toBe(ordersData.orderStatusModal.boxText.Voided);\n      expect(boxAfterVoid.fontWeight).toBeGreaterThanOrEqual(700);\n      expect(boxAfterVoid.className).toContain(ordersData.orderStatusModal.boxClasses.Voided.bg);\n      expect(boxAfterVoid.className).toContain(ordersData.orderStatusModal.boxClasses.Voided.text);\n\n      const lockout = await authenticatedLongTermPage.getVoidedModalLockoutSnapshot();\n      expect(lockout.saveDoneDisabled).toBe(true);\n      expect(lockout.saveNewDisabled).toBe(true);\n      expect(lockout.saveCloneDisabled).toBe(true);\n      expect(lockout.resetFormDisabled).toBe(true);\n      expect(lockout.allInputsDisabled).toBe(true);\n      expect(lockout.voidButtonCount).toBe(0);\n      expect(lockout.closeButtonDisabled).toBe(false);\n\n      await authenticatedLongTermPage.closeModal();\n\n      // Verify refreshed /long-term table row renders red V badge with title & aria-label=\"Voided\" and DB persists Voided\n      const voidedBadge = await authenticatedLongTermPage.getOrderStatusBadge(openOrderId);\n      expect(voidedBadge.found).toBe(true);\n      expect(voidedBadge.text).toBe(ordersData.statusColumn.badges.Voided.code);\n      expect(voidedBadge.title).toBe(ordersData.statusColumn.badges.Voided.tooltip);\n      expect(voidedBadge.ariaLabel).toBe(ordersData.statusColumn.badges.Voided.tooltip);\n      expect(voidedBadge.className).toContain(ordersData.statusColumn.badges.Voided.bgClass);\n      expect(voidedBadge.className).toContain(ordersData.statusColumn.badges.Voided.textClass);\n      expect((await authenticatedLongTermPage.getLongTermOrderFromDb(openOrderId))?.status).toBe('Voided');\n    })",
+      "corpus": "code",
+      "contentHash": "57d1bcf29ff9217b"
+    },
+    {
       "id": "tests/long-term-orders/ordersLongTermNavigation.spec.ts#TC-01_-_Primary_navigation_tab_order__styling_pari",
       "file": "tests/long-term-orders/ordersLongTermNavigation.spec.ts",
       "kind": "test",
@@ -22055,7 +22089,7 @@
       "parent": "const",
       "name": "ordersData",
       "startLine": 57,
-      "endLine": 591,
+      "endLine": 607,
       "properties": [
         "route",
         "longTermRoute",
@@ -22091,8 +22125,8 @@
       "kind": "data",
       "parent": "const",
       "name": "unique",
-      "startLine": 396,
-      "endLine": 396,
+      "startLine": 412,
+      "endLine": 412,
       "properties": [],
       "signature": "const unique ()",
       "code": "const unique = `${Date.now().toString().slice(-5)}${Math.floor(10 + Math.random() * 89)}`;",
@@ -22105,8 +22139,8 @@
       "kind": "data",
       "parent": "const",
       "name": "validBase",
-      "startLine": 400,
-      "endLine": 410,
+      "startLine": 416,
+      "endLine": 426,
       "properties": [
         "clientId",
         "tempId",
@@ -22129,8 +22163,8 @@
       "kind": "data",
       "parent": "const",
       "name": "validBase",
-      "startLine": 505,
-      "endLine": 516,
+      "startLine": 521,
+      "endLine": 532,
       "properties": [
         "clientId",
         "tempId",

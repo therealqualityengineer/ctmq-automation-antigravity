@@ -320,7 +320,18 @@ This living register records practical DOM quirks, timing workarounds, locator p
 
 ---
 
-## 26. How to Add New Learnings Here
+## 26. Long Term Order Status Parity & Badge Accessibility Attributes (`CTMQ-108`)
+- **Symptom / Quirk**:
+  1. Both `/long-term` and `/orders` render compact `O` / `F` / `V` status pills inside `td:nth-child(2) > span` using the exact same shared classes (`rounded-full`, `bg-green-100 text-green-700`, `bg-blue-100 text-blue-700`, `bg-red-100 text-red-700`) and expose **both** `title` and `aria-label` (`Open`, `Filled`, `Voided`). Checking only `title` misses accessibility regressions on `aria-label`.
+  2. When testing the nested Void confirmation modal (`role="dialog"`, `aria-labelledby="void-order-confirm-title"`), `page.getByRole('dialog').last().waitFor({ state: 'hidden' })` hangs after closing the confirmation dialog because `.last()` immediately re-resolves to the still-open outer `Edit Long Term Order #<id>` dialog.
+- **Solution**:
+  - Use `OrdersPage.getOrderStatusBadge(orderId)` and assert both `badge.title` and `badge.ariaLabel` alongside `tagName === 'SPAN'`, `rounded-full`, and color classes (`bgClass`, `textClass`), reusing `ordersData.statusColumn.badges` and `ordersData.longTermList.expectedColumnsWithStatus`.
+  - Always scope Void confirmation visibility/hidden waits to `OrdersPage.voidConfirmDialog` (`[role="dialog"][aria-labelledby="void-order-confirm-title"]`) or `page.getByRole('dialog', { name: /Confirm Void/i })`.
+- **Reference Probe**: [scratch/probe-ctmq108-manual.ts](file:///Users/arunramalingam/Documents/GitHub/ctmq-automation-antigravity/scratch/probe-ctmq108-manual.ts)
+
+---
+
+## 27. How to Add New Learnings Here
 When you complete RCA on a failed test or discover an application quirk:
 1. Provide a clear **Symptom / Quirk** description.
 2. Provide the verified **Solution / Workaround** implemented in Page Objects or fixtures.

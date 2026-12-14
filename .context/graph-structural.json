@@ -2,17 +2,17 @@
   "metadata": {
     "version": "1.0.0",
     "partition": "structural",
-    "generatedAt": "2026-12-13T08:02:01.537Z",
-    "totalNodes": 208,
-    "totalEdges": 450,
+    "generatedAt": "2026-12-13T09:13:31.624Z",
+    "totalNodes": 210,
+    "totalEdges": 454,
     "nodeCountsByType": {
       "page_object": 22,
       "route": 31,
       "util": 11,
       "test_data": 33,
       "fixture": 42,
-      "spec": 43,
-      "gotcha": 26
+      "spec": 44,
+      "gotcha": 27
     }
   },
   "nodes": {
@@ -1726,6 +1726,21 @@
         "tests/long-term-orders/longTermNewModal.spec.ts#TC-07_-_Verify_POST__api_long-term-orders_401_auth"
       ]
     },
+    "spec:tests/long-term-orders/longTermStatusParity.spec.ts": {
+      "id": "spec:tests/long-term-orders/longTermStatusParity.spec.ts",
+      "type": "spec",
+      "name": "longTermStatusParity.spec.ts",
+      "file": "tests/long-term-orders/longTermStatusParity.spec.ts",
+      "module": "long-term-orders",
+      "testCount": 2,
+      "describes": [
+        "CTMQ-108 - Long Term Order Status Parity (O/F/V Badges, Column Placement & Popup Status)"
+      ],
+      "chunkIds": [
+        "tests/long-term-orders/longTermStatusParity.spec.ts#TC-01_-_Verify__long-term_10-column_placement__O_F",
+        "tests/long-term-orders/longTermStatusParity.spec.ts#TC-02_TC-03_-_Verify__long-term_modal_status_box__"
+      ]
+    },
     "spec:tests/long-term-orders/ordersLongTermNavigation.spec.ts": {
       "id": "spec:tests/long-term-orders/ordersLongTermNavigation.spec.ts",
       "type": "spec",
@@ -2422,16 +2437,27 @@
       "startLine": 311,
       "endLine": 322
     },
-    "gotcha:context_docs/app_gotchas.md#26_how_to_add_new_learnings_here": {
-      "id": "gotcha:context_docs/app_gotchas.md#26_how_to_add_new_learnings_here",
+    "gotcha:context_docs/app_gotchas.md#26_long_term_order_status_parity_badge_accessibility_attribu": {
+      "id": "gotcha:context_docs/app_gotchas.md#26_long_term_order_status_parity_badge_accessibility_attribu",
       "type": "gotcha",
-      "name": "26. How to Add New Learnings Here",
+      "name": "26. Long Term Order Status Parity & Badge Accessibility Attributes (`CTMQ-108`)",
       "file": "context_docs/app_gotchas.md",
-      "module": "general",
-      "chunkId": "context_docs/app_gotchas.md#26_how_to_add_new_learnings_here",
+      "module": "long-term",
+      "chunkId": "context_docs/app_gotchas.md#26_long_term_order_status_parity_badge_accessibility_attribu",
       "evidenceTier": "Active",
       "startLine": 323,
-      "endLine": 328
+      "endLine": 333
+    },
+    "gotcha:context_docs/app_gotchas.md#27_how_to_add_new_learnings_here": {
+      "id": "gotcha:context_docs/app_gotchas.md#27_how_to_add_new_learnings_here",
+      "type": "gotcha",
+      "name": "27. How to Add New Learnings Here",
+      "file": "context_docs/app_gotchas.md",
+      "module": "general",
+      "chunkId": "context_docs/app_gotchas.md#27_how_to_add_new_learnings_here",
+      "evidenceTier": "Active",
+      "startLine": 334,
+      "endLine": 339
     }
   },
   "edges": [
@@ -3204,6 +3230,11 @@
       "from": "page:pages/OrdersPage.ts",
       "relation": "has_gotcha",
       "to": "gotcha:context_docs/app_gotchas.md#25_order_modal_status_box_nested_void_confirmation_dialog_ct"
+    },
+    {
+      "from": "page:pages/OrdersPage.ts",
+      "relation": "has_gotcha",
+      "to": "gotcha:context_docs/app_gotchas.md#26_long_term_order_status_parity_badge_accessibility_attribu"
     },
     {
       "from": "page:pages/OrdersPage.ts",
@@ -4277,6 +4308,21 @@
     },
     {
       "from": "spec:tests/long-term-orders/longTermNewModal.spec.ts",
+      "relation": "uses_fixture",
+      "to": "fixture:cleanup"
+    },
+    {
+      "from": "spec:tests/long-term-orders/longTermStatusParity.spec.ts",
+      "relation": "imports_data",
+      "to": "data:test-data/ordersData.ts"
+    },
+    {
+      "from": "spec:tests/long-term-orders/longTermStatusParity.spec.ts",
+      "relation": "uses_fixture",
+      "to": "fixture:authenticatedLongTermPage"
+    },
+    {
+      "from": "spec:tests/long-term-orders/longTermStatusParity.spec.ts",
       "relation": "uses_fixture",
       "to": "fixture:cleanup"
     },
@@ -5411,6 +5457,10 @@
         "to": "gotcha:context_docs/app_gotchas.md#25_order_modal_status_box_nested_void_confirmation_dialog_ct"
       },
       {
+        "relation": "has_gotcha",
+        "to": "gotcha:context_docs/app_gotchas.md#26_long_term_order_status_parity_badge_accessibility_attribu"
+      },
+      {
         "relation": "imports_data",
         "to": "data:test-data/ordersData.ts"
       },
@@ -6330,6 +6380,20 @@
       }
     ],
     "spec:tests/long-term-orders/longTermNewModal.spec.ts": [
+      {
+        "relation": "imports_data",
+        "to": "data:test-data/ordersData.ts"
+      },
+      {
+        "relation": "uses_fixture",
+        "to": "fixture:authenticatedLongTermPage"
+      },
+      {
+        "relation": "uses_fixture",
+        "to": "fixture:cleanup"
+      }
+    ],
+    "spec:tests/long-term-orders/longTermStatusParity.spec.ts": [
       {
         "relation": "imports_data",
         "to": "data:test-data/ordersData.ts"
@@ -7771,6 +7835,12 @@
         "from": "page:pages/OrdersPage.ts"
       }
     ],
+    "gotcha:context_docs/app_gotchas.md#26_long_term_order_status_parity_badge_accessibility_attribu": [
+      {
+        "relation": "has_gotcha",
+        "from": "page:pages/OrdersPage.ts"
+      }
+    ],
     "data:test-data/ordersData.ts": [
       {
         "relation": "imports_data",
@@ -7783,6 +7853,10 @@
       {
         "relation": "imports_data",
         "from": "spec:tests/long-term-orders/longTermNewModal.spec.ts"
+      },
+      {
+        "relation": "imports_data",
+        "from": "spec:tests/long-term-orders/longTermStatusParity.spec.ts"
       },
       {
         "relation": "imports_data",
@@ -8105,6 +8179,10 @@
       {
         "relation": "uses_fixture",
         "from": "spec:tests/long-term-orders/longTermNewModal.spec.ts"
+      },
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/long-term-orders/longTermStatusParity.spec.ts"
       },
       {
         "relation": "uses_fixture",
@@ -8673,6 +8751,10 @@
       {
         "relation": "uses_fixture",
         "from": "spec:tests/long-term-orders/longTermNewModal.spec.ts"
+      },
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/long-term-orders/longTermStatusParity.spec.ts"
       },
       {
         "relation": "uses_fixture",

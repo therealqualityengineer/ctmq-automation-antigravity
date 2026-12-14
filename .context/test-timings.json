@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T07:29:04.722Z",
+  "updatedAt": "2026-12-13T09:12:51.149Z",
   "defaultMsPerTest": 5500,
   "specs": {
     "tests/admin/adminGeneralSettings.spec.ts": {
@@ -180,12 +180,12 @@
       "updatedAt": "2026-12-12T03:09:54.736Z"
     },
     "tests/long-term-orders/longTermNewModal.spec.ts": {
-      "avgDurationMs": 49656,
-      "lastDurationMs": 49190,
+      "avgDurationMs": 50307,
+      "lastDurationMs": 51827,
       "testCount": 6,
-      "samples": 8,
+      "samples": 9,
       "source": "playwright-reporter",
-      "updatedAt": "2026-12-13T07:29:04.721Z"
+      "updatedAt": "2026-12-13T09:12:51.148Z"
     },
     "tests/long-term-orders/ordersLongTermNavigation.spec.ts": {
       "avgDurationMs": 12733,
@@ -196,28 +196,28 @@
       "updatedAt": "2026-12-13T06:05:48.768Z"
     },
     "tests/orders/ordersList.spec.ts": {
-      "avgDurationMs": 37530,
-      "lastDurationMs": 39224,
+      "avgDurationMs": 38321,
+      "lastDurationMs": 40165,
       "testCount": 5,
-      "samples": 7,
+      "samples": 8,
       "source": "playwright-reporter",
-      "updatedAt": "2026-12-13T07:29:04.721Z"
+      "updatedAt": "2026-12-13T09:12:51.149Z"
     },
     "tests/orders/ordersModalActionBar.spec.ts": {
-      "avgDurationMs": 18143,
-      "lastDurationMs": 17919,
+      "avgDurationMs": 18090,
+      "lastDurationMs": 17965,
       "testCount": 2,
-      "samples": 8,
+      "samples": 9,
       "source": "playwright-reporter",
-      "updatedAt": "2026-12-13T07:29:04.721Z"
+      "updatedAt": "2026-12-13T09:12:51.149Z"
     },
     "tests/orders/ordersNewModal.spec.ts": {
-      "avgDurationMs": 41054,
-      "lastDurationMs": 36717,
+      "avgDurationMs": 39663,
+      "lastDurationMs": 36418,
       "testCount": 6,
-      "samples": 8,
+      "samples": 9,
       "source": "playwright-reporter",
-      "updatedAt": "2026-12-13T07:29:04.722Z"
+      "updatedAt": "2026-12-13T09:12:51.149Z"
     },
     "tests/reports/reportsNavigation.spec.ts": {
       "avgDurationMs": 22000,
@@ -324,28 +324,36 @@
       "updatedAt": "2026-12-12T03:09:54.739Z"
     },
     "tests/long-term-orders/longTermList.spec.ts": {
-      "avgDurationMs": 33627,
-      "lastDurationMs": 33878,
+      "avgDurationMs": 33647,
+      "lastDurationMs": 33695,
       "testCount": 5,
-      "samples": 7,
+      "samples": 8,
       "source": "playwright-reporter",
-      "updatedAt": "2026-12-13T07:29:04.720Z"
+      "updatedAt": "2026-12-13T09:12:51.148Z"
     },
     "tests/orders/ordersStatus.spec.ts": {
-      "avgDurationMs": 15312,
-      "lastDurationMs": 15211,
+      "avgDurationMs": 14943,
+      "lastDurationMs": 14083,
+      "testCount": 4,
+      "samples": 5,
+      "source": "playwright-reporter",
+      "updatedAt": "2026-12-13T09:12:51.149Z"
+    },
+    "tests/orders/orderStatusAndVoid.spec.ts": {
+      "avgDurationMs": 28998,
+      "lastDurationMs": 22175,
       "testCount": 4,
       "samples": 4,
       "source": "playwright-reporter",
-      "updatedAt": "2026-12-13T07:29:04.722Z"
+      "updatedAt": "2026-12-13T09:12:51.149Z"
     },
-    "tests/orders/orderStatusAndVoid.spec.ts": {
-      "avgDurationMs": 31922,
-      "lastDurationMs": 23101,
-      "testCount": 4,
-      "samples": 3,
+    "tests/long-term-orders/longTermStatusParity.spec.ts": {
+      "avgDurationMs": 12455,
+      "lastDurationMs": 12455,
+      "testCount": 2,
+      "samples": 1,
       "source": "playwright-reporter",
-      "updatedAt": "2026-12-13T07:29:04.722Z"
+      "updatedAt": "2026-12-13T09:12:51.148Z"
     }
   }
 }

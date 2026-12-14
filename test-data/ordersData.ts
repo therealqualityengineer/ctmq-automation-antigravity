@@ -296,6 +296,18 @@ export const ordersData = {
       'Specialty',
       'Order Type',
     ] as const,
+    expectedColumnsWithStatus: [
+      'Long Term Order ID',
+      'Status',
+      'Client',
+      'Temp',
+      'Job Start Date',
+      'Job End Date',
+      'Shift',
+      'Certification',
+      'Specialty',
+      'Order Type',
+    ] as const,
     searchPlaceholderPattern: /Search by Long Term Order ID, client, temp, certification, (?:or )?specialty/i,
     nonexistentListSearchQuery: 'NoSuchLongTermOrder_CTMQ105_XYZ_99999',
     nonexistentOrderId: 999999999,
@@ -313,6 +325,10 @@ export const ordersData = {
   statusColumn: {
     headerName: 'Status',
     placedAfterHeader: 'Order ID',
+    longTermPlacedAfterHeader: 'Long Term Order ID',
+    longTermPlacedBeforeHeader: 'Client',
+    badgeTagName: 'SPAN',
+    pillClass: 'rounded-full',
     canonicalStatuses: ['Open', 'Filled', 'Voided'] as const,
     badges: {
       Open: {
