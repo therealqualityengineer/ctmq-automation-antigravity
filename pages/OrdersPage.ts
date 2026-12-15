@@ -255,6 +255,8 @@ export class OrdersPage extends BasePage {
   readonly modalCloseButton: Locator;
   readonly modalFeedbackBanner: Locator;
   readonly modalStatusBox: Locator;
+  readonly modalOrdersButton: Locator;
+  readonly modalBackToLongTermButton: Locator;
   readonly voidOrderButton: Locator;
   readonly voidConfirmDialog: Locator;
   readonly voidConfirmCancelButton: Locator;
@@ -299,6 +301,13 @@ export class OrdersPage extends BasePage {
     this.modalCloseButton = this.modalDialog.locator('button[aria-label="Close"]');
     this.modalFeedbackBanner = this.modalDialog.locator('[role="status"], [role="alert"]').first();
     this.modalStatusBox = this.modalDialog.getByTestId('order-status-box');
+    this.modalOrdersButton = this.modalDialog.getByRole('button', {
+      name: ordersData.longTermOrdersModalView.ordersButtonLabel,
+      exact: true,
+    });
+    this.modalBackToLongTermButton = this.modalDialog.getByRole('button', {
+      name: /Back to Long Term Order/i,
+    });
     this.voidOrderButton = this.modalDialog.getByRole('button', {
       name: ordersData.orderStatusModal.voidButtonLabel,
       exact: true,
@@ -2393,5 +2402,164 @@ export class OrdersPage extends BasePage {
       openWithTempMismatch: stats?.open_with_temp_mismatch ?? -1,
       filledWithoutTempMismatch: stats?.filled_without_temp_mismatch ?? -1,
     };
+  }
+
+  // ============================================================
+  // CTMQ-109 — Edit Long Term Order "Orders" Button & In-Modal Orders View
+  // ============================================================
+
+  getCreateShiftLink(orderId: number | string): Locator {
+    return this.modalDialog.getByRole('button', {
+      name: `${ordersData.longTermOrdersModalView.createShiftLinkPrefix}${orderId}`,
+      exact: true,
+    });
+  }
+
+  async searchAndOpenEditLongTermOrderModalById(orderId: number | string): Promise<{ status: number; body: any }> {
+    const idText = String(orderId);
+    const idButton = this.page
+      .locator('tbody tr td:first-child')
+      .getByRole('button', { name: idText, exact: true })
+      .first();
+    if (!(await idButton.isVisible().catch(() => false))) {
+      await this.searchLongTermOrders(idText);
+    }
+    return this.openEditLongTermOrderModalById(orderId);
+  }
+
+  async searchAndOpenEditPerDiemOrderModalById(orderId: number | string): Promise<void> {
+    const idText = String(orderId);
+    const idButton = this.page
+      .locator('tbody tr td:first-child')
+      .getByRole('button', { name: idText, exact: true })
+      .first();
+    if (!(await idButton.isVisible().catch(() => false))) {
+      await this.searchOrders(idText);
+    }
+    await this.openEditOrderModalById(orderId);
+  }
+
+  async getOrdersButtonPlacementRelativeToResetForm(): Promise<{
+    resetFormIndex: number;
+    ordersIndex: number;
+    isImmediatelyRightOfResetForm: boolean;
+    resetFormX: number;
+    ordersX: number;
+    sameRow: boolean;
+  }> {
+    return this.modalDialog.evaluate(
+      (el, labels) => {
+        const visibleButtons = Array.from(el.querySelectorAll('button'))
+          .map((btn) => {
+            const rect = btn.getBoundingClientRect();
+            return {
+              text: (btn.textContent || '').trim(),
+              x: Math.round(rect.x),
+              y: Math.round(rect.y),
+              visible: rect.width > 0 && rect.height > 0,
+            };
+          })
+          .filter((b) => b.visible);
+        const resetFormIndex = visibleButtons.findIndex((b) => b.text === labels.resetForm);
+        const ordersIndex = visibleButtons.findIndex((b) => b.text === labels.orders);
+        const resetBtn = resetFormIndex >= 0 ? visibleButtons[resetFormIndex] : null;
+        const ordersBtn = ordersIndex >= 0 ? visibleButtons[ordersIndex] : null;
+        const sameRow = Boolean(resetBtn && ordersBtn && Math.abs(ordersBtn.y - resetBtn.y) <= 6);
+        const isImmediatelyRightOfResetForm = Boolean(
+          resetBtn && ordersBtn && ordersIndex === resetFormIndex + 1 && ordersBtn.x > resetBtn.x && sameRow
+        );
+        return {
+          resetFormIndex,
+          ordersIndex,
+          isImmediatelyRightOfResetForm,
+          resetFormX: resetBtn?.x ?? -1,
+          ordersX: ordersBtn?.x ?? -1,
+          sameRow,
+        };
+      },
+      {
+        resetForm: ordersData.buttons.resetForm,
+        orders: ordersData.longTermOrdersModalView.ordersButtonLabel,
+      }
+    );
+  }
+
+  async openInModalOrdersView(): Promise<void> {
+    await this.modalOrdersButton.click();
+    await this.modalTitle.waitFor({ state: 'visible', timeout: 8000 });
+    await this.page.waitForFunction(
+      (expected) =>
+        (document.querySelector('#order-form-modal-title')?.textContent || '').trim() === expected,
+      ordersData.longTermOrdersModalView.ordersViewHeading,
+      { timeout: 8000 }
+    );
+  }
+
+  async clickBackToLongTermOrder(orderId: number | string): Promise<void> {
+    await this.modalBackToLongTermButton.click();
+    await this.page.waitForFunction(
+      (expected) =>
+        (document.querySelector('#order-form-modal-title')?.textContent || '').trim() === expected,
+      `${ordersData.headings.editLongTermOrderModalPrefix}${orderId}`,
+      { timeout: 8000 }
+    );
+    await this.page.waitForFunction(
+      () => {
+        const typeEl = document.querySelector<HTMLSelectElement>('#order-type');
+        const shiftEl = document.querySelector<HTMLSelectElement>('#order-shift');
+        return Boolean(typeEl?.value && shiftEl?.value);
+      },
+      null,
+      { timeout: 8000 }
+    );
+  }
+
+  async clickCreateShiftLinkSafely(orderId: number | string): Promise<{
+    consoleErrors: string[];
+    pageErrors: string[];
+    pathnameAfterClick: string;
+    dialogVisible: boolean;
+  }> {
+    const consoleErrors: string[] = [];
+    const pageErrors: string[] = [];
+    const onConsole = (msg: { type: () => string; text: () => string }) => {
+      if (msg.type() === 'error') consoleErrors.push(msg.text());
+    };
+    const onPageError = (err: Error) => {
+      pageErrors.push(String(err));
+    };
+    this.page.on('console', onConsole);
+    this.page.on('pageerror', onPageError);
+    try {
+      const shiftLink = this.getCreateShiftLink(orderId);
+      await shiftLink.click();
+      await this.page.waitForTimeout(300);
+      const pathnameAfterClick = new URL(this.page.url()).pathname;
+      const dialogVisible = await this.modalDialog.isVisible();
+      // If deployed follow-up CTMQ-110 transitioned the modal in-place to "New Order", close back to "Orders" view
+      const currentTitle = ((await this.modalTitle.textContent()) || '').trim();
+      if (dialogVisible && currentTitle === ordersData.headings.modal) {
+        await this.modalCloseButton.click();
+        await this.page.waitForFunction(
+          (expected) =>
+            (document.querySelector('#order-form-modal-title')?.textContent || '').trim() === expected,
+          ordersData.longTermOrdersModalView.ordersViewHeading,
+          { timeout: 8000 }
+        );
+      }
+      return { consoleErrors, pageErrors, pathnameAfterClick, dialogVisible };
+    } finally {
+      this.page.off('console', onConsole);
+      this.page.off('pageerror', onPageError);
+    }
+  }
+
+  async getModalAriaLabelledBy(): Promise<string | null> {
+    return this.modalDialog.getAttribute('aria-labelledby');
+  }
+
+  async isLocatorKeyboardFocusable(locator: Locator): Promise<boolean> {
+    await locator.focus();
+    return locator.evaluate((el) => document.activeElement === el);
   }
 }

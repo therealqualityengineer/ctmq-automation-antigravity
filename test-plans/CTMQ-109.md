@@ -1,0 +1,45 @@
+# Test Plan: CTMQ-109 - [Long Term] Add Orders button and in-modal Orders view with Create a Shift link in Edit Long Term Order popup
+**Jira Sub-task:** [QA Testing Antigravity](CTMQ-119)
+**Status:** Automated & Passing (100% — 38/38 incl. 8 Graph-Linked Affected Specs)
+
+### Summary & Objectives
+Verify that the Edit Long Term Order popup modal on `/long-term` displays an **Orders** button immediately to the right of **Reset Form** exclusively for existing non-voided (`Open` or `Filled`) Long Term Orders, switches the same modal in-place to an **Orders** view with a dynamic clickable `Create a Shift for LT Order #<id>` link, supports **Back** and **Close (`X`)** view state management, and remains strictly absent from Per Diem `/orders` modals, Create mode (`New Long Term Order`, `Save & New`, `Save & Clone`), and `Voided` Long Term Orders.
+
+### Preconditions & Setup
+- Authenticated as an active **Staffing Admin** user on staging (`/long-term` and `/orders`).
+- At least one existing **Open** Long Term Order (unassigned Temp) and one existing **Filled** Long Term Order (assigned Temp) on `/long-term`.
+- At least one existing **Open** (or **Filled**) Per Diem Order on `/orders` for negative cross-module visibility verification.
+- A disposable **Open** Long Term Order to test live **Void Order** transition (plus **Save & New** / **Save & Clone** transitions).
+
+### Test Scenarios
+
+| Scenario ID | Type | Description | Test Steps | Expected Result | Testing Technique |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| TC-01 | Positive | `Orders` button placement, in-place `Orders` view & dynamic `Create a Shift for LT Order #<id>` placeholder link for `Open` and `Filled` Long Term Orders | 1. Navigate to `/long-term` and click an existing **Open** Long Term Order ID (`#<idOpen>`).<br>2. Inspect the top action bar and verify `Orders` appears immediately to the right of `Reset Form`.<br>3. Click `Orders`.<br>4. Verify URL remains `/long-term`, same dialog stays open, modal heading updates to `Orders`, and body displays clickable `Create a Shift for LT Order #<idOpen>`.<br>5. Click `Create a Shift for LT Order #<idOpen>` and observe console/page errors and network activity.<br>6. Repeat steps 1–5 for an existing **Filled** Long Term Order (`#<idFilled>`). | `Orders` button is visible & positioned immediately right of `Reset Form` for both `Open` and `Filled` Long Term Orders. Clicking `Orders` switches the same modal in-place to heading `Orders` with `Create a Shift for LT Order #<id>` dynamically reflecting each order ID. Clicking the link executes cleanly with zero console/runtime errors and no URL navigation away from `/long-term`. | Equivalence Partitioning |
+| TC-02 | Positive | In-modal `Back` navigation preserves loaded Long Term Order form state & status box | 1. Open an existing `Open` or `Filled` Long Term Order (`#<id>`) on `/long-term` and note loaded field values (`Client`, `Start Date`, `End Date`, `Shift`, `Certification`, `Specialty`, `Type`, `Temp Name`, and bottom-right `Status: Open` / `Status: Filled` box).<br>2. Click `Orders` to enter the `Orders` view.<br>3. Click the **Back** button (`← Back to Long Term Order #<id>`).<br>4. Verify modal heading returns to `Edit Long Term Order #<id>`, all form fields and bottom-right `Status` box remain intact, and `Orders` button is again visible right of `Reset Form`.<br>5. Click `Orders` again and verify smooth back-and-forth toggling. | Clicking `Back` cleanly restores `Edit Long Term Order #<id>` in the same modal with all order form fields and bottom-right status badge preserved; repeated toggling works without errors. | State Transition |
+| TC-03 | Positive | Closing (`X`) from `Orders` view closes modal and resets internal view state | 1. Open an existing `Open` Long Term Order (`#<id1>`) on `/long-term` and click `Orders` to switch into the `Orders` view.<br>2. Click the modal Close (`X`) button.<br>3. Verify the modal closes cleanly.<br>4. Re-open `#<id1>` (or another Long Term Order `#<id2>`) by clicking its ID in the table. | Modal closes on `X` from the `Orders` view. Next time any Long Term Order is opened, it always initializes on the `Edit Long Term Order #<id>` form view (never stale `Orders` view). | State Transition |
+| TC-04 | Negative | Scoped visibility — `Orders` button absent in Create Long Term Order modal and Per Diem `/orders` modals (New & Edit) | 1. On `/long-term`, click `+ New` to open `New Long Term Order`; inspect top action bar.<br>2. Close modal, navigate to `/orders`, click `+ New` to open `New Order`; inspect top action bar.<br>3. Close modal, click an existing `Open` (or `Filled`) Per Diem Order ID on `/orders` to open `Edit Order #<id>`; inspect top action bar. | The `Orders` button is strictly NOT rendered in `New Long Term Order`, Per Diem `New Order`, or Per Diem `Edit Order #<id>`. | Decision Table |
+| TC-05 | Negative | Transitioning Edit Long Term Order to Create mode via `Save & New` and `Save & Clone` hides `Orders` button | 1. Open an existing `Open` Long Term Order on `/long-term` and verify `Orders` button is visible.<br>2. Click **Save & New**; inspect modal heading and top action bar.<br>3. Close modal, re-open the same Long Term Order, verify `Orders` button is visible.<br>4. Click **Save & Clone**; inspect modal heading and top action bar. | Both `Save & New` and `Save & Clone` update the order, transition the modal heading to `New Long Term Order`, and immediately hide the `Orders` button. | State Transition |
+| TC-06 | Edge | `Voided` Long Term Order hides `Orders` button (both live post-void and on reopen) + modal accessibility attributes | 1. Open a disposable `Open` Long Term Order (`#<id>`) on `/long-term` and verify `aria-labelledby` links the dialog to `#order-form-modal-title` (`Edit Long Term Order #<id>`), then switch to `Orders` view and confirm `aria-labelledby` still resolves to `Orders` and controls (`Back`, `Create a Shift for LT Order #<id>`) are keyboard-focusable.<br>2. Return via `Back`, click **Void Order** and confirm voiding.<br>3. Inspect the modal immediately after voiding (while open in `Status: Voided`) and also re-open the `Voided` order `#<id>` from the table. | Modal maintains valid `aria-labelledby` and focusable controls across view switches. Once the Long Term Order becomes `Voided`, the `Orders` button is immediately hidden and remains absent whenever any `Voided` Long Term Order is reopened. | State Transition / Boundary |
+
+### Automation Triage & Coverage Mapping
+
+| Scenario ID | Disposition | Automated Spec / Coverage |
+| :--- | :--- | :--- |
+| TC-01 | `Automated (Bundled / Loop)` | `tests/long-term-orders/longTermOrdersModalView.spec.ts` — `TC-01/TC-02/TC-03` (loop over `Open` & `Filled` LT orders: `Orders` placement right of `Reset Form`, in-place `Orders` view, dynamic `Create a Shift for LT Order #<id>` link & error-free click) |
+| TC-02 | `Automated (Bundled / Loop)` | `tests/long-term-orders/longTermOrdersModalView.spec.ts` — `TC-01/TC-02/TC-03` (`← Back to Long Term Order #<id>` full hydrated form + bottom-right `Status` preservation & repeat toggle) |
+| TC-03 | `Automated (Bundled / Loop)` | `tests/long-term-orders/longTermOrdersModalView.spec.ts` — `TC-01/TC-02/TC-03` (`Close (X)` from `Orders` view resets view state to Edit form on reopen) |
+| TC-04 | `Automated (Bundled / Loop)` | `tests/long-term-orders/longTermOrdersModalView.spec.ts` — `TC-04/TC-05` (`Orders` absent in `New Long Term Order`, Per Diem `New Order`, and Per Diem `Edit Order #<id>`) |
+| TC-05 | `Automated (Bundled / Loop)` | `tests/long-term-orders/longTermOrdersModalView.spec.ts` — `TC-04/TC-05` (loop over `Save & New` and `Save & Clone` transitions hiding `Orders`) |
+| TC-06 | `Automated (Standalone)` | `tests/long-term-orders/longTermOrdersModalView.spec.ts` — `TC-06` (`aria-labelledby` + keyboard focus across Edit/`Orders` views + live `Void Order` immediate hide & Voided reopen) |
+
+### Automation Assets
+- **Spec**: `tests/long-term-orders/longTermOrdersModalView.spec.ts` (`@regression`, `@CTMQ-109`, `@module:long-term`)
+- **Page Object**: `pages/OrdersPage.ts` (reused `OrdersPage` + added `modalOrdersButton`, `modalBackToLongTermButton`, `getCreateShiftLink`, `getOrdersButtonPlacementRelativeToResetForm`, `openInModalOrdersView`, `clickBackToLongTermOrder`, `clickCreateShiftLinkSafely`, `searchAndOpenEditLongTermOrderModalById`, `searchAndOpenEditPerDiemOrderModalById`, `getModalAriaLabelledBy`, `isLocatorKeyboardFocusable`)
+- **Test Data**: `test-data/ordersData.ts` (`ordersData.longTermOrdersModalView`)
+- **Fixtures**: `authenticatedLongTermPage`, `apiSeeder` (`fixtures/customFixtures.ts`)
+- **Manual QA Report**: `test-plans/CTMQ-109-manual-report.md` (`6/6 PASS`)
+
+### Required Test Data
+- Existing Active Client, Active Temp, Active Shift, Active Certification + mapped Active Specialty, and Active `LongTerm` Order Type (reused via `apiSeeder.listActiveClients()` / `apiSeeder.listActiveTemps()` + `apiSeeder.seedLongTermOrder()` / `apiSeeder.seedOrder()`).
+- Disposable `Open` Long Term Order for live **Void Order** verification (TC-06).
