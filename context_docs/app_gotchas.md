@@ -331,7 +331,18 @@ This living register records practical DOM quirks, timing workarounds, locator p
 
 ---
 
-## 27. How to Add New Learnings Here
+## 27. Edit Long Term Order In-Modal `Orders` View & Deployed `CTMQ-110` Shift Form (`CTMQ-109`)
+- **Symptom / Quirk**:
+  1. In `Edit Long Term Order #<id>`, the `Orders` button sits immediately right of `Reset Form` for non-voided (`Open` / `Filled`) Long Term Orders only. Switching into the `Orders` view changes `#order-form-modal-title` to `"Orders"`, renders the Back button with exact text `"← Back to Long Term Order #<id>"` (not plain `"Back"`), and renders `"Create a Shift for LT Order #<id>"` as a `<button type="button">` styled as a blue link.
+  2. Follow-up ticket `CTMQ-110` is already deployed on staging: clicking `"Create a Shift for LT Order #<id>"` transitions the same `[role="dialog"]` in-place to `"New Order"` (rather than remaining a no-op on `"Orders"`), so clicking `Close` once returns from `"New Order"` back to `"Orders"` and a second `Close` closes the dialog completely.
+  3. On initial open or after clicking `← Back to Long Term Order #<id>`, `#order-type` and `#order-shift` `<select>` controls hydrate asynchronously; snapping form values before both are non-empty yields false mismatches on `Back` state-preservation assertions.
+- **Solution**:
+  - Reuse `OrdersPage.openInModalOrdersView()`, `OrdersPage.clickBackToLongTermOrder(id)` (which waits for `#order-type` and `#order-shift` non-empty values), and `OrdersPage.clickCreateShiftLinkSafely(id)` (which verifies 0 console/page errors & `/long-term` URL stability and closes any in-place `CTMQ-110` `"New Order"` view cleanly back to `"Orders"`).
+  - Match the Back button via `OrdersPage.modalBackToLongTermButton` (`/Back to Long Term Order/i`) and `Create a Shift` link via `OrdersPage.getCreateShiftLink(id)`.
+
+---
+
+## 28. How to Add New Learnings Here
 When you complete RCA on a failed test or discover an application quirk:
 1. Provide a clear **Symptom / Quirk** description.
 2. Provide the verified **Solution / Workaround** implemented in Page Objects or fixtures.

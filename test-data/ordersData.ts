@@ -407,6 +407,18 @@ export const ordersData = {
       pdFilledDate: '2026-12-23',
     },
   },
+  longTermOrdersModalView: {
+    ordersButtonLabel: 'Orders',
+    ordersViewHeading: 'Orders',
+    backButtonPrefix: '← Back to Long Term Order #',
+    createShiftLinkPrefix: 'Create a Shift for LT Order #',
+    modalTitleId: 'order-form-modal-title',
+    orderStatusVariants: [
+      { label: 'Open' as const, assignTemp: false, expectedStatusText: 'Status: Open' },
+      { label: 'Filled' as const, assignTemp: true, expectedStatusText: 'Status: Filled' },
+    ],
+    modeTransitionActions: ['Save & New', 'Save & Clone'] as const,
+  },
   nonexistentSearchQuery: 'NonExistent_CTMQ86_XYZ_99999',
   generateRunTag(prefix: string = 'OrdQA'): string {
     const unique = `${Date.now().toString().slice(-5)}${Math.floor(10 + Math.random() * 89)}`;

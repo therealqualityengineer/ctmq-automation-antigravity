@@ -147,6 +147,10 @@ CTMQ is a healthcare staffing and facility management platform managing temps (h
     - **Save & Clone**: updates in-place, refreshes list, transitions to `New Long Term Order` retaining form values + inline success.
     - **Reset Form**: restores fields to the loaded Long Term order's original values while editing.
   - Creating a new Long Term order via `+ New` auto-refreshes the list and resets to Page 1 so newly created order(s) appear immediately at the top. Deleting Long Term orders remains out of scope.
+  - **In-Modal `Orders` Button & `Orders` View (CTMQ-109)**:
+    - When editing an existing non-voided (`Open` or `Filled`) Long Term Order on `/long-term` (`mode === 'longTerm'`, `editingOrderId !== null`, `!isVoided`), the top action bar renders an **`Orders`** button immediately to the right of **`Reset Form`** (disabled while saving/voiding/loading).
+    - Strictly absent in `New Long Term Order` (create mode), hidden when switching to create mode via **`Save & New`** or **`Save & Clone`**, hidden for **`Voided`** Long Term Orders (including immediately upon voiding via `Void Order`), and never rendered on Per Diem `/orders` modals (neither New nor Edit).
+    - Clicking **`Orders`** switches the **same popup modal** in-place (URL stays `/long-term`, `#order-form-modal-title` updates to `Orders`), rendering a **`Back`** button (returns cleanly to `Edit Long Term Order #<id>` preserving loaded form state and bottom-right status box), retaining the Close (`X`) button (which closes and resets internal view back to `'form'`), and displaying a clickable placeholder link `Create a Shift for LT Order #<id>` (no-op shell in CTMQ-109; zero console errors or navigation).
 
 ---
 
