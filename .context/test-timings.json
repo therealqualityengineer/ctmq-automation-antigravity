@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-15T02:13:11.001Z",
+  "updatedAt": "2026-12-16T02:51:10.089Z",
   "defaultMsPerTest": 5500,
   "specs": {
     "tests/admin/adminGeneralSettings.spec.ts": {
@@ -180,12 +180,12 @@
       "updatedAt": "2026-12-12T03:09:54.736Z"
     },
     "tests/long-term-orders/longTermNewModal.spec.ts": {
-      "avgDurationMs": 50754,
-      "lastDurationMs": 51797,
+      "avgDurationMs": 43737,
+      "lastDurationMs": 32313,
       "testCount": 6,
-      "samples": 10,
+      "samples": 12,
       "source": "playwright-reporter",
-      "updatedAt": "2026-12-15T02:12:13.962Z"
+      "updatedAt": "2026-12-16T02:51:10.088Z"
     },
     "tests/long-term-orders/ordersLongTermNavigation.spec.ts": {
       "avgDurationMs": 12733,
@@ -196,28 +196,28 @@
       "updatedAt": "2026-12-13T06:05:48.768Z"
     },
     "tests/orders/ordersList.spec.ts": {
-      "avgDurationMs": 38853,
-      "lastDurationMs": 40095,
+      "avgDurationMs": 34599,
+      "lastDurationMs": 30299,
       "testCount": 5,
-      "samples": 9,
+      "samples": 11,
       "source": "playwright-reporter",
-      "updatedAt": "2026-12-15T02:12:13.963Z"
+      "updatedAt": "2026-12-16T02:51:10.088Z"
     },
     "tests/orders/ordersModalActionBar.spec.ts": {
-      "avgDurationMs": 17788,
-      "lastDurationMs": 17084,
+      "avgDurationMs": 15855,
+      "lastDurationMs": 13715,
       "testCount": 2,
-      "samples": 10,
+      "samples": 12,
       "source": "playwright-reporter",
-      "updatedAt": "2026-12-15T02:12:13.963Z"
+      "updatedAt": "2026-12-16T02:51:10.089Z"
     },
     "tests/orders/ordersNewModal.spec.ts": {
-      "avgDurationMs": 38318,
-      "lastDurationMs": 35180,
+      "avgDurationMs": 34126,
+      "lastDurationMs": 29434,
       "testCount": 6,
-      "samples": 10,
+      "samples": 12,
       "source": "playwright-reporter",
-      "updatedAt": "2026-12-15T02:12:13.964Z"
+      "updatedAt": "2026-12-16T02:51:10.089Z"
     },
     "tests/reports/reportsNavigation.spec.ts": {
       "avgDurationMs": 22000,
@@ -324,44 +324,52 @@
       "updatedAt": "2026-12-12T03:09:54.739Z"
     },
     "tests/long-term-orders/longTermList.spec.ts": {
-      "avgDurationMs": 33567,
-      "lastDurationMs": 33379,
+      "avgDurationMs": 25171,
+      "lastDurationMs": 21999,
       "testCount": 5,
-      "samples": 9,
+      "samples": 11,
       "source": "playwright-reporter",
-      "updatedAt": "2026-12-15T02:12:13.962Z"
+      "updatedAt": "2026-12-16T02:51:10.088Z"
     },
     "tests/orders/ordersStatus.spec.ts": {
-      "avgDurationMs": 14659,
-      "lastDurationMs": 13998,
+      "avgDurationMs": 13311,
+      "lastDurationMs": 11886,
       "testCount": 4,
-      "samples": 6,
+      "samples": 8,
       "source": "playwright-reporter",
-      "updatedAt": "2026-12-15T02:12:13.964Z"
+      "updatedAt": "2026-12-16T02:51:10.089Z"
     },
     "tests/orders/orderStatusAndVoid.spec.ts": {
-      "avgDurationMs": 27453,
-      "lastDurationMs": 23849,
+      "avgDurationMs": 23566,
+      "lastDurationMs": 19945,
       "testCount": 4,
-      "samples": 5,
+      "samples": 7,
       "source": "playwright-reporter",
-      "updatedAt": "2026-12-15T02:12:13.964Z"
+      "updatedAt": "2026-12-16T02:51:10.089Z"
     },
     "tests/long-term-orders/longTermStatusParity.spec.ts": {
-      "avgDurationMs": 12440,
-      "lastDurationMs": 12406,
+      "avgDurationMs": 10768,
+      "lastDurationMs": 9133,
       "testCount": 2,
-      "samples": 2,
+      "samples": 4,
       "source": "playwright-reporter",
-      "updatedAt": "2026-12-15T02:12:13.963Z"
+      "updatedAt": "2026-12-16T02:51:10.088Z"
     },
     "tests/long-term-orders/longTermOrdersModalView.spec.ts": {
-      "avgDurationMs": 20187,
-      "lastDurationMs": 17032,
+      "avgDurationMs": 16899,
+      "lastDurationMs": 13135,
       "testCount": 3,
-      "samples": 2,
+      "samples": 4,
       "source": "playwright-reporter",
-      "updatedAt": "2026-12-15T02:13:11.001Z"
+      "updatedAt": "2026-12-16T02:51:10.088Z"
+    },
+    "tests/long-term-orders/longTermLinkedShifts.spec.ts": {
+      "avgDurationMs": 33949,
+      "lastDurationMs": 26850,
+      "testCount": 5,
+      "samples": 3,
+      "source": "playwright-reporter",
+      "updatedAt": "2026-12-16T02:51:10.087Z"
     }
   }
 }

@@ -71,6 +71,59 @@ export interface OrderDbRow {
   specialty: string;
   order_type_id: string;
   status?: string;
+  long_term_order_id?: string | null;
+}
+
+export interface LinkedShiftFormSnapshot {
+  title: string;
+  clientValue: string;
+  clientDisabled: boolean;
+  tempValue: string;
+  tempDisabled: boolean;
+  jobDateValue: string;
+  jobDateMin: string | null;
+  jobDateMax: string | null;
+  jobDateDisabled: boolean;
+  shiftValue: string;
+  shiftText: string;
+  shiftDisabled: boolean;
+  startTimeValue: string;
+  startTimeDisabled: boolean;
+  endTimeValue: string;
+  endTimeDisabled: boolean;
+  certificationText: string;
+  certificationDisabled: boolean;
+  specialtyText: string;
+  specialtyDisabled: boolean;
+  orderTypeValue: string;
+  orderTypeText: string;
+  orderTypeDisabled: boolean;
+}
+
+export interface LinkedOrderRowSnapshot {
+  orderId: number;
+  statusText: string;
+  badgeTitle: string | null;
+  badgeAriaLabel: string | null;
+  badgeClass: string;
+  cells: string[];
+}
+
+export interface LinkedOrdersTableSnapshot {
+  headers: string[];
+  emptyText: string;
+  rows: LinkedOrderRowSnapshot[];
+}
+
+export interface LinkedShiftDbSchemaAudit {
+  columnName: string;
+  dataType: string;
+  isNullable: string;
+  fkConstraintName: string;
+  fkDeleteRule: string;
+  fkForeignTable: string;
+  fkForeignColumn: string;
+  indexNames: string[];
 }
 
 export interface OrderStatusBadgeSnapshot {
@@ -873,7 +926,7 @@ export class OrdersPage extends BasePage {
       );
 
     // 1. Discover existing permanent baseline Shift, Active Cert+Mapped Specialty, and Default PerDiem Order Type
-    const shifts = extractItems((await this.apiJson('GET', '/api/admin/shifts')).data);
+    const shifts = extractItems((await this.apiJson('GET', '/api/admin/shifts?page=1&pageSize=100')).data);
     const activeShift = shifts.find((s: any) => s.isDefault && isPermanentRecord(s.name)) || shifts[0];
     if (!activeShift) throw new Error('[OrdersPage] No Shift configured in Admin General Settings.');
 
@@ -903,14 +956,14 @@ export class OrdersPage extends BasePage {
     if (!baseCert) throw new Error('[OrdersPage] No Active Certification with mapped specialty found.');
     const baseSpecName = resolveMappedActiveSpec(baseCert)!;
 
-    const perDiemTypes = extractItems((await this.apiJson('GET', '/api/admin/order-types?category=PerDiem')).data);
+    const perDiemTypes = extractItems((await this.apiJson('GET', '/api/admin/order-types?category=PerDiem&page=1&pageSize=100')).data);
     const defaultOT =
       perDiemTypes.find((ot: any) => ot.status === 'Active' && ot.isDefault && isPermanentRecord(ot.name)) ||
       perDiemTypes.find((ot: any) => ot.status === 'Active' && isPermanentRecord(ot.name)) ||
       perDiemTypes[0];
     if (!defaultOT) throw new Error('[OrdersPage] No Active PerDiem Order Type found.');
 
-    const longTermTypes = extractItems((await this.apiJson('GET', '/api/admin/order-types?category=LongTerm')).data);
+    const longTermTypes = extractItems((await this.apiJson('GET', '/api/admin/order-types?category=LongTerm&page=1&pageSize=100')).data);
     const defaultLongTermOT =
       longTermTypes.find((ot: any) => ot.status === 'Active' && ot.isDefault && isPermanentRecord(ot.name)) ||
       longTermTypes.find((ot: any) => ot.status === 'Active' && isPermanentRecord(ot.name)) ||
@@ -1148,7 +1201,8 @@ export class OrdersPage extends BasePage {
   async getOrderFromDb(id: number | string): Promise<OrderDbRow | null> {
     return queryOne<OrderDbRow>(
       `SELECT id, client_id, temp_id, to_char(job_date, 'YYYY-MM-DD') AS job_date,
-              shift_option_id, start_time, end_time, certification, specialty, order_type_id, status
+              shift_option_id, start_time, end_time, certification, specialty, order_type_id, status,
+              long_term_order_id
        FROM orders
        WHERE id = $1`,
       [id]
@@ -1733,10 +1787,10 @@ export class OrdersPage extends BasePage {
     const [clientsRes, tempsRes, shiftsRes, certsRes, specsRes, ltTypesRes] = await Promise.all([
       this.apiJson('GET', '/api/clients?status=Active&page=1&pageSize=100'),
       this.apiJson('GET', '/api/temps?status=Active&page=1&pageSize=100'),
-      this.apiJson('GET', '/api/admin/shifts'),
-      this.apiJson('GET', '/api/admin/certifications?status=Active'),
-      this.apiJson('GET', '/api/admin/specialties?status=Active'),
-      this.apiJson('GET', '/api/admin/order-types?category=LongTerm'),
+      this.apiJson('GET', '/api/admin/shifts?page=1&pageSize=100'),
+      this.apiJson('GET', '/api/admin/certifications?status=Active&page=1&pageSize=100'),
+      this.apiJson('GET', '/api/admin/specialties?status=Active&page=1&pageSize=100'),
+      this.apiJson('GET', '/api/admin/order-types?category=LongTerm&page=1&pageSize=100'),
     ]);
     const byIdAsc = (a: any, b: any) => Number(a?.id ?? 0) - Number(b?.id ?? 0);
     const clients = [...(Array.isArray(clientsRes.data) ? clientsRes.data : clientsRes.data?.items || [])].sort(
@@ -1812,10 +1866,10 @@ export class OrdersPage extends BasePage {
     const [clientsRes, tempsRes, shiftsRes, certsRes, specsRes, pdTypesRes] = await Promise.all([
       this.apiJson('GET', '/api/clients?status=Active&page=1&pageSize=100'),
       this.apiJson('GET', '/api/temps?status=Active&page=1&pageSize=100'),
-      this.apiJson('GET', '/api/admin/shifts'),
-      this.apiJson('GET', '/api/admin/certifications?status=Active'),
-      this.apiJson('GET', '/api/admin/specialties?status=Active'),
-      this.apiJson('GET', '/api/admin/order-types?category=PerDiem'),
+      this.apiJson('GET', '/api/admin/shifts?page=1&pageSize=100'),
+      this.apiJson('GET', '/api/admin/certifications?status=Active&page=1&pageSize=100'),
+      this.apiJson('GET', '/api/admin/specialties?status=Active&page=1&pageSize=100'),
+      this.apiJson('GET', '/api/admin/order-types?category=PerDiem&page=1&pageSize=100'),
     ]);
     // Sort oldest-first (id ASC) so parallel-worker transient records (highest IDs) are never selected
     const byIdAsc = (a: any, b: any) => Number(a?.id ?? 0) - Number(b?.id ?? 0);
@@ -2561,5 +2615,227 @@ export class OrdersPage extends BasePage {
   async isLocatorKeyboardFocusable(locator: Locator): Promise<boolean> {
     await locator.focus();
     return locator.evaluate((el) => document.activeElement === el);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Linked Shift Orders from Long Term Order's Orders View (CTMQ-110)
+  // ---------------------------------------------------------------------------
+
+  async waitForLinkedOrdersViewSettled(): Promise<void> {
+    await this.page.waitForFunction(
+      (expectedHeading) => {
+        const title = (document.querySelector('#order-form-modal-title')?.textContent || '').trim();
+        if (title !== expectedHeading) return false;
+        const dialog = document.querySelector('[role="dialog"]');
+        if (!dialog) return false;
+        const tbodyText = (dialog.querySelector('table tbody')?.textContent || '').trim();
+        return tbodyText.length > 0 && !/^Loading/i.test(tbodyText);
+      },
+      ordersData.longTermOrdersModalView.ordersViewHeading,
+      { timeout: 15000 }
+    );
+  }
+
+  async openInModalOrdersViewAndWait(): Promise<void> {
+    await this.openInModalOrdersView();
+    await this.waitForLinkedOrdersViewSettled();
+  }
+
+  async openLinkedNewShiftModal(ltOrderId: number | string): Promise<void> {
+    await this.getCreateShiftLink(ltOrderId).click();
+    await this.page.waitForFunction(
+      (expectedHeading) => {
+        const title = (document.querySelector('#order-form-modal-title')?.textContent || '').trim();
+        const typeEl = document.querySelector<HTMLSelectElement>('#order-type');
+        const shiftEl = document.querySelector<HTMLSelectElement>('#order-shift');
+        return title === expectedHeading && Boolean(typeEl?.value && shiftEl?.value);
+      },
+      ordersData.headings.modal,
+      { timeout: 15000 }
+    );
+  }
+
+  async getLinkedShiftFormSnapshot(): Promise<LinkedShiftFormSnapshot> {
+    return this.modalDialog.evaluate((dialog) => {
+      const stripChipClose = (text: string) => text.replace(/×\s*$/, '').trim();
+      const clientEl = dialog.querySelector<HTMLInputElement>('#order-client');
+      const tempEl = dialog.querySelector<HTMLInputElement>('#order-temp');
+      const jobDateEl = dialog.querySelector<HTMLInputElement>('#order-job-date');
+      const shiftEl = dialog.querySelector<HTMLSelectElement>('#order-shift');
+      const startEl = dialog.querySelector<HTMLInputElement>('#order-start-time');
+      const endEl = dialog.querySelector<HTMLInputElement>('#order-end-time');
+      const certEl = dialog.querySelector<HTMLButtonElement>('#order-certification');
+      const specEl = dialog.querySelector<HTMLButtonElement>('#order-specialty');
+      const typeEl = dialog.querySelector<HTMLSelectElement>('#order-type');
+      return {
+        title: (dialog.querySelector('#order-form-modal-title')?.textContent || '').trim(),
+        clientValue: clientEl?.value || '',
+        clientDisabled: Boolean(clientEl?.disabled),
+        tempValue: tempEl?.value || '',
+        tempDisabled: Boolean(tempEl?.disabled),
+        jobDateValue: jobDateEl?.value || '',
+        jobDateMin: jobDateEl?.getAttribute('min') ?? null,
+        jobDateMax: jobDateEl?.getAttribute('max') ?? null,
+        jobDateDisabled: Boolean(jobDateEl?.disabled),
+        shiftValue: shiftEl?.value || '',
+        shiftText: (shiftEl?.selectedOptions?.[0]?.textContent || '').trim(),
+        shiftDisabled: Boolean(shiftEl?.disabled),
+        startTimeValue: startEl?.value || '',
+        startTimeDisabled: Boolean(startEl?.disabled),
+        endTimeValue: endEl?.value || '',
+        endTimeDisabled: Boolean(endEl?.disabled),
+        certificationText: stripChipClose(certEl?.textContent || ''),
+        certificationDisabled: Boolean(certEl?.disabled),
+        specialtyText: stripChipClose(specEl?.textContent || ''),
+        specialtyDisabled: Boolean(specEl?.disabled),
+        orderTypeValue: typeEl?.value || '',
+        orderTypeText: (typeEl?.selectedOptions?.[0]?.textContent || '').trim(),
+        orderTypeDisabled: Boolean(typeEl?.disabled),
+      };
+    });
+  }
+
+  async getLinkedOrdersTableSnapshot(): Promise<LinkedOrdersTableSnapshot> {
+    return this.modalDialog.evaluate((dialog) => {
+      const headers = Array.from(dialog.querySelectorAll('table thead th')).map((th) =>
+        (th.textContent || '').trim()
+      );
+      const bodyRows = Array.from(dialog.querySelectorAll('table tbody tr'));
+      if (bodyRows.length === 1 && bodyRows[0].querySelectorAll('td').length === 1) {
+        return {
+          headers,
+          emptyText: (bodyRows[0].textContent || '').trim(),
+          rows: [],
+        };
+      }
+      const rows = bodyRows.map((tr) => {
+        const cells = Array.from(tr.querySelectorAll('td')).map((td) => (td.textContent || '').trim());
+        const badge = tr.querySelector('td:nth-child(2) span');
+        return {
+          orderId: Number(cells[0] || '0'),
+          statusText: (cells[1] || '').trim(),
+          badgeTitle: badge?.getAttribute('title') ?? null,
+          badgeAriaLabel: badge?.getAttribute('aria-label') ?? null,
+          badgeClass: badge?.getAttribute('class') || '',
+          cells,
+        };
+      });
+      return { headers, emptyText: '', rows };
+    });
+  }
+
+  async submitLinkedShiftAndCaptureRequestResponse(
+    action: OrderSaveAction
+  ): Promise<{ status: number; requestBody: any; responseBody: any }> {
+    const [response] = await Promise.all([
+      this.page.waitForResponse(
+        (res) => res.url().includes('/api/orders') && res.request().method() === 'POST'
+      ),
+      this.getToolbarButton(action).click(),
+    ]);
+    let requestBody: any = null;
+    try {
+      requestBody = JSON.parse(response.request().postData() || '{}');
+    } catch {
+      requestBody = null;
+    }
+    let responseBody: any = null;
+    try {
+      responseBody = await response.json();
+    } catch {
+      responseBody = await response.text();
+    }
+    if (action === 'Save & Done' && response.status() >= 200 && response.status() < 300) {
+      await this.waitForLinkedOrdersViewSettled();
+    }
+    return { status: response.status(), requestBody, responseBody };
+  }
+
+  async closeSubModalBackToOrdersView(): Promise<void> {
+    await this.modalCloseButton.click();
+    await this.waitForLinkedOrdersViewSettled();
+  }
+
+  async openLinkedShiftEditModalById(shiftOrderId: number | string): Promise<void> {
+    const linkBtn = this.modalDialog
+      .locator('table tbody tr td:first-child')
+      .getByRole('button', { name: String(shiftOrderId), exact: true })
+      .first();
+    await linkBtn.waitFor({ state: 'visible', timeout: 10000 });
+    await linkBtn.click();
+    await this.page.waitForFunction(
+      (expectedHeading) => {
+        const title = (document.querySelector('#order-form-modal-title')?.textContent || '').trim();
+        const typeEl = document.querySelector<HTMLSelectElement>('#order-type');
+        const shiftEl = document.querySelector<HTMLSelectElement>('#order-shift');
+        return title === expectedHeading && Boolean(typeEl?.value && shiftEl?.value);
+      },
+      `${ordersData.headings.editOrderModalPrefix}${shiftOrderId}`,
+      { timeout: 15000 }
+    );
+  }
+
+  async getModalFeedbackText(): Promise<string> {
+    return this.modalDialog.evaluate((dialog) => {
+      const el = dialog.querySelector('[role="status"], [role="alert"]');
+      return (el?.textContent || '').trim();
+    });
+  }
+
+  async getOrderViaApi(orderId: number | string): Promise<{ status: number; data: any }> {
+    return this.apiJson('GET', `/api/orders/${orderId}`);
+  }
+
+  async listOrdersByLongTermOrderIdUnauthenticatedStatus(
+    ltOrderId: number | string
+  ): Promise<number> {
+    const res = await fetch(`${getStagingOrigin()}/api/orders?longTermOrderId=${ltOrderId}`, {
+      method: 'GET',
+    });
+    return res.status;
+  }
+
+  async getLinkedShiftDbSchemaAudit(): Promise<LinkedShiftDbSchemaAudit> {
+    const col = await queryOne<{
+      column_name: string;
+      data_type: string;
+      is_nullable: string;
+    }>(
+      `SELECT column_name, data_type, is_nullable
+       FROM information_schema.columns
+       WHERE table_schema = 'public' AND table_name = 'orders' AND column_name = 'long_term_order_id'`
+    );
+    const fk = await queryOne<{
+      constraint_name: string;
+      delete_rule: string;
+      foreign_table: string;
+      foreign_column: string;
+    }>(
+      `SELECT tc.constraint_name, rc.delete_rule, ccu.table_name AS foreign_table, ccu.column_name AS foreign_column
+       FROM information_schema.table_constraints tc
+       JOIN information_schema.referential_constraints rc ON tc.constraint_name = rc.constraint_name
+       JOIN information_schema.constraint_column_usage ccu ON ccu.constraint_name = tc.constraint_name
+       WHERE tc.table_schema = 'public'
+         AND tc.table_name = 'orders'
+         AND tc.constraint_type = 'FOREIGN KEY'
+         AND ccu.table_name = 'long_term_orders'`
+    );
+    const idxRows = await queryDb<{ indexname: string }>(
+      `SELECT indexname
+       FROM pg_indexes
+       WHERE schemaname = 'public'
+         AND tablename = 'orders'
+         AND indexname ILIKE '%long_term_order_id%'`
+    );
+    return {
+      columnName: col?.column_name || '',
+      dataType: col?.data_type || '',
+      isNullable: col?.is_nullable || '',
+      fkConstraintName: fk?.constraint_name || '',
+      fkDeleteRule: fk?.delete_rule || '',
+      fkForeignTable: fk?.foreign_table || '',
+      fkForeignColumn: fk?.foreign_column || '',
+      indexNames: idxRows.map((r) => r.indexname),
+    };
   }
 }

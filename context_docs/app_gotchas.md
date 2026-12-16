@@ -342,7 +342,20 @@ This living register records practical DOM quirks, timing workarounds, locator p
 
 ---
 
-## 28. How to Add New Learnings Here
+## 28. Linked Shift Orders (`CTMQ-110`) & `/api/admin/order-types` / `/api/admin/shifts` Pagination & DTO Traps
+- **Symptom / Quirk**:
+  1. `GET /api/admin/order-types` defaults to `category=PerDiem` when `category` is omitted, and both `/api/admin/order-types?category=LongTerm` and `/api/admin/shifts` paginate at `pageSize=20` sorted alphabetically. Once transient `ApiOT_*` records accumulated past 20 rows, permanent default `"Travel"` (`id=2`, `isDefault=true`) fell onto Page 2, causing `OrdersPage.getReusableActiveLongTermMasterData()` and `seedTestMasterDataViaApi()` to fall back to `ApiOT_*` while the UI correctly selected `"Travel"`.
+  2. `GET /api/admin/shifts` returns `Shift` DTOs with `isDefault: boolean` and **no** `status` string field. Filtering shifts with `s.status === 'active'` in `AdminLookupApi.getActiveShiftAndOrderTypes()` always returned `undefined` and caused `apiSeeder` to seed a new `ApiShift_*` (and `ApiOT_*`) on every test run.
+  3. Inside the `CTMQ-110` in-modal `Orders` view, the linked table renders **9 columns** (`Order ID`, `Status`, `Client`, `Temp`, `Job Date`, `Shift`, `Certification`, `Specialty`, `Order Type`), whereas the main `/orders` list has evolved to include `LT Order ID`. In Neon PostgreSQL `pg_indexes`, EF Core preserves uppercase `IX_` casing on `orders.long_term_order_id` index names.
+- **Solution**:
+  - Always pass `page=1&pageSize=100` (and explicit `category=PerDiem` / `category=LongTerm`) when calling `/api/admin/order-types` and `/api/admin/shifts` in `api/AdminLookupApi.ts` and `pages/OrdersPage.ts`, and resolve shifts via `isDefault` (or `!s.status || status === 'active'`).
+  - Match `orders.long_term_order_id` indexes case-insensitively (`indexname ILIKE '%long_term_order_id%'`) in strictly read-only SQL `SELECT` audits (`OrdersPage.getLinkedShiftDbSchemaAudit()`).
+  - Reuse `OrdersPage.openInModalOrdersViewAndWait()`, `openLinkedNewShiftModal()`, `submitLinkedShiftAndCaptureRequestResponse()`, `closeSubModalBackToOrdersView()`, and `openLinkedShiftEditModalById()`.
+- **Reference Probe**: [scratch/probe-ctmq110-manual.ts](file:///Users/arunramalingam/Documents/GitHub/ctmq-automation-antigravity/scratch/probe-ctmq110-manual.ts)
+
+---
+
+## 29. How to Add New Learnings Here
 When you complete RCA on a failed test or discover an application quirk:
 1. Provide a clear **Symptom / Quirk** description.
 2. Provide the verified **Solution / Workaround** implemented in Page Objects or fixtures.

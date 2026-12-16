@@ -419,6 +419,51 @@ export const ordersData = {
     ],
     modeTransitionActions: ['Save & New', 'Save & Clone'] as const,
   },
+  longTermLinkedShifts: {
+    emptyStateMessage: 'No shifts created for this long term order yet.',
+    expectedLinkedColumns: [
+      'Order ID',
+      'Status',
+      'Client',
+      'Temp',
+      'Job Date',
+      'Shift',
+      'Certification',
+      'Specialty',
+      'Order Type',
+    ],
+    sampleDates: {
+      beforeStart: '2027-05-09',
+      startDate: '2027-05-10',
+      midDate: '2027-05-12',
+      endDate: '2027-05-14',
+      afterEnd: '2027-05-15',
+      startDateDisplay: '05/10/2027',
+      midDateDisplay: '05/12/2027',
+      endDateDisplay: '05/14/2027',
+    },
+    overrideTimes: {
+      startTime: '09:30',
+      endTime: '17:30',
+    },
+    nonexistentLongTermOrderId: 999999999,
+    messages: {
+      orderCreatedSuccess: 'Order created successfully.',
+      voidedLongTermOrderError: 'Cannot create a shift for a voided long term order.',
+      missingLongTermOrderError: /long term order was not found/i,
+      dateRangeError(startDisplay: string, endDisplay: string, ltId: number | string): string {
+        return `Job Date must be between ${startDisplay} and ${endDisplay} for Long Term Order #${ltId}.`;
+      },
+    },
+    prefillVariants: [
+      { label: 'Filled' as const, assignTemp: true },
+      { label: 'Open' as const, assignTemp: false },
+    ],
+    outOfRangeDateCases: [
+      { label: 'Before Start Date', dateIso: '2027-05-09' },
+      { label: 'After End Date', dateIso: '2027-05-15' },
+    ],
+  },
   nonexistentSearchQuery: 'NonExistent_CTMQ86_XYZ_99999',
   generateRunTag(prefix: string = 'OrdQA'): string {
     const unique = `${Date.now().toString().slice(-5)}${Math.floor(10 + Math.random() * 89)}`;
