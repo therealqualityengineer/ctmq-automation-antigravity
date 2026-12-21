@@ -1,7 +1,10 @@
-# CTMQ Antigravity Automation Framework — Master Roadmap (v4.0 — Complete)
+# CTMQ Antigravity Automation Framework — Master Roadmap (v5.0 — Generation 2)
 
-> **Current Status — All Phases 0–10 ✅ 100% Complete:**
-> Every milestone on the CTMQ Antigravity Roadmap (**Phases 0–10**) is built, verified, and operational — spanning Playwright POM & Hybrid API Seeding (`api/`), 7 specialized Agent Skills & Orchestrators, 3-Corpus Hybrid RAG + ONNX `int8` Vectors + Cross-Encoder Reranker + `ABSTAIN` Gate + Golden Eval Grounding Guard, Mechanical Fail-Closed Gates (`ctx:gate`), Self-Heal Governor + Experience Store + Selector Bandit, QA-SDLC Live Dashboard Intelligence UI (`:5174`), Worker-Safe Auth + LPT Sharding + Docker Runtime, and the full 6-stage **Phase 10 Jenkins CI/CD Pipeline** (Docker, `ctx:gate`, RAG PR Impact selection, parallel shards + blob merge, headless CI triage, and Slack/Jira notifications).
+> **Current Status — Generation 1 (Phases 0–10) ✅ 100% Complete | Generation 2 (Phases 11–16) ⬜ Planned:**
+> - **Generation 1 (Phases 0–10 — Complete):** Every foundational milestone is built, verified, and operational — spanning Playwright POM & Hybrid API Seeding (`api/`), 7 specialized Agent Skills & Orchestrators, 3-Corpus Hybrid RAG + ONNX `int8` Vectors + Cross-Encoder Reranker + `ABSTAIN` Gate + Golden Eval Grounding Guard, Mechanical Fail-Closed Gates (`ctx:gate`), Self-Heal Governor + Experience Store + Selector Bandit, QA-SDLC Live Dashboard Intelligence UI (`:5174`), Worker-Safe Auth + LPT Sharding + Docker Runtime, and the 6-stage Jenkins CI/CD Pipeline.
+> - **Generation 2 (Phases 11–16 — Next Frontier):** Two synergistic tracks built **directly inside this QA framework** so every concept delivers real automation value *and* hands-on mastery:
+>   1. **Track A — Deep RAG & Beyond-Advanced AI QA (Phases 11 & 16):** Pushing past single-pass hybrid retrieval into Multi-Hop/Corrective RAG (CRAG), HyDE, Multimodal UI/Trace RAG, GraphRAG/RAPTOR summaries, Temporal Drift Detection, Failure-Fingerprint RCA, Custom MCP Server authoring, and EvalOps.
+>   2. **Track B — IT Industry "Blind Spots" Practical Lab (Phases 12–15):** Demystifying modern IT architecture terms QA engineers hear every day but rarely build from the inside — **Hugging Face**, **Local SLMs**, **LangChain/LangGraph**, **Vector DBs**, **API Microservices**, **Webhooks**, **Message Queues (Redis/BullMQ)**, **GraphQL & Contract Testing**, **GitHub Actions CI/CD**, **Build & Deployment Strategies (Blue-Green/Canary/Feature Flags)**, **IaC (Terraform)**, **Observability (OpenTelemetry/Prometheus/Grafana)**, **Load/Chaos Engineering (k6)**, and **AppSec/Auth Internals**.
 
 ---
 
@@ -62,22 +65,25 @@ flowchart TD
 
 ---
 
-## 3. End-to-End Evolution Roadmap (Phases 0 → 10)
+## 3. End-to-End Evolution Roadmap (Phases 0 → 16)
 
 ```mermaid
 flowchart LR
-    subgraph DONE["ALL PHASES COMPLETE (Phases 0–10 ✅)"]
-        P0["Phase 0\nPlaywright POM"] --> P1["Phase 1\nAgent Skills +\nJira MCP"]
-        P1 --> P2["Phase 2\nBlueprint &\nGotchas"]
-        P2 --> P3["Phase 3\nTS AST Chunker &\nKeyword Corpus"]
-        P3 --> P4["Phase 4\nQA Orchestrator &\nLive Dashboard"]
-        P4 --> P5["Phase 5\n3-Corpus Chunking,\nBM25F & int8 Vectors"]
-        P5 --> P6["Phase 6\nRole-Scoped Hybrid RAG,\nCross-Encoder, ABSTAIN\n& Knowledge Graph"]
-        P6 --> P7["Phase 7\nEvals + Grounding Guard,\nexplorer-agent &\nctx:gate Validators"]
-        P7 --> P8["Phase 8\nHeal Governor, Bandit,\nCounter-Examples, Intel UI\n& API Seeding"]
-        P8 --> P9["Phase 9\nWorker-Safe Auth,\nLPT Sharding, Blob Merge\n& Docker Runtime"]
-        P9 --> P10["Phase 10\nJenkins Docker + ctx:gate,\nRAG PR Impact, Parallel Shards\n& Notifications"]
+    subgraph GEN1["GENERATION 1: COMPLETE (Phases 0–10 ✅)"]
+        P0["Phase 0–4\nPOM, Agents,\nAST Corpus &\nLive Dashboard"] --> P5["Phase 5–6\n3-Corpus Hybrid RAG,\nint8 Vectors, Reranker\n& Knowledge Graph"]
+        P5 --> P7["Phase 7–8\nEvals, explorer-agent,\nctx:gate, Heal Governor,\nBandit & API Seeding"]
+        P7 --> P9["Phase 9–10\nWorker Auth, LPT Shards,\nDocker & 6-Stage\nJenkins CI/CD"]
     end
+
+    subgraph GEN2["GENERATION 2: NEXT FRONTIER (Phases 11–16 ⬜)"]
+        P11["Phase 11 (Track A)\nDeep RAG: CRAG, HyDE,\nMultimodal Traces,\nGraphRAG & Drift"] --> P12["Phase 12 (Track B: AI)\nHugging Face, Local SLMs,\nLangChain/LangGraph &\nVector DB (Qdrant)"]
+        P12 --> P13["Phase 13 (Track B: Backend)\nQA Microservices, Webhooks,\nRedis/BullMQ Queues,\nGateway & Contracts"]
+        P13 --> P14["Phase 14 (Track B: DevOps)\nGitHub Actions CI/CD,\nBlue-Green/Canary Deploy,\nFeature Flags & Terraform"]
+        P14 --> P15["Phase 15 (Track B: SRE/Sec)\nOpenTelemetry/Grafana,\nk6 Load + Chaos &\nAppSec/JWT Gates"]
+        P15 --> P16["Phase 16 (Track A+B)\nCustom CTMQ MCP Server\n& Full AI EvalOps"]
+    end
+
+    P9 --> P11
 ```
 
 ---
@@ -214,13 +220,201 @@ flowchart TD
 
 ---
 
-## 5. Readiness Checklist & Roadmap Tracker
+## 5. Generation 2 Roadmap (Phases 11 → 16): Deep RAG & IT Industry Blind Spots Lab
 
-| Milestone | Scope | Status |
-| :--- | :--- | :--- |
-| **Milestone 1** | **Phase 5**: 3-Corpus Chunker (Jira + Docs + Code) + BM25F + Local `int8` Vectors | ✅ Complete |
-| **Milestone 2** | **Phase 6**: Role-Scoped Hybrid RAG (`plan-agent` vs. `script-agent`) + Reranker + `ABSTAIN` + Knowledge Graph | ✅ Complete |
-| **Milestone 3** | **Phase 7**: Golden Eval Suite + Grounding Guard + `explorer-agent` + `npm run ctx:gate` | ✅ Complete |
-| **Milestone 4** | **Phase 8**: Heal Governor + Headless CI Triage + Selector Bandit + Auto Counter-Examples + Live Dashboard Intelligence + Hybrid API Seeding (`api/`) | ✅ Complete |
-| **Milestone 5** | **Phase 9**: Worker-Safe Auth (`setup` + `.auth/`) + LPT Sharding + Blob Merge + Extended Tags + Docker Runtime | ✅ Complete |
-| **Milestone 6** | **Phase 10**: Jenkins CI/CD (`Jenkinsfile`) upgrades — Docker, `ctx:gate`, RAG PR Impact, Parallel Shards, Headless Triage & Notifications | ✅ Complete |
+> **Core Philosophy — Build Inside the QA Platform, Zero Throwaway Toys:**
+> 1. **Go Beyond Standard RAG (Track A):** Generation 1 proved single-pass hybrid search works. Generation 2 pushes into **self-correcting, multimodal, graph-summarized, failure-fingerprint, and drift-detecting RAG** that elevates QA automation far beyond standard test scripting.
+> 2. **Eliminate IT Industry "Blind Spots" Practically (Track B):** QA engineers constantly test *around* terms like **SLMs, Hugging Face, LangChain, Webhooks, API Microservices, Message Queues, CI/CD Deployments, Canary Rollouts, IaC, and OpenTelemetry** without ever seeing what lives inside them. Every sub-phase below builds a **small, real, working component inside this QA framework** (never modifying the target app) so you learn the internals hands-on *while* making this QA platform genuinely more powerful.
+> 3. **Same Execution Discipline:** Every sub-phase follows **Concept Inside (Demystify) → Current Drawback → Practical QA Design → Build & Verify (automated proof script)** — one validated layer at a time.
+
+---
+
+### Phase 11 — ⬜ Pending *(Track A — Deep RAG)*: Cognitive & Beyond-Advanced RAG for QA Automation
+**Why We Need It:** Our Phase 5–7 RAG is **single-shot, text-only, and flat** (one query → RRF → cross-encoder → packet). Real QA problems span multiple modules, evolve over sprints, involve screenshots/DOM/API errors, and require verifying whether tests have drifted from Jira requirements.
+
+1. **⬜ 11.1 — Agentic Multi-Hop, HyDE & Corrective RAG (CRAG) (`scripts/context-engine/crag-query.js`)** *(Balance: Practical Core Upgrade)*
+   - **What It Is Inside:**
+     - **Query Decomposition (Multi-Hop):** Splits a complex multi-module query (e.g., *"Temp certification mapping blocks delete on assigned Order"*) into targeted sub-queries, retrieves in parallel, and merges evidence.
+     - **HyDE (Hypothetical Document Embeddings):** Generates a hypothetical Playwright spec snippet or bug pattern first, embeds *that*, and searches Corpus 3 — bridging the vocabulary gap between business prose and TypeScript code.
+     - **Corrective RAG (CRAG):** Grades each retrieved chunk (`Relevant` / `Ambiguous` / `Irrelevant`); instead of an all-or-nothing `ABSTAIN`, automatically rewrites the query or routes *only the missing fact* to `explorer-agent`.
+   - **QA Value:** Higher `Recall@8` on cross-module tickets and smarter self-healing retrieval without manual prompt tweaking.
+
+2. **⬜ 11.2 — Failure-Fingerprint RAG & Auto-RCA Memory (`scripts/triage/fingerprint-rag.js`)** *(Balance: Quick High-Impact Win)*
+   - **What It Is Inside:** Embeds structured failure signatures (error message + normalized stack trace + failing DOM snippet + HTTP status/payload) into a dedicated **Corpus 4 (`failures` + `experience-store.jsonl`)**.
+   - **QA Value:** When CI fails, RAG immediately matches against past failures, resolved PR fixes, and historical Jira bugs (*"89% match to CTMQ-42 modal race — prior fix: wait for POST /api/orders response"*).
+
+3. **⬜ 11.3 — Multimodal UI, DOM & API-Contract RAG (Corpus 4 & 5: Screenshots + ARIA Snapshots + OpenAPI/HAR)** *(Balance: Deep Engineering Sprint)*
+   - **What It Is Inside:** Extends RAG beyond text to index **Monocart failure screenshots** (via local vision/CLIP embeddings or VLM captioning), **Playwright ARIA/DOM snapshots**, and **captured staging OpenAPI/HAR network schemas**.
+   - **QA Value:** `script-agent` stops guessing API response schemas or hidden field constraints; visual/layout drift becomes searchable alongside code and Jira ACs.
+
+4. **⬜ 11.4 — GraphRAG Community Summaries (RAPTOR), Temporal Decay & Requirement-to-Code Drift Detector** *(Balance: Deep Architectural Upgrade)*
+   - **What It Is Inside:**
+     - **GraphRAG / RAPTOR Hierarchical Summaries:** Clusters `graph-structural.json` + `graph-tickets.json` into domain workflow communities (e.g., *"Order Lifecycle"*, *"Admin Dependency Guards"*) and pre-synthesizes multi-level summaries.
+     - **Temporal / Recency-Aware Scoring:** Gives newer Jira tickets/explorations precedence when requirements change across sprints so outdated ACs never override current behavior.
+     - **AC-to-Test Drift Detector (`npm run rag:drift`):** Semantically compares Corpus 1 Jira ACs against Corpus 3 Playwright assertions to surface **Untested ACs**, **Orphan Specs**, and **Spec Drift** live in the `:5174` Dashboard!
+   - **QA Value:** Turns RAG from a "search helper" into an **autonomous QA coverage auditor & risk-based regression predictor**.
+
+---
+
+### Phase 12 — ⬜ Pending *(Track B — AI Engineering Blind Spots)*: Hugging Face, Local SLMs, LangChain/LangGraph & Vector DBs
+**Why We Need It:** Modern QA engineers test AI features and talk to AI/ML teams daily — understanding Hugging Face pipelines, local quantized SLMs, LangChain/LangGraph orchestration, and real Vector DB internals turns buzzwords into engineering muscle.
+
+1. **⬜ 12.1 — Hugging Face Deep Dive Workbench (`scripts/ai-lab/hf-workbench.js`)** *(Balance: Quick Practical Win)*
+   - **Blind Spot Demystified:** Hugging Face Hub, model cards, **Tokenizers** (BPE/WordPiece token splitting & context truncation traps), **Pipelines** (zero-shot classification, NER, summarization), ONNX vs PyTorch weights, and **Quantization** (FP32 vs INT8 vs Q4 latency/accuracy tradeoffs).
+   - **Why QA Needs It:** Knowing why token limits silently truncate prompts, how quantization alters model accuracy, and how to benchmark model upgrades before shipping.
+   - **Practical Build in This Repo:** Local HF workbench that: (a) inspects exact token counts of our RAG packets, (b) runs **zero-shot classification** to auto-tag Jira tickets & CI failures (`UI / API / Auth / Flake / App Bug`), (c) runs **NER-based PII/secret detection** to upgrade `redact.js` beyond regex, and (d) benchmarks FP32 vs INT8 vs Q4 locally.
+
+2. **⬜ 12.2 — Local Small Language Models (SLMs) Sidecar (`scripts/ai-lab/slm-triage.js`)** *(Balance: Balanced Practical Lab)*
+   - **Blind Spot Demystified:** What an **SLM** (1B–7B params like Qwen2.5-3B, Phi-3.5-mini, Llama-3.2-3B) actually is, **GGUF** files, **Ollama / llama.cpp** local inference server, OpenAI-compatible `/v1/chat/completions`, temperature/top-p, KV cache, latency, and **JSON-Schema Structured Outputs** — running 100% locally at \$0 cost.
+   - **Why QA Needs It:** Testing local/edge AI features, validating structured JSON guarantees, catching hallucinations, and measuring latency vs accuracy against frontier LLMs.
+   - **Practical Build in This Repo:** Local SLM sidecar wired into `triage:analyze` & `rag:query` that reads Playwright failure traces + RAG evidence and emits **strict-schema JSON** root-cause hypotheses, human-readable PR summaries, and Jira Bug drafts completely offline.
+
+3. **⬜ 12.3 — LangChain & LangGraph Stateful QA Agent (`services/langchain-qa/`)** *(Balance: Balanced Practical Lab)*
+   - **Blind Spot Demystified:** Why teams use **LangChain** (PromptTemplates, Retrievers, OutputParsers, Tool Calling, Callbacks/Tracing) and **LangGraph** (stateful cyclic graphs, nodes, conditional edges, checkpoints, human-in-the-loop interrupts) instead of ad-hoc prompt scripts.
+   - **Why QA Needs It:** Debugging multi-step AI agent loops, infinite retries, tool-call argument mismatches, and prompt regressions in enterprise AI products.
+   - **Practical Build in This Repo:** Build a real **LangGraph CRAG + Failure Triage Workflow** (`Retrieve → Grade Chunks → Rewrite Query if Low Score → Call SLM Classifier → Validate JSON Output → Emit Triage Report`) with full step-by-step trace visualization on our `:5174` Dashboard.
+
+4. **⬜ 12.4 — Production Vector Database vs Flat Store (`docker-compose.yml` + `scripts/ai-lab/qdrant-sync.js`)** *(Balance: Quick Practical Win)*
+   - **Blind Spot Demystified:** **HNSW** approximate nearest-neighbor graphs, collections, payloads, **pre-filtering vs post-filtering** (metadata filters like `module=orders AND evidenceTier=Active`), upsert/delete lifecycles, and hybrid dense+sparse queries inside a real DB engine.
+   - **Why QA Needs It:** Testing search relevance, stale-index bugs, filter leakage across tenants/roles, and recall degradation at scale.
+   - **Practical Build in This Repo:** Add **Qdrant** (via Docker Compose profile) alongside our local `.i8` binary store, mirror all 3 corpora with rich metadata filters, and build a side-by-side benchmark comparing our custom `int8` store vs Qdrant latency, memory, and `Recall@8`.
+
+---
+
+### Phase 13 — ⬜ Pending *(Track B — Backend & Distributed Systems Blind Spots)*: API Microservices, Webhooks, Queues & Contracts
+**Why We Need It:** Almost every enterprise app QA tests is built from microservices, webhooks, API gateways, Redis caches, and async message queues. Building a miniature 3-service QA backend inside this repo makes distributed-systems debugging second nature.
+
+1. **⬜ 13.1 — QA API Microservices & API Gateway (`services/rag-service/`, `services/triage-service/`, `services/qa-gateway/`)** *(Balance: Balanced Practical Lab)*
+   - **Blind Spot Demystified:** Monolith vs **Microservices**, REST resource design, **OpenAPI/Swagger** (`/docs`), **Health & Readiness probes** (`/healthz`, `/readyz`), service-to-service HTTP calls, **Timeouts, Retries & Circuit Breakers**, **API Gateway** patterns (**JWT/API-Key Auth**, **Rate Limiting**, **Redis Response Caching**, and **`X-Request-Id` correlation**).
+   - **Why QA Needs It:** Understanding HTTP 429/502/503/504 cascades, stale cache bugs, auth token boundaries, and distributed log tracing.
+   - **Practical Build in This Repo:** Wrap our QA engine into 3 tiny, Dockerized Node microservices:
+     - `rag-service` (`/v1/retrieve`, `/v1/affected-specs`, Swagger `/docs`)
+     - `triage-service` (`/v1/triage/analyze`, `/v1/bandit`, calling `rag-service` with retry + circuit breaker)
+     - `qa-gateway` (single entry point adding JWT auth, rate limiting, Redis caching, and `X-Request-Id`) — plus Playwright API test specs exercising rate limits, cache hits/misses, and circuit-breaker fallbacks!
+
+2. **⬜ 13.2 — Event Webhooks Hub — Inbound & Outbound (`services/webhook-hub/`)** *(Balance: Quick High-Impact Win)*
+   - **Blind Spot Demystified:** Polling vs Push **Webhooks**, **HMAC-SHA256 payload signing** (`X-Hub-Signature-256`), **Replay-Attack Protection** (timestamp tolerance), **Idempotency Keys** (handling duplicate webhook deliveries safely), **Exponential Backoff Retries**, and **Dead Letter Queues (DLQ)**.
+   - **Why QA Needs It:** Webhooks are notorious for silent failures, duplicate event bugs (double-charges/double-runs), signature mismatches, and timeout retries.
+   - **Practical Build in This Repo:** Build a real QA Webhook Hub that:
+     - **Inbound:** Receives simulated/real GitHub PR, Jira Transition, and Render Deploy-Complete webhooks → verifies HMAC signature → deduplicates via idempotency key → automatically triggers `ci:select` PR impact analysis or targeted `@smoke` runs!
+     - **Outbound:** Emits signed QA events (`run.started`, `run.failed`, `bug.detected`, `gate.blocked`) with automatic exponential backoff retries and a inspectable DLQ panel in the `:5174` Dashboard.
+
+3. **⬜ 13.3 — Message Queues & Async Workers (`Redis` + `BullMQ` in `services/qa-worker/`)** *(Balance: Balanced Practical Lab)*
+   - **Blind Spot Demystified:** Synchronous HTTP vs **Async Message Queues**, Producers, Consumers, Worker Pools, Concurrency limits, **Ack/Nack**, **Backpressure**, Job Progress Events, and Dead Letter Queues.
+   - **Why QA Needs It:** Testing eventual consistency, stuck jobs, race conditions across parallel consumers, and duplicate message processing.
+   - **Practical Build in This Repo:** Decouple heavy QA jobs (`rag:reindex`, `slm:triage`, `playwright:shard`) through **Redis + BullMQ**: `webhook-hub` or `qa-gateway` enqueues jobs instantly (`202 Accepted`) → `qa-worker` processes them asynchronously → streams real-time job progress to the `:5174` Live Dashboard!
+
+4. **⬜ 13.4 — API Protocols & Consumer-Driven Contract Testing (`GraphQL` + `OpenAPI Validation` + `Pact-style Contracts`)** *(Balance: Quick Practical Win)*
+   - **Blind Spot Demystified:** REST vs **GraphQL** (queries, schemas, N+1 problem) vs **SSE/WebSockets**, and how **Consumer-Driven Contract Testing** catches microservice breaking changes in seconds without flaky E2E environments.
+   - **Why QA Needs It:** Writing targeted contract tests so backend teams cannot silently break API schemas relied on by frontends or downstream services.
+   - **Practical Build in This Repo:** Add a lightweight **GraphQL Intelligence API** (`/graphql` querying specs, flakes, selector bandit, and Jira coverage in a single query) + automated **Contract Tests** between `triage-service` (consumer) and `rag-service` (provider) wired into CI.
+
+---
+
+### Phase 14 — ⬜ Pending *(Track B — DevOps, CI/CD, Build & Deployment Blind Spots)*: Real Pipelines, Rollouts, Feature Flags & IaC
+**Why We Need It:** "Build & Deploy", "Canary", "Blue-Green", "Rollback", "Feature Flags", and "Terraform" are daily release conversations. Actually building, packaging, deploying, canary-splitting, and auto-rolling back our own QA services turns DevOps from a black box into a clear pipeline.
+
+1. **⬜ 14.1 — Modern CI/CD Deep Dive: GitHub Actions + Artifact Promotion (`.github/workflows/`)** *(Balance: Quick High-Impact Win)*
+   - **Blind Spot Demystified:** CI Runners, Event Triggers (`pull_request`, `workflow_dispatch`, `repository_dispatch` webhook trigger), **Dependency Caching**, **Matrix Builds**, **Build Artifacts vs Container Images**, **SemVer Tagging**, **Branch Protection Rules**, and **Secrets/OIDC**.
+   - **Why QA Needs It:** Diagnosing why CI differs from local, optimizing slow pipelines, gating PR merges cleanly, and wiring automated PR test comments.
+   - **Practical Build in This Repo:** Complement our Phase 10 `Jenkinsfile` with full **GitHub Actions workflows**:
+     - `pr-quality-gate.yml`: Fast PR gate (`tsc`, `ctx:gate`, `triage:check-diff`, RAG PR-impact test selection, automated PR comment summary).
+     - `build-and-publish.yml`: Multi-stage Docker build → image tagging (`semver` + commit SHA) → optional push to GitHub Container Registry (`ghcr.io`) + SBOM generation.
+
+2. **⬜ 14.2 — Build, Packaging & Deployment Strategies: Blue-Green, Canary & Auto-Rollback (`deploy/`)** *(Balance: Balanced Practical Lab)*
+   - **Blind Spot Demystified:** The complete **Build → Package → Registry → Deploy → Health Check → Smoke Gate → Promote / Rollback** lifecycle; **Multi-Stage Dockerfiles** (tiny production images vs bloated dev images); **Blue-Green** (instant traffic cutover) vs **Canary** (`90% v1 / 10% v2` progressive traffic split) deployments.
+   - **Why QA Needs It:** Designing post-deploy smoke gates, understanding why only 10% of users see a bug during a canary rollout, and automating instant rollbacks when QA checks fail.
+   - **Practical Build in This Repo:** Package our QA Dashboard + `qa-gateway` with a **multi-stage production Dockerfile**, run a local **NGINX Reverse Proxy Blue-Green / Canary simulator** (`docker-compose.deploy.yml`) with live traffic shifting (`100% Blue → 90/10 Canary → 100% Green`), and wire a **Playwright Post-Deploy Smoke Gate** that automatically triggers a **rollback to Blue** if a Canary health/smoke check fails! *(Optional extension: deploy the Dashboard/Webhook Hub to a free cloud host like Render/Fly.io.)*
+
+3. **⬜ 14.3 — Feature Flags & Progressive Delivery (`utils/featureFlags.js` + Dashboard Toggle UI)** *(Balance: Quick Practical Win)*
+   - **Blind Spot Demystified:** Separating **Deployment** (code pushed to prod) from **Release** (feature turned on for users) via **Feature Flags**, percentage rollouts, environment overrides, and instant **Kill Switches**.
+   - **Why QA Needs It:** Testing the Flag-ON vs Flag-OFF matrix, catching leaky flag defaults, and verifying kill-switch fallback behavior.
+   - **Practical Build in This Repo:** Add a live Feature Flag registry controlling our own framework features (`enable_crag_loop`, `enable_slm_triage`, `use_qdrant_vectors`, `enable_chaos_faults`) toggleable live via API & the `:5174` Dashboard, with Playwright tests verifying both ON and OFF states.
+
+4. **⬜ 14.4 — Infrastructure as Code (IaC) Basics with Terraform (`infra/terraform/`)** *(Balance: Balanced Practical Lab)*
+   - **Blind Spot Demystified:** Declarative vs imperative setup, **State Files (`terraform.tfstate`)**, **`init → plan → apply → drift → destroy`**, variables/outputs, and environment parity (`dev` / `staging` / `prod`).
+   - **Why QA Needs It:** Understanding environment drift bugs (*"works in staging, fails in prod"*), ephemeral preview environments per PR, and reproducible test infrastructure.
+   - **Practical Build in This Repo:** Manage our local Docker QA stack (networks, Redis, Qdrant, `rag-service`, `qa-gateway`, Dashboard containers) declaratively via **Terraform Docker Provider** (`infra/terraform/`) — zero cloud spend, 100% real Terraform workflow (`plan`, `apply`, intentional drift detection, `destroy`).
+
+---
+
+### Phase 15 — ⬜ Pending *(Track B — Observability, SRE, Performance & Security Blind Spots)*: Production Engineering Mastery
+**Why We Need It:** When production slows down, drops requests, or fails a security review, teams open Grafana, OpenTelemetry traces, k6 load profiles, and OWASP/JWT audits. Building these directly onto our QA microservices demystifies SRE and AppSec from day one.
+
+1. **⬜ 15.1 — Observability Trinity: OpenTelemetry + Prometheus + Grafana (`observability/`)** *(Balance: Balanced Practical Lab)*
+   - **Blind Spot Demystified:** The 3 Pillars of Observability — **Structured JSON Logs** (correlated by `traceId`), **Metrics** (RED: Rate, Errors, Duration; `p50`/`p95`/`p99` histograms), and **Distributed Traces** (OpenTelemetry spans hopping from Playwright → `qa-gateway` → `triage-service` → `rag-service` → Redis).
+   - **Why QA Needs It:** Proving *which* downstream microservice caused a 12-second UI timeout instead of filing a vague "page is slow" bug.
+   - **Practical Build in This Repo:** Instrument our QA microservices + Playwright telemetry with **OpenTelemetry**, scrape `/metrics` with **Prometheus**, and ship a pre-built Docker **Grafana** dashboard visualizing RAG latency `p95`, test flake rate, queue depth, and error budgets!
+
+2. **⬜ 15.2 — Performance, Load & Chaos Testing (`tests/perf/` with `k6` + Chaos Fault Proxy)** *(Balance: Quick Practical Win)*
+   - **Blind Spot Demystified:** **Load vs Stress vs Spike vs Soak testing**, Virtual Users (VUs), Requests/sec (RPS), **Tail Latency (`p95`/`p99`)**, saturation curves, and **Chaos Engineering** (deliberately injecting latency, HTTP 500s, and dependency outages).
+   - **Why QA Needs It:** Catching performance regressions and resilience gaps before production traffic exposes them.
+   - **Practical Build in This Repo:** Write **k6** load scripts benchmarking `qa-gateway` & `rag-service` under concurrency + add a Chaos middleware flag (`inject_latency_ms`, `inject_500_rate`) to prove our retries, circuit breakers, and Playwright tests handle partial failures gracefully.
+
+3. **⬜ 15.3 — AppSec, Auth Internals & AI Security Gates (`scripts/verify/security-gate.js`)** *(Balance: Quick High-Impact Win)*
+   - **Blind Spot Demystified:** **JWT internals** (`Header.Payload.Signature`, expiry, algorithm confusion), **OAuth2 flows** (Authorization Code + PKCE vs Client Credentials), **CORS / CSP / CSRF / Rate-Limit headers**, **Supply-Chain Security** (`npm audit`, SBOM), and **AI Prompt Injection / Data Exfiltration** testing.
+   - **Why QA Needs It:** Shifting security left — catching auth bypasses, missing security headers, vulnerable packages, and LLM prompt injections automatically in CI.
+   - **Practical Build in This Repo:** Add automated negative security tests against `qa-gateway` (expired/tampered JWT, missing HMAC, rate-limit flood), wire dependency/header audits into `ctx:gate`, and add a **Prompt-Injection / Secret-Leak adversarial suite** against our RAG + SLM pipeline.
+
+---
+
+### Phase 16 — ⬜ Pending *(Track A + B Capstone)*: Custom CTMQ MCP Server & Full AI EvalOps
+**Why We Need It:** Unifies Deep RAG, Backend Microservices, DevOps, and AI Observability into the exact architecture cutting-edge AI engineering teams build today.
+
+1. **⬜ 16.1 — Build Your Own Custom MCP Server (`services/ctmq-mcp-server/`)** *(Balance: Balanced Practical Lab)*
+   - **Blind Spot Demystified:** **Model Context Protocol (MCP)** under the hood — JSON-RPC 2.0, `stdio` vs Streamable HTTP/SSE transports, registering **Tools**, **Resources**, and **Prompts**, and strict Zod input/output schemas.
+   - **Why QA Needs It:** Understanding how AI agents actually talk to external systems (Jira, GitHub, DBs, internal tools) — and how to test MCP tool schemas, auth boundaries, and error handling.
+   - **Practical Build in This Repo:** Expose our own CTMQ intelligence (`rag_query`, `affected_specs`, `selector_bandit`, `triage_analyze`, `staging_health`) as a real **MCP Server** callable directly from Antigravity or any MCP-compatible IDE!
+
+2. **⬜ 16.2 — Full AI EvalOps & Prompt Regression CI (`scripts/context-engine/eval-ops.js`)** *(Balance: Deep Engineering Sprint)*
+   - **Blind Spot Demystified:** Testing non-deterministic AI systems in CI — **LLM-as-a-Judge**, **Faithfulness**, **Answer Relevancy**, **Context Precision/Recall**, **Hallucination Rate**, and **Latency/Cost Budgets**.
+   - **Why QA Needs It:** Enterprise AI products cannot be tested with exact `expect(text).toBe(...)` string matches — EvalOps is the future of QA for AI systems.
+   - **Practical Build in This Repo:** Upgrade our Phase 7 `rag:eval` into a full **EvalOps Gate** benchmarking CRAG + Local SLM outputs on Faithfulness, Groundedness, Schema Validity, and Latency, blocking PRs on quality regressions and plotting trends in the `:5174` Dashboard & Grafana.
+
+---
+
+## 6. Master Readiness Checklist & Pending Roadmap Tracker
+
+| Milestone / Phase | Track | Scope | Effort / Balance | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **Phases 0–4** | Gen 1 Foundation | Playwright POM, 7 Agent Skills, Blueprint/Gotchas, AST Corpus, Orchestrator & Live Dashboard (`:5174`) | Foundation | ✅ Complete |
+| **Phase 5** | Gen 1 RAG | 3-Corpus Chunker (Jira + Docs + Code) + BM25F + Local `int8` Vectors | Foundation | ✅ Complete |
+| **Phase 6** | Gen 1 RAG | Role-Scoped Hybrid RAG (`plan-agent` vs. `script-agent`) + Reranker + `ABSTAIN` + Knowledge Graph | Foundation | ✅ Complete |
+| **Phase 7** | Gen 1 Quality | Golden Eval Suite + Grounding Guard + `explorer-agent` + `npm run ctx:gate` | Foundation | ✅ Complete |
+| **Phase 8** | Gen 1 Self-Heal | Heal Governor + Headless CI Triage + Selector Bandit + Counter-Examples + Intel UI + API Seeding | Foundation | ✅ Complete |
+| **Phase 9** | Gen 1 Scale | Worker-Safe Auth (`setup` + `.auth/`) + LPT Sharding + Blob Merge + Extended Tags + Docker Runtime | Foundation | ✅ Complete |
+| **Phase 10** | Gen 1 CI/CD | Jenkins CI/CD (`Jenkinsfile`) — Docker, `ctx:gate`, RAG PR Impact, Parallel Shards & Notifications | Foundation | ✅ Complete |
+| **Phase 11.1** | Track A — Deep RAG | Agentic Multi-Hop, HyDE & Corrective RAG (CRAG) | Practical Core Upgrade | ⬜ Pending |
+| **Phase 11.2** | Track A — Deep RAG | Failure-Fingerprint RAG & Auto-RCA Memory (Corpus 4) | Quick High-Impact Win | ⬜ Pending |
+| **Phase 11.3** | Track A — Deep RAG | Multimodal UI Screenshot, ARIA DOM & OpenAPI/HAR RAG | Deep Engineering Sprint | ⬜ Pending |
+| **Phase 11.4** | Track A — Deep RAG | GraphRAG Community Summaries (RAPTOR), Temporal Decay & AC-to-Test Drift Detector | Deep Architectural Upgrade | ⬜ Pending |
+| **Phase 12.1** | Track B — AI Blind Spots | Hugging Face Deep Dive Workbench (Tokenizers, Zero-Shot, NER PII Redaction, Quantization) | Quick Practical Win | ⬜ Pending |
+| **Phase 12.2** | Track B — AI Blind Spots | Local SLMs Sidecar (Ollama / GGUF / JSON-Schema Structured Triage & Summaries) | Balanced Practical Lab | ⬜ Pending |
+| **Phase 12.3** | Track B — AI Blind Spots | LangChain & LangGraph Stateful CRAG + Triage Agent with Live Trace UI | Balanced Practical Lab | ⬜ Pending |
+| **Phase 12.4** | Track B — AI Blind Spots | Real Vector DB (Qdrant via Docker) + Metadata Filtering & Benchmark vs `.i8` | Quick Practical Win | ⬜ Pending |
+| **Phase 13.1** | Track B — Backend Blind Spots | QA API Microservices (`rag-service`, `triage-service`, `qa-gateway` + Swagger/JWT/Redis/Circuit Breaker) | Balanced Practical Lab | ⬜ Pending |
+| **Phase 13.2** | Track B — Backend Blind Spots | Inbound & Outbound Webhook Hub (HMAC-SHA256, Replay Guard, Idempotency, Retries & DLQ) | Quick High-Impact Win | ⬜ Pending |
+| **Phase 13.3** | Track B — Backend Blind Spots | Message Queues & Async Workers (Redis + BullMQ Job Processing + Live Progress) | Balanced Practical Lab | ⬜ Pending |
+| **Phase 13.4** | Track B — Backend Blind Spots | GraphQL Intelligence Endpoint + Consumer-Driven Contract Testing (OpenAPI / Pact) | Quick Practical Win | ⬜ Pending |
+| **Phase 14.1** | Track B — DevOps Blind Spots | GitHub Actions CI/CD, Matrix Builds, PR Bot & Container Registry (`ghcr.io`) | Quick High-Impact Win | ⬜ Pending |
+| **Phase 14.2** | Track B — DevOps Blind Spots | Multi-Stage Builds, Blue-Green / Canary Traffic Split & Auto-Rollback on Playwright Smoke Fail | Balanced Practical Lab | ⬜ Pending |
+| **Phase 14.3** | Track B — DevOps Blind Spots | Runtime Feature Flags & Kill Switches (API + Dashboard + Flag ON/OFF Test Matrix) | Quick Practical Win | ⬜ Pending |
+| **Phase 14.4** | Track B — DevOps Blind Spots | Infrastructure as Code (Terraform Docker Provider: `init → plan → apply → drift → destroy`) | Balanced Practical Lab | ⬜ Pending |
+| **Phase 15.1** | Track B — SRE/Sec Blind Spots | Observability Trinity (OpenTelemetry Traces + Prometheus Metrics + Grafana Dashboard) | Balanced Practical Lab | ⬜ Pending |
+| **Phase 15.2** | Track B — SRE/Sec Blind Spots | Performance, Load & Chaos Engineering (`k6` Load Suite + Fault-Injection Middleware) | Quick Practical Win | ⬜ Pending |
+| **Phase 15.3** | Track B — SRE/Sec Blind Spots | AppSec, Auth Internals & AI Security Gates (JWT/OAuth2, OWASP Headers, Prompt-Injection Suite) | Quick High-Impact Win | ⬜ Pending |
+| **Phase 16.1** | Track A+B Capstone | Build Your Own Custom CTMQ MCP Server (JSON-RPC 2.0 Tools & Resources) | Balanced Practical Lab | ⬜ Pending |
+| **Phase 16.2** | Track A+B Capstone | Full AI EvalOps & Prompt Regression CI (LLM-as-a-Judge, Faithfulness & Cost/Latency Budgets) | Deep Engineering Sprint | ⬜ Pending |
+
+---
+
+## 7. "What's Pending in the Roadmap?" — Assistant Review Protocol
+
+Whenever the user asks **"what's pending in the roadmap?"**, **"what should we build next?"**, or **"check the roadmap"**, the assistant must:
+1. Read `context_docs/framework_roadmap.md` Section 6 (Master Readiness Checklist) and inspect what is `✅ Complete` vs `⬜ Pending` (and cross-check `package.json` / repo directories to verify actual state).
+2. Summarize progress concisely by track (**Track A — Deep RAG** vs **Track B — IT Industry Blind Spots**).
+3. Recommend **2–3 balanced, practical next options** (never overwhelming with all 20 items at once):
+   - **Recommended Balanced Pick** (best combination of practical QA value + manageable scope + prerequisites already satisfied),
+   - **Quick Practical Win** (can be built, tested, and understood in one focused session), and
+   - **Deep Dive Option** (if the user wants to push Deep RAG or distributed architecture further).
+4. Before writing any code for the chosen sub-phase, always walk through **Concept Inside (Demystify the Buzzword) → Current Drawback → Practical Design in This Repo → Build & Automated Verification**.

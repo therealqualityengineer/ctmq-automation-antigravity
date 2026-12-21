@@ -1,6 +1,7 @@
 import { Page, Locator } from '@playwright/test';
 import { BasePage } from './BasePage';
 import { TempPayload } from '../test-data/addTempData';
+import { defaultEntities } from '../test-data/defaultEntities';
 
 export abstract class BaseTempFormPage extends BasePage {
   readonly leftBox: Locator;
@@ -267,24 +268,43 @@ export abstract class BaseTempFormPage extends BasePage {
     specialty: string;
     unmappedSpecialty?: string;
   }> {
-    const certsRes = await this.page.request.get('/api/admin/certifications?pageSize=200');
+    const [certsRes, specsRes, canonicalCertRes] = await Promise.all([
+      this.page.request.get('/api/admin/certifications?page=1&pageSize=100'),
+      this.page.request.get('/api/admin/specialties?page=1&pageSize=100'),
+      this.page.request.get(
+        `/api/admin/certifications?search=${encodeURIComponent(defaultEntities.certification)}&page=1&pageSize=50`
+      ),
+    ]);
     const certsJson = await certsRes.json();
-    const certs: any[] = Array.isArray(certsJson) ? certsJson : certsJson.items ?? certsJson.data ?? [];
-
-    const specsRes = await this.page.request.get('/api/admin/specialties?pageSize=200');
     const specsJson = await specsRes.json();
-    const specs: any[] = Array.isArray(specsJson) ? specsJson : specsJson.items ?? specsJson.data ?? [];
+    const canonicalCertJson = await canonicalCertRes.json();
+    const toItems = (j: any): any[] => (Array.isArray(j) ? j : j?.items ?? j?.data ?? []);
+    const byIdAsc = (a: any, b: any) => Number(a?.id ?? Number.MAX_SAFE_INTEGER) - Number(b?.id ?? Number.MAX_SAFE_INTEGER);
+
+    const certs: any[] = [...toItems(canonicalCertJson), ...toItems(certsJson)];
+    const specs: any[] = toItems(specsJson);
 
     const isActiveRecord = (r: any) =>
       (r.status ? String(r.status).toLowerCase() === 'active' : true) && r.isActive !== false;
 
-    const activeSpecs = specs.filter(isActiveRecord);
+    const activeSpecs = specs.filter(isActiveRecord).sort(byIdAsc);
     const activeSpecNameByLower = new Map<string, string>(
       activeSpecs.map((s) => [String(s.name).trim().toLowerCase(), String(s.name).trim()])
     );
-    const activeCerts = certs.filter(isActiveRecord);
 
-    for (const cert of activeCerts) {
+    const dedupCerts = Array.from(
+      new Map(certs.filter(isActiveRecord).map((c) => [String(c.name).trim().toLowerCase(), c])).values()
+    ).sort(byIdAsc);
+
+    const canonicalCertLower = defaultEntities.certification.toLowerCase();
+    const canonicalSpecLower = defaultEntities.specialty.toLowerCase();
+    // Always evaluate canonical default Certification (`RN`) first before falling back by ID ASC
+    const orderedCerts = [
+      ...dedupCerts.filter((c) => String(c.name).trim().toLowerCase() === canonicalCertLower),
+      ...dedupCerts.filter((c) => String(c.name).trim().toLowerCase() !== canonicalCertLower),
+    ];
+
+    for (const cert of orderedCerts) {
       const rawMapped = cert.specialties ?? cert.mappedSpecialties ?? [];
       let rawNames: string[] = [];
       if (typeof rawMapped === 'string') {
@@ -306,11 +326,13 @@ export abstract class BaseTempFormPage extends BasePage {
         .filter((name): name is string => Boolean(name));
 
       if (mappedNames.length > 0) {
+        const preferredSpecialty =
+          mappedNames.find((n) => n.toLowerCase() === canonicalSpecLower) || mappedNames[0];
         const mappedSet = new Set(mappedNames.map((n) => n.toLowerCase()));
         const unmapped = activeSpecs.find((s) => !mappedSet.has(String(s.name).toLowerCase()));
         return {
           certification: String(cert.name).trim(),
-          specialty: mappedNames[0],
+          specialty: preferredSpecialty,
           unmappedSpecialty: unmapped?.name,
         };
       }

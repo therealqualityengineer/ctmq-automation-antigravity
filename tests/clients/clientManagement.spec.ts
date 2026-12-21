@@ -1,5 +1,6 @@
 import { test, expect } from '../../fixtures/customFixtures';
 import { clientData } from '../../test-data/clientData';
+import { defaultEntities } from '../../test-data/defaultEntities';
 
 test.describe('CTMQ-18 - Client Creation, Listing, Details, and Editing Suite', { tag: ['@regression', '@CTMQ-18', '@module:clients', '@critical'] }, () => {
 
@@ -76,7 +77,7 @@ test.describe('CTMQ-18 - Client Creation, Listing, Details, and Editing Suite', 
   });
 
   test('TC-05 - Edit existing Client and save changes', { tag: '@smoke' }, async ({ authenticatedClientDetailPage, apiSeeder }) => {
-    const seededClient = await apiSeeder.seedClient({ status: 'Active' });
+    const seededClient = await apiSeeder.seedClient({ status: defaultEntities.clientStatus });
     await authenticatedClientDetailPage.gotoClientDetail(seededClient.id);
 
     await authenticatedClientDetailPage.clickEdit();

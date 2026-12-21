@@ -182,6 +182,33 @@ async function run() {
       (dupProbe.duplicateAlerts[0] ? ` (top cos=${dupProbe.duplicateAlerts[0].cosine})` : '')
   );
 
+  // 8. General-Scope Unified Hybrid RAG (Jira + Docs + Code + Both Graphs) + OOD ABSTAIN
+  const generalOrders = await runHybridRagQuery({
+    scope: 'general',
+    query: 'How does Orders active client filtering work and which Jira ticket added it?',
+    limit: 12
+  });
+  const generalCorpora = new Set(generalOrders.results.map(r => r.chunk.corpus));
+  check(
+    'General scope returns unified 3-corpus grounded results (Jira + Docs + Code)',
+    !generalOrders.abstain &&
+      generalCorpora.has('jira') &&
+      generalCorpora.has('docs') &&
+      generalCorpora.has('code'),
+    `corpora=[${Array.from(generalCorpora).join(', ')}], hits=${generalOrders.results.length}`
+  );
+
+  const generalOod = await runHybridRagQuery({
+    scope: 'general',
+    query: 'Kubernetes helm chart horizontal pod autoscaler ingress',
+    limit: 8
+  });
+  check(
+    'General scope still enforces calibrated ABSTAIN on out-of-domain queries',
+    generalOod.abstain === true,
+    `abstain=${generalOod.abstain}`
+  );
+
   console.log('='.repeat(80));
   console.log(`📊 Phase 6.2 Hybrid RAG Verification: ${passed}/${passed + failed} checks passed.\n`);
   if (failed > 0) process.exit(1);

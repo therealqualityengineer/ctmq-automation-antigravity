@@ -18,9 +18,14 @@
  *                + Partitioned Structural Graph (`graph-structural.json`)
  *                + Ticket-to-Spec Links (`graph-tickets.json`)
  *
+ *   --scope general     (for general / ad-hoc chat Q&A — aliases: all, chat)
+ *       Queries: ALL 3 Corpora (Jira + Docs/Gotchas + Code AST)
+ *                + BOTH Knowledge Graphs (`graph-tickets.json` + `graph-structural.json`)
+ *
  * Usage:
  *   npm run rag:query -- --scope planning "Orders new order modal active client validation"
  *   npm run rag:query -- --scope automation --ticket CTMQ-86 "Orders modal searchable listbox"
+ *   npm run rag:query -- --scope general "How does Orders active client filtering work and which ticket added it?"
  *   npm run rag:query -- --scope automation "Temp mandatory fields" --explain --limit 12
  *   npm run rag:query -- --scope planning "Kubernetes pod autoscaling" --json
  */
@@ -98,7 +103,7 @@ const SCOPE_PROFILES = {
     corpora: ['code', 'docs'],
     allowedKindsByCorpus: {
       code: new Set(['class', 'method', 'fixture', 'data', 'util', 'test']),
-      docs: new Set(['gotcha', 'domain_doc', 'exploration'])
+      docs: new Set(['gotcha', 'domain_doc', 'exploration', 'data_strategy'])
     },
     blockedCorpora: [],
     quotas: {
@@ -110,10 +115,46 @@ const SCOPE_PROFILES = {
       gotcha: 3,
       util: 2,
       domain_doc: 1,
+      data_strategy: 1,
       exploration: 2
+    }
+  },
+  general: {
+    name: 'general',
+    agent: 'general-chat',
+    label: 'General-Scoped Unified Hybrid RAG (Jira + Domain Docs + Gotchas + Code AST + Both Graphs)',
+    corpora: ['jira', 'docs', 'code'],
+    allowedKindsByCorpus: {
+      jira: new Set(['jira_ticket', 'jira_subtask', 'test_plan', 'test_case', 'manual_report']),
+      docs: new Set(['domain_doc', 'gotcha', 'exploration', 'data_strategy']),
+      code: new Set(['class', 'method', 'fixture', 'data', 'util', 'test'])
+    },
+    blockedCorpora: [],
+    quotas: {
+      jira_ticket: 2,
+      jira_subtask: 1,
+      test_plan: 1,
+      test_case: 2,
+      manual_report: 1,
+      domain_doc: 2,
+      gotcha: 2,
+      data_strategy: 1,
+      exploration: 1,
+      class: 3,
+      method: 2,
+      test: 3,
+      fixture: 1,
+      data: 1,
+      util: 1
     }
   }
 };
+
+function normalizeScope(rawScope) {
+  const s = String(rawScope || 'automation').toLowerCase().trim();
+  if (s === 'all' || s === 'chat') return 'general';
+  return s;
+}
 
 function parseArgs(argv = process.argv.slice(2)) {
   let scope = 'automation';
@@ -128,7 +169,7 @@ function parseArgs(argv = process.argv.slice(2)) {
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
     if (arg === '--scope' && argv[i + 1]) {
-      scope = argv[i + 1].toLowerCase();
+      scope = normalizeScope(argv[i + 1]);
       i++;
     } else if (arg === '--ticket' && argv[i + 1]) {
       ticket = argv[i + 1].toUpperCase();
@@ -330,6 +371,79 @@ function runGraphTier(scope, seedChunks, anchors, chunkIndexById, chunkIndexByFi
         // Never allow code chunks into planning scope
         if (chunk.corpus === 'code' || chunk.kind === 'gotcha') continue;
         addExpanded(chunk, hop === 1 ? 1.0 : 0.6, `graph:${viaRelation}->${node.type}`);
+      }
+    }
+  } else if (scope === 'general') {
+    // General scope: combine Tickets Graph (including spec links) + Structural Graph
+    const tGraph = loadTicketsGraph();
+    const sGraph = loadStructuralGraph();
+    const tSeeds = new Set();
+    const sSeeds = new Set();
+
+    for (const key of anchors.tickets) {
+      const tId = `ticket:${key}`;
+      if (tGraph.nodes[tId]) tSeeds.add(tId);
+    }
+
+    for (const c of seedChunks.slice(0, 10)) {
+      if (c.ticketKey && tGraph.nodes[`ticket:${c.ticketKey.toUpperCase()}`]) {
+        tSeeds.add(`ticket:${c.ticketKey.toUpperCase()}`);
+      }
+      if (c.module && tGraph.nodes[`module:${c.module}`]) {
+        tSeeds.add(`module:${c.module}`);
+      }
+      if (c.kind === 'domain_doc' && tGraph.nodes[`doc:${c.id}`]) {
+        tSeeds.add(`doc:${c.id}`);
+      }
+      if (c.kind === 'class' && sGraph.nodes[`page:${c.file}`]) {
+        sSeeds.add(`page:${c.file}`);
+      } else if (c.kind === 'method' && sGraph.nodes[`page:${c.file}`]) {
+        const pageNode = sGraph.nodes[`page:${c.file}`];
+        sSeeds.add(`page:${c.file}`);
+        if (pageNode.chunkId && chunkIndexById.has(pageNode.chunkId)) {
+          addExpanded(chunkIndexById.get(pageNode.chunkId), 1.2, 'struct-graph:method_of->page_object');
+        }
+      } else if (c.kind === 'test') {
+        if (sGraph.nodes[`spec:${c.file}`]) sSeeds.add(`spec:${c.file}`);
+        if (tGraph.nodes[`spec:${c.file}`]) tSeeds.add(`spec:${c.file}`);
+      } else if (c.kind === 'fixture' && sGraph.nodes[`fixture:${c.name}`]) {
+        sSeeds.add(`fixture:${c.name}`);
+      } else if (c.kind === 'data' && sGraph.nodes[`data:${c.file}`]) {
+        sSeeds.add(`data:${c.file}`);
+      }
+    }
+
+    // 1. Traverse tickets graph (tickets <-> test_plans <-> manual_reports <-> domain_docs <-> specs)
+    if (tSeeds.size > 0) {
+      const tNeighbors = traverseNeighbors(tGraph, Array.from(tSeeds), { maxHops: 1 });
+      for (const { node, hop, viaRelation } of tNeighbors.values()) {
+        if (hop === 0) continue;
+        if (node.chunkId && chunkIndexById.has(node.chunkId)) {
+          addExpanded(chunkIndexById.get(node.chunkId), 1.05, `ticket-graph:${viaRelation}->${node.type}`);
+        } else if (node.type === 'spec' && node.file) {
+          if (sGraph.nodes[`spec:${node.file}`]) sSeeds.add(`spec:${node.file}`);
+          const specChunks = chunkIndexByFile.get(node.file) || [];
+          for (const sc of specChunks.slice(0, 2)) {
+            addExpanded(sc, 1.1, `ticket-graph:${viaRelation}->spec`);
+          }
+        }
+      }
+    }
+
+    // 2. Traverse structural graph (pages <-> specs <-> fixtures <-> test-data)
+    if (sSeeds.size > 0) {
+      const sNeighbors = traverseNeighbors(sGraph, Array.from(sSeeds), { maxHops: 1 });
+      for (const { node, hop, viaRelation } of sNeighbors.values()) {
+        if (hop === 0) continue;
+        if (node.chunkId && chunkIndexById.has(node.chunkId)) {
+          addExpanded(chunkIndexById.get(node.chunkId), 1.0, `struct-graph:${viaRelation}->${node.type}`);
+        } else if (node.type === 'spec' && Array.isArray(node.chunkIds)) {
+          for (const cid of node.chunkIds.slice(0, 2)) {
+            if (chunkIndexById.has(cid)) {
+              addExpanded(chunkIndexById.get(cid), 0.9, `struct-graph:${viaRelation}->spec`);
+            }
+          }
+        }
       }
     }
   } else {
@@ -644,11 +758,12 @@ async function runHybridRagQuery(options = {}) {
     abstainThresholds = null
   } = options;
 
+  const normalizedScope = normalizeScope(scope);
   const activeWeights = { ...TIER_WEIGHTS, ...(tierWeights || {}) };
 
-  const profile = SCOPE_PROFILES[scope];
+  const profile = SCOPE_PROFILES[normalizedScope];
   if (!profile) {
-    throw new Error(`Unknown --scope "${scope}". Expected: planning | automation.`);
+    throw new Error(`Unknown --scope "${scope}". Expected: planning | automation | general.`);
   }
   if (!query || !query.trim()) {
     throw new Error('Query string cannot be empty.');
@@ -708,28 +823,45 @@ async function runHybridRagQuery(options = {}) {
 
   // 3. Tier 2 — BM25F Lexical Search across scoped corpora
   const allBm25Hits = [];
+  const perCorpusBm25Cap = profile.corpora.length >= 3 ? 20 : 40;
   for (const corpusName of profile.corpora) {
     const { corpusData, bm25Index } = loadedCorpora[corpusName];
     const allowedKinds = profile.allowedKindsByCorpus[corpusName];
     const out = searchBm25(bm25Index, query, { limit: 40 });
+    const corpusHits = [];
     for (const r of out.results) {
       const chunk = corpusData.chunks[r.idx];
       if (!chunk || (allowedKinds && !allowedKinds.has(chunk.kind))) continue;
-      allBm25Hits.push({ chunk, score: r.score, matchedTerms: r.matchedTerms || [] });
+      corpusHits.push({ chunk, score: r.score, matchedTerms: r.matchedTerms || [] });
     }
+    // For multi-corpus general scope, rank within each corpus so long Jira prose doesn't crowd out AST code/docs
+    if (profile.corpora.length >= 3) {
+      corpusHits.slice(0, perCorpusBm25Cap).forEach((h, idx) => {
+        const c = ensureCandidate(h.chunk);
+        if (h.score > c.bm25Score) {
+          c.bm25Score = h.score;
+          c.bm25MatchedTerms = h.matchedTerms;
+        }
+        if (!c.ranks.bm25 || idx + 1 < c.ranks.bm25) c.ranks.bm25 = idx + 1;
+      });
+    }
+    allBm25Hits.push(...corpusHits.slice(0, perCorpusBm25Cap));
   }
   allBm25Hits.sort((a, b) => b.score - a.score);
-  allBm25Hits.slice(0, 40).forEach((h, idx) => {
-    const c = ensureCandidate(h.chunk);
-    if (h.score > c.bm25Score) {
-      c.bm25Score = h.score;
-      c.bm25MatchedTerms = h.matchedTerms;
-    }
-    if (!c.ranks.bm25) c.ranks.bm25 = idx + 1;
-  });
+  if (profile.corpora.length < 3) {
+    allBm25Hits.slice(0, 40).forEach((h, idx) => {
+      const c = ensureCandidate(h.chunk);
+      if (h.score > c.bm25Score) {
+        c.bm25Score = h.score;
+        c.bm25MatchedTerms = h.matchedTerms;
+      }
+      if (!c.ranks.bm25) c.ranks.bm25 = idx + 1;
+    });
+  }
 
   // 4. Tier 3 — Local int8 Vector Semantic Search (queryTimeNetworkCall: false)
   const allVecHits = [];
+  const perCorpusVecCap = profile.corpora.length >= 3 ? 20 : 40;
   let vectorProvider = 'none';
   for (const corpusName of profile.corpora) {
     const store = loadVectorStore(corpusName);
@@ -739,20 +871,31 @@ async function runHybridRagQuery(options = {}) {
     try {
       const vecOut = await searchVectorCorpus(corpusName, corpusData, query, { limit: 40 });
       vectorProvider = vecOut.provider;
+      const corpusVecHits = [];
       for (const r of vecOut.results) {
         if (!r.chunk || (allowedKinds && !allowedKinds.has(r.chunk.kind))) continue;
-        allVecHits.push({ chunk: r.chunk, score: r.score });
+        corpusVecHits.push({ chunk: r.chunk, score: r.score });
       }
+      if (profile.corpora.length >= 3) {
+        corpusVecHits.slice(0, perCorpusVecCap).forEach((h, idx) => {
+          const c = ensureCandidate(h.chunk);
+          if (h.score > c.vectorScore) c.vectorScore = h.score;
+          if (!c.ranks.vector || idx + 1 < c.ranks.vector) c.ranks.vector = idx + 1;
+        });
+      }
+      allVecHits.push(...corpusVecHits.slice(0, perCorpusVecCap));
     } catch {
       // If vector provider mismatch occurs before rebuild, degrade cleanly to BM25+Anchor+Graph
     }
   }
   allVecHits.sort((a, b) => b.score - a.score);
-  allVecHits.slice(0, 40).forEach((h, idx) => {
-    const c = ensureCandidate(h.chunk);
-    if (h.score > c.vectorScore) c.vectorScore = h.score;
-    if (!c.ranks.vector) c.ranks.vector = idx + 1;
-  });
+  if (profile.corpora.length < 3) {
+    allVecHits.slice(0, 40).forEach((h, idx) => {
+      const c = ensureCandidate(h.chunk);
+      if (h.score > c.vectorScore) c.vectorScore = h.score;
+      if (!c.ranks.vector) c.ranks.vector = idx + 1;
+    });
+  }
 
   // 5. Tier 4 — Knowledge Graph Expansion from top seeds
   const seedChunks = [
@@ -760,7 +903,7 @@ async function runHybridRagQuery(options = {}) {
     ...allBm25Hits.slice(0, 4).map(h => h.chunk),
     ...allVecHits.slice(0, 4).map(h => h.chunk)
   ];
-  const graphHits = runGraphTier(scope, seedChunks, anchors, chunkIndexById, chunkIndexByFile);
+  const graphHits = runGraphTier(normalizedScope, seedChunks, anchors, chunkIndexById, chunkIndexByFile);
   graphHits.forEach((h, idx) => {
     const c = ensureCandidate(h.chunk);
     c.graphScore = h.score;
@@ -783,7 +926,30 @@ async function runHybridRagQuery(options = {}) {
   fusedList.sort((a, b) => b.rrfScore - a.rrfScore);
 
   // 7. Second-Pass Cross-Encoder Reranking on top 24 RRF candidates
-  const rerankPool = fusedList.slice(0, 24);
+  let rerankPool = fusedList.slice(0, 24);
+  if (profile.corpora.length >= 3) {
+    // Ensure balanced 3-corpus representation (jira + docs + code) in the cross-encoder pool
+    const balanced = [];
+    const seenIds = new Set();
+    const perCorpusMin = 8;
+    for (const corpusName of profile.corpora) {
+      const slice = fusedList.filter(c => c.chunk.corpus === corpusName).slice(0, perCorpusMin);
+      for (const item of slice) {
+        if (!seenIds.has(item.chunk.id)) {
+          seenIds.add(item.chunk.id);
+          balanced.push(item);
+        }
+      }
+    }
+    for (const item of fusedList) {
+      if (balanced.length >= 24) break;
+      if (!seenIds.has(item.chunk.id)) {
+        seenIds.add(item.chunk.id);
+        balanced.push(item);
+      }
+    }
+    rerankPool = balanced.slice(0, 24);
+  }
   let rerankerProvider = 'disabled';
   let rankedCandidates = rerankPool;
 
@@ -801,9 +967,14 @@ async function runHybridRagQuery(options = {}) {
   });
 
   // 9. Semantic Duplicate Alerts (cosine >= 0.85)
-  const duplicateTargetKind = scope === 'planning' ? 'test_case' : 'test';
+  const duplicateTargetKinds =
+    normalizedScope === 'planning'
+      ? new Set(['test_case'])
+      : normalizedScope === 'general'
+        ? new Set(['test', 'test_case'])
+        : new Set(['test']);
   const duplicateAlerts = allVecHits
-    .filter(h => h.chunk.kind === duplicateTargetKind && h.score >= DUPLICATE_COSINE_THRESHOLD)
+    .filter(h => duplicateTargetKinds.has(h.chunk.kind) && h.score >= DUPLICATE_COSINE_THRESHOLD)
     .slice(0, 5)
     .map(h => ({
       id: h.chunk.id,
@@ -814,9 +985,9 @@ async function runHybridRagQuery(options = {}) {
       cosine: h.score
     }));
 
-  // 10. Automation-scope affected specs summary (from top matched Page Objects / Tickets)
+  // 10. Automation/General-scope affected specs summary (from top matched Page Objects / Tickets)
   let impactedSpecs = null;
-  if (scope === 'automation') {
+  if (normalizedScope === 'automation' || normalizedScope === 'general') {
     const pageFiles = picked
       .filter(p => p.chunk.kind === 'class' && p.chunk.file?.startsWith('pages/'))
       .map(p => p.chunk.file);
@@ -920,6 +1091,27 @@ function renderRagPacket(packet, explain = false) {
       console.log(`\n${g.title}`);
       for (const item of items) console.log(formatChunkPacketBlock(item, explain));
     }
+  } else if (packet.scope === 'general') {
+    const groups = [
+      { title: '🎫 RELATED JIRA TICKETS (⚠️ REQUIREMENT INPUT):', kinds: ['jira_ticket', 'jira_subtask'] },
+      { title: '📋 TEST PLANS, CASES & MANUAL QA REPORTS:', kinds: ['test_plan', 'test_case', 'manual_report'] },
+      { title: '📖 DOMAIN RULES, DATA STRATEGY & GOTCHAS:', kinds: ['domain_doc', 'data_strategy', 'gotcha', 'exploration'] },
+      { title: '📦 PAGE OBJECT CLASSES (AST Outline — Use StartLine/EndLine):', kinds: ['class'] },
+      { title: '🔌 FIXTURES & ⚙️ MATCHED METHODS:', kinds: ['fixture', 'method'] },
+      { title: '🗂️ TEST DATA & UTILITIES:', kinds: ['data', 'util'] },
+      { title: '🧪 EXISTING AUTOMATED TESTS:', kinds: ['test'] }
+    ];
+    for (const g of groups) {
+      const items = packet.results.filter(r => g.kinds.includes(r.chunk.kind));
+      if (items.length === 0) continue;
+      console.log(`\n${g.title}`);
+      for (const item of items) console.log(formatChunkPacketBlock(item, explain));
+    }
+
+    if (packet.impactedSpecs && packet.impactedSpecs.allSpecs.length > 0) {
+      console.log(`\n🕸️ GRAPH-LINKED AFFECTED SPECS (${packet.impactedSpecs.allSpecs.length}):`);
+      console.log(`  • ${packet.impactedSpecs.allSpecs.join(', ')}`);
+    }
   } else {
     const groups = [
       { title: '📦 PAGE OBJECT CLASSES (Full AST Outline — Use StartLine/EndLine):', kinds: ['class'] },
@@ -927,6 +1119,7 @@ function renderRagPacket(packet, explain = false) {
       { title: '⚙️ MATCHED METHODS:', kinds: ['method'] },
       { title: '🗂️ TEST DATA & UTILITIES:', kinds: ['data', 'util'] },
       { title: '🧪 EXISTING AUTOMATED SCENARIOS (Deduplication Check):', kinds: ['test'] },
+      { title: '🧭 PRACTICAL QA TEST DATA STRATEGY (context_docs/test_data_strategy.md):', kinds: ['data_strategy'] },
       { title: '⚠️ APP GOTCHAS, EXPLORATIONS & DOMAIN NOTES:', kinds: ['gotcha', 'exploration', 'domain_doc'] }
     ];
     for (const g of groups) {
@@ -956,7 +1149,7 @@ async function runCli() {
   if (!args.query) {
     console.error(
       '❌ Error: Please provide a search query.\n' +
-      'Usage: npm run rag:query -- --scope <planning|automation> "<query>" [--ticket CTMQ-XX] [--limit 12] [--budget 2600] [--explain] [--json] [--no-rerank]'
+      'Usage: npm run rag:query -- --scope <planning|automation|general> "<query>" [--ticket CTMQ-XX] [--limit 12] [--budget 2600] [--explain] [--json] [--no-rerank]'
     );
     process.exit(1);
   }
@@ -994,9 +1187,9 @@ async function runCli() {
       }));
       emitEvent({
         ticket: args.ticket,
-        agent: isPlanning ? 'plan-agent' : 'script-agent',
+        agent: isPlanning ? 'plan-agent' : packet.scope === 'general' ? 'general-chat' : 'script-agent',
         stage: isPlanning ? 'DEFINE' : 'BUILD',
-        step: isPlanning ? 'rag-plan-query' : 'corpus-query',
+        step: isPlanning ? 'rag-plan-query' : packet.scope === 'general' ? 'rag-general-query' : 'corpus-query',
         status,
         duration: Math.max(1, Math.round((packet.elapsedMs || 500) / 1000)),
         message: msg,

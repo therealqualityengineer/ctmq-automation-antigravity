@@ -1,3 +1,5 @@
+import { defaultEntities } from './defaultEntities';
+
 export interface TempPayload {
   firstName: string;
   lastName: string;
@@ -34,8 +36,8 @@ export const addTempData = {
     serverError: 'Internal Server Error',
   },
   statuses: {
-    active: 'Active' as const,
-    inactive: 'Inactive' as const,
+    active: defaultEntities.status.active,
+    inactive: defaultEntities.status.inactive,
   },
   genders: {
     male: 'Male' as const,
@@ -82,7 +84,7 @@ export const addTempData = {
       state: 'MA',
       zip: '01001',
       county: 'Hampden County',
-      status: 'Active',
+      status: defaultEntities.tempStatus,
       dateOfBirth: '1992-06-15',
       gender: 'Female',
       maritalStatus: 'Single',

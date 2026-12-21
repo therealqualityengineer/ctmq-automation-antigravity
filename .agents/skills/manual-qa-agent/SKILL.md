@@ -59,7 +59,7 @@ Manual Test {scenarios or feature description}
 - **Mode A (Jira Ticket)**:
   1. If invoked by `script-agent` with test cases already provided in the prompt, use them directly; otherwise fetch `{JiraTicket}` and its **"QA Testing Antigravity"** sub-task via Atlassian MCP (`getAccessibleAtlassianResources` + `getJiraIssue`).
   2. Cross-reference `test-plans/{JiraTicket}.md` if it exists.
-  3. Read `context_docs/application_knowledge.md` to understand affected screens, roles, and related existing workflows that should be spot-checked for regressions.
+  3. Read `context_docs/application_knowledge.md` and `context_docs/test_data_strategy.md` to understand affected screens, roles, canonical reference defaults (`RN`, `ER`, `Active`, `8D`, `Per Diem`, `Travel`), protected baselines, and related existing workflows that should be spot-checked for regressions.
 - **Mode B (Ad-Hoc / Regression)**:
   1. Parse the user's requested scenarios or feature areas into a numbered verification checklist (`M01`, `M02`, ...).
   2. Read `context_docs/application_knowledge.md` to ground expected routes, permissions, and cross-feature behaviors.
@@ -91,7 +91,9 @@ Launch a real, visible **external Google Chrome browser** (`chromium.launch({ ch
    - Observed timing/UI quirks (e.g., modal close delay, search debounce, dropdown async load)
    - Any browser console errors or failed HTTP requests (`4xx`/`5xx` when unexpected)
    - Latest screenshot paths (only cite host-verified screenshots from `BROWSER_HOST_FACTS`)
-4. **Staging Test Data Cleanup (Strictly UI / API-Only — NEVER Direct DB Deletes)**:
+4. **Practical QA Data Hygiene & Staging Cleanup (Strictly UI / API-Only — NEVER Direct DB Deletes)**:
+   - Follow `context_docs/test_data_strategy.md`: **reuse** canonical Tier 1 defaults (`RN`, `ER`, `Active`, `8D`, `Per Diem`, `Travel`) when manually testing Temps, Clients, Orders, or Long-Term Orders instead of creating unnecessary Certifications, Specialties, Shifts, Order Types, or Status Options.
+   - **Never edit, deactivate, or delete protected baselines** (`RN`, `ER`, `8D`, `Per Diem`, `Travel`, `Active`, `Inactive`, Admin login). When testing CRUD/edit/delete of an Admin Master, always create a dedicated `ManualQA_` throwaway lookup record first.
    - Tag any manually created records clearly with a `ManualQA_` prefix (e.g., `ManualQA_TestCert_01`).
    - Delete temporary records created during manual testing **exclusively through the application UI or available official REST `DELETE /api/...` endpoints** before ending the browser session so staging stays clean for Playwright automation.
    - **PERMANENT RULE**: Never execute `DELETE FROM ...`, `UPDATE ...`, `INSERT ...`, `TRUNCATE`, `DROP`, or `ALTER` against PostgreSQL in any manual test runner or probe script. If an entity does not yet have a UI delete button or official `DELETE` API endpoint (e.g., returns `405` / `404`), skip deleting it and note the remaining `ManualQA_*` record(s) in Section 5 (`Staging Test Data Cleanup`) of the report.

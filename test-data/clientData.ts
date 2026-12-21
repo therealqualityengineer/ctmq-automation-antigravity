@@ -1,3 +1,5 @@
+import { defaultEntities } from './defaultEntities';
+
 export interface ClientPayload {
   fullName: string;
   email: string;
@@ -24,8 +26,8 @@ export const clientData = {
   },
   tableHeaders: ['FULL NAME', 'EMAIL', 'STATUS'],
   statuses: {
-    active: 'Active',
-    inactive: 'Inactive',
+    active: defaultEntities.status.active,
+    inactive: defaultEntities.status.inactive,
   },
   mandatoryLabels: ['Full Name', 'Email', 'Address', 'City', 'State', 'ZIP'] as const,
   nonMarkedLabels: ['County', 'Status'] as const,
@@ -68,7 +70,7 @@ export const clientData = {
       state: 'NY',
       zip: '10001',
       county: 'New York County',
-      status: 'Active',
+      status: defaultEntities.clientStatus,
     };
   },
   invalidEmails: ['invalid-email', 'missing-domain@', '@no-local.com', 'spaces in@email.com'],

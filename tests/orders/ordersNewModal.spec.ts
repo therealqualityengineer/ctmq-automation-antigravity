@@ -72,7 +72,8 @@ test.describe('CTMQ-86 - Orders New Order Popup Modal & Create Order Functionali
   }) => {
     const seed = await authenticatedOrdersPage.seedTestMasterDataViaApi(
       ordersData.generateRunTag('Lkp'),
-      cleanup
+      cleanup,
+      { seedInactiveClient: true, seedInactiveTemp: true }
     );
     await authenticatedOrdersPage.openNewOrderModal();
 
@@ -125,7 +126,15 @@ test.describe('CTMQ-86 - Orders New Order Popup Modal & Create Order Functionali
   }) => {
     const seed = await authenticatedOrdersPage.seedTestMasterDataViaApi(
       ordersData.generateRunTag('Dyn'),
-      cleanup
+      cleanup,
+      {
+        seedActiveClient: false,
+        seedActiveTemp: false,
+        seedAltCertSpec: true,
+        seedInactiveCert: true,
+        seedAltPerDiemType: true,
+        seedHiddenPerDiemType: true,
+      }
     );
     await authenticatedOrdersPage.openNewOrderModal();
 
@@ -135,7 +144,7 @@ test.describe('CTMQ-86 - Orders New Order Popup Modal & Create Order Functionali
     expect(typeOptions).toContain(seed.defaultOrderTypeName);
     expect(typeOptions).toContain(seed.altOrderTypeName);
     expect(typeOptions).not.toContain(seed.hiddenOrderTypeName);
-    expect(typeOptions).not.toContain(seed.longTermOrderTypeName);
+    expect(typeOptions).not.toContain(seed.defaultLongTermOrderTypeName);
 
     // Job Date direct keyboard entry
     await authenticatedOrdersPage.fillJobDate(ordersData.sampleDates.dynamicCheck);
@@ -259,7 +268,8 @@ test.describe('CTMQ-86 - Orders New Order Popup Modal & Create Order Functionali
     cleanup.trackCreated('order');
     const seed = await authenticatedOrdersPage.seedTestMasterDataViaApi(
       ordersData.generateRunTag('Rapid'),
-      cleanup
+      cleanup,
+      { seedAltPerDiemType: true }
     );
     await authenticatedOrdersPage.openNewOrderModal();
 
@@ -337,7 +347,14 @@ test.describe('CTMQ-86 - Orders New Order Popup Modal & Create Order Functionali
   }) => {
     const seed = await authenticatedOrdersPage.seedTestMasterDataViaApi(
       ordersData.generateRunTag('Api'),
-      cleanup
+      cleanup,
+      {
+        seedInactiveClient: true,
+        seedInactiveTemp: true,
+        seedAltCertSpec: true,
+        seedInactiveCert: true,
+        seedHiddenPerDiemType: true,
+      }
     );
 
     // 1. Unauthenticated POST /api/orders returns 401
