@@ -2,12 +2,12 @@
   "metadata": {
     "version": "1.0.0",
     "partition": "tickets",
-    "generatedAt": "2026-12-16T02:51:42.729Z",
-    "totalNodes": 279,
-    "totalEdges": 896,
+    "generatedAt": "2026-12-21T04:30:29.862Z",
+    "totalNodes": 293,
+    "totalEdges": 920,
     "nodeCountsByType": {
       "spec": 46,
-      "ticket": 94,
+      "ticket": 108,
       "module": 9,
       "subtask": 55,
       "test_plan": 47,
@@ -543,7 +543,7 @@
       "type": "ticket",
       "ticketKey": "CTMQ-110",
       "name": "CTMQ-110",
-      "status": "QA Testing",
+      "status": "Completed",
       "issueType": "Story",
       "module": "admin",
       "chunkId": "jira#CTMQ-110"
@@ -1117,6 +1117,41 @@
       "parentTicket": "CTMQ-107",
       "chunkId": "jira#CTMQ-114"
     },
+    "module:temps": {
+      "id": "module:temps",
+      "type": "module",
+      "name": "temps"
+    },
+    "ticket:CTMQ-115": {
+      "id": "ticket:CTMQ-115",
+      "type": "ticket",
+      "ticketKey": "CTMQ-115",
+      "name": "CTMQ-115: [Temp/Client] Add clickable Temp ID and Client ID link columns and disable full-row click navigation",
+      "status": "QA Testing",
+      "issueType": "Story",
+      "module": "temps",
+      "chunkId": "jira#CTMQ-115"
+    },
+    "ticket:CTMQ-116": {
+      "id": "ticket:CTMQ-116",
+      "type": "ticket",
+      "ticketKey": "CTMQ-116",
+      "name": "CTMQ-116",
+      "status": "QA Testing",
+      "issueType": "Story",
+      "module": "temps",
+      "chunkId": "jira#CTMQ-116"
+    },
+    "ticket:CTMQ-117": {
+      "id": "ticket:CTMQ-117",
+      "type": "ticket",
+      "ticketKey": "CTMQ-117",
+      "name": "CTMQ-117: [Orders/Long Term/Temp/Client] Add uniform sortable ID column header with ascending/descending toggle on main list pages",
+      "status": "QA Testing",
+      "issueType": "Story",
+      "module": "long-term",
+      "chunkId": "jira#CTMQ-117"
+    },
     "subtask:CTMQ-118": {
       "id": "subtask:CTMQ-118",
       "type": "subtask",
@@ -1135,19 +1170,110 @@
       "parentTicket": "CTMQ-109",
       "chunkId": "jira#CTMQ-119"
     },
-    "module:temps": {
-      "id": "module:temps",
-      "type": "module",
-      "name": "temps"
-    },
     "subtask:CTMQ-120": {
       "id": "subtask:CTMQ-120",
       "type": "subtask",
       "ticketKey": "CTMQ-120",
       "name": "CTMQ-120: QA Testing Antigravity",
-      "status": "To Do",
+      "status": "Completed",
       "parentTicket": "CTMQ-110",
       "chunkId": "jira#CTMQ-120"
+    },
+    "ticket:CTMQ-121": {
+      "id": "ticket:CTMQ-121",
+      "type": "ticket",
+      "ticketKey": "CTMQ-121",
+      "name": "CTMQ-121",
+      "status": "QA Testing",
+      "issueType": "Story",
+      "module": "temps",
+      "chunkId": "jira#CTMQ-121"
+    },
+    "ticket:CTMQ-122": {
+      "id": "ticket:CTMQ-122",
+      "type": "ticket",
+      "ticketKey": "CTMQ-122",
+      "name": "CTMQ-122",
+      "status": "QA Testing",
+      "issueType": "Story",
+      "module": "temps",
+      "chunkId": "jira#CTMQ-122"
+    },
+    "ticket:CTMQ-123": {
+      "id": "ticket:CTMQ-123",
+      "type": "ticket",
+      "ticketKey": "CTMQ-123",
+      "name": "CTMQ-123",
+      "status": "QA Testing",
+      "issueType": "Story",
+      "module": "temps",
+      "chunkId": "jira#CTMQ-123"
+    },
+    "ticket:CTMQ-124": {
+      "id": "ticket:CTMQ-124",
+      "type": "ticket",
+      "ticketKey": "CTMQ-124",
+      "name": "CTMQ-124",
+      "status": "QA Testing",
+      "issueType": "Story",
+      "module": "temps",
+      "chunkId": "jira#CTMQ-124"
+    },
+    "ticket:CTMQ-125": {
+      "id": "ticket:CTMQ-125",
+      "type": "ticket",
+      "ticketKey": "CTMQ-125",
+      "name": "CTMQ-125",
+      "status": "QA Testing",
+      "issueType": "Story",
+      "module": "temps",
+      "chunkId": "jira#CTMQ-125"
+    },
+    "ticket:CTMQ-126": {
+      "id": "ticket:CTMQ-126",
+      "type": "ticket",
+      "ticketKey": "CTMQ-126",
+      "name": "CTMQ-126",
+      "status": "QA Testing",
+      "issueType": "Story",
+      "module": "temps",
+      "chunkId": "jira#CTMQ-126"
+    },
+    "ticket:YYYY-1": {
+      "id": "ticket:YYYY-1",
+      "type": "ticket",
+      "ticketKey": "YYYY-1",
+      "name": "YYYY-1"
+    },
+    "ticket:CTMQ-127": {
+      "id": "ticket:CTMQ-127",
+      "type": "ticket",
+      "ticketKey": "CTMQ-127",
+      "name": "CTMQ-127: [Temp Portal] Implement Temp Portal Profile page (/temp-portal/profile) with Contact Info, Home Address, and Emergency Contact sections",
+      "status": "QA Testing",
+      "issueType": "Story",
+      "module": "temps",
+      "chunkId": "jira#CTMQ-127"
+    },
+    "ticket:CTMQ-128": {
+      "id": "ticket:CTMQ-128",
+      "type": "ticket",
+      "ticketKey": "CTMQ-128",
+      "name": "CTMQ-128: [Temp Portal] Replace Resend Invite with Revoke link when Temp Portal Status is Active and implement Temp Portal revocation",
+      "status": "QA Testing",
+      "issueType": "Story",
+      "module": "temps",
+      "chunkId": "jira#CTMQ-128"
+    },
+    "ticket:CTMQ-129": {
+      "id": "ticket:CTMQ-129",
+      "type": "ticket",
+      "ticketKey": "CTMQ-129",
+      "name": "CTMQ-129: [Temp Portal] Display blue Filled order count bars on Temp Portal Calendar for assigned filled orders",
+      "status": "QA Testing",
+      "issueType": "Story",
+      "module": "orders",
+      "chunkId": "jira#CTMQ-129"
     },
     "ticket:CTMQ-13": {
       "id": "ticket:CTMQ-13",
@@ -1158,6 +1284,16 @@
       "issueType": "Story",
       "module": "temps",
       "chunkId": "jira#CTMQ-13"
+    },
+    "ticket:CTMQ-130": {
+      "id": "ticket:CTMQ-130",
+      "type": "ticket",
+      "ticketKey": "CTMQ-130",
+      "name": "CTMQ-130: [Accounting] Add Accounting tab next to Reports with Timecard and Invoicing subtabs and landing page cards",
+      "status": "QA Testing",
+      "issueType": "Story",
+      "module": "reports",
+      "chunkId": "jira#CTMQ-130"
     },
     "ticket:CTMQ-15": {
       "id": "ticket:CTMQ-15",
@@ -3378,8 +3514,33 @@
     },
     {
       "from": "ticket:CTMQ-110",
+      "relation": "links_to",
+      "to": "ticket:CTMQ-109"
+    },
+    {
+      "from": "ticket:CTMQ-110",
       "relation": "verified_by_spec",
       "to": "spec:tests/long-term-orders/longTermLinkedShifts.spec.ts"
+    },
+    {
+      "from": "ticket:CTMQ-115",
+      "relation": "belongs_to_module",
+      "to": "module:temps"
+    },
+    {
+      "from": "ticket:CTMQ-116",
+      "relation": "belongs_to_module",
+      "to": "module:temps"
+    },
+    {
+      "from": "ticket:CTMQ-117",
+      "relation": "belongs_to_module",
+      "to": "module:long-term"
+    },
+    {
+      "from": "ticket:CTMQ-117",
+      "relation": "links_to",
+      "to": "ticket:CTMQ-116"
     },
     {
       "from": "ticket:CTMQ-12",
@@ -3402,9 +3563,104 @@
       "to": "spec:tests/temps/tempSaveFeedbackAndUniqueEmail.spec.ts"
     },
     {
+      "from": "ticket:CTMQ-121",
+      "relation": "belongs_to_module",
+      "to": "module:temps"
+    },
+    {
+      "from": "ticket:CTMQ-122",
+      "relation": "belongs_to_module",
+      "to": "module:temps"
+    },
+    {
+      "from": "ticket:CTMQ-123",
+      "relation": "belongs_to_module",
+      "to": "module:temps"
+    },
+    {
+      "from": "ticket:CTMQ-123",
+      "relation": "links_to",
+      "to": "ticket:CTMQ-122"
+    },
+    {
+      "from": "ticket:CTMQ-124",
+      "relation": "belongs_to_module",
+      "to": "module:temps"
+    },
+    {
+      "from": "ticket:CTMQ-125",
+      "relation": "belongs_to_module",
+      "to": "module:temps"
+    },
+    {
+      "from": "ticket:CTMQ-125",
+      "relation": "links_to",
+      "to": "ticket:CTMQ-121"
+    },
+    {
+      "from": "ticket:CTMQ-125",
+      "relation": "links_to",
+      "to": "ticket:CTMQ-122"
+    },
+    {
+      "from": "ticket:CTMQ-125",
+      "relation": "links_to",
+      "to": "ticket:CTMQ-123"
+    },
+    {
+      "from": "ticket:CTMQ-125",
+      "relation": "links_to",
+      "to": "ticket:CTMQ-124"
+    },
+    {
+      "from": "ticket:CTMQ-126",
+      "relation": "belongs_to_module",
+      "to": "module:temps"
+    },
+    {
+      "from": "ticket:CTMQ-126",
+      "relation": "links_to",
+      "to": "ticket:CTMQ-125"
+    },
+    {
+      "from": "ticket:CTMQ-126",
+      "relation": "links_to",
+      "to": "ticket:YYYY-1"
+    },
+    {
+      "from": "ticket:CTMQ-127",
+      "relation": "belongs_to_module",
+      "to": "module:temps"
+    },
+    {
+      "from": "ticket:CTMQ-127",
+      "relation": "links_to",
+      "to": "ticket:CTMQ-125"
+    },
+    {
+      "from": "ticket:CTMQ-128",
+      "relation": "belongs_to_module",
+      "to": "module:temps"
+    },
+    {
+      "from": "ticket:CTMQ-129",
+      "relation": "belongs_to_module",
+      "to": "module:orders"
+    },
+    {
+      "from": "ticket:CTMQ-129",
+      "relation": "links_to",
+      "to": "ticket:CTMQ-126"
+    },
+    {
       "from": "ticket:CTMQ-13",
       "relation": "belongs_to_module",
       "to": "module:temps"
+    },
+    {
+      "from": "ticket:CTMQ-130",
+      "relation": "belongs_to_module",
+      "to": "module:reports"
     },
     {
       "from": "ticket:CTMQ-14",
@@ -7830,8 +8086,34 @@
         "to": "plan:test-plans/CTMQ-110.md"
       },
       {
+        "relation": "links_to",
+        "to": "ticket:CTMQ-109"
+      },
+      {
         "relation": "verified_by_spec",
         "to": "spec:tests/long-term-orders/longTermLinkedShifts.spec.ts"
+      }
+    ],
+    "ticket:CTMQ-115": [
+      {
+        "relation": "belongs_to_module",
+        "to": "module:temps"
+      }
+    ],
+    "ticket:CTMQ-116": [
+      {
+        "relation": "belongs_to_module",
+        "to": "module:temps"
+      }
+    ],
+    "ticket:CTMQ-117": [
+      {
+        "relation": "belongs_to_module",
+        "to": "module:long-term"
+      },
+      {
+        "relation": "links_to",
+        "to": "ticket:CTMQ-116"
       }
     ],
     "ticket:CTMQ-12": [
@@ -7852,10 +8134,106 @@
         "to": "spec:tests/temps/tempSaveFeedbackAndUniqueEmail.spec.ts"
       }
     ],
+    "ticket:CTMQ-121": [
+      {
+        "relation": "belongs_to_module",
+        "to": "module:temps"
+      }
+    ],
+    "ticket:CTMQ-122": [
+      {
+        "relation": "belongs_to_module",
+        "to": "module:temps"
+      }
+    ],
+    "ticket:CTMQ-123": [
+      {
+        "relation": "belongs_to_module",
+        "to": "module:temps"
+      },
+      {
+        "relation": "links_to",
+        "to": "ticket:CTMQ-122"
+      }
+    ],
+    "ticket:CTMQ-124": [
+      {
+        "relation": "belongs_to_module",
+        "to": "module:temps"
+      }
+    ],
+    "ticket:CTMQ-125": [
+      {
+        "relation": "belongs_to_module",
+        "to": "module:temps"
+      },
+      {
+        "relation": "links_to",
+        "to": "ticket:CTMQ-121"
+      },
+      {
+        "relation": "links_to",
+        "to": "ticket:CTMQ-122"
+      },
+      {
+        "relation": "links_to",
+        "to": "ticket:CTMQ-123"
+      },
+      {
+        "relation": "links_to",
+        "to": "ticket:CTMQ-124"
+      }
+    ],
+    "ticket:CTMQ-126": [
+      {
+        "relation": "belongs_to_module",
+        "to": "module:temps"
+      },
+      {
+        "relation": "links_to",
+        "to": "ticket:CTMQ-125"
+      },
+      {
+        "relation": "links_to",
+        "to": "ticket:YYYY-1"
+      }
+    ],
+    "ticket:CTMQ-127": [
+      {
+        "relation": "belongs_to_module",
+        "to": "module:temps"
+      },
+      {
+        "relation": "links_to",
+        "to": "ticket:CTMQ-125"
+      }
+    ],
+    "ticket:CTMQ-128": [
+      {
+        "relation": "belongs_to_module",
+        "to": "module:temps"
+      }
+    ],
+    "ticket:CTMQ-129": [
+      {
+        "relation": "belongs_to_module",
+        "to": "module:orders"
+      },
+      {
+        "relation": "links_to",
+        "to": "ticket:CTMQ-126"
+      }
+    ],
     "ticket:CTMQ-13": [
       {
         "relation": "belongs_to_module",
         "to": "module:temps"
+      }
+    ],
+    "ticket:CTMQ-130": [
+      {
+        "relation": "belongs_to_module",
+        "to": "module:reports"
       }
     ],
     "ticket:CTMQ-14": [
@@ -11031,6 +11409,10 @@
       },
       {
         "relation": "belongs_to_module",
+        "from": "ticket:CTMQ-130"
+      },
+      {
+        "relation": "belongs_to_module",
         "from": "ticket:CTMQ-25"
       },
       {
@@ -11057,7 +11439,47 @@
       },
       {
         "relation": "belongs_to_module",
+        "from": "ticket:CTMQ-115"
+      },
+      {
+        "relation": "belongs_to_module",
+        "from": "ticket:CTMQ-116"
+      },
+      {
+        "relation": "belongs_to_module",
         "from": "ticket:CTMQ-12"
+      },
+      {
+        "relation": "belongs_to_module",
+        "from": "ticket:CTMQ-121"
+      },
+      {
+        "relation": "belongs_to_module",
+        "from": "ticket:CTMQ-122"
+      },
+      {
+        "relation": "belongs_to_module",
+        "from": "ticket:CTMQ-123"
+      },
+      {
+        "relation": "belongs_to_module",
+        "from": "ticket:CTMQ-124"
+      },
+      {
+        "relation": "belongs_to_module",
+        "from": "ticket:CTMQ-125"
+      },
+      {
+        "relation": "belongs_to_module",
+        "from": "ticket:CTMQ-126"
+      },
+      {
+        "relation": "belongs_to_module",
+        "from": "ticket:CTMQ-127"
+      },
+      {
+        "relation": "belongs_to_module",
+        "from": "ticket:CTMQ-128"
       },
       {
         "relation": "belongs_to_module",
@@ -11205,6 +11627,10 @@
       },
       {
         "relation": "belongs_to_module",
+        "from": "ticket:CTMQ-129"
+      },
+      {
+        "relation": "belongs_to_module",
         "from": "ticket:CTMQ-86"
       },
       {
@@ -11267,6 +11693,10 @@
       },
       {
         "relation": "belongs_to_module",
+        "from": "ticket:CTMQ-117"
+      },
+      {
+        "relation": "belongs_to_module",
         "from": "ticket:CTMQ-85"
       },
       {
@@ -11294,6 +11724,10 @@
       {
         "relation": "references_ticket",
         "from": "doc:context_docs/application_knowledge.md#f_long_term_orders_creation_long_term_post_api_long_term_ord"
+      },
+      {
+        "relation": "links_to",
+        "from": "ticket:CTMQ-110"
       }
     ],
     "ticket:CTMQ-110": [
@@ -14122,6 +14556,12 @@
         "from": "ticket:CTMQ-110"
       }
     ],
+    "ticket:CTMQ-116": [
+      {
+        "relation": "links_to",
+        "from": "ticket:CTMQ-117"
+      }
+    ],
     "subtask:CTMQ-38": [
       {
         "relation": "has_subtask",
@@ -14132,6 +14572,56 @@
       {
         "relation": "has_test_plan",
         "from": "ticket:CTMQ-12"
+      }
+    ],
+    "ticket:CTMQ-122": [
+      {
+        "relation": "links_to",
+        "from": "ticket:CTMQ-123"
+      },
+      {
+        "relation": "links_to",
+        "from": "ticket:CTMQ-125"
+      }
+    ],
+    "ticket:CTMQ-121": [
+      {
+        "relation": "links_to",
+        "from": "ticket:CTMQ-125"
+      }
+    ],
+    "ticket:CTMQ-123": [
+      {
+        "relation": "links_to",
+        "from": "ticket:CTMQ-125"
+      }
+    ],
+    "ticket:CTMQ-124": [
+      {
+        "relation": "links_to",
+        "from": "ticket:CTMQ-125"
+      }
+    ],
+    "ticket:CTMQ-125": [
+      {
+        "relation": "links_to",
+        "from": "ticket:CTMQ-126"
+      },
+      {
+        "relation": "links_to",
+        "from": "ticket:CTMQ-127"
+      }
+    ],
+    "ticket:YYYY-1": [
+      {
+        "relation": "links_to",
+        "from": "ticket:CTMQ-126"
+      }
+    ],
+    "ticket:CTMQ-126": [
+      {
+        "relation": "links_to",
+        "from": "ticket:CTMQ-129"
       }
     ],
     "subtask:CTMQ-39": [

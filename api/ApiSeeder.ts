@@ -1,5 +1,6 @@
 import type { APIRequestContext } from '@playwright/test';
 import type { TestCleanup } from '../utils/testCleanup';
+import { defaultEntities } from '../test-data/defaultEntities';
 import { EntitiesApi, type SeededClient, type SeededTemp } from './EntitiesApi';
 
 export interface SeededOrderPrerequisites {
@@ -33,11 +34,11 @@ export class ApiSeeder extends EntitiesApi {
     const [pair, refs, client] = await Promise.all([
       this.getActiveMappedCertAndSpecialty(),
       this.getActiveShiftAndOrderTypes(),
-      this.seedClient({ status: 'Active' })
+      this.seedClient({ status: defaultEntities.clientStatus })
     ]);
 
     const temp = await this.seedTemp({
-      status: 'Active',
+      status: defaultEntities.tempStatus,
       certification: pair.certification,
       specialty: pair.specialty
     });

@@ -3,7 +3,8 @@ import { BasePage } from './BasePage';
 import { TestCleanup } from '../utils/testCleanup';
 import { queryDb, queryOne } from '../utils/dbClient';
 import { getStagingOrigin } from '../utils/envConfig';
-import { OrderSeedContext, ordersData } from '../test-data/ordersData';
+import { OrderSeedContext, OrderSeedOptions, ordersData } from '../test-data/ordersData';
+import { defaultEntities } from '../test-data/defaultEntities';
 
 export type OrderSaveAction = 'Save & Done' | 'Save & New' | 'Save & Clone';
 
@@ -916,23 +917,62 @@ export class OrdersPage extends BasePage {
     );
   }
 
-  async seedTestMasterDataViaApi(tag: string, cleanup: TestCleanup): Promise<OrderSeedContext> {
+  async seedTestMasterDataViaApi(
+    tag: string,
+    cleanup: TestCleanup,
+    options: OrderSeedOptions = {}
+  ): Promise<OrderSeedContext> {
+    const {
+      seedActiveClient = true,
+      seedInactiveClient = false,
+      seedActiveTemp = true,
+      seedInactiveTemp = false,
+      seedAltCertSpec = false,
+      seedInactiveCert = false,
+      seedAltPerDiemType = false,
+      seedHiddenPerDiemType = false,
+      seedAltLongTermType = false,
+      seedHiddenLongTermType = false,
+    } = options;
+
     const extractItems = (payload: any): any[] =>
       Array.isArray(payload) ? payload : payload?.items || payload?.data || [];
+    const byIdAsc = (a: any, b: any) =>
+      Number(a?.id ?? Number.MAX_SAFE_INTEGER) - Number(b?.id ?? Number.MAX_SAFE_INTEGER);
 
     const isPermanentRecord = (name: string): boolean =>
-      !/^(Lkp|Dyn|Done|Rapid|Api|OrdQA|ManualQA|BarBehavior|LT|LTLkp|LTDyn|LTDone|LTRapid|LTApi|LTVal)_|^(BLS-Mapping-Test|ACLS-No-Mapping|CPR-Inactive-Test)$/i.test(
+      !/^(Lkp|Dyn|Done|Rapid|Api|OrdQA|ManualQA|BarBehavior|BarLayout|LT|LTLkp|LTDyn|LTDone|LTRapid|LTApi|LTVal)_|^(BLS-Mapping-Test|ACLS-No-Mapping|CPR-Inactive-Test)$/i.test(
         String(name || '').trim()
       );
 
-    // 1. Discover existing permanent baseline Shift, Active Cert+Mapped Specialty, and Default PerDiem Order Type
-    const shifts = extractItems((await this.apiJson('GET', '/api/admin/shifts?page=1&pageSize=100')).data);
-    const activeShift = shifts.find((s: any) => s.isDefault && isPermanentRecord(s.name)) || shifts[0];
+    // 1. Resolve Tier 1 canonical defaults (`RN`, `ER`, `8D`, `Per Diem`, `Travel`) first via targeted + paginated queries
+    const canonicalCertLower = defaultEntities.certification.toLowerCase();
+    const canonicalSpecLower = defaultEntities.specialty.toLowerCase();
+    const canonicalShiftLower = defaultEntities.shift.name.toLowerCase();
+    const canonicalPerDiemLower = defaultEntities.orderTypes.perDiem.toLowerCase();
+    const canonicalLongTermLower = defaultEntities.orderTypes.longTerm.toLowerCase();
+
+    const [shiftsRes, targetCertRes, activeSpecsRes, perDiemRes, longTermRes] = await Promise.all([
+      this.apiJson('GET', '/api/admin/shifts?page=1&pageSize=100'),
+      this.apiJson(
+        'GET',
+        `/api/admin/certifications?search=${encodeURIComponent(defaultEntities.certification)}&page=1&pageSize=50`
+      ),
+      this.apiJson('GET', '/api/admin/specialties?status=Active&page=1&pageSize=100'),
+      this.apiJson('GET', '/api/admin/order-types?category=PerDiem&page=1&pageSize=100'),
+      this.apiJson('GET', '/api/admin/order-types?category=LongTerm&page=1&pageSize=100'),
+    ]);
+
+    const shifts = extractItems(shiftsRes.data).sort(byIdAsc);
+    const activeShift =
+      shifts.find((s: any) => String(s.name || '').trim().toLowerCase() === canonicalShiftLower) ||
+      shifts.find((s: any) => s.isDefault && isPermanentRecord(s.name)) ||
+      shifts[0];
     if (!activeShift) throw new Error('[OrdersPage] No Shift configured in Admin General Settings.');
 
-    const activeSpecs = extractItems(
-      (await this.apiJson('GET', '/api/admin/specialties?status=Active&pageSize=200')).data
-    ).filter((s: any) => !s.status || String(s.status).toLowerCase() === 'active');
+    const activeSpecs = extractItems(activeSpecsRes.data)
+      .filter((s: any) => !s.status || String(s.status).toLowerCase() === 'active')
+      .sort(byIdAsc);
     const activeSpecNameByLower = new Map<string, string>(
       activeSpecs.map((s: any) => [String(s.name).trim().toLowerCase(), String(s.name).trim()])
     );
@@ -942,201 +982,283 @@ export class OrdersPage extends BasePage {
         .split(',')
         .map((s) => s.trim())
         .filter(Boolean);
-      for (const name of raw) {
+      const preferred = raw.find((n) => n.toLowerCase() === canonicalSpecLower);
+      const ordered = preferred ? [preferred, ...raw.filter((n) => n !== preferred)] : raw;
+      for (const name of ordered) {
         const canonical = activeSpecNameByLower.size === 0 ? name : activeSpecNameByLower.get(name.toLowerCase());
         if (canonical) return canonical;
       }
       return null;
     };
 
-    const activeCerts = extractItems((await this.apiJson('GET', '/api/admin/certifications?status=Active&pageSize=200')).data);
-    const baseCert =
-      activeCerts.find((c: any) => isPermanentRecord(c.name) && resolveMappedActiveSpec(c) !== null) ||
-      activeCerts.find((c: any) => resolveMappedActiveSpec(c) !== null);
+    const targetCerts = extractItems(targetCertRes.data)
+      .filter((c: any) => String(c.status || '').toLowerCase() === 'active')
+      .sort(byIdAsc);
+    let baseCert = targetCerts.find(
+      (c: any) =>
+        String(c.name || '').trim().toLowerCase() === canonicalCertLower &&
+        resolveMappedActiveSpec(c) !== null
+    );
+    if (!baseCert) {
+      const activeCerts = extractItems(
+        (await this.apiJson('GET', '/api/admin/certifications?status=Active&page=1&pageSize=100')).data
+      ).sort(byIdAsc);
+      baseCert =
+        activeCerts.find((c: any) => isPermanentRecord(c.name) && resolveMappedActiveSpec(c) !== null) ||
+        activeCerts.find((c: any) => resolveMappedActiveSpec(c) !== null);
+    }
     if (!baseCert) throw new Error('[OrdersPage] No Active Certification with mapped specialty found.');
     const baseSpecName = resolveMappedActiveSpec(baseCert)!;
 
-    const perDiemTypes = extractItems((await this.apiJson('GET', '/api/admin/order-types?category=PerDiem&page=1&pageSize=100')).data);
+    const perDiemTypes = extractItems(perDiemRes.data).sort(byIdAsc);
     const defaultOT =
+      perDiemTypes.find(
+        (ot: any) =>
+          ot.status === 'Active' && String(ot.name || '').trim().toLowerCase() === canonicalPerDiemLower
+      ) ||
       perDiemTypes.find((ot: any) => ot.status === 'Active' && ot.isDefault && isPermanentRecord(ot.name)) ||
       perDiemTypes.find((ot: any) => ot.status === 'Active' && isPermanentRecord(ot.name)) ||
       perDiemTypes[0];
     if (!defaultOT) throw new Error('[OrdersPage] No Active PerDiem Order Type found.');
 
-    const longTermTypes = extractItems((await this.apiJson('GET', '/api/admin/order-types?category=LongTerm&page=1&pageSize=100')).data);
+    const longTermTypes = extractItems(longTermRes.data).sort(byIdAsc);
     const defaultLongTermOT =
+      longTermTypes.find(
+        (ot: any) =>
+          ot.status === 'Active' && String(ot.name || '').trim().toLowerCase() === canonicalLongTermLower
+      ) ||
       longTermTypes.find((ot: any) => ot.status === 'Active' && ot.isDefault && isPermanentRecord(ot.name)) ||
       longTermTypes.find((ot: any) => ot.status === 'Active' && isPermanentRecord(ot.name)) ||
       longTermTypes[0];
     if (!defaultLongTermOT) throw new Error('[OrdersPage] No Active LongTerm Order Type found.');
 
-    // 2. Clone existing permanent Client/Temp DTO shape for schema-safe seeding
-    const existingClients = extractItems((await this.apiJson('GET', '/api/clients')).data);
-    const permanentClient = existingClients.find((c: any) => isPermanentRecord(c.fullName)) || existingClients[0];
-    const sampleClient = permanentClient
-      ? (await this.apiJson('GET', `/api/clients/${permanentClient.id}`)).data
-      : { address: '100 Main St', city: 'Austin', state: 'TX', zip: '78701' };
+    // 2. Clone existing Client/Temp DTO shape only if seeding Clients or Temps
+    const needsClients = seedActiveClient || seedInactiveClient;
+    const needsTemps = seedActiveTemp || seedInactiveTemp;
 
-    const existingTemps = extractItems((await this.apiJson('GET', '/api/temps')).data);
-    const permanentTemp = existingTemps.find((t: any) => isPermanentRecord(t.firstName)) || existingTemps[0];
-    const sampleTemp = permanentTemp
-      ? (await this.apiJson('GET', `/api/temps/${permanentTemp.id}`)).data
-      : {
-          cellPhone: '555-234-5678',
-          address: '101 Oak St',
-          city: 'Austin',
-          state: 'TX',
-          zip: '78701',
-          certification: baseCert.name,
-          specialty: baseSpecName,
-        };
-
-    // 3. Seed Active & Inactive Clients
-    const activeClientName = `${tag}_ActClient`;
-    const inactiveClientName = `${tag}_InactClient`;
-    const actClientRes = await this.apiJson('POST', '/api/clients', {
-      ...sampleClient,
-      id: undefined,
-      createdAt: undefined,
-      updatedAt: undefined,
-      fullName: activeClientName,
-      email: `${tag.toLowerCase()}_actclient@example.com`,
-      status: 'Active',
-    });
-    if (actClientRes.status !== 201) {
-      throw new Error(`Failed to seed Active Client: ${actClientRes.status} ${JSON.stringify(actClientRes.data)}`);
+    let sampleClient: Record<string, any> = {
+      address: '100 Main St',
+      city: 'Austin',
+      state: 'TX',
+      zip: '78701',
+    };
+    if (needsClients) {
+      const existingClients = extractItems((await this.apiJson('GET', '/api/clients')).data);
+      const permanentClient = existingClients.find((c: any) => isPermanentRecord(c.fullName)) || existingClients[0];
+      if (permanentClient) {
+        sampleClient = (await this.apiJson('GET', `/api/clients/${permanentClient.id}`)).data;
+      }
     }
-    cleanup.trackClient(actClientRes.data.id);
 
-    const inactClientRes = await this.apiJson('POST', '/api/clients', {
-      ...sampleClient,
-      id: undefined,
-      createdAt: undefined,
-      updatedAt: undefined,
-      fullName: inactiveClientName,
-      email: `${tag.toLowerCase()}_inactclient@example.com`,
-      status: 'Inactive',
-    });
-    if (inactClientRes.status !== 201) {
-      throw new Error(`Failed to seed Inactive Client: ${inactClientRes.status} ${JSON.stringify(inactClientRes.data)}`);
-    }
-    cleanup.trackClient(inactClientRes.data.id);
-
-    // 4. Seed Active & Inactive Temps
-    const activeTempFirstName = `${tag}Act`;
-    const inactiveTempFirstName = `${tag}Inact`;
-    const actTempRes = await this.apiJson('POST', '/api/temps', {
-      ...sampleTemp,
-      id: undefined,
-      createdAt: undefined,
-      updatedAt: undefined,
-      firstName: activeTempFirstName,
-      lastName: 'Worker',
-      email: `${tag.toLowerCase()}_acttemp@example.com`,
+    let sampleTemp: Record<string, any> = {
+      cellPhone: '555-234-5678',
+      address: '101 Oak St',
+      city: 'Austin',
+      state: 'TX',
+      zip: '78701',
       certification: baseCert.name,
       specialty: baseSpecName,
-      status: 'Active',
-    });
-    if (actTempRes.status !== 201) {
-      throw new Error(`Failed to seed Active Temp: ${actTempRes.status} ${JSON.stringify(actTempRes.data)}`);
+    };
+    if (needsTemps) {
+      const existingTemps = extractItems((await this.apiJson('GET', '/api/temps')).data);
+      const permanentTemp = existingTemps.find((t: any) => isPermanentRecord(t.firstName)) || existingTemps[0];
+      if (permanentTemp) {
+        sampleTemp = (await this.apiJson('GET', `/api/temps/${permanentTemp.id}`)).data;
+      }
     }
-    cleanup.trackTemp(actTempRes.data.id);
 
-    const inactTempRes = await this.apiJson('POST', '/api/temps', {
-      ...sampleTemp,
-      id: undefined,
-      createdAt: undefined,
-      updatedAt: undefined,
-      firstName: inactiveTempFirstName,
-      lastName: 'Worker',
-      email: `${tag.toLowerCase()}_inacttemp@example.com`,
-      certification: baseCert.name,
-      specialty: baseSpecName,
-      status: 'Inactive',
-    });
-    if (inactTempRes.status !== 201) {
-      throw new Error(`Failed to seed Inactive Temp: ${inactTempRes.status} ${JSON.stringify(inactTempRes.data)}`);
+    // 3. Seed Tier 2 Active Client (and optional Inactive Client only when requested)
+    let activeClientId = 0;
+    let activeClientName = '';
+    if (seedActiveClient) {
+      activeClientName = `${tag}_ActClient`;
+      const actClientRes = await this.apiJson('POST', '/api/clients', {
+        ...sampleClient,
+        id: undefined,
+        createdAt: undefined,
+        updatedAt: undefined,
+        fullName: activeClientName,
+        email: `${tag.toLowerCase()}_actclient@example.com`,
+        status: defaultEntities.clientStatus,
+      });
+      if (actClientRes.status !== 201) {
+        throw new Error(`Failed to seed Active Client: ${actClientRes.status} ${JSON.stringify(actClientRes.data)}`);
+      }
+      activeClientId = actClientRes.data.id;
+      cleanup.trackClient(activeClientId);
     }
-    cleanup.trackTemp(inactTempRes.data.id);
 
-    // 5. Seed Secondary Active Cert + Mapped Active Specialty + Inactive Cert
-    const altCertName = `${tag}_CertB`;
-    const altSpecName = `${tag}_SpecB`;
-    const inactiveCertName = `${tag}_InactCert`;
+    let inactiveClientId = 0;
+    let inactiveClientName = '';
+    if (seedInactiveClient) {
+      inactiveClientName = `${tag}_InactClient`;
+      const inactClientRes = await this.apiJson('POST', '/api/clients', {
+        ...sampleClient,
+        id: undefined,
+        createdAt: undefined,
+        updatedAt: undefined,
+        fullName: inactiveClientName,
+        email: `${tag.toLowerCase()}_inactclient@example.com`,
+        status: defaultEntities.status.inactive,
+      });
+      if (inactClientRes.status !== 201) {
+        throw new Error(`Failed to seed Inactive Client: ${inactClientRes.status} ${JSON.stringify(inactClientRes.data)}`);
+      }
+      inactiveClientId = inactClientRes.data.id;
+      cleanup.trackClient(inactiveClientId);
+    }
 
-    const altCertRes = await this.apiJson('POST', '/api/admin/certifications', {
-      name: altCertName,
-      status: 'Active',
-    });
-    if (altCertRes.status !== 201) throw new Error(`Failed to seed altCert: ${altCertRes.status}`);
-    cleanup.trackCertification(altCertRes.data.id);
+    // 4. Seed Tier 2 Active Temp (and optional Inactive Temp only when requested)
+    let activeTempId = 0;
+    let activeTempFirstName = '';
+    let activeTempFullName = '';
+    if (seedActiveTemp) {
+      activeTempFirstName = `${tag}Act`;
+      activeTempFullName = `${activeTempFirstName} Worker`;
+      const actTempRes = await this.apiJson('POST', '/api/temps', {
+        ...sampleTemp,
+        id: undefined,
+        createdAt: undefined,
+        updatedAt: undefined,
+        firstName: activeTempFirstName,
+        lastName: 'Worker',
+        email: `${tag.toLowerCase()}_acttemp@example.com`,
+        certification: baseCert.name,
+        specialty: baseSpecName,
+        status: defaultEntities.tempStatus,
+      });
+      if (actTempRes.status !== 201) {
+        throw new Error(`Failed to seed Active Temp: ${actTempRes.status} ${JSON.stringify(actTempRes.data)}`);
+      }
+      activeTempId = actTempRes.data.id;
+      cleanup.trackTemp(activeTempId);
+    }
 
-    const altSpecRes = await this.apiJson('POST', '/api/admin/specialties', {
-      name: altSpecName,
-      certificationMapping: altCertName,
-      status: 'Active',
-    });
-    if (altSpecRes.status !== 201) throw new Error(`Failed to seed altSpec: ${altSpecRes.status}`);
-    cleanup.trackSpecialty(altSpecRes.data.id);
+    let inactiveTempId = 0;
+    let inactiveTempFirstName = '';
+    if (seedInactiveTemp) {
+      inactiveTempFirstName = `${tag}Inact`;
+      const inactTempRes = await this.apiJson('POST', '/api/temps', {
+        ...sampleTemp,
+        id: undefined,
+        createdAt: undefined,
+        updatedAt: undefined,
+        firstName: inactiveTempFirstName,
+        lastName: 'Worker',
+        email: `${tag.toLowerCase()}_inacttemp@example.com`,
+        certification: baseCert.name,
+        specialty: baseSpecName,
+        status: defaultEntities.status.inactive,
+      });
+      if (inactTempRes.status !== 201) {
+        throw new Error(`Failed to seed Inactive Temp: ${inactTempRes.status} ${JSON.stringify(inactTempRes.data)}`);
+      }
+      inactiveTempId = inactTempRes.data.id;
+      cleanup.trackTemp(inactiveTempId);
+    }
 
-    const inactCertRes = await this.apiJson('POST', '/api/admin/certifications', {
-      name: inactiveCertName,
-      status: 'Inactive',
-    });
-    if (inactCertRes.status !== 201) throw new Error(`Failed to seed inactiveCert: ${inactCertRes.status}`);
-    cleanup.trackCertification(inactCertRes.data.id);
+    // 5. Optional throwaway Master Lookups — ONLY created when explicitly opted in by tests verifying cascade / inactive / hidden rules
+    let altCertName = '';
+    let altSpecName = '';
+    if (seedAltCertSpec) {
+      altCertName = `${tag}_CertB`;
+      altSpecName = `${tag}_SpecB`;
+      const altCertRes = await this.apiJson('POST', '/api/admin/certifications', {
+        name: altCertName,
+        status: defaultEntities.status.active,
+      });
+      if (altCertRes.status !== 201) throw new Error(`Failed to seed altCert: ${altCertRes.status}`);
+      cleanup.trackCertification(altCertRes.data.id);
 
-    // 6. Seed Secondary Active PerDiem (non-default), Hidden PerDiem, and LongTerm Order Types
-    const altOrderTypeName = `${tag}_AltPerDiem`;
-    const hiddenOrderTypeName = `${tag}_HiddenOT`;
-    const longTermOrderTypeName = `${tag}_LongTermOT`;
+      const altSpecRes = await this.apiJson('POST', '/api/admin/specialties', {
+        name: altSpecName,
+        certificationMapping: altCertName,
+        status: defaultEntities.status.active,
+      });
+      if (altSpecRes.status !== 201) throw new Error(`Failed to seed altSpec: ${altSpecRes.status}`);
+      cleanup.trackSpecialty(altSpecRes.data.id);
+    }
 
-    const altOTRes = await this.apiJson('POST', '/api/admin/order-types', {
-      category: 'PerDiem',
-      name: altOrderTypeName,
-      status: 'Active',
-      isDefault: false,
-    });
-    if (altOTRes.status !== 201) throw new Error(`Failed to seed altOrderType: ${altOTRes.status}`);
-    cleanup.trackOrderType(altOTRes.data.id);
+    let inactiveCertName = '';
+    if (seedInactiveCert) {
+      inactiveCertName = `${tag}_InactCert`;
+      const inactCertRes = await this.apiJson('POST', '/api/admin/certifications', {
+        name: inactiveCertName,
+        status: defaultEntities.status.inactive,
+      });
+      if (inactCertRes.status !== 201) throw new Error(`Failed to seed inactiveCert: ${inactCertRes.status}`);
+      cleanup.trackCertification(inactCertRes.data.id);
+    }
 
-    const hiddenOTRes = await this.apiJson('POST', '/api/admin/order-types', {
-      category: 'PerDiem',
-      name: hiddenOrderTypeName,
-      status: 'Hidden',
-      isDefault: false,
-    });
-    if (hiddenOTRes.status !== 201) throw new Error(`Failed to seed hiddenOrderType: ${hiddenOTRes.status}`);
-    cleanup.trackOrderType(hiddenOTRes.data.id);
+    let altOrderTypeId = 0;
+    let altOrderTypeName = '';
+    if (seedAltPerDiemType) {
+      altOrderTypeName = `${tag}_AltPerDiem`;
+      const altOTRes = await this.apiJson('POST', '/api/admin/order-types', {
+        category: 'PerDiem',
+        name: altOrderTypeName,
+        status: defaultEntities.status.active,
+        isDefault: false,
+      });
+      if (altOTRes.status !== 201) throw new Error(`Failed to seed altOrderType: ${altOTRes.status}`);
+      altOrderTypeId = altOTRes.data.id;
+      cleanup.trackOrderType(altOrderTypeId);
+    }
 
-    const ltOTRes = await this.apiJson('POST', '/api/admin/order-types', {
-      category: 'LongTerm',
-      name: longTermOrderTypeName,
-      status: 'Active',
-      isDefault: false,
-    });
-    if (ltOTRes.status !== 201) throw new Error(`Failed to seed longTermOrderType: ${ltOTRes.status}`);
-    cleanup.trackOrderType(ltOTRes.data.id);
+    let hiddenOrderTypeId = 0;
+    let hiddenOrderTypeName = '';
+    if (seedHiddenPerDiemType) {
+      hiddenOrderTypeName = `${tag}_HiddenOT`;
+      const hiddenOTRes = await this.apiJson('POST', '/api/admin/order-types', {
+        category: 'PerDiem',
+        name: hiddenOrderTypeName,
+        status: 'Hidden',
+        isDefault: false,
+      });
+      if (hiddenOTRes.status !== 201) throw new Error(`Failed to seed hiddenOrderType: ${hiddenOTRes.status}`);
+      hiddenOrderTypeId = hiddenOTRes.data.id;
+      cleanup.trackOrderType(hiddenOrderTypeId);
+    }
 
-    const hiddenLongTermOrderTypeName = `${tag}_HiddenLT`;
-    const hiddenLtOTRes = await this.apiJson('POST', '/api/admin/order-types', {
-      category: 'LongTerm',
-      name: hiddenLongTermOrderTypeName,
-      status: 'Hidden',
-      isDefault: false,
-    });
-    if (hiddenLtOTRes.status !== 201) throw new Error(`Failed to seed hiddenLongTermOrderType: ${hiddenLtOTRes.status}`);
-    cleanup.trackOrderType(hiddenLtOTRes.data.id);
+    let longTermOrderTypeId = 0;
+    let longTermOrderTypeName = '';
+    if (seedAltLongTermType) {
+      longTermOrderTypeName = `${tag}_LongTermOT`;
+      const ltOTRes = await this.apiJson('POST', '/api/admin/order-types', {
+        category: 'LongTerm',
+        name: longTermOrderTypeName,
+        status: defaultEntities.status.active,
+        isDefault: false,
+      });
+      if (ltOTRes.status !== 201) throw new Error(`Failed to seed longTermOrderType: ${ltOTRes.status}`);
+      longTermOrderTypeId = ltOTRes.data.id;
+      cleanup.trackOrderType(longTermOrderTypeId);
+    }
+
+    let hiddenLongTermOrderTypeId = 0;
+    let hiddenLongTermOrderTypeName = '';
+    if (seedHiddenLongTermType) {
+      hiddenLongTermOrderTypeName = `${tag}_HiddenLT`;
+      const hiddenLtOTRes = await this.apiJson('POST', '/api/admin/order-types', {
+        category: 'LongTerm',
+        name: hiddenLongTermOrderTypeName,
+        status: 'Hidden',
+        isDefault: false,
+      });
+      if (hiddenLtOTRes.status !== 201) throw new Error(`Failed to seed hiddenLongTermOrderType: ${hiddenLtOTRes.status}`);
+      hiddenLongTermOrderTypeId = hiddenLtOTRes.data.id;
+      cleanup.trackOrderType(hiddenLongTermOrderTypeId);
+    }
 
     return {
-      activeClientId: actClientRes.data.id,
+      activeClientId,
       activeClientName,
-      inactiveClientId: inactClientRes.data.id,
+      inactiveClientId,
       inactiveClientName,
-      activeTempId: actTempRes.data.id,
+      activeTempId,
       activeTempFirstName,
-      activeTempFullName: `${activeTempFirstName} Worker`,
-      inactiveTempId: inactTempRes.data.id,
+      activeTempFullName,
+      inactiveTempId,
       inactiveTempFirstName,
       shiftId: activeShift.id,
       shiftName: activeShift.name,
@@ -1149,15 +1271,15 @@ export class OrdersPage extends BasePage {
       inactiveCertName,
       defaultOrderTypeId: defaultOT.id,
       defaultOrderTypeName: defaultOT.name,
-      altOrderTypeId: altOTRes.data.id,
+      altOrderTypeId,
       altOrderTypeName,
-      hiddenOrderTypeId: hiddenOTRes.data.id,
+      hiddenOrderTypeId,
       hiddenOrderTypeName,
-      longTermOrderTypeId: ltOTRes.data.id,
+      longTermOrderTypeId,
       longTermOrderTypeName,
       defaultLongTermOrderTypeId: defaultLongTermOT.id,
       defaultLongTermOrderTypeName: defaultLongTermOT.name,
-      hiddenLongTermOrderTypeId: hiddenLtOTRes.data.id,
+      hiddenLongTermOrderTypeId,
       hiddenLongTermOrderTypeName,
     };
   }
@@ -1806,13 +1928,33 @@ export class OrdersPage extends BasePage {
 
     const activeClient = clients[0];
     const activeTemp = temps.find((t: any) => t.firstName && t.lastName) || temps[0];
-    const activeShift = shifts[0];
-    const defaultLtType = ltTypes.find((t: any) => t.isDefault) || ltTypes[0];
+    const canonicalShiftLower = defaultEntities.shift.name.toLowerCase();
+    const canonicalLongTermLower = defaultEntities.orderTypes.longTerm.toLowerCase();
+    const canonicalCertLower = defaultEntities.certification.toLowerCase();
+    const canonicalSpecLower = defaultEntities.specialty.toLowerCase();
+
+    const activeShift =
+      shifts.find((s: any) => String(s.name || '').trim().toLowerCase() === canonicalShiftLower) ||
+      shifts.find((s: any) => s.isDefault) ||
+      shifts[0];
+    const defaultLtType =
+      ltTypes.find((t: any) => String(t.name || '').trim().toLowerCase() === canonicalLongTermLower) ||
+      ltTypes.find((t: any) => t.isDefault) ||
+      ltTypes[0];
+
+    const orderedCerts = [
+      ...certs.filter((c: any) => String(c.name || '').trim().toLowerCase() === canonicalCertLower),
+      ...certs.filter((c: any) => String(c.name || '').trim().toLowerCase() !== canonicalCertLower),
+    ];
+    const orderedSpecs = [
+      ...specs.filter((s: any) => String(s.name || '').trim().toLowerCase() === canonicalSpecLower),
+      ...specs.filter((s: any) => String(s.name || '').trim().toLowerCase() !== canonicalSpecLower),
+    ];
 
     let chosenCert: any = null;
     let chosenSpec: any = null;
-    for (const c of certs) {
-      const mapped = specs.find((s: any) => {
+    for (const c of orderedCerts) {
+      const mapped = orderedSpecs.find((s: any) => {
         const mappedCerts = String(s.certificationMapping || '')
           .split(',')
           .map((x) => x.trim().toLowerCase())
@@ -1884,13 +2026,33 @@ export class OrdersPage extends BasePage {
 
     const activeClient = clients[0];
     const activeTemp = temps.find((t: any) => t.firstName && t.lastName) || temps[0];
-    const activeShift = shifts[0];
-    const defaultPdType = pdTypes.find((t: any) => t.isDefault) || pdTypes[0];
+    const canonicalShiftLower = defaultEntities.shift.name.toLowerCase();
+    const canonicalPerDiemLower = defaultEntities.orderTypes.perDiem.toLowerCase();
+    const canonicalCertLower = defaultEntities.certification.toLowerCase();
+    const canonicalSpecLower = defaultEntities.specialty.toLowerCase();
+
+    const activeShift =
+      shifts.find((s: any) => String(s.name || '').trim().toLowerCase() === canonicalShiftLower) ||
+      shifts.find((s: any) => s.isDefault) ||
+      shifts[0];
+    const defaultPdType =
+      pdTypes.find((t: any) => String(t.name || '').trim().toLowerCase() === canonicalPerDiemLower) ||
+      pdTypes.find((t: any) => t.isDefault) ||
+      pdTypes[0];
+
+    const orderedCerts = [
+      ...certs.filter((c: any) => String(c.name || '').trim().toLowerCase() === canonicalCertLower),
+      ...certs.filter((c: any) => String(c.name || '').trim().toLowerCase() !== canonicalCertLower),
+    ];
+    const orderedSpecs = [
+      ...specs.filter((s: any) => String(s.name || '').trim().toLowerCase() === canonicalSpecLower),
+      ...specs.filter((s: any) => String(s.name || '').trim().toLowerCase() !== canonicalSpecLower),
+    ];
 
     let chosenCert: any = null;
     let chosenSpec: any = null;
-    for (const c of certs) {
-      const mapped = specs.find((s: any) => {
+    for (const c of orderedCerts) {
+      const mapped = orderedSpecs.find((s: any) => {
         const mappedCerts = String(s.certificationMapping || '')
           .split(',')
           .map((x) => x.trim().toLowerCase())

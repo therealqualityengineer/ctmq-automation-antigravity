@@ -34,8 +34,8 @@ test.describe('CTMQ-96 - Orders Paginated List, Descending Order ID, Search & Ed
       shiftOptionId: seed.shiftId,
       startTime: seed.shiftStart24h,
       endTime: seed.shiftEnd24h,
-      certification: seed.altCertName,
-      specialty: seed.altSpecName,
+      certification: seed.baseCertName,
+      specialty: seed.baseSpecName,
       orderTypeId: seed.defaultOrderTypeId,
     });
     expect(openOrderRes.status).toBe(201);
@@ -82,8 +82,8 @@ test.describe('CTMQ-96 - Orders Paginated List, Descending Order ID, Search & Ed
     expect(openRow['Client']).toBe(seed.activeClientName);
     expect(openRow['Temp']).toBe(ordersData.list.unassignedTempDisplay);
     expect(openRow['Shift']).toContain(seed.shiftName);
-    expect(openRow['Certification']).toBe(seed.altCertName);
-    expect(openRow['Specialty']).toBe(seed.altSpecName);
+    expect(openRow['Certification']).toBe(seed.baseCertName);
+    expect(openRow['Specialty']).toBe(seed.baseSpecName);
     expect(openRow['Order Type']).toBe(seed.defaultOrderTypeName);
 
     const filledRow = await authenticatedOrdersPage.getRowByOrderIdAsMap(filledOrderId);
@@ -98,8 +98,8 @@ test.describe('CTMQ-96 - Orders Paginated List, Descending Order ID, Search & Ed
       tempFullName: seed.activeTempFullName,
       jobDate: ordersData.list.editDates.initial,
       shiftLabel: seed.shiftName,
-      certification: seed.altCertName,
-      specialty: seed.altSpecName,
+      certification: seed.baseCertName,
+      specialty: seed.baseSpecName,
     });
     const saveDoneRes = await authenticatedOrdersPage.submitAndCaptureOrderResponse('Save & Done');
     expect(saveDoneRes.status).toBe(201);
@@ -123,8 +123,8 @@ test.describe('CTMQ-96 - Orders Paginated List, Descending Order ID, Search & Ed
       clientFullName: seed.activeClientName,
       jobDate: ordersData.sampleDates.saveAndNew,
       shiftLabel: seed.shiftName,
-      certification: seed.altCertName,
-      specialty: seed.altSpecName,
+      certification: seed.baseCertName,
+      specialty: seed.baseSpecName,
     });
     const saveNewRes = await authenticatedOrdersPage.submitAndCaptureOrderResponse('Save & New');
     expect(saveNewRes.status).toBe(201);
@@ -136,8 +136,8 @@ test.describe('CTMQ-96 - Orders Paginated List, Descending Order ID, Search & Ed
       clientFullName: seed.activeClientName,
       jobDate: ordersData.sampleDates.saveAndCloneInitial,
       shiftLabel: seed.shiftName,
-      certification: seed.altCertName,
-      specialty: seed.altSpecName,
+      certification: seed.baseCertName,
+      specialty: seed.baseSpecName,
     });
     const saveCloneRes = await authenticatedOrdersPage.submitAndCaptureOrderResponse('Save & Clone');
     expect(saveCloneRes.status).toBe(201);
@@ -172,8 +172,8 @@ test.describe('CTMQ-96 - Orders Paginated List, Descending Order ID, Search & Ed
       shiftOptionId: seed.shiftId,
       startTime: seed.shiftStart24h,
       endTime: seed.shiftEnd24h,
-      certification: seed.altCertName,
-      specialty: seed.altSpecName,
+      certification: seed.baseCertName,
+      specialty: seed.baseSpecName,
       orderTypeId: seed.defaultOrderTypeId,
     });
     expect(filledOrderRes.status).toBe(201);
@@ -187,8 +187,8 @@ test.describe('CTMQ-96 - Orders Paginated List, Descending Order ID, Search & Ed
       shiftOptionId: seed.shiftId,
       startTime: seed.shiftStart24h,
       endTime: seed.shiftEnd24h,
-      certification: seed.altCertName,
-      specialty: seed.altSpecName,
+      certification: seed.baseCertName,
+      specialty: seed.baseSpecName,
       orderTypeId: seed.defaultOrderTypeId,
     });
     expect(openOrderRes.status).toBe(201);
@@ -216,8 +216,8 @@ test.describe('CTMQ-96 - Orders Paginated List, Descending Order ID, Search & Ed
     expect(prefilled.shiftValue).toBe(String(seed.shiftId));
     expect(prefilled.startTime).toBe(seed.shiftStart24h);
     expect(prefilled.endTime).toBe(seed.shiftEnd24h);
-    expect(prefilled.certificationText).toBe(seed.altCertName);
-    expect(prefilled.specialtyText).toBe(seed.altSpecName);
+    expect(prefilled.certificationText).toBe(seed.baseCertName);
+    expect(prefilled.specialtyText).toBe(seed.baseSpecName);
     expect(prefilled.orderTypeValue).toBe(String(seed.defaultOrderTypeId));
 
     // 2. Verify Reset Form reverts unsaved edits back to original order values without saving
@@ -315,7 +315,7 @@ test.describe('CTMQ-96 - Orders Paginated List, Descending Order ID, Search & Ed
       cleanup
     );
 
-    // Seed 2 distinct searchable anchor orders (Order A: ClientA + Temp + baseCert/Spec, Order B: BetaHospital + unassigned + altCert/Spec)
+    // Seed 2 distinct searchable anchor orders reusing canonical RN/ER defaults
     const orderARes = await authenticatedOrdersPage.createOrderViaApi({
       clientId: seed.activeClientId,
       tempId: seed.activeTempId,
@@ -338,8 +338,8 @@ test.describe('CTMQ-96 - Orders Paginated List, Descending Order ID, Search & Ed
       shiftOptionId: seed.shiftId,
       startTime: seed.shiftStart24h,
       endTime: seed.shiftEnd24h,
-      certification: seed.altCertName,
-      specialty: seed.altSpecName,
+      certification: seed.baseCertName,
+      specialty: seed.baseSpecName,
       orderTypeId: seed.defaultOrderTypeId,
     });
     expect(orderBRes.status).toBe(201);
@@ -416,8 +416,8 @@ test.describe('CTMQ-96 - Orders Paginated List, Descending Order ID, Search & Ed
       { label: 'Temp First Name lowercase', query: seed.activeTempFirstName.toLowerCase(), expectedId: orderAId },
       { label: 'Temp Last Name uppercase', query: tempLastName.toUpperCase(), expectedId: orderAId },
       { label: 'Temp Full Name mixed case', query: seed.activeTempFullName.toLowerCase(), expectedId: orderAId },
-      { label: 'Certification lowercase', query: seed.altCertName.toLowerCase(), expectedId: orderBId },
-      { label: 'Specialty uppercase', query: seed.altSpecName.toUpperCase(), expectedId: orderBId },
+      { label: 'Certification lowercase', query: seed.baseCertName.toLowerCase(), expectedId: orderBId },
+      { label: 'Specialty uppercase', query: seed.baseSpecName.toUpperCase(), expectedId: orderBId },
     ];
 
     for (const item of searchMatrix) {
@@ -472,8 +472,8 @@ test.describe('CTMQ-96 - Orders Paginated List, Descending Order ID, Search & Ed
       shiftOptionId: seed.shiftId,
       startTime: seed.shiftStart24h,
       endTime: seed.shiftEnd24h,
-      certification: seed.altCertName,
-      specialty: seed.altSpecName,
+      certification: seed.baseCertName,
+      specialty: seed.baseSpecName,
       orderTypeId: seed.defaultOrderTypeId,
     });
     expect(createdRes.status).toBe(201);
@@ -501,7 +501,7 @@ test.describe('CTMQ-96 - Orders Paginated List, Descending Order ID, Search & Ed
 
     // 3. Whitespace-trimmed search & special-character safety
     const trimmedSearchRes = await authenticatedOrdersPage.listOrdersViaApi(
-      `?search=${encodeURIComponent(`   ${seed.altCertName}   `)}`
+      `?search=${encodeURIComponent(`   ${seed.activeClientName}   `)}`
     );
     expect(trimmedSearchRes.status).toBe(200);
     expect(trimmedSearchRes.data.items.map((i: { id: number }) => Number(i.id))).toContain(createdOrderId);

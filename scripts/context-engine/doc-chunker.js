@@ -2,9 +2,9 @@
  * Corpus 2: Curated Domain & Evidence Docs Chunker (Phase 5.2)
  *
  * Chunks `context_docs/application_knowledge.md`, `context_docs/app_gotchas.md`,
- * and any future `context_docs/explorations/*.md` by Markdown `h1`/`h2`/`h3` sections
- * with exact line ranges, Evidence Tiering, module inference, SHA-256 content hashes,
- * and index-time secret redaction.
+ * `context_docs/test_data_strategy.md`, and any `context_docs/explorations/*.md`
+ * by Markdown `h1`/`h2`/`h3` sections with exact line ranges, Evidence Tiering,
+ * module inference, SHA-256 content hashes, and index-time secret redaction.
  *
  * Outputs:
  *   - `.context/docs-corpus.json`
@@ -31,7 +31,8 @@ const EVIDENCE_TIERS = {
 
 const DOC_SOURCES = [
   { relPath: 'context_docs/application_knowledge.md', docType: 'domain_knowledge', defaultTier: 'Active' },
-  { relPath: 'context_docs/app_gotchas.md', docType: 'gotcha', defaultTier: 'Active' }
+  { relPath: 'context_docs/app_gotchas.md', docType: 'gotcha', defaultTier: 'Active' },
+  { relPath: 'context_docs/test_data_strategy.md', docType: 'test_data_strategy', defaultTier: 'Active' }
 ];
 
 function computeContentHash(chunk) {
@@ -190,7 +191,14 @@ function chunkMarkdownDoc(content, relPath, docType, defaultTier = 'Active') {
       id,
       corpus: 'docs',
       file: relPath,
-      kind: docType === 'gotcha' ? 'gotcha' : docType === 'exploration' ? 'exploration' : 'domain_doc',
+      kind:
+        docType === 'gotcha'
+          ? 'gotcha'
+          : docType === 'exploration'
+            ? 'exploration'
+            : docType === 'test_data_strategy'
+              ? 'data_strategy'
+              : 'domain_doc',
       docType,
       parent: sec.parent,
       name: sec.heading,

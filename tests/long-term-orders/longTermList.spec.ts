@@ -271,7 +271,13 @@ test.describe('CTMQ-105 - Long Term Orders Paginated List, Descending ID, Search
     cleanup,
   }) => {
     const tag = ordersData.generateRunTag('LTVal');
-    const seed = await authenticatedLongTermPage.seedTestMasterDataViaApi(tag, cleanup);
+    const seed = await authenticatedLongTermPage.seedTestMasterDataViaApi(tag, cleanup, {
+      seedInactiveClient: true,
+      seedInactiveTemp: true,
+      seedAltCertSpec: true,
+      seedInactiveCert: true,
+      seedHiddenLongTermType: true,
+    });
 
     await authenticatedLongTermPage.gotoLongTermAndWaitForList();
     const visibleIds = await authenticatedLongTermPage.getVisibleOrderIds();

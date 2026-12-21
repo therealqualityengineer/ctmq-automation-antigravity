@@ -33,7 +33,13 @@ These rules govern how AI agents generate test plans and automation code in this
     - Automate **only** what is required by the ticket's acceptance criteria and real business risk — never pad tickets with repetitive boilerplate (e.g., repeated unauthenticated redirect checks, responsive viewport checks, page reload stability, or modal Cancel/X checks) unless the ticket specifically introduces or changes that behavior.
     - **Bundle Visibility/Label Checks & Use Loops**: Never create a separate `test(...)` block for an individual label, visibility, field, or column check. Bundle related UI/visibility checks into one consolidated test (or embed them into the functional flow) and use parameterized loops (`for (const item of ...)`) over `test-data/` matrices whenever multiple scenarios share the same flow and vary only by parameters.
   - **Page Objects**: Never duplicate locators or action methods across multiple Page Objects. Global layout elements (header, nav links, logout) and generic browser interactions (`setViewport`, `pressTab`, validity checks) belong in `BasePage` or shared components. Shared forms (e.g. create vs edit) must inherit from a common base form class.
-  - **Test Data**: Check `test-data/` to reuse existing interfaces, URLs, and data generators rather than duplicating data models.
+  - **Test Data & Practical QA Canonical Defaults (`test-data/defaultEntities.ts`, `context_docs/test_data_strategy.md`)**:
+    - Check `test-data/` to reuse existing interfaces, URLs, and data generators rather than duplicating data models.
+    - **3-Tier Practical QA Data Policy**:
+      - **Tier 1 (Reference / Master Lookups — REUSE)**: Always reuse canonical defaults (`RN` certification, `ER` specialty, `Active` Temp/Client status, `8D` shift, `Per Diem` & `Travel` order types via `apiSeeder`) when testing downstream flows (`Temp`, `Client`, `Order`, `LongTermOrder`). Create fresh lookups **only** when specifically testing that master lookup's CRUD, Inactive exclusion, custom mapping, or `409` delete guard.
+      - **Tier 2 (Transactional Entities — CREATE FRESH)**: Create fresh per-test `Temp`, `Client`, `Order`, `LongTermOrder`, and `User` records via `apiSeeder` + LIFO `cleanup` for parallel worker isolation.
+      - **Tier 3 (Protected Baselines — IMMUTABLE)**: Never edit, deactivate, or delete canonical baselines (`RN`, `ER`, `8D`, `Per Diem`, `Travel`, `Active`, `Inactive`).
+      - **New Entity Resolution (Self-Resolve First → Else Ask)**: In both `script-agent` (`Write test {Ticket}`) and `qa-orchestrator-agent` (`Implement Test {Ticket}`), if a new prerequisite entity is not yet in `defaultEntities.ts`, attempt unambiguous self-resolution first (`isDefault: true`, single obvious active baseline, or clear Tier 2 transactional record); if ambiguous or missing, pause and ask the user, then persist the confirmed rule into `defaultEntities.ts` & `context_docs/test_data_strategy.md` and run `npm run index:sync`.
 - **Selective Per-Test Data Cleanup (`cleanup` Fixture — Strictly API-Only)**:
   - Use the opt-in `cleanup` fixture from `fixtures/customFixtures.ts` (`utils/testCleanup.ts`) inside individual tests that create standalone/deletable records (`Temp`, `Client`, `User`, `Certification`, `Specialty`, `Shift`, `OrderType`, `StatusOption`).
   - Call `cleanup.trackTemp(id)` / `cleanup.trackClient(id)` / `cleanup.trackUser(id)` / `cleanup.trackStatusOption(id)` etc. for API-seeded or intercepted IDs, or `cleanup.trackCreated('certification', 'specialty')` for UI-created records.
@@ -127,15 +133,22 @@ To ensure agents build compound intelligence between Ticket #1 and Ticket #100:
 - **Application Blueprint (`context_docs/application_knowledge.md`)**:
   - `plan-agent` must read this file before generating test scenarios to incorporate system workflows, user roles, and cross-feature dependencies.
   - Upon completing a ticket test plan, `plan-agent` updates this blueprint with newly discovered entities, validations, and business rules.
+- **Practical QA Test Data Strategy (`context_docs/test_data_strategy.md` + `test-data/defaultEntities.ts`)**:
+  - Indexed into Corpus 2 alongside `application_knowledge.md` and `app_gotchas.md`. `script-agent`, `qa-orchestrator-agent`, and `manual-qa-agent` consult it during Step 2.6 to reuse canonical defaults and update it whenever a new entity default is learned.
 - **Timing & Gotchas Memory (`context_docs/app_gotchas.md`)**:
   - `script-agent` must consult this file before authoring tests to avoid known UI timing, selector, or modal traps.
   - When resolving failures or DOM quirks via RCA, `script-agent` records the finding and resolution here.
 - **Probe Workbench (`scratch/`)**:
   - `script-agent` reuses existing `scratch/probe-*.ts` scripts or creates new standalone probes for rapid DOM inspection and isolated RCA debugging.
   - Probes remain the executable testbench; distilled lessons must always be ported into `context_docs/app_gotchas.md`.
-- **Role-Scoped Hybrid RAG, Partitioned Knowledge Graph & Auto-Sync (`.context/`)**:
+- **Role-Scoped Hybrid RAG, General Chat Retrieval Router, Partitioned Knowledge Graph & Auto-Sync (`.context/`)**:
   - **`plan-agent` (`--scope planning`)**: Must run `npm run rag:query -- --scope planning --ticket <Ticket> "<summary & keywords>"` in Step 1 to ground test case design in related prior Jira tickets, test plans, manual reports, and `application_knowledge.md` while strictly excluding raw code (`pages/`, `tests/`, `fixtures/`).
   - **`script-agent` (`--scope automation`)**: Must run `npm run rag:query -- --scope automation --ticket <Ticket> "<feature keywords>"` in Step 2 to retrieve reusable Page Objects, methods, locators, fixtures, `test-data/` exports, `app_gotchas.md`, semantic duplicate alerts (`>= 0.85`), and graph-linked affected specs (`npm run graph:affected`).
+  - **General / Ad-Hoc Chat Retrieval Router (Non-Agent Requests)**: Whenever the user asks a repository-related question, audit, or small change directly in chat (outside `plan-agent`, `script-agent`, `qa-orchestrator-agent`, or `triage-agent`), **route through `.context/` first instead of brute-force scanning files or guessing**:
+    1. **Counts, Inventory, Exhaustive Filters, Coverage, Dependencies & Flaky Stats** (*"how many tests?"*, *"which tests are negative?"*, *"which specs use OrdersPage?"*, *"which tickets lack automation?"*, *"which tests are flaky?"*): Run `npm run repo:query -- <summary|tests|ticket|uses|coverage|flaky> ...` (deterministic full-corpus & graph query — never rely on Top-K RAG for counts or exhaustive lists).
+    2. **Semantic Q&A, Feature Lookup & Cross-Referencing Jira + Docs + Code** (*"how does X work?"*, *"which Jira ticket added Y?"*, *"what gotchas exist for Z?"*): Run `npm run rag:query -- --scope general "<question>"` (queries all 3 corpora + both graphs in one pass).
+    3. **Small Ad-Hoc Code Edits / Refactors**: Run `npm run rag:query -- --scope automation "<target>"` to locate exact `[Lstart-end]` line slices + `npm run graph:affected -- <files>` for blast radius, then read only the targeted lines before editing.
+    4. **Pure Conceptual / Non-Repo Questions**: Answer directly without unnecessary repo RAG calls.
   - **Calibrated `ABSTAIN` Safety Gate**: Whenever `rag:query` emits `## ABSTAIN - THIS PACKET IS NOT GROUNDED`, agents must never guess requirements or selectors; invoke read-only **`explorer-agent`** (saving verified evidence into `context_docs/explorations/` and re-indexing Corpus 2) or `manual-qa-agent`, or ask the user.
   - **Mechanical Fail-Closed Gate + RAG Eval + Diff Guard + Tag Matrix (`npm run ctx:gate -- --with-eval`)**: Before raising a PR or completing major framework/spec edits, every orchestrated run MUST execute:
     1. `npm run tags:sync && npm run tags:audit && npm run index:sync` (100% `@module:<domain>` tag compliance + fresh 3-corpus BM25F, `int8` vectors, and partitioned Knowledge Graph).
@@ -177,5 +190,13 @@ To give clear visibility into ongoing work without forcing the user to expand co
 - **Live Telemetry Emission**:
   - Each agent (`plan-agent`, `git-agent`, `manual-qa-agent`, `script-agent`, `triage-agent`, `jira-agent`) must emit structured telemetry events to `.context/telemetry/<JiraTicket>.jsonl` via `npm run telemetry:emit -- --ticket <Ticket> --agent <agent> --stage <DEFINE|BRANCH|MANUAL_QA|BUILD|VERIFY|SHIP> --step <step> --status <in_progress|passed|skipped|failed|repaired> --message "<detail>"` at major workflow transitions (including when a step is skipped or when RCA repairs a failure).
   - Playwright test runs automatically stream test-level telemetry via `utils/telemetryReporter.ts` registered in `playwright.config.ts`.
+
+## 9. Roadmap Stewardship & Pending-Work Check-ins
+- The living master roadmap lives in `context_docs/framework_roadmap.md` (Generation 1: Phases 0–10 Complete; Generation 2: Phases 11–16 spanning **Track A — Deep RAG & Beyond-Advanced AI QA** and **Track B — IT Industry Blind Spots Practical Lab**).
+- **Whenever the user asks what is pending in the roadmap (or what to build next)**:
+  1. Read `context_docs/framework_roadmap.md` (Section 6 tracker) and verify completed vs. pending items against the repo.
+  2. Present a concise snapshot across **Track A (Deep RAG)** and **Track B (IT Blind Spots)**.
+  3. Recommend **2–3 balanced, practical next steps** (a *Recommended Balanced Pick*, a *Quick Practical Win*, and a *Deep Dive Option*) tailored to dependencies and hands-on learning value — explaining *what the concept is inside* and *what real QA job it will perform inside this repo*.
+  4. When any roadmap sub-phase is completed and verified, update its status from `⬜ Pending` to `✅ Complete` in `context_docs/framework_roadmap.md`.
 
 

@@ -109,6 +109,34 @@ Before writing a single line of Page Object or Spec code, `script-agent` **must 
    - **Zero Single-Visibility Tests**: Never author a standalone `test(...)` whose sole purpose is checking that one label, one button, or one field is visible. Always bundle related visibility/label checks together.
    - **Zero Copy-Paste Parameter Tests**: Whenever 2+ test cases share the same action sequence and differ only by input data or expected message/status, they **must** be planned as a single parameterized loop (`for (const item of featureData.cases)`) rather than separate `test(...)` blocks.
 
+### Step 2.6: Practical QA Test Data & Prerequisite Plan (Reuse Defaults vs. Create Fresh)
+
+> [!IMPORTANT]
+> **Apply Senior QA Tester Judgment Before Writing Any Setup Code (`context_docs/test_data_strategy.md` + `test-data/defaultEntities.ts`)**:
+> Never create throwaway Certifications, Specialties, Status Options, Shifts, or Order Types just to test a downstream flow (Temp, Client, Order, Long-Term Order). Always apply the 3-tier entity lifecycle policy:
+
+1. **Classify Every Prerequisite Entity Into 3 Tiers**:
+   - **Tier 1 — Canonical Reference / Master Lookups (REUSE by default)**:
+     - Reuse the approved defaults from `test-data/defaultEntities.ts` via `apiSeeder` resolvers:
+       - **Certification**: `RN` (`Active`)
+       - **Specialty**: `ER` (`Active`, mapped to `RN`)
+       - **Temp & Client Status**: `Active`
+       - **Shift**: `8D` (`07:00`–`15:00`, `isDefault`)
+       - **Order Types**: `Per Diem` (`PerDiem`, `isDefault`) and `Travel` (`LongTerm`, `isDefault`)
+     - Create an isolated throwaway lookup **ONLY** when the test specifically tests that master lookup's CRUD, Inactive/Hidden exclusion, custom cert↔specialty mapping, or `409 Conflict` protected-delete behavior.
+   - **Tier 2 — Transactional Entities (CREATE FRESH per test)**:
+     - Always create fresh `Temp`, `Client`, `Order`, `LongTermOrder`, and `User` records per test via `apiSeeder` (built on top of Tier 1 canonical defaults) + LIFO `cleanup` so parallel workers never collide.
+   - **Tier 3 — Protected System Baselines (NEVER mutate or delete)**:
+     - Never edit, deactivate, or delete `RN`, `ER`, `8D`, `Per Diem`, `Travel`, `Active`, `Inactive`, or the Admin login user in any test. Any edit/deactivate/delete test on Admin Masters must create its own uniquely tagged throwaway lookup first.
+2. **Emit a Concise Data Strategy Table (Alongside the Step 2.5 Triage Summary)**:
+   - List each required entity, its Tier/Strategy (`Reuse Default`, `Create Fresh (API)`, or `Create Fresh (UI)`), and its exact source (`defaultEntities` / `apiSeeder.seedOrderPrerequisites()` / UI form).
+3. **New / Unknown Entity Resolution Protocol (Self-Resolve First → Else Ask User)**:
+   - If the ticket introduces or requires a prerequisite entity **not yet in `test-data/defaultEntities.ts`**:
+     1. **Try to Self-Resolve First**: Check `context_docs/application_knowledge.md`, `test-plans/{JiraTicket}-manual-report.md`, and live staging API/UI.
+        - If there is an explicit system default (`isDefault: true`), a single obvious active baseline row, or it is unambiguously a Tier 2 transactional record that must be isolated per test → resolve it automatically, state your decision in the Data Strategy Table, and (if Tier 1) add it to `test-data/defaultEntities.ts` & `context_docs/test_data_strategy.md`.
+     2. **Ask the User If Ambiguous or Missing**: If staging shows multiple non-default active options, zero active rows, or it is unclear whether the entity should be reused as a shared default vs. created fresh per test → **pause and ask the user directly** (applies in both standalone `Write test {Ticket}` and `qa-orchestrator-agent` `Implement Test {Ticket}`), listing observed options and your recommendation.
+     3. **Persist Once Confirmed**: Save the confirmed choice into `test-data/defaultEntities.ts` and `context_docs/test_data_strategy.md`, then run `npm run index:sync` so all future runs remember it automatically.
+
 ### Step 3: Analyze Repository Patterns, Gotchas & Plan Reusability
 Before writing any code:
 1. **Check Gotchas Memory (`context_docs/app_gotchas.md`)**:
@@ -142,7 +170,7 @@ $$\text{Spec} \longrightarrow \text{Pages} \longrightarrow \text{Utils} \longrig
 #### Golden Rules:
 1. **Fixtures Handle Login, Hybrid API Seeding & Selective Cleanup**:
    - Tests must leverage authenticated fixtures so the spec begins directly on the feature page under test.
-   - **Hybrid API Seeding (`apiSeeder` Fixture — Strictly API-Only)**: For fast prerequisite setup (`Client`, `Temp`, `User`, `Order`, `LongTermOrder`, `Certification`, `Specialty`, `Shift`, `OrderType`, `StatusOption`), inject `apiSeeder` from `fixtures/customFixtures.ts` (`api/ApiSeeder.ts`) instead of creating prerequisite records through slow UI forms. Every entity seeded via `apiSeeder` is automatically registered with `cleanup` for LIFO API-only teardown.
+   - **Hybrid API Seeding (`apiSeeder` Fixture — Strictly API-Only + Canonical Defaults)**: For fast prerequisite setup (`Client`, `Temp`, `User`, `Order`, `LongTermOrder`), inject `apiSeeder` from `fixtures/customFixtures.ts` (`api/ApiSeeder.ts`) instead of creating prerequisite records through slow UI forms. `apiSeeder` automatically reuses Tier 1 canonical defaults from `test-data/defaultEntities.ts` (`RN`, `ER`, `Active`, `8D`, `Per Diem`, `Travel`) without creating disposable lookup rows. Only call `seedCertification` / `seedSpecialty` / `seedShift` / `seedOrderType` / `seedStatusOption` when the test explicitly tests that lookup's CRUD, Inactive filtering, mapping, or protected-delete rules. Every entity newly seeded via `apiSeeder` is automatically registered with `cleanup` for LIFO API-only teardown.
    - **Mandatory Opt-In Cleanup (`cleanup` Fixture — Strictly API-Only)**: Every test that creates standalone/deletable records (`Temp`, `Client`, `User`, `Certification`, `Specialty`, `Shift`, `OrderType`, `StatusOption`) **must** inject `cleanup` from `fixtures/customFixtures.ts` (`utils/testCleanup.ts`) and register created entities so DB counts stay clean:
      - For API-seeded or intercepted IDs: call `cleanup.trackTemp(id)`, `cleanup.trackClient(id)`, `cleanup.trackUser(id)`, `cleanup.trackCertification(id)`, `cleanup.trackSpecialty(id)`, `cleanup.trackShift(id)`, `cleanup.trackOrderType(id)`, or `cleanup.trackStatusOption(id)`.
      - For UI-created records (e.g., modal/form saves): call `cleanup.trackCreated('certification')` or `cleanup.trackCreated('certification', 'specialty')` at the top of the test.
@@ -200,8 +228,9 @@ Only after tests pass successfully (or after explicit user resolution):
      - `Skipped (Already Automated)` — citing the existing spec & test name that already covers it
      - `Manual / One-Time Check` — explaining why it was excluded from permanent regression automation
    - List newly added/updated Page Objects and fixtures.
-2. **Update Gotchas & Timing Memory (`context_docs/app_gotchas.md`)**:
+2. **Update Gotchas, Timing Memory & Test Data Defaults (`context_docs/app_gotchas.md`, `context_docs/test_data_strategy.md`, `test-data/defaultEntities.ts`)**:
    - If this ticket's test authoring or RCA uncovered a new UI quirk, tricky locator, modal animation workaround, or auth handling pattern, append it to `context_docs/app_gotchas.md`.
+   - If a new Tier 1 canonical lookup default was resolved or confirmed by the user during Step 2.6, verify it is recorded in both `test-data/defaultEntities.ts` and `context_docs/test_data_strategy.md`.
    - Reference any diagnostic probe script created in `scratch/`.
 3. **Update Jira Sub-task ("QA Testing Antigravity")**:
    - Add a comment or update description with the **Automation Triage & Execution Summary**:

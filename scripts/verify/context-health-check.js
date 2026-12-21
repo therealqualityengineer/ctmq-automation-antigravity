@@ -141,7 +141,12 @@ function runContextHealthCheck(options = {}) {
 
   const docsGenMs = Date.parse(corpora.docs.metadata?.generatedAt || 0);
   const newestDoc = newestMtimeMs(
-    ['context_docs/application_knowledge.md', 'context_docs/app_gotchas.md', 'context_docs/explorations'],
+    [
+      'context_docs/application_knowledge.md',
+      'context_docs/app_gotchas.md',
+      'context_docs/test_data_strategy.md',
+      'context_docs/explorations'
+    ],
     rootDir,
     /\.md$/
   );

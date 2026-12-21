@@ -8,7 +8,8 @@ test.describe('CTMQ-97 - Remove Duplicate Bottom Action Buttons from Order Popup
   }) => {
     const seed = await authenticatedOrdersPage.seedTestMasterDataViaApi(
       ordersData.generateRunTag('BarLayout'),
-      cleanup
+      cleanup,
+      { seedActiveTemp: false }
     );
 
     // Seed an existing order via API so Edit Order mode is deterministically testable
@@ -134,7 +135,8 @@ test.describe('CTMQ-97 - Remove Duplicate Bottom Action Buttons from Order Popup
     cleanup.trackCreated('order', 'longTermOrder');
     const seed = await authenticatedOrdersPage.seedTestMasterDataViaApi(
       ordersData.generateRunTag('BarBehavior'),
-      cleanup
+      cleanup,
+      { seedActiveTemp: false }
     );
 
     // 1. New Order top Save & Done: observe in-flight Saving... & disabled states across all 4 buttons

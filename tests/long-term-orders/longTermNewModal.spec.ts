@@ -1,4 +1,5 @@
 import { test, expect } from '../../fixtures/customFixtures';
+import { defaultEntities } from '../../test-data/defaultEntities';
 import { ordersData } from '../../test-data/ordersData';
 
 test.describe('CTMQ-87 - Long Term New Long Term Order Popup Modal & Create Functionality', () => {
@@ -8,7 +9,8 @@ test.describe('CTMQ-87 - Long Term New Long Term Order Popup Modal & Create Func
   }) => {
     const seed = await authenticatedLongTermPage.seedTestMasterDataViaApi(
       ordersData.generateRunTag('LTVal'),
-      cleanup
+      cleanup,
+      { seedActiveTemp: false }
     );
 
     await expect(authenticatedLongTermPage.newButton).toBeVisible();
@@ -97,7 +99,8 @@ test.describe('CTMQ-87 - Long Term New Long Term Order Popup Modal & Create Func
   }) => {
     const seed = await authenticatedLongTermPage.seedTestMasterDataViaApi(
       ordersData.generateRunTag('LTLkp'),
-      cleanup
+      cleanup,
+      { seedInactiveClient: true, seedInactiveTemp: true }
     );
 
     await authenticatedLongTermPage.openNewLongTermOrderModal();
@@ -152,7 +155,16 @@ test.describe('CTMQ-87 - Long Term New Long Term Order Popup Modal & Create Func
   }) => {
     const seed = await authenticatedLongTermPage.seedTestMasterDataViaApi(
       ordersData.generateRunTag('LTDyn'),
-      cleanup
+      cleanup,
+      {
+        seedActiveClient: false,
+        seedActiveTemp: false,
+        seedAltCertSpec: true,
+        seedInactiveCert: true,
+        seedAltLongTermType: true,
+        seedHiddenLongTermType: true,
+        seedHiddenPerDiemType: true,
+      }
     );
 
     await authenticatedLongTermPage.openNewLongTermOrderModal();
@@ -163,10 +175,10 @@ test.describe('CTMQ-87 - Long Term New Long Term Order Popup Modal & Create Func
 
     const typeOptions = await authenticatedLongTermPage.getOrderTypeOptionTexts();
     expect(typeOptions).toContain(seed.defaultLongTermOrderTypeName);
+    expect(typeOptions).toContain(defaultEntities.orderTypes.longTerm);
     expect(typeOptions).toContain(seed.longTermOrderTypeName);
     expect(typeOptions).not.toContain(seed.hiddenLongTermOrderTypeName);
     expect(typeOptions).not.toContain(seed.defaultOrderTypeName);
-    expect(typeOptions).not.toContain(seed.altOrderTypeName);
     expect(typeOptions).not.toContain(seed.hiddenOrderTypeName);
 
     // 2. Start Date & End Date accept valid dates
@@ -280,7 +292,8 @@ test.describe('CTMQ-87 - Long Term New Long Term Order Popup Modal & Create Func
     cleanup.trackCreated('longTermOrder');
     const seed = await authenticatedLongTermPage.seedTestMasterDataViaApi(
       ordersData.generateRunTag('LTRapid'),
-      cleanup
+      cleanup,
+      { seedAltLongTermType: true }
     );
 
     await authenticatedLongTermPage.openNewLongTermOrderModal();
@@ -376,7 +389,14 @@ test.describe('CTMQ-87 - Long Term New Long Term Order Popup Modal & Create Func
   }) => {
     const seed = await authenticatedLongTermPage.seedTestMasterDataViaApi(
       ordersData.generateRunTag('LTApi'),
-      cleanup
+      cleanup,
+      {
+        seedInactiveClient: true,
+        seedInactiveTemp: true,
+        seedAltCertSpec: true,
+        seedInactiveCert: true,
+        seedHiddenLongTermType: true,
+      }
     );
     const baselineIds = await authenticatedLongTermPage.getCoreTableBaselineIdsFromDb();
 

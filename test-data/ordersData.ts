@@ -21,6 +21,29 @@ export interface OrdersListApiBoundaryCase {
   expectedExactPageSize?: number;
 }
 
+export interface OrderSeedOptions {
+  /** Seed a fresh Tier 2 Active Client (default: true). */
+  seedActiveClient?: boolean;
+  /** Seed an Inactive Client for negative/active-only filter tests (default: false). */
+  seedInactiveClient?: boolean;
+  /** Seed a fresh Tier 2 Active Temp using canonical defaults (default: true). */
+  seedActiveTemp?: boolean;
+  /** Seed an Inactive Temp for negative/active-only filter tests (default: false). */
+  seedInactiveTemp?: boolean;
+  /** Seed a secondary Active Cert + mapped Specialty pair for cascade/unmapped tests (default: false). */
+  seedAltCertSpec?: boolean;
+  /** Seed an Inactive Cert for active-only exclusion / 400 validation tests (default: false). */
+  seedInactiveCert?: boolean;
+  /** Seed a non-default Active PerDiem Order Type (default: false). */
+  seedAltPerDiemType?: boolean;
+  /** Seed a Hidden PerDiem Order Type for exclusion / 400 validation tests (default: false). */
+  seedHiddenPerDiemType?: boolean;
+  /** Seed a non-default Active LongTerm Order Type (default: false). */
+  seedAltLongTermType?: boolean;
+  /** Seed a Hidden LongTerm Order Type for exclusion / 400 validation tests (default: false). */
+  seedHiddenLongTermType?: boolean;
+}
+
 export interface OrderSeedContext {
   activeClientId: number;
   activeClientName: string;
@@ -527,7 +550,7 @@ export const ordersData = {
       },
       {
         name: 'LongTerm Order Type',
-        payload: { ...validBase, orderTypeId: seed.longTermOrderTypeId },
+        payload: { ...validBase, orderTypeId: seed.defaultLongTermOrderTypeId },
         expectedStatus: 400,
         expectedMessagePattern: /active per diem order type/i,
       },

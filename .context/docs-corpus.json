@@ -1,10 +1,10 @@
 {
   "metadata": {
     "corpusName": "docs",
-    "generatedAt": "2026-12-16T02:51:39.328Z",
+    "generatedAt": "2026-12-21T04:30:27.805Z",
     "generator": "Domain & Evidence Doc Chunker v1.0 (Phase 5.2)",
-    "totalFilesScanned": 2,
-    "totalChunks": 40,
+    "totalFilesScanned": 3,
+    "totalChunks": 45,
     "redactions": 0,
     "redactionByRule": {},
     "evidenceWeights": {
@@ -14,12 +14,12 @@
       "Refuted": 0.05
     },
     "stats": {
-      "filesProcessed": 2,
+      "filesProcessed": 3,
       "domainDocs": 11,
       "gotchas": 29,
       "explorations": 0,
       "byEvidenceTier": {
-        "Active": 40
+        "Active": 45
       }
     }
   },
@@ -783,6 +783,101 @@
       "signature": "[Active] Application Quirks, Timing & RCA Gotchas Memory Bank > 29. How to Add New Learnings Here",
       "text": "## 29. How to Add New Learnings Here\nWhen you complete RCA on a failed test or discover an application quirk:\n1. Provide a clear **Symptom / Quirk** description.\n2. Provide the verified **Solution / Workaround** implemented in Page Objects or fixtures.\n3. Link the diagnostic script in `scratch/` (e.g. `[scratch/probe-<feature>.ts](file:///...)`).",
       "contentHash": "6fa2edf420cabf1d"
+    },
+    {
+      "id": "context_docs/test_data_strategy.md#1_the_3_tier_entity_lifecycle_policy",
+      "corpus": "docs",
+      "file": "context_docs/test_data_strategy.md",
+      "kind": "data_strategy",
+      "docType": "test_data_strategy",
+      "parent": "Practical QA Test Data Strategy & Canonical Defaults",
+      "name": "1. The 3-Tier Entity Lifecycle Policy",
+      "heading": "1. The 3-Tier Entity Lifecycle Policy",
+      "sectionPath": "Practical QA Test Data Strategy & Canonical Defaults > 1. The 3-Tier Entity Lifecycle Policy",
+      "module": "admin",
+      "evidenceTier": "Active",
+      "evidenceWeight": 1,
+      "startLine": 11,
+      "endLine": 24,
+      "signature": "[Active] Practical QA Test Data Strategy & Canonical Defaults > 1. The 3-Tier Entity Lifecycle Policy",
+      "text": "## 1. The 3-Tier Entity Lifecycle Policy\n\nEvery entity required by a test scenario falls into one of three tiers:\n\n| Tier | Entities | Default Rule | Exception (When to Create Fresh) |\n| :--- | :--- | :--- | :--- |\n| **Tier 1 — Canonical Reference / Master Data** | **Certifications**, **Specialties**, **Status Options**, **Shifts**, **Order Types** | **REUSE** the approved canonical default from `test-data/defaultEntities.ts` (via `apiSeeder` lookup resolvers). Zero unnecessary lookup creation. | Create an isolated throwaway lookup **only** when the test specifically verifies that lookup's CRUD, Inactive/Hidden filtering, custom cert↔specialty mapping, or `409 Conflict` protected-delete behavior. |\n| **Tier 2 — Transactional / Isolated Entities** | **Temp**, **Client**, **Order**, **Long-Term Order**, **User** | **CREATE FRESH** per test (prefer `apiSeeder` + opt-in `cleanup` LIFO teardown) built on top of Tier 1 canonical defaults, ensuring parallel Playwright workers never collide. | Reuse an existing record only for strictly read-only list/pagination/search verifications that never mutate state. |\n| **Tier 3 — Protected System Baselines** | Admin login account, canonical defaults (`RN`, `ER`, `8D`, `Per Diem`, `Travel`, `Active`, `Inactive`) | **IMMUTABLE** — never edit, rename, deactivate, or delete these rows in any automated or manual test. | **No exceptions.** Any test covering edit, deactivate, or delete of a master lookup must create its own uniquely tagged throwaway lookup record first. |\n\n> **Parallel Safety Golden Rule**: *Consumers reuse canonical defaults; mutators create isolated throwaway records.*\n\n---",
+      "contentHash": "dbc5818b9f6616a6"
+    },
+    {
+      "id": "context_docs/test_data_strategy.md#2_approved_canonical_defaults_registry_test_data_defaultenti",
+      "corpus": "docs",
+      "file": "context_docs/test_data_strategy.md",
+      "kind": "data_strategy",
+      "docType": "test_data_strategy",
+      "parent": "Practical QA Test Data Strategy & Canonical Defaults",
+      "name": "2. Approved Canonical Defaults Registry (`test-data/defaultEntities.ts`)",
+      "heading": "2. Approved Canonical Defaults Registry (`test-data/defaultEntities.ts`)",
+      "sectionPath": "Practical QA Test Data Strategy & Canonical Defaults > 2. Approved Canonical Defaults Registry (`test-data/defaultEntities.ts`)",
+      "module": "admin",
+      "evidenceTier": "Active",
+      "evidenceWeight": 1,
+      "startLine": 25,
+      "endLine": 40,
+      "signature": "[Active] Practical QA Test Data Strategy & Canonical Defaults > 2. Approved Canonical Defaults Registry (`test-data/defaultEntities.ts`)",
+      "text": "## 2. Approved Canonical Defaults Registry (`test-data/defaultEntities.ts`)\n\nAll agents and `api/AdminLookupApi.ts` / `api/ApiSeeder.ts` must resolve against these approved staging baselines first before falling back:\n\n| Entity | Canonical Default Value | Staging Baseline Details | API Resolver |\n| :--- | :--- | :--- | :--- |\n| **Certification** | `RN` | `status = Active`, mapped to `ER` | `apiSeeder.getActiveMappedCertAndSpecialty()` |\n| **Specialty** | `ER` | `status = Active`, `certificationMapping = RN` | `apiSeeder.getActiveMappedCertAndSpecialty()` |\n| **Temp Status** | `Active` | `entity_type = Temp`, `is_active = true` | `defaultEntities.tempStatus` |\n| **Client Status** | `Active` | `entity_type = Client`, `is_active = true` | `defaultEntities.clientStatus` |\n| **Shift** | `8D` | `07:00` – `15:00`, `is_default = true` | `apiSeeder.getActiveShiftAndOrderTypes()` |\n| **Per Diem Order Type** | `Per Diem` | `category = PerDiem`, `status = Active`, `is_default = true` | `apiSeeder.getActiveShiftAndOrderTypes()` |\n| **Long Term Order Type** | `Travel` | `category = LongTerm`, `status = Active`, `is_default = true`, `shift_order_type_default = Per Diem` | `apiSeeder.getActiveShiftAndOrderTypes()` |\n\n---",
+      "contentHash": "f3d35b6d469a23cf"
+    },
+    {
+      "id": "context_docs/test_data_strategy.md#3_practical_reuse_vs_create_fresh_decision_matrix",
+      "corpus": "docs",
+      "file": "context_docs/test_data_strategy.md",
+      "kind": "data_strategy",
+      "docType": "test_data_strategy",
+      "parent": "Practical QA Test Data Strategy & Canonical Defaults",
+      "name": "3. Practical \"Reuse vs. Create Fresh\" Decision Matrix",
+      "heading": "3. Practical \"Reuse vs. Create Fresh\" Decision Matrix",
+      "sectionPath": "Practical QA Test Data Strategy & Canonical Defaults > 3. Practical \"Reuse vs. Create Fresh\" Decision Matrix",
+      "module": "admin",
+      "evidenceTier": "Active",
+      "evidenceWeight": 1,
+      "startLine": 41,
+      "endLine": 56,
+      "signature": "[Active] Practical QA Test Data Strategy & Canonical Defaults > 3. Practical \"Reuse vs. Create Fresh\" Decision Matrix",
+      "text": "## 3. Practical \"Reuse vs. Create Fresh\" Decision Matrix\n\nUse this matrix during **Step 2.6 (Test Data & Prerequisite Plan)** before writing any automation code or running manual verification:\n\n| Scenario Under Test | Certification & Specialty | Status Option | Shift & Order Type | Client & Temp | Target Entity Under Test |\n| :--- | :--- | :--- | :--- | :--- | :--- |\n| **Create / Edit / Void Per Diem Order** | **Reuse** `RN` + `ER` | **Reuse** `Active` | **Reuse** `8D` + `Per Diem` | **Create Fresh** (API) | **Create / Edit** via UI or API per TC |\n| **Create / Edit / Void Long-Term Order & Linked Shifts** | **Reuse** `RN` + `ER` | **Reuse** `Active` | **Reuse** `8D` + `Travel` / `Per Diem` | **Create Fresh** (API) | **Create / Edit** via UI or API per TC |\n| **Add / Edit / View Temp** | **Reuse** `RN` + `ER` | **Reuse** `Active` | N/A | **Create Fresh** Temp | **Create / Edit** Temp via UI |\n| **Add / Edit / View Client** | N/A | **Reuse** `Active` | N/A | **Create Fresh** Client | **Create / Edit** Client via UI |\n| **Inactive Cert/Specialty/Status Exclusion Test** | **Create Fresh** Inactive throwaway lookup | **Create Fresh** Inactive throwaway status (if testing custom status) | N/A | **Create Fresh** Temp/Client if needed | Verify excluded in dropdown / `400` on API |\n| **Certification ↔ Specialty Mapping Change / Cascade Test** | **Create Fresh** throwaway Cert + Specialty pair (never modify `RN`/`ER`) | N/A | N/A | N/A | Verify mapping & cascade; delete via `cleanup` |\n| **Admin Lookup CRUD / Delete / `409` Dependency Guard** | **Create Fresh** throwaway lookup (never touch `RN`/`ER`/`8D`/`Per Diem`/`Travel`/`Active`) | **Create Fresh** throwaway status option | **Create Fresh** throwaway shift / order type | **Create Fresh** linked Temp/Client/Order if testing `409` | Verify CRUD / delete / `409`; clean up child-first (LIFO) |\n\n---",
+      "contentHash": "58de45d11e7845d7"
+    },
+    {
+      "id": "context_docs/test_data_strategy.md#4_new_unknown_entity_resolution_protocol_self_resolve_first_",
+      "corpus": "docs",
+      "file": "context_docs/test_data_strategy.md",
+      "kind": "data_strategy",
+      "docType": "test_data_strategy",
+      "parent": "Practical QA Test Data Strategy & Canonical Defaults",
+      "name": "4. New / Unknown Entity Resolution Protocol (Self-Resolve First → Else Ask User)",
+      "heading": "4. New / Unknown Entity Resolution Protocol (Self-Resolve First → Else Ask User)",
+      "sectionPath": "Practical QA Test Data Strategy & Canonical Defaults > 4. New / Unknown Entity Resolution Protocol (Self-Resolve First → Else Ask User)",
+      "module": "reports",
+      "evidenceTier": "Active",
+      "evidenceWeight": 1,
+      "startLine": 57,
+      "endLine": 78,
+      "signature": "[Active] Practical QA Test Data Strategy & Canonical Defaults > 4. New / Unknown Entity Resolution Protocol (Self-Resolve First → Else Ask User)",
+      "text": "## 4. New / Unknown Entity Resolution Protocol (Self-Resolve First → Else Ask User)\n\nApplies equally in **both** standalone `script-agent` (`Write test {Ticket}`) and orchestrated `qa-orchestrator-agent` (`Implement Test {Ticket}`):\n\nWhenever a ticket requires a prerequisite entity or lookup **not yet listed in `test-data/defaultEntities.ts`**:\n\n1. **Step 1 — Attempt Unambiguous Self-Resolution First**:\n   - Inspect `context_docs/application_knowledge.md`, `test-plans/{Ticket}-manual-report.md`, and live staging API/UI for the new entity:\n     - **Case A (Explicit System Default Exists)**: The entity has an explicit `isDefault: true` row, or a single unambiguous active baseline row (e.g., `Active` / `Standard`) on staging.\n     - **Case B (Clearly Transactional — Tier 2)**: The entity is a user-created transactional record (e.g., an Invoice, Timesheet, or Portal Request) that must be isolated per test to avoid parallel collisions.\n   - If unambiguously resolved (Case A or B): proceed without interrupting the user, record the decision in the Step 2.6 Data Strategy Table, and (for Case A) persist the new canonical default in `test-data/defaultEntities.ts` and this document.\n2. **Step 2 — Pause & Ask the User (When Ambiguous or Missing)**:\n   - If staging has **multiple active non-default options** (no `isDefault` flag), **zero active rows**, or it is **unclear** whether the entity should be reused as a shared default vs. created fresh per test:\n   - **Pause immediately** (even inside `qa-orchestrator-agent` — this is an explicitly permitted clarification gate) and ask the user:\n     - Name the newly encountered entity\n     - List the active options observed on staging (if any)\n     - Recommend either reusing a specific option as a canonical default or creating a fresh record per test, and ask for confirmation\n3. **Step 3 — Persist Learned Knowledge Forever**:\n   - Once the user confirms, immediately add the entity to `test-data/defaultEntities.ts` (and `protectedBaselines` if Tier 1), document it in Section 2 of `context_docs/test_data_strategy.md`, and run `npm run index:sync` so all future runs reuse that knowledge automatically.\n\n---",
+      "contentHash": "64ef485018d1bae8"
+    },
+    {
+      "id": "context_docs/test_data_strategy.md#5_strict_cleanup_read_only_db_compliance",
+      "corpus": "docs",
+      "file": "context_docs/test_data_strategy.md",
+      "kind": "data_strategy",
+      "docType": "test_data_strategy",
+      "parent": "Practical QA Test Data Strategy & Canonical Defaults",
+      "name": "5. Strict Cleanup & Read-Only DB Compliance",
+      "heading": "5. Strict Cleanup & Read-Only DB Compliance",
+      "sectionPath": "Practical QA Test Data Strategy & Canonical Defaults > 5. Strict Cleanup & Read-Only DB Compliance",
+      "module": "orders",
+      "evidenceTier": "Active",
+      "evidenceWeight": 1,
+      "startLine": 79,
+      "endLine": 84,
+      "signature": "[Active] Practical QA Test Data Strategy & Canonical Defaults > 5. Strict Cleanup & Read-Only DB Compliance",
+      "text": "## 5. Strict Cleanup & Read-Only DB Compliance\n\n- **Never track canonical Tier 1 defaults in `cleanup`**: Because `RN`, `ER`, `8D`, `Per Diem`, `Travel`, and `Active` are shared baselines, `AdminLookupApi` lookup resolvers only read/reuse them and never register them for deletion.\n- **Only track records created by the test itself**: Tier 2 records (`Client`, `Temp`, `Order`, `LongTermOrder`, `User`) and any isolated throwaway lookups created for Admin Master tests are registered with `cleanup` for LIFO API-only `DELETE` teardown.\n- **Rule 0 (Read-Only DB)**: All seeding, resolution, and cleanup happen exclusively through official REST APIs or UI — never via database writes.",
+      "contentHash": "cf1b2036d4e31a5c"
     }
   ]
 }

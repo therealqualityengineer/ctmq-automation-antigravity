@@ -1,5 +1,6 @@
 import { addTempData, type TempPayload } from '../test-data/addTempData';
 import type { ClientPayload } from '../test-data/clientData';
+import { defaultEntities } from '../test-data/defaultEntities';
 import type { UserDetailPayload } from '../test-data/userDetailData';
 import { AdminLookupApi } from './AdminLookupApi';
 
@@ -84,7 +85,7 @@ export class EntitiesApi extends AdminLookupApi {
       state: 'CA',
       zip: '90210',
       county: 'Los Angeles County',
-      status: 'Active',
+      status: defaultEntities.clientStatus,
       ...overrides
     };
 
@@ -111,6 +112,7 @@ export class EntitiesApi extends AdminLookupApi {
 
     const payload: TempPayload = {
       ...base,
+      status: defaultEntities.tempStatus,
       certification,
       specialty,
       ...overrides
@@ -150,7 +152,7 @@ export class EntitiesApi extends AdminLookupApi {
 
   async seedOrder(overrides: OrderSeedInput = {}): Promise<SeededOrder> {
     const [client, pair, refs] = await Promise.all([
-      overrides.clientId ? Promise.resolve({ id: overrides.clientId }) : this.seedClient({ status: 'Active' }),
+      overrides.clientId ? Promise.resolve({ id: overrides.clientId }) : this.seedClient({ status: defaultEntities.clientStatus }),
       overrides.certification && overrides.specialty
         ? Promise.resolve({ certification: overrides.certification, specialty: overrides.specialty })
         : this.getActiveMappedCertAndSpecialty(),
@@ -186,7 +188,7 @@ export class EntitiesApi extends AdminLookupApi {
 
   async seedLongTermOrder(overrides: LongTermOrderSeedInput = {}): Promise<SeededOrder> {
     const [client, pair, refs] = await Promise.all([
-      overrides.clientId ? Promise.resolve({ id: overrides.clientId }) : this.seedClient({ status: 'Active' }),
+      overrides.clientId ? Promise.resolve({ id: overrides.clientId }) : this.seedClient({ status: defaultEntities.clientStatus }),
       overrides.certification && overrides.specialty
         ? Promise.resolve({ certification: overrides.certification, specialty: overrides.specialty })
         : this.getActiveMappedCertAndSpecialty(),

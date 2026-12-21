@@ -2,14 +2,14 @@
   "metadata": {
     "version": "1.0.0",
     "partition": "structural",
-    "generatedAt": "2026-12-16T02:51:42.727Z",
-    "totalNodes": 214,
-    "totalEdges": 465,
+    "generatedAt": "2026-12-21T04:30:29.859Z",
+    "totalNodes": 215,
+    "totalEdges": 469,
     "nodeCountsByType": {
       "page_object": 22,
       "route": 31,
       "util": 11,
-      "test_data": 33,
+      "test_data": 34,
       "fixture": 42,
       "spec": 46,
       "gotcha": 29
@@ -73,8 +73,8 @@
       "file": "pages/BaseTempFormPage.ts",
       "module": "general",
       "chunkId": "pages/BaseTempFormPage.ts#BaseTempFormPage",
-      "startLine": 5,
-      "endLine": 321
+      "startLine": 6,
+      "endLine": 343
     },
     "page:pages/CertificationsPage.ts": {
       "id": "page:pages/CertificationsPage.ts",
@@ -153,8 +153,8 @@
       "file": "pages/OrdersPage.ts",
       "module": "orders",
       "chunkId": "pages/OrdersPage.ts#OrdersPage",
-      "startLine": 293,
-      "endLine": 2841
+      "startLine": 294,
+      "endLine": 3003
     },
     "page:pages/ReportsPage.ts": {
       "id": "page:pages/ReportsPage.ts",
@@ -286,6 +286,14 @@
       "file": "test-data/addTempData.ts",
       "module": "general",
       "chunkId": "test-data/addTempData.ts#timestamp"
+    },
+    "data:test-data/defaultEntities.ts": {
+      "id": "data:test-data/defaultEntities.ts",
+      "type": "test_data",
+      "name": "defaultEntities",
+      "file": "test-data/defaultEntities.ts",
+      "module": "general",
+      "chunkId": "test-data/defaultEntities.ts#normalized"
     },
     "route:/admin/certifications": {
       "id": "route:/admin/certifications",
@@ -716,7 +724,7 @@
       "type": "util",
       "name": "AdminLookupApi",
       "file": "api/AdminLookupApi.ts",
-      "chunkId": "api/AdminLookupApi.ts#SeededStatusOption"
+      "chunkId": "api/AdminLookupApi.ts#parseCertificationMappings"
     },
     "util:api/ApiSeeder.ts": {
       "id": "util:api/ApiSeeder.ts",
@@ -3024,6 +3032,11 @@
     },
     {
       "from": "page:pages/BaseTempFormPage.ts",
+      "relation": "imports_data",
+      "to": "data:test-data/defaultEntities.ts"
+    },
+    {
+      "from": "page:pages/BaseTempFormPage.ts",
       "relation": "imports_page",
       "to": "page:pages/BasePage.ts"
     },
@@ -3311,6 +3324,11 @@
       "from": "page:pages/OrdersPage.ts",
       "relation": "has_gotcha",
       "to": "gotcha:context_docs/app_gotchas.md#28_linked_shift_orders_ctmq_110_api_admin_order_types_api_ad"
+    },
+    {
+      "from": "page:pages/OrdersPage.ts",
+      "relation": "imports_data",
+      "to": "data:test-data/defaultEntities.ts"
     },
     {
       "from": "page:pages/OrdersPage.ts",
@@ -4194,6 +4212,11 @@
     },
     {
       "from": "spec:tests/clients/clientManagement.spec.ts",
+      "relation": "imports_data",
+      "to": "data:test-data/defaultEntities.ts"
+    },
+    {
+      "from": "spec:tests/clients/clientManagement.spec.ts",
       "relation": "uses_fixture",
       "to": "fixture:authenticatedClientDetailPage"
     },
@@ -4391,6 +4414,11 @@
       "from": "spec:tests/long-term-orders/longTermList.spec.ts",
       "relation": "uses_fixture",
       "to": "fixture:cleanup"
+    },
+    {
+      "from": "spec:tests/long-term-orders/longTermNewModal.spec.ts",
+      "relation": "imports_data",
+      "to": "data:test-data/defaultEntities.ts"
     },
     {
       "from": "spec:tests/long-term-orders/longTermNewModal.spec.ts",
@@ -5342,6 +5370,10 @@
         "to": "data:test-data/addTempData.ts"
       },
       {
+        "relation": "imports_data",
+        "to": "data:test-data/defaultEntities.ts"
+      },
+      {
         "relation": "imports_page",
         "to": "page:pages/BasePage.ts"
       }
@@ -5586,6 +5618,10 @@
       {
         "relation": "has_gotcha",
         "to": "gotcha:context_docs/app_gotchas.md#28_linked_shift_orders_ctmq_110_api_admin_order_types_api_ad"
+      },
+      {
+        "relation": "imports_data",
+        "to": "data:test-data/defaultEntities.ts"
       },
       {
         "relation": "imports_data",
@@ -6354,6 +6390,10 @@
         "to": "data:test-data/clientData.ts"
       },
       {
+        "relation": "imports_data",
+        "to": "data:test-data/defaultEntities.ts"
+      },
+      {
         "relation": "uses_fixture",
         "to": "fixture:authenticatedClientDetailPage"
       },
@@ -6529,6 +6569,10 @@
       }
     ],
     "spec:tests/long-term-orders/longTermNewModal.spec.ts": [
+      {
+        "relation": "imports_data",
+        "to": "data:test-data/defaultEntities.ts"
+      },
       {
         "relation": "imports_data",
         "to": "data:test-data/ordersData.ts"
@@ -7746,6 +7790,24 @@
       {
         "relation": "imports_data",
         "from": "spec:tests/temps/tempSaveFeedbackAndUniqueEmail.spec.ts"
+      }
+    ],
+    "data:test-data/defaultEntities.ts": [
+      {
+        "relation": "imports_data",
+        "from": "page:pages/BaseTempFormPage.ts"
+      },
+      {
+        "relation": "imports_data",
+        "from": "page:pages/OrdersPage.ts"
+      },
+      {
+        "relation": "imports_data",
+        "from": "spec:tests/clients/clientManagement.spec.ts"
+      },
+      {
+        "relation": "imports_data",
+        "from": "spec:tests/long-term-orders/longTermNewModal.spec.ts"
       }
     ],
     "page:pages/BaseAdminLookupPage.ts": [
