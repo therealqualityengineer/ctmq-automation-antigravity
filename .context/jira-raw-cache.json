@@ -1,10 +1,10 @@
 {
   "metadata": {
     "project": "CTMQ",
-    "lastSyncedAt": "2026-12-15T02:13:21.916Z",
-    "highWaterUpdated": "2026-12-15T07:37:30.979+0530",
-    "source": "jira-rest-v3",
-    "issueCount": 114
+    "lastSyncedAt": "2026-12-16T02:28:35.313Z",
+    "highWaterUpdated": "2026-12-16T07:58:00+05:30",
+    "source": "import:jira-upsert-CTMQ-110.json",
+    "issueCount": 116
   },
   "issues": {
     "CTMQ-88": {
@@ -1994,6 +1994,36 @@
       "comments": [
         "Manual QA Verification Summary — CTMQ-109Verdict\n: \nPASS\n (\n6/6\n scenarios passed, \n0\n bugs, \n0\n console/page errors)\nEnvironment\n: Render + Neon Staging (\nhttps://ctmq-7r5p.onrender.com\n) verified in live external Google Chrome\nHighlights\n:\nTC-01\n: Verified \nOrders\n button sits immediately right of \nReset Form\n on both \nOpen\n (\n#174\n) & \nFilled\n (\n#175\n) Long Term Orders, switches modal in-place to heading \nOrders\n on \n/long-term\n, renders clickable \nCreate a Shift for LT Order #<id>\n link, and clicks cleanly with zero errors (follow-up \nCTMQ-110\n already deployed, opening linked \nNew Order\n view in-place).\nTC-02\n & \nTC-03\n: Verified \n← Back to Long Term Order #<id>\n preserves all hydrated form inputs + bottom-right \nStatus\n box across repeated toggles, and \nClose (X)\n from \nOrders\n view closes cleanly and resets internal view back to Edit form on next open.\nTC-04\n, \nTC-05\n, \nTC-06\n: Confirmed \nOrders\n button is absent in \nNew Long Term Order\n, Per Diem \n/orders\n (New & Edit), disappears after \nSave & New\n / \nSave & Clone\n, hides immediately after \nVoid Order\n and on reopen of \nVoided\n orders, and maintains \naria-labelledby=\"order-form-modal-title\"\n + keyboard focusability across views.\nFull Ground-Truth Report\n: \ntest-plans/CTMQ-109-manual-report.md"
       ]
+    },
+    "CTMQ-110": {
+      "key": "CTMQ-110",
+      "id": "CTMQ-110",
+      "summary": "[Long Term] Create and list linked Shift Orders from Long Term Order's Orders view",
+      "description": "",
+      "issueType": "Story",
+      "status": "QA Testing",
+      "priority": null,
+      "labels": [],
+      "parentKey": null,
+      "linkedIssues": [],
+      "createdAt": null,
+      "updatedAt": "2026-12-13T08:48:00+05:30",
+      "comments": []
+    },
+    "CTMQ-120": {
+      "key": "CTMQ-120",
+      "id": "CTMQ-120",
+      "summary": "QA Testing Antigravity",
+      "description": "",
+      "issueType": "Subtask",
+      "status": "To Do",
+      "priority": null,
+      "labels": [],
+      "parentKey": "CTMQ-110",
+      "linkedIssues": [],
+      "createdAt": null,
+      "updatedAt": "2026-12-16T07:58:00+05:30",
+      "comments": []
     }
   }
 }

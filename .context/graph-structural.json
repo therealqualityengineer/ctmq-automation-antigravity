@@ -2,17 +2,17 @@
   "metadata": {
     "version": "1.0.0",
     "partition": "structural",
-    "generatedAt": "2026-12-15T02:13:24.630Z",
-    "totalNodes": 212,
-    "totalEdges": 459,
+    "generatedAt": "2026-12-16T02:51:42.727Z",
+    "totalNodes": 214,
+    "totalEdges": 465,
     "nodeCountsByType": {
       "page_object": 22,
       "route": 31,
       "util": 11,
       "test_data": 33,
       "fixture": 42,
-      "spec": 45,
-      "gotcha": 28
+      "spec": 46,
+      "gotcha": 29
     }
   },
   "nodes": {
@@ -153,8 +153,8 @@
       "file": "pages/OrdersPage.ts",
       "module": "orders",
       "chunkId": "pages/OrdersPage.ts#OrdersPage",
-      "startLine": 240,
-      "endLine": 2565
+      "startLine": 293,
+      "endLine": 2841
     },
     "page:pages/ReportsPage.ts": {
       "id": "page:pages/ReportsPage.ts",
@@ -367,12 +367,6 @@
       "name": "/api/admin/order-types",
       "module": "order-types"
     },
-    "route:/api/admin/shifts": {
-      "id": "route:/api/admin/shifts",
-      "type": "route",
-      "name": "/api/admin/shifts",
-      "module": "shifts"
-    },
     "route:/api/admin/specialties": {
       "id": "route:/api/admin/specialties",
       "type": "route",
@@ -423,6 +417,12 @@
       "id": "route:/admin/shifts",
       "type": "route",
       "name": "/admin/shifts",
+      "module": "shifts"
+    },
+    "route:/api/admin/shifts": {
+      "id": "route:/api/admin/shifts",
+      "type": "route",
+      "name": "/api/admin/shifts",
       "module": "shifts"
     },
     "route:/admin/specialties": {
@@ -1689,6 +1689,24 @@
         "tests/common/postCreateViewMode.spec.ts#TC-06___TC-07_-_Reload_and_browser_Back_Forward_on"
       ]
     },
+    "spec:tests/long-term-orders/longTermLinkedShifts.spec.ts": {
+      "id": "spec:tests/long-term-orders/longTermLinkedShifts.spec.ts",
+      "type": "spec",
+      "name": "longTermLinkedShifts.spec.ts",
+      "file": "tests/long-term-orders/longTermLinkedShifts.spec.ts",
+      "module": "long-term-orders",
+      "testCount": 5,
+      "describes": [
+        "CTMQ-110 - Create & List Linked Shift Orders from Long Term Order Orders View"
+      ],
+      "chunkIds": [
+        "tests/long-term-orders/longTermLinkedShifts.spec.ts#TC-01_TC-02_-_Verify_empty_state__Filled_vs_Open_L",
+        "tests/long-term-orders/longTermLinkedShifts.spec.ts#TC-03_-_Verify_Reset_Form__Save___New__Save___Clon",
+        "tests/long-term-orders/longTermLinkedShifts.spec.ts#TC-04_-_Verify_click-to-edit___Void_Order_on_a_lin",
+        "tests/long-term-orders/longTermLinkedShifts.spec.ts#TC-05_-_Verify_Job_Date_out-of-range_validation_bl",
+        "tests/long-term-orders/longTermLinkedShifts.spec.ts#TC-06_TC-07_-_Verify_API_guardrails__Voided_missin"
+      ]
+    },
     "spec:tests/long-term-orders/longTermList.spec.ts": {
       "id": "spec:tests/long-term-orders/longTermList.spec.ts",
       "type": "spec",
@@ -2475,16 +2493,27 @@
       "startLine": 334,
       "endLine": 344
     },
-    "gotcha:context_docs/app_gotchas.md#28_how_to_add_new_learnings_here": {
-      "id": "gotcha:context_docs/app_gotchas.md#28_how_to_add_new_learnings_here",
+    "gotcha:context_docs/app_gotchas.md#28_linked_shift_orders_ctmq_110_api_admin_order_types_api_ad": {
+      "id": "gotcha:context_docs/app_gotchas.md#28_linked_shift_orders_ctmq_110_api_admin_order_types_api_ad",
       "type": "gotcha",
-      "name": "28. How to Add New Learnings Here",
+      "name": "28. Linked Shift Orders (`CTMQ-110`) & `/api/admin/order-types` / `/api/admin/shifts` Pagination & DTO Traps",
       "file": "context_docs/app_gotchas.md",
-      "module": "general",
-      "chunkId": "context_docs/app_gotchas.md#28_how_to_add_new_learnings_here",
+      "module": "admin",
+      "chunkId": "context_docs/app_gotchas.md#28_linked_shift_orders_ctmq_110_api_admin_order_types_api_ad",
       "evidenceTier": "Active",
       "startLine": 345,
-      "endLine": 350
+      "endLine": 357
+    },
+    "gotcha:context_docs/app_gotchas.md#29_how_to_add_new_learnings_here": {
+      "id": "gotcha:context_docs/app_gotchas.md#29_how_to_add_new_learnings_here",
+      "type": "gotcha",
+      "name": "29. How to Add New Learnings Here",
+      "file": "context_docs/app_gotchas.md",
+      "module": "general",
+      "chunkId": "context_docs/app_gotchas.md#29_how_to_add_new_learnings_here",
+      "evidenceTier": "Active",
+      "startLine": 358,
+      "endLine": 363
     }
   },
   "edges": [
@@ -2886,6 +2915,11 @@
     {
       "from": "page:pages/AdminPage.ts",
       "relation": "has_gotcha",
+      "to": "gotcha:context_docs/app_gotchas.md#28_linked_shift_orders_ctmq_110_api_admin_order_types_api_ad"
+    },
+    {
+      "from": "page:pages/AdminPage.ts",
+      "relation": "has_gotcha",
       "to": "gotcha:context_docs/app_gotchas.md#3_admin_status_options_modal_dialogs"
     },
     {
@@ -3275,6 +3309,11 @@
     },
     {
       "from": "page:pages/OrdersPage.ts",
+      "relation": "has_gotcha",
+      "to": "gotcha:context_docs/app_gotchas.md#28_linked_shift_orders_ctmq_110_api_admin_order_types_api_ad"
+    },
+    {
+      "from": "page:pages/OrdersPage.ts",
       "relation": "imports_data",
       "to": "data:test-data/ordersData.ts"
     },
@@ -3307,11 +3346,6 @@
       "from": "page:pages/OrdersPage.ts",
       "relation": "navigates_route",
       "to": "route:/api/admin/order-types"
-    },
-    {
-      "from": "page:pages/OrdersPage.ts",
-      "relation": "navigates_route",
-      "to": "route:/api/admin/shifts"
     },
     {
       "from": "page:pages/OrdersPage.ts",
@@ -3597,6 +3631,16 @@
       "from": "page:pages/UserManagerPage.ts",
       "relation": "navigates_route",
       "to": "route:/admin/users"
+    },
+    {
+      "from": "route:/api/admin/order-types",
+      "relation": "has_gotcha",
+      "to": "gotcha:context_docs/app_gotchas.md#28_linked_shift_orders_ctmq_110_api_admin_order_types_api_ad"
+    },
+    {
+      "from": "route:/api/admin/shifts",
+      "relation": "has_gotcha",
+      "to": "gotcha:context_docs/app_gotchas.md#28_linked_shift_orders_ctmq_110_api_admin_order_types_api_ad"
     },
     {
       "from": "route:/api/admin/specialties",
@@ -4317,6 +4361,21 @@
       "from": "spec:tests/common/postCreateViewMode.spec.ts",
       "relation": "uses_fixture",
       "to": "fixture:tempDetailPage"
+    },
+    {
+      "from": "spec:tests/long-term-orders/longTermLinkedShifts.spec.ts",
+      "relation": "imports_data",
+      "to": "data:test-data/ordersData.ts"
+    },
+    {
+      "from": "spec:tests/long-term-orders/longTermLinkedShifts.spec.ts",
+      "relation": "uses_fixture",
+      "to": "fixture:apiSeeder"
+    },
+    {
+      "from": "spec:tests/long-term-orders/longTermLinkedShifts.spec.ts",
+      "relation": "uses_fixture",
+      "to": "fixture:authenticatedLongTermPage"
     },
     {
       "from": "spec:tests/long-term-orders/longTermList.spec.ts",
@@ -5190,6 +5249,10 @@
       },
       {
         "relation": "has_gotcha",
+        "to": "gotcha:context_docs/app_gotchas.md#28_linked_shift_orders_ctmq_110_api_admin_order_types_api_ad"
+      },
+      {
+        "relation": "has_gotcha",
         "to": "gotcha:context_docs/app_gotchas.md#3_admin_status_options_modal_dialogs"
       },
       {
@@ -5521,6 +5584,10 @@
         "to": "gotcha:context_docs/app_gotchas.md#27_edit_long_term_order_in_modal_orders_view_deployed_ctmq_1"
       },
       {
+        "relation": "has_gotcha",
+        "to": "gotcha:context_docs/app_gotchas.md#28_linked_shift_orders_ctmq_110_api_admin_order_types_api_ad"
+      },
+      {
         "relation": "imports_data",
         "to": "data:test-data/ordersData.ts"
       },
@@ -5547,10 +5614,6 @@
       {
         "relation": "navigates_route",
         "to": "route:/api/admin/order-types"
-      },
-      {
-        "relation": "navigates_route",
-        "to": "route:/api/admin/shifts"
       },
       {
         "relation": "navigates_route",
@@ -5797,6 +5860,18 @@
       {
         "relation": "navigates_route",
         "to": "route:/admin/users"
+      }
+    ],
+    "route:/api/admin/order-types": [
+      {
+        "relation": "has_gotcha",
+        "to": "gotcha:context_docs/app_gotchas.md#28_linked_shift_orders_ctmq_110_api_admin_order_types_api_ad"
+      }
+    ],
+    "route:/api/admin/shifts": [
+      {
+        "relation": "has_gotcha",
+        "to": "gotcha:context_docs/app_gotchas.md#28_linked_shift_orders_ctmq_110_api_admin_order_types_api_ad"
       }
     ],
     "route:/api/admin/specialties": [
@@ -6423,6 +6498,20 @@
       {
         "relation": "uses_fixture",
         "to": "fixture:tempDetailPage"
+      }
+    ],
+    "spec:tests/long-term-orders/longTermLinkedShifts.spec.ts": [
+      {
+        "relation": "imports_data",
+        "to": "data:test-data/ordersData.ts"
+      },
+      {
+        "relation": "uses_fixture",
+        "to": "fixture:apiSeeder"
+      },
+      {
+        "relation": "uses_fixture",
+        "to": "fixture:authenticatedLongTermPage"
       }
     ],
     "spec:tests/long-term-orders/longTermList.spec.ts": [
@@ -7475,6 +7564,24 @@
         "from": "page:pages/OrdersPage.ts"
       }
     ],
+    "gotcha:context_docs/app_gotchas.md#28_linked_shift_orders_ctmq_110_api_admin_order_types_api_ad": [
+      {
+        "relation": "has_gotcha",
+        "from": "page:pages/AdminPage.ts"
+      },
+      {
+        "relation": "has_gotcha",
+        "from": "page:pages/OrdersPage.ts"
+      },
+      {
+        "relation": "has_gotcha",
+        "from": "route:/api/admin/order-types"
+      },
+      {
+        "relation": "has_gotcha",
+        "from": "route:/api/admin/shifts"
+      }
+    ],
     "gotcha:context_docs/app_gotchas.md#3_admin_status_options_modal_dialogs": [
       {
         "relation": "has_gotcha",
@@ -7932,6 +8039,10 @@
       },
       {
         "relation": "imports_data",
+        "from": "spec:tests/long-term-orders/longTermLinkedShifts.spec.ts"
+      },
+      {
+        "relation": "imports_data",
         "from": "spec:tests/long-term-orders/longTermList.spec.ts"
       },
       {
@@ -7983,16 +8094,6 @@
         "from": "page:pages/OrderTypesPage.ts"
       }
     ],
-    "route:/api/admin/shifts": [
-      {
-        "relation": "navigates_route",
-        "from": "page:pages/OrdersPage.ts"
-      },
-      {
-        "relation": "navigates_route",
-        "from": "page:pages/ShiftsPage.ts"
-      }
-    ],
     "route:/api/admin/specialties": [
       {
         "relation": "navigates_route",
@@ -8032,6 +8133,12 @@
       }
     ],
     "route:/admin/shifts": [
+      {
+        "relation": "navigates_route",
+        "from": "page:pages/ShiftsPage.ts"
+      }
+    ],
+    "route:/api/admin/shifts": [
       {
         "relation": "navigates_route",
         "from": "page:pages/ShiftsPage.ts"
@@ -8831,7 +8938,21 @@
         "from": "spec:tests/temps/tempDetail.spec.ts"
       }
     ],
+    "fixture:apiSeeder": [
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/long-term-orders/longTermLinkedShifts.spec.ts"
+      },
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/long-term-orders/longTermOrdersModalView.spec.ts"
+      }
+    ],
     "fixture:authenticatedLongTermPage": [
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/long-term-orders/longTermLinkedShifts.spec.ts"
+      },
       {
         "relation": "uses_fixture",
         "from": "spec:tests/long-term-orders/longTermList.spec.ts"
@@ -8851,12 +8972,6 @@
       {
         "relation": "uses_fixture",
         "from": "spec:tests/orders/orderStatusAndVoid.spec.ts"
-      }
-    ],
-    "fixture:apiSeeder": [
-      {
-        "relation": "uses_fixture",
-        "from": "spec:tests/long-term-orders/longTermOrdersModalView.spec.ts"
       }
     ],
     "data:test-data/ordersNavData.ts": [

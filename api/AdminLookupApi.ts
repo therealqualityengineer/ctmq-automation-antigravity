@@ -52,12 +52,13 @@ export class AdminLookupApi extends BaseApiClient {
   }
 
   async listShifts(): Promise<SeededShift[]> {
-    const res = await this.get('/api/admin/shifts');
+    const res = await this.get('/api/admin/shifts?page=1&pageSize=100');
     return this.extractItems<SeededShift>(res.data);
   }
 
-  async listOrderTypes(): Promise<SeededOrderType[]> {
-    const res = await this.get('/api/admin/order-types');
+  async listOrderTypes(category?: 'PerDiem' | 'LongTerm'): Promise<SeededOrderType[]> {
+    const query = category ? `?category=${category}&page=1&pageSize=100` : '?page=1&pageSize=100';
+    const res = await this.get(`/api/admin/order-types${query}`);
     return this.extractItems<SeededOrderType>(res.data);
   }
 
@@ -183,16 +184,23 @@ export class AdminLookupApi extends BaseApiClient {
     perDiemOrderType: SeededOrderType;
     longTermOrderType: SeededOrderType;
   }> {
-    const [shifts, orderTypes] = await Promise.all([this.listShifts(), this.listOrderTypes()]);
+    const [shifts, perDiemTypes, longTermTypes] = await Promise.all([
+      this.listShifts(),
+      this.listOrderTypes('PerDiem'),
+      this.listOrderTypes('LongTerm'),
+    ]);
     const shift =
-      shifts.find((s) => String(s.status).toLowerCase() === 'active') || (await this.seedShift());
+      shifts.find((s) => Boolean((s as unknown as { isDefault?: boolean }).isDefault)) ||
+      shifts.find((s) => !s.status || String(s.status).toLowerCase() === 'active') ||
+      shifts[0] ||
+      (await this.seedShift());
     const perDiemOrderType =
-      orderTypes.find((o) => o.category === 'PerDiem' && o.status === 'Active' && o.isDefault) ||
-      orderTypes.find((o) => o.category === 'PerDiem' && o.status === 'Active') ||
+      perDiemTypes.find((o) => o.category === 'PerDiem' && o.status === 'Active' && o.isDefault) ||
+      perDiemTypes.find((o) => o.category === 'PerDiem' && o.status === 'Active') ||
       (await this.seedOrderType({ category: 'PerDiem', status: 'Active' }));
     const longTermOrderType =
-      orderTypes.find((o) => o.category === 'LongTerm' && o.status === 'Active' && o.isDefault) ||
-      orderTypes.find((o) => o.category === 'LongTerm' && o.status === 'Active') ||
+      longTermTypes.find((o) => o.category === 'LongTerm' && o.status === 'Active' && o.isDefault) ||
+      longTermTypes.find((o) => o.category === 'LongTerm' && o.status === 'Active') ||
       (await this.seedOrderType({ category: 'LongTerm', status: 'Active' }));
 
     return { shift, perDiemOrderType, longTermOrderType };
