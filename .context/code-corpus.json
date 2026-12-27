@@ -1,16 +1,16 @@
 {
   "metadata": {
     "corpusName": "code",
-    "generatedAt": "2026-12-21T04:30:27.982Z",
+    "generatedAt": "2026-12-27T16:27:47.480Z",
     "generator": "AST Symbol Chunker v2.0 (Phase 5.2)",
     "totalFilesScanned": 116,
-    "totalChunks": 1307,
+    "totalChunks": 1312,
     "redactions": 0,
     "stats": {
       "pageObjects": 22,
-      "methods": 636,
+      "methods": 639,
       "tests": 456,
-      "testData": 69,
+      "testData": 71,
       "fixtures": 42,
       "utils": 82,
       "filesProcessed": 116
@@ -6869,7 +6869,7 @@
       "parent": "BasePage",
       "name": "OrdersPage",
       "startLine": 294,
-      "endLine": 3003,
+      "endLine": 3072,
       "properties": [
         "heading",
         "newButton",
@@ -7552,220 +7552,232 @@
           "endLine": 2142
         },
         {
+          "name": "registerOrderResetToDefaultsOnCleanup",
+          "signature": "registerOrderResetToDefaultsOnCleanup(cleanup: TestCleanup, orderId: number | string | undefined | null, seed: OrderSeedContext)",
+          "startLine": 2149,
+          "endLine": 2176
+        },
+        {
+          "name": "registerLongTermOrderResetToDefaultsOnCleanup",
+          "signature": "registerLongTermOrderResetToDefaultsOnCleanup(cleanup: TestCleanup, orderId: number | string | undefined | null, seed: OrderSeedContext)",
+          "startLine": 2183,
+          "endLine": 2211
+        },
+        {
           "name": "voidOrderViaApi",
           "signature": "async voidOrderViaApi(orderId: number | string)",
-          "startLine": 2144,
-          "endLine": 2146
+          "startLine": 2213,
+          "endLine": 2215
         },
         {
           "name": "getOrdersUnauthenticatedStatuses",
           "signature": "async getOrdersUnauthenticatedStatuses(sampleId: number | string = 1)",
-          "startLine": 2148,
-          "endLine": 2168
+          "startLine": 2217,
+          "endLine": 2237
         },
         {
           "name": "verifyVoidedOrderBadgeViaControlledResponse",
           "signature": "async verifyVoidedOrderBadgeViaControlledResponse(syntheticOrderId: number)",
-          "startLine": 2170,
-          "endLine": 2207
+          "startLine": 2239,
+          "endLine": 2276
         },
         {
           "name": "getOrdersTableStateColSpans",
           "signature": "async getOrdersTableStateColSpans(emptyQuery: string)",
-          "startLine": 2209,
-          "endLine": 2298
+          "startLine": 2278,
+          "endLine": 2367
         },
         {
           "name": "getOrdersStatusDbAudit",
           "signature": "async getOrdersStatusDbAudit()",
-          "startLine": 2300,
-          "endLine": 2337
+          "startLine": 2369,
+          "endLine": 2406
         },
         {
           "name": "getModalStatusBoxSnapshot",
           "signature": "async getModalStatusBoxSnapshot()",
-          "startLine": 2343,
-          "endLine": 2390
+          "startLine": 2412,
+          "endLine": 2459
         },
         {
           "name": "submitEditAndCaptureUpdate",
           "signature": "async submitEditAndCaptureUpdate(kind: 'perDiem' | 'longTerm', orderId: number | string, action: OrderSaveAction)",
-          "startLine": 2392,
-          "endLine": 2410
+          "startLine": 2461,
+          "endLine": 2479
         },
         {
           "name": "clickVoidOrderAndCancel",
           "signature": "async clickVoidOrderAndCancel()",
-          "startLine": 2412,
-          "endLine": 2419
+          "startLine": 2481,
+          "endLine": 2488
         },
         {
           "name": "clickVoidOrderAndConfirm",
           "signature": "async clickVoidOrderAndConfirm(kind: 'perDiem' | 'longTerm', orderId: number | string)",
-          "startLine": 2421,
-          "endLine": 2442
+          "startLine": 2490,
+          "endLine": 2511
         },
         {
           "name": "getVoidedModalLockoutSnapshot",
           "signature": "async getVoidedModalLockoutSnapshot()",
-          "startLine": 2444,
-          "endLine": 2473
+          "startLine": 2513,
+          "endLine": 2542
         },
         {
           "name": "voidLongTermOrderViaApi",
           "signature": "async voidLongTermOrderViaApi(orderId: number | string)",
-          "startLine": 2475,
-          "endLine": 2477
+          "startLine": 2544,
+          "endLine": 2546
         },
         {
           "name": "getVoidEndpointsUnauthenticatedStatuses",
           "signature": "async getVoidEndpointsUnauthenticatedStatuses(perDiemId: number | string = 1, longTermId: number | string = 1)",
-          "startLine": 2479,
-          "endLine": 2492
+          "startLine": 2548,
+          "endLine": 2561
         },
         {
           "name": "getLongTermTableStateColSpans",
           "signature": "async getLongTermTableStateColSpans(emptyQuery: string)",
-          "startLine": 2494,
-          "endLine": 2582
+          "startLine": 2563,
+          "endLine": 2651
         },
         {
           "name": "getLongTermStatusDbAudit",
           "signature": "async getLongTermStatusDbAudit()",
-          "startLine": 2584,
-          "endLine": 2621
+          "startLine": 2653,
+          "endLine": 2690
         },
         {
           "name": "getCreateShiftLink",
           "signature": "getCreateShiftLink(orderId: number | string)",
-          "startLine": 2627,
-          "endLine": 2632
+          "startLine": 2696,
+          "endLine": 2701
         },
         {
           "name": "searchAndOpenEditLongTermOrderModalById",
           "signature": "async searchAndOpenEditLongTermOrderModalById(orderId: number | string)",
-          "startLine": 2634,
-          "endLine": 2644
+          "startLine": 2703,
+          "endLine": 2713
         },
         {
           "name": "searchAndOpenEditPerDiemOrderModalById",
           "signature": "async searchAndOpenEditPerDiemOrderModalById(orderId: number | string)",
-          "startLine": 2646,
-          "endLine": 2656
+          "startLine": 2715,
+          "endLine": 2725
         },
         {
           "name": "getOrdersButtonPlacementRelativeToResetForm",
           "signature": "async getOrdersButtonPlacementRelativeToResetForm()",
-          "startLine": 2658,
-          "endLine": 2701
+          "startLine": 2727,
+          "endLine": 2770
         },
         {
           "name": "openInModalOrdersView",
           "signature": "async openInModalOrdersView()",
-          "startLine": 2703,
-          "endLine": 2712
+          "startLine": 2772,
+          "endLine": 2781
         },
         {
           "name": "clickBackToLongTermOrder",
           "signature": "async clickBackToLongTermOrder(orderId: number | string)",
-          "startLine": 2714,
-          "endLine": 2731
+          "startLine": 2783,
+          "endLine": 2800
         },
         {
           "name": "clickCreateShiftLinkSafely",
           "signature": "async clickCreateShiftLinkSafely(orderId: number | string)",
-          "startLine": 2733,
-          "endLine": 2771
+          "startLine": 2802,
+          "endLine": 2840
         },
         {
           "name": "getModalAriaLabelledBy",
           "signature": "async getModalAriaLabelledBy()",
-          "startLine": 2773,
-          "endLine": 2775
+          "startLine": 2842,
+          "endLine": 2844
         },
         {
           "name": "isLocatorKeyboardFocusable",
           "signature": "async isLocatorKeyboardFocusable(locator: Locator)",
-          "startLine": 2777,
-          "endLine": 2780
+          "startLine": 2846,
+          "endLine": 2849
         },
         {
           "name": "waitForLinkedOrdersViewSettled",
           "signature": "async waitForLinkedOrdersViewSettled()",
-          "startLine": 2786,
-          "endLine": 2799
+          "startLine": 2855,
+          "endLine": 2868
         },
         {
           "name": "openInModalOrdersViewAndWait",
           "signature": "async openInModalOrdersViewAndWait()",
-          "startLine": 2801,
-          "endLine": 2804
+          "startLine": 2870,
+          "endLine": 2873
         },
         {
           "name": "openLinkedNewShiftModal",
           "signature": "async openLinkedNewShiftModal(ltOrderId: number | string)",
-          "startLine": 2806,
-          "endLine": 2818
+          "startLine": 2875,
+          "endLine": 2887
         },
         {
           "name": "getLinkedShiftFormSnapshot",
           "signature": "async getLinkedShiftFormSnapshot()",
-          "startLine": 2820,
-          "endLine": 2858
+          "startLine": 2889,
+          "endLine": 2927
         },
         {
           "name": "getLinkedOrdersTableSnapshot",
           "signature": "async getLinkedOrdersTableSnapshot()",
-          "startLine": 2860,
-          "endLine": 2887
+          "startLine": 2929,
+          "endLine": 2956
         },
         {
           "name": "submitLinkedShiftAndCaptureRequestResponse",
           "signature": "async submitLinkedShiftAndCaptureRequestResponse(action: OrderSaveAction)",
-          "startLine": 2889,
-          "endLine": 2914
+          "startLine": 2958,
+          "endLine": 2983
         },
         {
           "name": "closeSubModalBackToOrdersView",
           "signature": "async closeSubModalBackToOrdersView()",
-          "startLine": 2916,
-          "endLine": 2919
+          "startLine": 2985,
+          "endLine": 2988
         },
         {
           "name": "openLinkedShiftEditModalById",
           "signature": "async openLinkedShiftEditModalById(shiftOrderId: number | string)",
-          "startLine": 2921,
-          "endLine": 2938
+          "startLine": 2990,
+          "endLine": 3007
         },
         {
           "name": "getModalFeedbackText",
           "signature": "async getModalFeedbackText()",
-          "startLine": 2940,
-          "endLine": 2945
+          "startLine": 3009,
+          "endLine": 3014
         },
         {
           "name": "getOrderViaApi",
           "signature": "async getOrderViaApi(orderId: number | string)",
-          "startLine": 2947,
-          "endLine": 2949
+          "startLine": 3016,
+          "endLine": 3018
         },
         {
           "name": "listOrdersByLongTermOrderIdUnauthenticatedStatus",
           "signature": "async listOrdersByLongTermOrderIdUnauthenticatedStatus(ltOrderId: number | string)",
-          "startLine": 2951,
-          "endLine": 2958
+          "startLine": 3020,
+          "endLine": 3027
         },
         {
           "name": "getLinkedShiftDbSchemaAudit",
           "signature": "async getLinkedShiftDbSchemaAudit()",
-          "startLine": 2960,
-          "endLine": 3002
+          "startLine": 3029,
+          "endLine": 3071
         }
       ],
       "signature": "class OrdersPage extends BasePage",
       "code": "export class OrdersPage extends BasePage {\n  readonly heading: Locator;\n  readonly newButton: Locator;\n  readonly pageFeedbackBanner: Locator;\n  readonly searchInput: Locator;\n  readonly listSearchButton: Locator;\n  readonly ordersTable: Locator;\n  readonly tableHeaders: Locator;\n  readonly tableBodyRows: Locator;\n  readonly tableErrorCell: Locator;\n  readonly previousPageButton: Locator;\n  readon...",
       "corpus": "code",
-      "contentHash": "058b14c800488233"
+      "contentHash": "7c85884e4dbd3f7c"
     },
     {
       "id": "pages/OrdersPage.ts#OrdersPage.gotoOrders",
@@ -9230,13 +9242,41 @@
       "contentHash": "0207ff0141c27fb0"
     },
     {
+      "id": "pages/OrdersPage.ts#OrdersPage.registerOrderResetToDefaultsOnCleanup",
+      "file": "pages/OrdersPage.ts",
+      "kind": "method",
+      "parent": "OrdersPage",
+      "name": "registerOrderResetToDefaultsOnCleanup",
+      "startLine": 2149,
+      "endLine": 2176,
+      "signature": "registerOrderResetToDefaultsOnCleanup(cleanup: TestCleanup, orderId: number | string | undefined | null, seed: OrderSeedContext)",
+      "locatorsUsed": [],
+      "code": "registerOrderResetToDefaultsOnCleanup(\n    cleanup: TestCleanup,\n    orderId: number | string | undefined | null,\n    seed: OrderSeedContext\n  ): void {\n    if (orderId === undefined || orderId === null) return;\n    cleanup.registerPreTeardown(async () => {\n      const getRes = await this.page.request.get(`/api/orders/${orderId}`, { timeout: 15000 });\n      if (!getRes.ok()) return;\n      const existing = await getRes.json().catch(() => null);\n      if (!existing || String(existing.status || '').toLowerCase() === 'voided') return;\n      await this.page.request.put(`/api/orders/${orderId}`, {\n        timeout: 15000,\n        data: {\n          clientId: Number(existing.clientId ?? seed.activeClientId),\n          tempId: existing.tempId ?? null,\n          jobDate: String(existing.jobDate || '').slice(0, 10),\n          shiftOptionId: seed.shiftId,\n          startTime: seed.shiftStart24h,\n          endTime: seed.shiftEnd24h,\n          certification: seed.baseCertName,\n          specialty: seed.baseSpecName,\n          orderTypeId: seed.defaultOrderTypeId,\n          ...(existing.notes !== undefined && existing.notes !== null ? { notes: existing.notes } : {}),\n        },\n      });\n    });\n  }",
+      "corpus": "code",
+      "contentHash": "19386c81f763be8e"
+    },
+    {
+      "id": "pages/OrdersPage.ts#OrdersPage.registerLongTermOrderResetToDefaultsOnCleanup",
+      "file": "pages/OrdersPage.ts",
+      "kind": "method",
+      "parent": "OrdersPage",
+      "name": "registerLongTermOrderResetToDefaultsOnCleanup",
+      "startLine": 2183,
+      "endLine": 2211,
+      "signature": "registerLongTermOrderResetToDefaultsOnCleanup(cleanup: TestCleanup, orderId: number | string | undefined | null, seed: OrderSeedContext)",
+      "locatorsUsed": [],
+      "code": "registerLongTermOrderResetToDefaultsOnCleanup(\n    cleanup: TestCleanup,\n    orderId: number | string | undefined | null,\n    seed: OrderSeedContext\n  ): void {\n    if (orderId === undefined || orderId === null) return;\n    cleanup.registerPreTeardown(async () => {\n      const getRes = await this.page.request.get(`/api/long-term-orders/${orderId}`, { timeout: 15000 });\n      if (!getRes.ok()) return;\n      const existing = await getRes.json().catch(() => null);\n      if (!existing || String(existing.status || '').toLowerCase() === 'voided') return;\n      await this.page.request.put(`/api/long-term-orders/${orderId}`, {\n        timeout: 15000,\n        data: {\n          clientId: Number(existing.clientId ?? seed.activeClientId),\n          tempId: existing.tempId ?? null,\n          startDate: String(existing.startDate || '').slice(0, 10),\n          endDate: String(existing.endDate || '').slice(0, 10),\n          shiftOptionId: seed.shiftId,\n          startTime: seed.shiftStart24h,\n          endTime: seed.shiftEnd24h,\n          certification: seed.baseCertName,\n          specialty: seed.baseSpecName,\n          orderTypeId: seed.defaultLongTermOrderTypeId,\n          ...(existing.notes !== undefined && existing.notes !== null ? { notes: existing.notes } : {}),\n        },\n      });\n    });\n  }",
+      "corpus": "code",
+      "contentHash": "98979e6da5b05552"
+    },
+    {
       "id": "pages/OrdersPage.ts#OrdersPage.voidOrderViaApi",
       "file": "pages/OrdersPage.ts",
       "kind": "method",
       "parent": "OrdersPage",
       "name": "voidOrderViaApi",
-      "startLine": 2144,
-      "endLine": 2146,
+      "startLine": 2213,
+      "endLine": 2215,
       "signature": "async voidOrderViaApi(orderId: number | string)",
       "locatorsUsed": [],
       "code": "async voidOrderViaApi(orderId: number | string): Promise<{ status: number; data: any }> {\n    return this.apiJson('POST', `/api/orders/${orderId}/void`);\n  }",
@@ -9249,8 +9289,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "getOrdersUnauthenticatedStatuses",
-      "startLine": 2148,
-      "endLine": 2168,
+      "startLine": 2217,
+      "endLine": 2237,
       "signature": "async getOrdersUnauthenticatedStatuses(sampleId: number | string = 1)",
       "locatorsUsed": [],
       "code": "async getOrdersUnauthenticatedStatuses(sampleId: number | string = 1): Promise<{\n    get: number;\n    post: number;\n    put: number;\n  }> {\n    const origin = getStagingOrigin();\n    const [getRes, postRes, putRes] = await Promise.all([\n      fetch(`${origin}/api/orders`, { method: 'GET' }),\n      fetch(`${origin}/api/orders`, {\n        method: 'POST',\n        headers: { 'Content-Type': 'application/json' },\n        body: JSON.stringify({}),\n      }),\n      fetch(`${origin}/api/orders/${sampleId}`, {\n        method: 'PUT',\n        headers: { 'Content-Type': 'application/json' },\n        body: JSON.stringify({}),\n      }),\n    ]);\n    return { get: getRes.status, post: postRes.status, put: putRes.status };\n  }",
@@ -9263,8 +9303,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "verifyVoidedOrderBadgeViaControlledResponse",
-      "startLine": 2170,
-      "endLine": 2207,
+      "startLine": 2239,
+      "endLine": 2276,
       "signature": "async verifyVoidedOrderBadgeViaControlledResponse(syntheticOrderId: number)",
       "locatorsUsed": [],
       "code": "async verifyVoidedOrderBadgeViaControlledResponse(syntheticOrderId: number): Promise<OrderStatusBadgeSnapshot> {\n    const handler = async (route: any) => {\n      if (route.request().method() === 'GET' && !/\\/api\\/orders\\/\\d+/.test(route.request().url())) {\n        const resp = await route.fetch();\n        const data = await resp.json();\n        const template = (Array.isArray(data.items) && data.items[0]) || {\n          id: syntheticOrderId,\n          clientId: 1,\n          clientName: 'Controlled Client',\n          tempId: null,\n          tempName: null,\n          jobDate: '2026-12-20',\n          shiftOptionId: 1,\n          shiftName: '8D',\n          startTime: '07:00 AM',\n          endTime: '03:00 PM',\n          certification: 'RN',\n          specialty: 'ICU',\n          orderTypeId: 1,\n          orderTypeName: 'Per Diem',\n          longTermOrderId: null,\n          status: 'Voided',\n        };\n        data.items = [{ ...template, id: syntheticOrderId, status: 'Voided' }, ...(data.items || [])];\n        data.totalCount = (data.totalCount || 0) + 1;\n        await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(data) });\n      } else {\n        await route.continue();\n      }\n    };\n    await this.page.route('**/api/orders*', handler);\n    try {\n      await this.gotoOrdersAndWaitForList();\n      return await this.getOrderStatusBadge(syntheticOrderId);\n    } finally {\n      await this.page.unroute('**/api/orders*', handler);\n    }\n  }",
@@ -9277,8 +9317,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "getOrdersTableStateColSpans",
-      "startLine": 2209,
-      "endLine": 2298,
+      "startLine": 2278,
+      "endLine": 2367,
       "signature": "async getOrdersTableStateColSpans(emptyQuery: string)",
       "locatorsUsed": [
         "this.ordersTable.locator('tbody td', { hasText: ordersData.messages.loadingOrders }).waitFor({\n        state: 'visible',\n        timeout: 10000,\n      })",
@@ -9294,8 +9334,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "getOrdersStatusDbAudit",
-      "startLine": 2300,
-      "endLine": 2337,
+      "startLine": 2369,
+      "endLine": 2406,
       "signature": "async getOrdersStatusDbAudit()",
       "locatorsUsed": [],
       "code": "async getOrdersStatusDbAudit(): Promise<OrderStatusDbAudit> {\n    const colInfo = await queryOne<{\n      column_name: string;\n      data_type: string;\n      character_maximum_length: number;\n      is_nullable: string;\n    }>(\n      `SELECT column_name, data_type, character_maximum_length, is_nullable\n       FROM information_schema.columns\n       WHERE table_schema = 'public' AND table_name = 'orders' AND column_name = 'status'`\n    );\n    const stats = await queryOne<{\n      total_orders: number;\n      null_count: number;\n      invalid_count: number;\n      open_with_temp_mismatch: number;\n      filled_without_temp_mismatch: number;\n    }>(\n      `SELECT\n         COUNT(*)::int AS total_orders,\n         COUNT(*) FILTER (WHERE status IS NULL)::int AS null_count,\n         COUNT(*) FILTER (WHERE status NOT IN ('Open', 'Filled', 'Voided'))::int AS invalid_count,\n         COUNT(*) FILTER (WHERE status = 'Open' AND temp_id IS NOT NULL)::int AS open_with_temp_mismatch,\n         COUNT(*) FILTER (WHERE status = 'Filled' AND temp_id IS NULL)::int AS filled_without_temp_mismatch\n       FROM orders`\n    );\n    return {\n      columnName: colInfo?.column_name || '',\n      dataType: colInfo?.data_type || '',\n      maxLength: Number(colInfo?.character_maximum_length || 0),\n      isNullable: colInfo?.is_nullable || '',\n      totalOrders: stats?.total_orders ?? 0,\n      nullCount: stats?.null_count ?? -1,\n      invalidCount: stats?.invalid_count ?? -1,\n      openWithTempMismatch: stats?.open_with_temp_mismatch ?? -1,\n      filledWithoutTempMismatch: stats?.filled_without_temp_mismatch ?? -1,\n    };\n  }",
@@ -9308,8 +9348,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "getModalStatusBoxSnapshot",
-      "startLine": 2343,
-      "endLine": 2390,
+      "startLine": 2412,
+      "endLine": 2459,
       "signature": "async getModalStatusBoxSnapshot()",
       "locatorsUsed": [],
       "code": "async getModalStatusBoxSnapshot(): Promise<ModalStatusBoxSnapshot> {\n    const count = await this.modalStatusBox.count();\n    if (count === 0) {\n      return {\n        visible: false,\n        text: '',\n        className: '',\n        fontWeight: 0,\n        inLowerHalf: false,\n        inRightHalf: false,\n      };\n    }\n    const visible = await this.modalStatusBox.isVisible();\n    if (!visible) {\n      return {\n        visible: false,\n        text: '',\n        className: '',\n        fontWeight: 0,\n        inLowerHalf: false,\n        inRightHalf: false,\n      };\n    }\n    return this.modalDialog.evaluate((dialog) => {\n      const box = dialog.querySelector('[data-testid=\"order-status-box\"]') as HTMLElement | null;\n      if (!box) {\n        return {\n          visible: false,\n          text: '',\n          className: '',\n          fontWeight: 0,\n          inLowerHalf: false,\n          inRightHalf: false,\n        };\n      }\n      const dRect = dialog.getBoundingClientRect();\n      const bRect = box.getBoundingClientRect();\n      const cs = window.getComputedStyle(box);\n      return {\n        visible: true,\n        text: (box.textContent || '').trim(),\n        className: box.getAttribute('class') || '',\n        fontWeight: Number(cs.fontWeight) || 0,\n        inLowerHalf: bRect.top >= dRect.top + dRect.height * 0.5,\n        inRightHalf: bRect.left >= dRect.left + dRect.width * 0.4,\n      };\n    });\n  }",
@@ -9322,8 +9362,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "submitEditAndCaptureUpdate",
-      "startLine": 2392,
-      "endLine": 2410,
+      "startLine": 2461,
+      "endLine": 2479,
       "signature": "async submitEditAndCaptureUpdate(kind: 'perDiem' | 'longTerm', orderId: number | string, action: OrderSaveAction)",
       "locatorsUsed": [],
       "code": "async submitEditAndCaptureUpdate(\n    kind: 'perDiem' | 'longTerm',\n    orderId: number | string,\n    action: OrderSaveAction\n  ): Promise<{ status: number; body: any }> {\n    const endpoint = kind === 'perDiem' ? `/api/orders/${orderId}` : `/api/long-term-orders/${orderId}`;\n    const responsePromise = this.page.waitForResponse(\n      (res) => res.url().includes(endpoint) && res.request().method() === 'PUT'\n    );\n    await this.clickSaveAction(action);\n    const res = await responsePromise;\n    let body: any = null;\n    try {\n      body = await res.json();\n    } catch {\n      body = null;\n    }\n    return { status: res.status(), body };\n  }",
@@ -9336,8 +9376,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "clickVoidOrderAndCancel",
-      "startLine": 2412,
-      "endLine": 2419,
+      "startLine": 2481,
+      "endLine": 2488,
       "signature": "async clickVoidOrderAndCancel()",
       "locatorsUsed": [],
       "code": "async clickVoidOrderAndCancel(): Promise<{ dialogText: string }> {\n    await this.voidOrderButton.click();\n    await this.voidConfirmDialog.waitFor({ state: 'visible', timeout: 8000 });\n    const dialogText = ((await this.voidConfirmDialog.textContent()) || '').trim();\n    await this.voidConfirmCancelButton.click();\n    await this.voidConfirmDialog.waitFor({ state: 'hidden', timeout: 8000 });\n    return { dialogText };\n  }",
@@ -9350,8 +9390,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "clickVoidOrderAndConfirm",
-      "startLine": 2421,
-      "endLine": 2442,
+      "startLine": 2490,
+      "endLine": 2511,
       "signature": "async clickVoidOrderAndConfirm(kind: 'perDiem' | 'longTerm', orderId: number | string)",
       "locatorsUsed": [],
       "code": "async clickVoidOrderAndConfirm(\n    kind: 'perDiem' | 'longTerm',\n    orderId: number | string\n  ): Promise<{ status: number; body: any }> {\n    const endpoint =\n      kind === 'perDiem' ? `/api/orders/${orderId}/void` : `/api/long-term-orders/${orderId}/void`;\n    await this.voidOrderButton.click();\n    await this.voidConfirmDialog.waitFor({ state: 'visible', timeout: 8000 });\n    const responsePromise = this.page.waitForResponse(\n      (res) => res.url().includes(endpoint) && res.request().method() === 'POST'\n    );\n    await this.voidConfirmSubmitButton.click();\n    const res = await responsePromise;\n    let body: any = null;\n    try {\n      body = await res.json();\n    } catch {\n      body = null;\n    }\n    await this.voidConfirmDialog.waitFor({ state: 'hidden', timeout: 8000 });\n    return { status: res.status(), body };\n  }",
@@ -9364,8 +9404,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "getVoidedModalLockoutSnapshot",
-      "startLine": 2444,
-      "endLine": 2473,
+      "startLine": 2513,
+      "endLine": 2542,
       "signature": "async getVoidedModalLockoutSnapshot()",
       "locatorsUsed": [],
       "code": "async getVoidedModalLockoutSnapshot(): Promise<VoidedModalLockoutSnapshot> {\n    const saveDoneDisabled = await this.getToolbarButton(ordersData.buttons.saveAndDone).isDisabled();\n    const saveNewDisabled = await this.getToolbarButton(ordersData.buttons.saveAndNew).isDisabled();\n    const saveCloneDisabled = await this.getToolbarButton(ordersData.buttons.saveAndClone).isDisabled();\n    const resetFormDisabled = await this.getToolbarButton(ordersData.buttons.resetForm).isDisabled();\n    const voidButtonCount = await this.voidOrderButton.count();\n    const closeButtonDisabled = await this.modalCloseButton.isDisabled();\n\n    const fieldChecks = await this.modalDialog.evaluate((dialog) => {\n      const inputs = Array.from(dialog.querySelectorAll('input, select, textarea')) as HTMLInputElement[];\n      const allInputsDisabled = inputs.length > 0 && inputs.every((el) => el.disabled);\n      const lookupButtons = Array.from(dialog.querySelectorAll('button')).filter((btn) =>\n        ['Search', 'Browse', 'Clear'].includes((btn.textContent || '').trim())\n      ) as HTMLButtonElement[];\n      const allLookupButtonsDisabled =\n        lookupButtons.length > 0 && lookupButtons.every((btn) => btn.disabled);\n      return { allInputsDisabled, allLookupButtonsDisabled };\n    });\n\n    return {\n      saveDoneDisabled,\n      saveNewDisabled,\n      saveCloneDisabled,\n      resetFormDisabled,\n      voidButtonCount,\n      closeButtonDisabled,\n      allInputsDisabled: fieldChecks.allInputsDisabled,\n      allLookupButtonsDisabled: fieldChecks.allLookupButtonsDisabled,\n    };\n  }",
@@ -9378,8 +9418,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "voidLongTermOrderViaApi",
-      "startLine": 2475,
-      "endLine": 2477,
+      "startLine": 2544,
+      "endLine": 2546,
       "signature": "async voidLongTermOrderViaApi(orderId: number | string)",
       "locatorsUsed": [],
       "code": "async voidLongTermOrderViaApi(orderId: number | string): Promise<{ status: number; data: any }> {\n    return this.apiJson('POST', `/api/long-term-orders/${orderId}/void`);\n  }",
@@ -9392,8 +9432,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "getVoidEndpointsUnauthenticatedStatuses",
-      "startLine": 2479,
-      "endLine": 2492,
+      "startLine": 2548,
+      "endLine": 2561,
       "signature": "async getVoidEndpointsUnauthenticatedStatuses(perDiemId: number | string = 1, longTermId: number | string = 1)",
       "locatorsUsed": [],
       "code": "async getVoidEndpointsUnauthenticatedStatuses(\n    perDiemId: number | string = 1,\n    longTermId: number | string = 1\n  ): Promise<{ perDiemVoidStatus: number; longTermVoidStatus: number }> {\n    const origin = getStagingOrigin();\n    const [pdRes, ltRes] = await Promise.all([\n      fetch(`${origin}/api/orders/${perDiemId}/void`, { method: 'POST' }),\n      fetch(`${origin}/api/long-term-orders/${longTermId}/void`, { method: 'POST' }),\n    ]);\n    return {\n      perDiemVoidStatus: pdRes.status,\n      longTermVoidStatus: ltRes.status,\n    };\n  }",
@@ -9406,8 +9446,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "getLongTermTableStateColSpans",
-      "startLine": 2494,
-      "endLine": 2582,
+      "startLine": 2563,
+      "endLine": 2651,
       "signature": "async getLongTermTableStateColSpans(emptyQuery: string)",
       "locatorsUsed": [
         "this.ordersTable.locator('tbody td', { hasText: /Loading/i }).waitFor({\n        state: 'visible',\n        timeout: 10000,\n      })",
@@ -9423,8 +9463,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "getLongTermStatusDbAudit",
-      "startLine": 2584,
-      "endLine": 2621,
+      "startLine": 2653,
+      "endLine": 2690,
       "signature": "async getLongTermStatusDbAudit()",
       "locatorsUsed": [],
       "code": "async getLongTermStatusDbAudit(): Promise<OrderStatusDbAudit> {\n    const colInfo = await queryOne<{\n      column_name: string;\n      data_type: string;\n      character_maximum_length: number;\n      is_nullable: string;\n    }>(\n      `SELECT column_name, data_type, character_maximum_length, is_nullable\n       FROM information_schema.columns\n       WHERE table_schema = 'public' AND table_name = 'long_term_orders' AND column_name = 'status'`\n    );\n    const stats = await queryOne<{\n      total_orders: number;\n      null_count: number;\n      invalid_count: number;\n      open_with_temp_mismatch: number;\n      filled_without_temp_mismatch: number;\n    }>(\n      `SELECT\n         COUNT(*)::int AS total_orders,\n         COUNT(*) FILTER (WHERE status IS NULL)::int AS null_count,\n         COUNT(*) FILTER (WHERE status NOT IN ('Open', 'Filled', 'Voided'))::int AS invalid_count,\n         COUNT(*) FILTER (WHERE status = 'Open' AND temp_id IS NOT NULL)::int AS open_with_temp_mismatch,\n         COUNT(*) FILTER (WHERE status = 'Filled' AND temp_id IS NULL)::int AS filled_without_temp_mismatch\n       FROM long_term_orders`\n    );\n    return {\n      columnName: colInfo?.column_name || '',\n      dataType: colInfo?.data_type || '',\n      maxLength: Number(colInfo?.character_maximum_length || 0),\n      isNullable: colInfo?.is_nullable || '',\n      totalOrders: stats?.total_orders ?? 0,\n      nullCount: stats?.null_count ?? -1,\n      invalidCount: stats?.invalid_count ?? -1,\n      openWithTempMismatch: stats?.open_with_temp_mismatch ?? -1,\n      filledWithoutTempMismatch: stats?.filled_without_temp_mismatch ?? -1,\n    };\n  }",
@@ -9437,8 +9477,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "getCreateShiftLink",
-      "startLine": 2627,
-      "endLine": 2632,
+      "startLine": 2696,
+      "endLine": 2701,
       "signature": "getCreateShiftLink(orderId: number | string)",
       "locatorsUsed": [
         "this.modalDialog.getByRole('button', {\n      name: `${ordersData.longTermOrdersModalView.createShiftLinkPrefix}${orderId}`,\n      exact: true,\n    })"
@@ -9453,8 +9493,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "searchAndOpenEditLongTermOrderModalById",
-      "startLine": 2634,
-      "endLine": 2644,
+      "startLine": 2703,
+      "endLine": 2713,
       "signature": "async searchAndOpenEditLongTermOrderModalById(orderId: number | string)",
       "locatorsUsed": [
         "this.page\n      .locator('tbody tr td:first-child')\n      .getByRole('button', { name: idText, exact: true })\n      .first()",
@@ -9471,8 +9511,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "searchAndOpenEditPerDiemOrderModalById",
-      "startLine": 2646,
-      "endLine": 2656,
+      "startLine": 2715,
+      "endLine": 2725,
       "signature": "async searchAndOpenEditPerDiemOrderModalById(orderId: number | string)",
       "locatorsUsed": [
         "this.page\n      .locator('tbody tr td:first-child')\n      .getByRole('button', { name: idText, exact: true })\n      .first()",
@@ -9489,8 +9529,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "getOrdersButtonPlacementRelativeToResetForm",
-      "startLine": 2658,
-      "endLine": 2701,
+      "startLine": 2727,
+      "endLine": 2770,
       "signature": "async getOrdersButtonPlacementRelativeToResetForm()",
       "locatorsUsed": [],
       "code": "async getOrdersButtonPlacementRelativeToResetForm(): Promise<{\n    resetFormIndex: number;\n    ordersIndex: number;\n    isImmediatelyRightOfResetForm: boolean;\n    resetFormX: number;\n    ordersX: number;\n    sameRow: boolean;\n  }> {\n    return this.modalDialog.evaluate(\n      (el, labels) => {\n        const visibleButtons = Array.from(el.querySelectorAll('button'))\n          .map((btn) => {\n            const rect = btn.getBoundingClientRect();\n            return {\n              text: (btn.textContent || '').trim(),\n              x: Math.round(rect.x),\n              y: Math.round(rect.y),\n              visible: rect.width > 0 && rect.height > 0,\n            };\n          })\n          .filter((b) => b.visible);\n        const resetFormIndex = visibleButtons.findIndex((b) => b.text === labels.resetForm);\n        const ordersIndex = visibleButtons.findIndex((b) => b.text === labels.orders);\n        const resetBtn = resetFormIndex >= 0 ? visibleButtons[resetFormIndex] : null;\n        const ordersBtn = ordersIndex >= 0 ? visibleButtons[ordersIndex] : null;\n        const sameRow = Boolean(resetBtn && ordersBtn && Math.abs(ordersBtn.y - resetBtn.y) <= 6);\n        const isImmediatelyRightOfResetForm = Boolean(\n          resetBtn && ordersBtn && ordersIndex === resetFormIndex + 1 && ordersBtn.x > resetBtn.x && sameRow\n        );\n        return {\n          resetFormIndex,\n          ordersIndex,\n          isImmediatelyRightOfResetForm,\n          resetFormX: resetBtn?.x ?? -1,\n          ordersX: ordersBtn?.x ?? -1,\n          sameRow,\n        };\n      },\n      {\n        resetForm: ordersData.buttons.resetForm,\n        orders: ordersData.longTermOrdersModalView.ordersButtonLabel,\n      }\n    );\n  }",
@@ -9503,8 +9543,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "openInModalOrdersView",
-      "startLine": 2703,
-      "endLine": 2712,
+      "startLine": 2772,
+      "endLine": 2781,
       "signature": "async openInModalOrdersView()",
       "locatorsUsed": [],
       "code": "async openInModalOrdersView(): Promise<void> {\n    await this.modalOrdersButton.click();\n    await this.modalTitle.waitFor({ state: 'visible', timeout: 8000 });\n    await this.page.waitForFunction(\n      (expected) =>\n        (document.querySelector('#order-form-modal-title')?.textContent || '').trim() === expected,\n      ordersData.longTermOrdersModalView.ordersViewHeading,\n      { timeout: 8000 }\n    );\n  }",
@@ -9517,8 +9557,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "clickBackToLongTermOrder",
-      "startLine": 2714,
-      "endLine": 2731,
+      "startLine": 2783,
+      "endLine": 2800,
       "signature": "async clickBackToLongTermOrder(orderId: number | string)",
       "locatorsUsed": [],
       "code": "async clickBackToLongTermOrder(orderId: number | string): Promise<void> {\n    await this.modalBackToLongTermButton.click();\n    await this.page.waitForFunction(\n      (expected) =>\n        (document.querySelector('#order-form-modal-title')?.textContent || '').trim() === expected,\n      `${ordersData.headings.editLongTermOrderModalPrefix}${orderId}`,\n      { timeout: 8000 }\n    );\n    await this.page.waitForFunction(\n      () => {\n        const typeEl = document.querySelector<HTMLSelectElement>('#order-type');\n        const shiftEl = document.querySelector<HTMLSelectElement>('#order-shift');\n        return Boolean(typeEl?.value && shiftEl?.value);\n      },\n      null,\n      { timeout: 8000 }\n    );\n  }",
@@ -9531,8 +9571,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "clickCreateShiftLinkSafely",
-      "startLine": 2733,
-      "endLine": 2771,
+      "startLine": 2802,
+      "endLine": 2840,
       "signature": "async clickCreateShiftLinkSafely(orderId: number | string)",
       "locatorsUsed": [],
       "code": "async clickCreateShiftLinkSafely(orderId: number | string): Promise<{\n    consoleErrors: string[];\n    pageErrors: string[];\n    pathnameAfterClick: string;\n    dialogVisible: boolean;\n  }> {\n    const consoleErrors: string[] = [];\n    const pageErrors: string[] = [];\n    const onConsole = (msg: { type: () => string; text: () => string }) => {\n      if (msg.type() === 'error') consoleErrors.push(msg.text());\n    };\n    const onPageError = (err: Error) => {\n      pageErrors.push(String(err));\n    };\n    this.page.on('console', onConsole);\n    this.page.on('pageerror', onPageError);\n    try {\n      const shiftLink = this.getCreateShiftLink(orderId);\n      await shiftLink.click();\n      await this.page.waitForTimeout(300);\n      const pathnameAfterClick = new URL(this.page.url()).pathname;\n      const dialogVisible = await this.modalDialog.isVisible();\n      // If deployed follow-up CTMQ-110 transitioned the modal in-place to \"New Order\", close back to \"Orders\" view\n      const currentTitle = ((await this.modalTitle.textContent()) || '').trim();\n      if (dialogVisible && currentTitle === ordersData.headings.modal) {\n        await this.modalCloseButton.click();\n        await this.page.waitForFunction(\n          (expected) =>\n            (document.querySelector('#order-form-modal-title')?.textContent || '').trim() === expected,\n          ordersData.longTermOrdersModalView.ordersViewHeading,\n          { timeout: 8000 }\n        );\n      }\n      return { consoleErrors, pageErrors, pathnameAfterClick, dialogVisible };\n    } finally {\n      this.page.off('console', onConsole);\n      this.page.off('pageerror', onPageError);\n    }\n  }",
@@ -9545,8 +9585,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "getModalAriaLabelledBy",
-      "startLine": 2773,
-      "endLine": 2775,
+      "startLine": 2842,
+      "endLine": 2844,
       "signature": "async getModalAriaLabelledBy()",
       "locatorsUsed": [],
       "code": "async getModalAriaLabelledBy(): Promise<string | null> {\n    return this.modalDialog.getAttribute('aria-labelledby');\n  }",
@@ -9559,8 +9599,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "isLocatorKeyboardFocusable",
-      "startLine": 2777,
-      "endLine": 2780,
+      "startLine": 2846,
+      "endLine": 2849,
       "signature": "async isLocatorKeyboardFocusable(locator: Locator)",
       "locatorsUsed": [
         "locator.focus()",
@@ -9576,8 +9616,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "waitForLinkedOrdersViewSettled",
-      "startLine": 2786,
-      "endLine": 2799,
+      "startLine": 2855,
+      "endLine": 2868,
       "signature": "async waitForLinkedOrdersViewSettled()",
       "locatorsUsed": [],
       "code": "async waitForLinkedOrdersViewSettled(): Promise<void> {\n    await this.page.waitForFunction(\n      (expectedHeading) => {\n        const title = (document.querySelector('#order-form-modal-title')?.textContent || '').trim();\n        if (title !== expectedHeading) return false;\n        const dialog = document.querySelector('[role=\"dialog\"]');\n        if (!dialog) return false;\n        const tbodyText = (dialog.querySelector('table tbody')?.textContent || '').trim();\n        return tbodyText.length > 0 && !/^Loading/i.test(tbodyText);\n      },\n      ordersData.longTermOrdersModalView.ordersViewHeading,\n      { timeout: 15000 }\n    );\n  }",
@@ -9590,8 +9630,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "openInModalOrdersViewAndWait",
-      "startLine": 2801,
-      "endLine": 2804,
+      "startLine": 2870,
+      "endLine": 2873,
       "signature": "async openInModalOrdersViewAndWait()",
       "locatorsUsed": [],
       "code": "async openInModalOrdersViewAndWait(): Promise<void> {\n    await this.openInModalOrdersView();\n    await this.waitForLinkedOrdersViewSettled();\n  }",
@@ -9604,8 +9644,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "openLinkedNewShiftModal",
-      "startLine": 2806,
-      "endLine": 2818,
+      "startLine": 2875,
+      "endLine": 2887,
       "signature": "async openLinkedNewShiftModal(ltOrderId: number | string)",
       "locatorsUsed": [],
       "code": "async openLinkedNewShiftModal(ltOrderId: number | string): Promise<void> {\n    await this.getCreateShiftLink(ltOrderId).click();\n    await this.page.waitForFunction(\n      (expectedHeading) => {\n        const title = (document.querySelector('#order-form-modal-title')?.textContent || '').trim();\n        const typeEl = document.querySelector<HTMLSelectElement>('#order-type');\n        const shiftEl = document.querySelector<HTMLSelectElement>('#order-shift');\n        return title === expectedHeading && Boolean(typeEl?.value && shiftEl?.value);\n      },\n      ordersData.headings.modal,\n      { timeout: 15000 }\n    );\n  }",
@@ -9618,8 +9658,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "getLinkedShiftFormSnapshot",
-      "startLine": 2820,
-      "endLine": 2858,
+      "startLine": 2889,
+      "endLine": 2927,
       "signature": "async getLinkedShiftFormSnapshot()",
       "locatorsUsed": [],
       "code": "async getLinkedShiftFormSnapshot(): Promise<LinkedShiftFormSnapshot> {\n    return this.modalDialog.evaluate((dialog) => {\n      const stripChipClose = (text: string) => text.replace(/×\\s*$/, '').trim();\n      const clientEl = dialog.querySelector<HTMLInputElement>('#order-client');\n      const tempEl = dialog.querySelector<HTMLInputElement>('#order-temp');\n      const jobDateEl = dialog.querySelector<HTMLInputElement>('#order-job-date');\n      const shiftEl = dialog.querySelector<HTMLSelectElement>('#order-shift');\n      const startEl = dialog.querySelector<HTMLInputElement>('#order-start-time');\n      const endEl = dialog.querySelector<HTMLInputElement>('#order-end-time');\n      const certEl = dialog.querySelector<HTMLButtonElement>('#order-certification');\n      const specEl = dialog.querySelector<HTMLButtonElement>('#order-specialty');\n      const typeEl = dialog.querySelector<HTMLSelectElement>('#order-type');\n      return {\n        title: (dialog.querySelector('#order-form-modal-title')?.textContent || '').trim(),\n        clientValue: clientEl?.value || '',\n        clientDisabled: Boolean(clientEl?.disabled),\n        tempValue: tempEl?.value || '',\n        tempDisabled: Boolean(tempEl?.disabled),\n        jobDateValue: jobDateEl?.value || '',\n        jobDateMin: jobDateEl?.getAttribute('min') ?? null,\n        jobDateMax: jobDateEl?.getAttribute('max') ?? null,\n        jobDateDisabled: Boolean(jobDateEl?.disabled),\n        shiftValue: shiftEl?.value || '',\n        shiftText: (shiftEl?.selectedOptions?.[0]?.textContent || '').trim(),\n        shiftDisabled: Boolean(shiftEl?.disabled),\n        startTimeValue: startEl?.value || '',\n        startTimeDisabled: Boolean(startEl?.disabled),\n        endTimeValue: endEl?.value || '',\n        endTimeDisabled: Boolean(endEl?.disabled),\n        certificationText: stripChipClose(certEl?.textContent || ''),\n        certificationDisabled: Boolean(certEl?.disabled),\n        specialtyText: stripChipClose(specEl?.textContent || ''),\n        specialtyDisabled: Boolean(specEl?.disabled),\n        orderTypeValue: typeEl?.value || '',\n        orderTypeText: (typeEl?.selectedOptions?.[0]?.textContent || '').trim(),\n        orderTypeDisabled: Boolean(typeEl?.disabled),\n      };\n    });\n  }",
@@ -9632,8 +9672,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "getLinkedOrdersTableSnapshot",
-      "startLine": 2860,
-      "endLine": 2887,
+      "startLine": 2929,
+      "endLine": 2956,
       "signature": "async getLinkedOrdersTableSnapshot()",
       "locatorsUsed": [],
       "code": "async getLinkedOrdersTableSnapshot(): Promise<LinkedOrdersTableSnapshot> {\n    return this.modalDialog.evaluate((dialog) => {\n      const headers = Array.from(dialog.querySelectorAll('table thead th')).map((th) =>\n        (th.textContent || '').trim()\n      );\n      const bodyRows = Array.from(dialog.querySelectorAll('table tbody tr'));\n      if (bodyRows.length === 1 && bodyRows[0].querySelectorAll('td').length === 1) {\n        return {\n          headers,\n          emptyText: (bodyRows[0].textContent || '').trim(),\n          rows: [],\n        };\n      }\n      const rows = bodyRows.map((tr) => {\n        const cells = Array.from(tr.querySelectorAll('td')).map((td) => (td.textContent || '').trim());\n        const badge = tr.querySelector('td:nth-child(2) span');\n        return {\n          orderId: Number(cells[0] || '0'),\n          statusText: (cells[1] || '').trim(),\n          badgeTitle: badge?.getAttribute('title') ?? null,\n          badgeAriaLabel: badge?.getAttribute('aria-label') ?? null,\n          badgeClass: badge?.getAttribute('class') || '',\n          cells,\n        };\n      });\n      return { headers, emptyText: '', rows };\n    });\n  }",
@@ -9646,8 +9686,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "submitLinkedShiftAndCaptureRequestResponse",
-      "startLine": 2889,
-      "endLine": 2914,
+      "startLine": 2958,
+      "endLine": 2983,
       "signature": "async submitLinkedShiftAndCaptureRequestResponse(action: OrderSaveAction)",
       "locatorsUsed": [],
       "code": "async submitLinkedShiftAndCaptureRequestResponse(\n    action: OrderSaveAction\n  ): Promise<{ status: number; requestBody: any; responseBody: any }> {\n    const [response] = await Promise.all([\n      this.page.waitForResponse(\n        (res) => res.url().includes('/api/orders') && res.request().method() === 'POST'\n      ),\n      this.getToolbarButton(action).click(),\n    ]);\n    let requestBody: any = null;\n    try {\n      requestBody = JSON.parse(response.request().postData() || '{}');\n    } catch {\n      requestBody = null;\n    }\n    let responseBody: any = null;\n    try {\n      responseBody = await response.json();\n    } catch {\n      responseBody = await response.text();\n    }\n    if (action === 'Save & Done' && response.status() >= 200 && response.status() < 300) {\n      await this.waitForLinkedOrdersViewSettled();\n    }\n    return { status: response.status(), requestBody, responseBody };\n  }",
@@ -9660,8 +9700,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "closeSubModalBackToOrdersView",
-      "startLine": 2916,
-      "endLine": 2919,
+      "startLine": 2985,
+      "endLine": 2988,
       "signature": "async closeSubModalBackToOrdersView()",
       "locatorsUsed": [],
       "code": "async closeSubModalBackToOrdersView(): Promise<void> {\n    await this.modalCloseButton.click();\n    await this.waitForLinkedOrdersViewSettled();\n  }",
@@ -9674,8 +9714,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "openLinkedShiftEditModalById",
-      "startLine": 2921,
-      "endLine": 2938,
+      "startLine": 2990,
+      "endLine": 3007,
       "signature": "async openLinkedShiftEditModalById(shiftOrderId: number | string)",
       "locatorsUsed": [
         "this.modalDialog\n      .locator('table tbody tr td:first-child')\n      .getByRole('button', { name: String(shiftOrderId), exact: true })\n      .first()",
@@ -9692,8 +9732,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "getModalFeedbackText",
-      "startLine": 2940,
-      "endLine": 2945,
+      "startLine": 3009,
+      "endLine": 3014,
       "signature": "async getModalFeedbackText()",
       "locatorsUsed": [],
       "code": "async getModalFeedbackText(): Promise<string> {\n    return this.modalDialog.evaluate((dialog) => {\n      const el = dialog.querySelector('[role=\"status\"], [role=\"alert\"]');\n      return (el?.textContent || '').trim();\n    });\n  }",
@@ -9706,8 +9746,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "getOrderViaApi",
-      "startLine": 2947,
-      "endLine": 2949,
+      "startLine": 3016,
+      "endLine": 3018,
       "signature": "async getOrderViaApi(orderId: number | string)",
       "locatorsUsed": [],
       "code": "async getOrderViaApi(orderId: number | string): Promise<{ status: number; data: any }> {\n    return this.apiJson('GET', `/api/orders/${orderId}`);\n  }",
@@ -9720,8 +9760,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "listOrdersByLongTermOrderIdUnauthenticatedStatus",
-      "startLine": 2951,
-      "endLine": 2958,
+      "startLine": 3020,
+      "endLine": 3027,
       "signature": "async listOrdersByLongTermOrderIdUnauthenticatedStatus(ltOrderId: number | string)",
       "locatorsUsed": [],
       "code": "async listOrdersByLongTermOrderIdUnauthenticatedStatus(\n    ltOrderId: number | string\n  ): Promise<number> {\n    const res = await fetch(`${getStagingOrigin()}/api/orders?longTermOrderId=${ltOrderId}`, {\n      method: 'GET',\n    });\n    return res.status;\n  }",
@@ -9734,8 +9774,8 @@
       "kind": "method",
       "parent": "OrdersPage",
       "name": "getLinkedShiftDbSchemaAudit",
-      "startLine": 2960,
-      "endLine": 3002,
+      "startLine": 3029,
+      "endLine": 3071,
       "signature": "async getLinkedShiftDbSchemaAudit()",
       "locatorsUsed": [],
       "code": "async getLinkedShiftDbSchemaAudit(): Promise<LinkedShiftDbSchemaAudit> {\n    const col = await queryOne<{\n      column_name: string;\n      data_type: string;\n      is_nullable: string;\n    }>(\n      `SELECT column_name, data_type, is_nullable\n       FROM information_schema.columns\n       WHERE table_schema = 'public' AND table_name = 'orders' AND column_name = 'long_term_order_id'`\n    );\n    const fk = await queryOne<{\n      constraint_name: string;\n      delete_rule: string;\n      foreign_table: string;\n      foreign_column: string;\n    }>(\n      `SELECT tc.constraint_name, rc.delete_rule, ccu.table_name AS foreign_table, ccu.column_name AS foreign_column\n       FROM information_schema.table_constraints tc\n       JOIN information_schema.referential_constraints rc ON tc.constraint_name = rc.constraint_name\n       JOIN information_schema.constraint_column_usage ccu ON ccu.constraint_name = tc.constraint_name\n       WHERE tc.table_schema = 'public'\n         AND tc.table_name = 'orders'\n         AND tc.constraint_type = 'FOREIGN KEY'\n         AND ccu.table_name = 'long_term_orders'`\n    );\n    const idxRows = await queryDb<{ indexname: string }>(\n      `SELECT indexname\n       FROM pg_indexes\n       WHERE schemaname = 'public'\n         AND tablename = 'orders'\n         AND indexname ILIKE '%long_term_order_id%'`\n    );\n    return {\n      columnName: col?.column_name || '',\n      dataType: col?.data_type || '',\n      isNullable: col?.is_nullable || '',\n      fkConstraintName: fk?.constraint_name || '',\n      fkDeleteRule: fk?.delete_rule || '',\n      fkForeignTable: fk?.foreign_table || '',\n      fkForeignColumn: fk?.foreign_column || '',\n      indexNames: idxRows.map((r) => r.indexname),\n    };\n  }",
@@ -18105,15 +18145,15 @@
       "parent": "CTMQ-87 - Long Term New Long Term Order Popup Modal & Create Functionality",
       "name": "TC-05 - Verify Save & New, Save & Clone (+ adjusted clone save), and Reset Form state transitions",
       "startLine": 288,
-      "endLine": 384,
+      "endLine": 387,
       "fixtures": [
         "authenticatedLongTermPage",
         "cleanup"
       ],
       "locatorsUsed": [],
-      "code": "test('TC-05 - Verify Save & New, Save & Clone (+ adjusted clone save), and Reset Form state transitions', async ({\n    authenticatedLongTermPage,\n    cleanup,\n  }) => {\n    cleanup.trackCreated('longTermOrder');\n    const seed = await authenticatedLongTermPage.seedTestMasterDataViaApi(\n      ordersData.generateRunTag('LTRapid'),\n      cleanup,\n      { seedAltLongTermType: true }\n    );\n\n    await authenticatedLongTermPage.openNewLongTermOrderModal();\n\n    // 1. Save & New: persists, shows in-modal success, keeps modal open & resets to defaults (including isDefault LongTerm Type)\n    await authenticatedLongTermPage.fillLongTermOrderForm({\n      clientSearchTerm: seed.activeClientName,\n      clientFullName: seed.activeClientName,\n      tempSearchTerm: seed.activeTempFirstName,\n      tempFullName: seed.activeTempFirstName,\n      startDate: ordersData.longTermSampleDates.saveNewStart,\n      endDate: ordersData.longTermSampleDates.saveNewEnd,\n      orderTypeLabel: seed.longTermOrderTypeName,\n      shiftLabel: seed.shiftName,\n      certification: seed.baseCertName,\n      specialty: seed.baseSpecName,\n    });\n    const saveNewResult = await authenticatedLongTermPage.submitLongTermOrderAndCaptureResponse('Save & New');\n    expect(saveNewResult.status).toBe(201);\n    cleanup.trackLongTermOrder(saveNewResult.body?.id);\n\n    await expect(authenticatedLongTermPage.modalDialog).toBeVisible();\n    await expect(authenticatedLongTermPage.modalFeedbackBanner).toContainText(\n      ordersData.messages.longTermCreatedSaveNew\n    );\n    await expect(authenticatedLongTermPage.clientInput).toHaveValue('');\n    await expect(authenticatedLongTermPage.tempInput).toHaveValue('');\n    await expect(authenticatedLongTermPage.startDateInput).toHaveValue('');\n    await expect(authenticatedLongTermPage.endDateInput).toHaveValue('');\n    expect(await authenticatedLongTermPage.getSelectedOrderTypeText()).toBe(seed.defaultLongTermOrderTypeName);\n\n    // 2. Save & Clone: persists, shows in-modal success, keeps modal open with all entered values pre-filled\n    await authenticatedLongTermPage.fillLongTermOrderForm({\n      clientSearchTerm: seed.activeClientName,\n      clientFullName: seed.activeClientName,\n      tempSearchTerm: seed.activeTempFirstName,\n      tempFullName: seed.activeTempFirstName,\n      startDate: ordersData.longTermSampleDates.cloneStart,\n      endDate: ordersData.longTermSampleDates.cloneEnd,\n      orderTypeLabel: seed.longTermOrderTypeName,\n      shiftLabel: seed.shiftName,\n      certification: seed.baseCertName,\n      specialty: seed.baseSpecName,\n    });\n    const cloneFirstResult = await authenticatedLongTermPage.submitLongTermOrderAndCaptureResponse('Save & Clone');\n    expect(cloneFirstResult.status).toBe(201);\n    cleanup.trackLongTermOrder(cloneFirstResult.body?.id);\n\n    await expect(authenticatedLongTermPage.modalDialog).toBeVisible();\n    await expect(authenticatedLongTermPage.modalFeedbackBanner).toContainText(\n      ordersData.messages.longTermCreatedSaveClone\n    );\n    await expect(authenticatedLongTermPage.clientInput).toHaveValue(seed.activeClientName);\n    await expect(authenticatedLongTermPage.tempInput).toHaveValue(seed.activeTempFullName);\n    await expect(authenticatedLongTermPage.startDateInput).toHaveValue(ordersData.longTermSampleDates.cloneStart);\n    await expect(authenticatedLongTermPage.endDateInput).toHaveValue(ordersData.longTermSampleDates.cloneEnd);\n    await expect(authenticatedLongTermPage.certificationTrigger).toContainText(seed.baseCertName);\n    await expect(authenticatedLongTermPage.specialtyTrigger).toContainText(seed.baseSpecName);\n    expect(await authenticatedLongTermPage.getSelectedOrderTypeText()).toBe(seed.longTermOrderTypeName);\n\n    // Tweak End Date and Save & Done to persist a distinct 2nd Long Term Order\n    await authenticatedLongTermPage.endDateInput.fill(ordersData.longTermSampleDates.cloneAdjustedEnd);\n    const cloneSecondResult = await authenticatedLongTermPage.submitLongTermOrderAndCaptureResponse('Save & Done');\n    expect(cloneSecondResult.status).toBe(201);\n    cleanup.trackLongTermOrder(cloneSecondResult.body?.id);\n    expect(cloneSecondResult.body.id).not.toBe(cloneFirstResult.body.id);\n    await expect(authenticatedLongTermPage.modalDialog).toBeHidden();\n\n    // 3. Reset Form: clears fields, errors & restores default LongTerm Type with 0 POSTs\n    await authenticatedLongTermPage.openNewLongTermOrderModal();\n    await authenticatedLongTermPage.clickSaveAction('Save & Done');\n    await expect(authenticatedLongTermPage.modalFeedbackBanner).toContainText(\n      ordersData.messages.emptySubmitAlert\n    );\n    await authenticatedLongTermPage.startDateInput.fill(ordersData.longTermSampleDates.filledStart);\n    await authenticatedLongTermPage.endDateInput.fill(ordersData.longTermSampleDates.filledEnd);\n    await authenticatedLongTermPage.selectOrderTypeByLabel(seed.longTermOrderTypeName);\n\n    const resetPosts = await authenticatedLongTermPage.countLongTermOrderPostsDuring(async () => {\n      await authenticatedLongTermPage.clickResetForm();\n    });\n    expect(resetPosts).toBe(0);\n    await expect(authenticatedLongTermPage.modalDialog).toBeVisible();\n    await expect(authenticatedLongTermPage.startDateInput).toHaveValue('');\n    await expect(authenticatedLongTermPage.endDateInput).toHaveValue('');\n    await expect(authenticatedLongTermPage.modalFeedbackBanner).toBeHidden();\n    expect(await authenticatedLongTermPage.getSelectedOrderTypeText()).toBe(seed.defaultLongTermOrderTypeName);\n  })",
+      "code": "test('TC-05 - Verify Save & New, Save & Clone (+ adjusted clone save), and Reset Form state transitions', async ({\n    authenticatedLongTermPage,\n    cleanup,\n  }) => {\n    cleanup.trackCreated('longTermOrder');\n    const seed = await authenticatedLongTermPage.seedTestMasterDataViaApi(\n      ordersData.generateRunTag('LTRapid'),\n      cleanup,\n      { seedAltLongTermType: true }\n    );\n\n    await authenticatedLongTermPage.openNewLongTermOrderModal();\n\n    // 1. Save & New: persists, shows in-modal success, keeps modal open & resets to defaults (including isDefault LongTerm Type)\n    await authenticatedLongTermPage.fillLongTermOrderForm({\n      clientSearchTerm: seed.activeClientName,\n      clientFullName: seed.activeClientName,\n      tempSearchTerm: seed.activeTempFirstName,\n      tempFullName: seed.activeTempFirstName,\n      startDate: ordersData.longTermSampleDates.saveNewStart,\n      endDate: ordersData.longTermSampleDates.saveNewEnd,\n      orderTypeLabel: seed.longTermOrderTypeName,\n      shiftLabel: seed.shiftName,\n      certification: seed.baseCertName,\n      specialty: seed.baseSpecName,\n    });\n    const saveNewResult = await authenticatedLongTermPage.submitLongTermOrderAndCaptureResponse('Save & New');\n    expect(saveNewResult.status).toBe(201);\n    cleanup.trackLongTermOrder(saveNewResult.body?.id);\n    authenticatedLongTermPage.registerLongTermOrderResetToDefaultsOnCleanup(cleanup, saveNewResult.body?.id, seed);\n\n    await expect(authenticatedLongTermPage.modalDialog).toBeVisible();\n    await expect(authenticatedLongTermPage.modalFeedbackBanner).toContainText(\n      ordersData.messages.longTermCreatedSaveNew\n    );\n    await expect(authenticatedLongTermPage.clientInput).toHaveValue('');\n    await expect(authenticatedLongTermPage.tempInput).toHaveValue('');\n    await expect(authenticatedLongTermPage.startDateInput).toHaveValue('');\n    await expect(authenticatedLongTermPage.endDateInput).toHaveValue('');\n    expect(await authenticatedLongTermPage.getSelectedOrderTypeText()).toBe(seed.defaultLongTermOrderTypeName);\n\n    // 2. Save & Clone: persists, shows in-modal success, keeps modal open with all entered values pre-filled\n    await authenticatedLongTermPage.fillLongTermOrderForm({\n      clientSearchTerm: seed.activeClientName,\n      clientFullName: seed.activeClientName,\n      tempSearchTerm: seed.activeTempFirstName,\n      tempFullName: seed.activeTempFirstName,\n      startDate: ordersData.longTermSampleDates.cloneStart,\n      endDate: ordersData.longTermSampleDates.cloneEnd,\n      orderTypeLabel: seed.longTermOrderTypeName,\n      shiftLabel: seed.shiftName,\n      certification: seed.baseCertName,\n      specialty: seed.baseSpecName,\n    });\n    const cloneFirstResult = await authenticatedLongTermPage.submitLongTermOrderAndCaptureResponse('Save & Clone');\n    expect(cloneFirstResult.status).toBe(201);\n    cleanup.trackLongTermOrder(cloneFirstResult.body?.id);\n    authenticatedLongTermPage.registerLongTermOrderResetToDefaultsOnCleanup(cleanup, cloneFirstResult.body?.id, seed);\n\n    await expect(authenticatedLongTermPage.modalDialog).toBeVisible();\n    await expect(authenticatedLongTermPage.modalFeedbackBanner).toContainText(\n      ordersData.messages.longTermCreatedSaveClone\n    );\n    await expect(authenticatedLongTermPage.clientInput).toHaveValue(seed.activeClientName);\n    await expect(authenticatedLongTermPage.tempInput).toHaveValue(seed.activeTempFullName);\n    await expect(authenticatedLongTermPage.startDateInput).toHaveValue(ordersData.longTermSampleDates.cloneStart);\n    await expect(authenticatedLongTermPage.endDateInput).toHaveValue(ordersData.longTermSampleDates.cloneEnd);\n    await expect(authenticatedLongTermPage.certificationTrigger).toContainText(seed.baseCertName);\n    await expect(authenticatedLongTermPage.specialtyTrigger).toContainText(seed.baseSpecName);\n    expect(await authenticatedLongTermPage.getSelectedOrderTypeText()).toBe(seed.longTermOrderTypeName);\n\n    // Tweak End Date and Save & Done to persist a distinct 2nd Long Term Order\n    await authenticatedLongTermPage.endDateInput.fill(ordersData.longTermSampleDates.cloneAdjustedEnd);\n    const cloneSecondResult = await authenticatedLongTermPage.submitLongTermOrderAndCaptureResponse('Save & Done');\n    expect(cloneSecondResult.status).toBe(201);\n    cleanup.trackLongTermOrder(cloneSecondResult.body?.id);\n    authenticatedLongTermPage.registerLongTermOrderResetToDefaultsOnCleanup(cleanup, cloneSecondResult.body?.id, seed);\n    expect(cloneSecondResult.body.id).not.toBe(cloneFirstResult.body.id);\n    await expect(authenticatedLongTermPage.modalDialog).toBeHidden();\n\n    // 3. Reset Form: clears fields, errors & restores default LongTerm Type with 0 POSTs\n    await authenticatedLongTermPage.openNewLongTermOrderModal();\n    await authenticatedLongTermPage.clickSaveAction('Save & Done');\n    await expect(authenticatedLongTermPage.modalFeedbackBanner).toContainText(\n      ordersData.messages.emptySubmitAlert\n    );\n    await authenticatedLongTermPage.startDateInput.fill(ordersData.longTermSampleDates.filledStart);\n    await authenticatedLongTermPage.endDateInput.fill(ordersData.longTermSampleDates.filledEnd);\n    await authenticatedLongTermPage.selectOrderTypeByLabel(seed.longTermOrderTypeName);\n\n    const resetPosts = await authenticatedLongTermPage.countLongTermOrderPostsDuring(async () => {\n      await authenticatedLongTermPage.clickResetForm();\n    });\n    expect(resetPosts).toBe(0);\n    await expect(authenticatedLongTermPage.modalDialog).toBeVisible();\n    await expect(authenticatedLongTermPage.startDateInput).toHaveValue('');\n    await expect(authenticatedLongTermPage.endDateInput).toHaveValue('');\n    await expect(authenticatedLongTermPage.modalFeedbackBanner).toBeHidden();\n    expect(await authenticatedLongTermPage.getSelectedOrderTypeText()).toBe(seed.defaultLongTermOrderTypeName);\n  })",
       "corpus": "code",
-      "contentHash": "80099f30a1cc2f99"
+      "contentHash": "5c084952b9e563b5"
     },
     {
       "id": "tests/long-term-orders/longTermNewModal.spec.ts#TC-07_-_Verify_POST__api_long-term-orders_401_auth",
@@ -18121,8 +18161,8 @@
       "kind": "test",
       "parent": "CTMQ-87 - Long Term New Long Term Order Popup Modal & Create Functionality",
       "name": "TC-07 - Verify POST /api/long-term-orders 401 auth guard, 400 validation matrix & additive DB schema integrity",
-      "startLine": 386,
-      "endLine": 439,
+      "startLine": 389,
+      "endLine": 442,
       "fixtures": [
         "authenticatedLongTermPage",
         "cleanup"
@@ -18529,15 +18569,15 @@
       "parent": "CTMQ-86 - Orders New Order Popup Modal & Create Order Functionality",
       "name": "TC-06/TC-07 - Verify Save & New resets to defaults and Save & Clone retains values for rapid second order",
       "startLine": 264,
-      "endLine": 342,
+      "endLine": 345,
       "fixtures": [
         "authenticatedOrdersPage",
         "cleanup"
       ],
       "locatorsUsed": [],
-      "code": "test('TC-06/TC-07 - Verify Save & New resets to defaults and Save & Clone retains values for rapid second order', async ({\n    authenticatedOrdersPage,\n    cleanup,\n  }) => {\n    cleanup.trackCreated('order');\n    const seed = await authenticatedOrdersPage.seedTestMasterDataViaApi(\n      ordersData.generateRunTag('Rapid'),\n      cleanup,\n      { seedAltPerDiemType: true }\n    );\n    await authenticatedOrdersPage.openNewOrderModal();\n\n    // 1. Save & New (using non-default Order Type to prove isDefault restoration)\n    await authenticatedOrdersPage.fillOrderForm({\n      clientSearchTerm: seed.activeClientName,\n      clientFullName: seed.activeClientName,\n      tempSearchTerm: seed.activeTempFirstName,\n      tempFullName: seed.activeTempFirstName,\n      jobDate: ordersData.sampleDates.saveAndNew,\n      orderTypeLabel: seed.altOrderTypeName,\n      shiftLabel: seed.shiftName,\n      certification: seed.baseCertName,\n      specialty: seed.baseSpecName,\n    });\n    const saveNewResult = await authenticatedOrdersPage.submitAndCaptureOrderResponse('Save & New');\n    expect(saveNewResult.status).toBe(201);\n    cleanup.trackOrder(saveNewResult.body?.id);\n\n    await expect(authenticatedOrdersPage.modalDialog).toBeVisible();\n    await expect(authenticatedOrdersPage.modalFeedbackBanner).toContainText(\n      ordersData.messages.createdSaveNew\n    );\n    await expect(authenticatedOrdersPage.clientInput).toHaveValue('');\n    await expect(authenticatedOrdersPage.tempInput).toHaveValue('');\n    await expect(authenticatedOrdersPage.jobDateInput).toHaveValue('');\n    await expect(authenticatedOrdersPage.shiftSelect).toHaveValue('');\n    await expect(authenticatedOrdersPage.specialtyTrigger).toBeDisabled();\n    expect(await authenticatedOrdersPage.getSelectedOrderTypeText()).toBe(seed.defaultOrderTypeName);\n\n    // 2. Save & Clone (retains all entered fields including non-default Order Type, allows editing & saving clone)\n    await authenticatedOrdersPage.fillOrderForm({\n      clientSearchTerm: seed.activeClientName,\n      clientFullName: seed.activeClientName,\n      tempSearchTerm: seed.activeTempFirstName,\n      tempFullName: seed.activeTempFirstName,\n      jobDate: ordersData.sampleDates.saveAndCloneInitial,\n      orderTypeLabel: seed.altOrderTypeName,\n      shiftLabel: seed.shiftName,\n      certification: seed.baseCertName,\n      specialty: seed.baseSpecName,\n    });\n    const clone1Result = await authenticatedOrdersPage.submitAndCaptureOrderResponse('Save & Clone');\n    expect(clone1Result.status).toBe(201);\n    cleanup.trackOrder(clone1Result.body?.id);\n\n    await expect(authenticatedOrdersPage.modalDialog).toBeVisible();\n    await expect(authenticatedOrdersPage.modalFeedbackBanner).toContainText(\n      ordersData.messages.createdSaveClone\n    );\n    await expect(authenticatedOrdersPage.clientInput).toHaveValue(seed.activeClientName);\n    await expect(authenticatedOrdersPage.tempInput).toHaveValue(seed.activeTempFullName);\n    await expect(authenticatedOrdersPage.jobDateInput).toHaveValue(\n      ordersData.sampleDates.saveAndCloneInitial\n    );\n    await expect(authenticatedOrdersPage.startTimeInput).toHaveValue(seed.shiftStart24h);\n    await expect(authenticatedOrdersPage.endTimeInput).toHaveValue(seed.shiftEnd24h);\n    await expect(authenticatedOrdersPage.certificationTrigger).toContainText(seed.baseCertName);\n    await expect(authenticatedOrdersPage.specialtyTrigger).toContainText(seed.baseSpecName);\n    expect(await authenticatedOrdersPage.getSelectedOrderTypeText()).toBe(seed.altOrderTypeName);\n\n    // Adjust Job Date and save 2nd distinct cloned order\n    await authenticatedOrdersPage.fillJobDate(ordersData.sampleDates.saveAndCloneModified);\n    const clone2Result = await authenticatedOrdersPage.submitAndCaptureOrderResponse('Save & Done');\n    expect(clone2Result.status).toBe(201);\n    cleanup.trackOrder(clone2Result.body?.id);\n    expect(clone2Result.body.id).not.toBe(clone1Result.body.id);\n    expect(clone2Result.body.jobDate).toBe(ordersData.sampleDates.saveAndCloneModified);\n    await expect(authenticatedOrdersPage.modalDialog).toBeHidden();\n  })",
+      "code": "test('TC-06/TC-07 - Verify Save & New resets to defaults and Save & Clone retains values for rapid second order', async ({\n    authenticatedOrdersPage,\n    cleanup,\n  }) => {\n    cleanup.trackCreated('order');\n    const seed = await authenticatedOrdersPage.seedTestMasterDataViaApi(\n      ordersData.generateRunTag('Rapid'),\n      cleanup,\n      { seedAltPerDiemType: true }\n    );\n    await authenticatedOrdersPage.openNewOrderModal();\n\n    // 1. Save & New (using non-default Order Type to prove isDefault restoration)\n    await authenticatedOrdersPage.fillOrderForm({\n      clientSearchTerm: seed.activeClientName,\n      clientFullName: seed.activeClientName,\n      tempSearchTerm: seed.activeTempFirstName,\n      tempFullName: seed.activeTempFirstName,\n      jobDate: ordersData.sampleDates.saveAndNew,\n      orderTypeLabel: seed.altOrderTypeName,\n      shiftLabel: seed.shiftName,\n      certification: seed.baseCertName,\n      specialty: seed.baseSpecName,\n    });\n    const saveNewResult = await authenticatedOrdersPage.submitAndCaptureOrderResponse('Save & New');\n    expect(saveNewResult.status).toBe(201);\n    cleanup.trackOrder(saveNewResult.body?.id);\n    authenticatedOrdersPage.registerOrderResetToDefaultsOnCleanup(cleanup, saveNewResult.body?.id, seed);\n\n    await expect(authenticatedOrdersPage.modalDialog).toBeVisible();\n    await expect(authenticatedOrdersPage.modalFeedbackBanner).toContainText(\n      ordersData.messages.createdSaveNew\n    );\n    await expect(authenticatedOrdersPage.clientInput).toHaveValue('');\n    await expect(authenticatedOrdersPage.tempInput).toHaveValue('');\n    await expect(authenticatedOrdersPage.jobDateInput).toHaveValue('');\n    await expect(authenticatedOrdersPage.shiftSelect).toHaveValue('');\n    await expect(authenticatedOrdersPage.specialtyTrigger).toBeDisabled();\n    expect(await authenticatedOrdersPage.getSelectedOrderTypeText()).toBe(seed.defaultOrderTypeName);\n\n    // 2. Save & Clone (retains all entered fields including non-default Order Type, allows editing & saving clone)\n    await authenticatedOrdersPage.fillOrderForm({\n      clientSearchTerm: seed.activeClientName,\n      clientFullName: seed.activeClientName,\n      tempSearchTerm: seed.activeTempFirstName,\n      tempFullName: seed.activeTempFirstName,\n      jobDate: ordersData.sampleDates.saveAndCloneInitial,\n      orderTypeLabel: seed.altOrderTypeName,\n      shiftLabel: seed.shiftName,\n      certification: seed.baseCertName,\n      specialty: seed.baseSpecName,\n    });\n    const clone1Result = await authenticatedOrdersPage.submitAndCaptureOrderResponse('Save & Clone');\n    expect(clone1Result.status).toBe(201);\n    cleanup.trackOrder(clone1Result.body?.id);\n    authenticatedOrdersPage.registerOrderResetToDefaultsOnCleanup(cleanup, clone1Result.body?.id, seed);\n\n    await expect(authenticatedOrdersPage.modalDialog).toBeVisible();\n    await expect(authenticatedOrdersPage.modalFeedbackBanner).toContainText(\n      ordersData.messages.createdSaveClone\n    );\n    await expect(authenticatedOrdersPage.clientInput).toHaveValue(seed.activeClientName);\n    await expect(authenticatedOrdersPage.tempInput).toHaveValue(seed.activeTempFullName);\n    await expect(authenticatedOrdersPage.jobDateInput).toHaveValue(\n      ordersData.sampleDates.saveAndCloneInitial\n    );\n    await expect(authenticatedOrdersPage.startTimeInput).toHaveValue(seed.shiftStart24h);\n    await expect(authenticatedOrdersPage.endTimeInput).toHaveValue(seed.shiftEnd24h);\n    await expect(authenticatedOrdersPage.certificationTrigger).toContainText(seed.baseCertName);\n    await expect(authenticatedOrdersPage.specialtyTrigger).toContainText(seed.baseSpecName);\n    expect(await authenticatedOrdersPage.getSelectedOrderTypeText()).toBe(seed.altOrderTypeName);\n\n    // Adjust Job Date and save 2nd distinct cloned order\n    await authenticatedOrdersPage.fillJobDate(ordersData.sampleDates.saveAndCloneModified);\n    const clone2Result = await authenticatedOrdersPage.submitAndCaptureOrderResponse('Save & Done');\n    expect(clone2Result.status).toBe(201);\n    cleanup.trackOrder(clone2Result.body?.id);\n    authenticatedOrdersPage.registerOrderResetToDefaultsOnCleanup(cleanup, clone2Result.body?.id, seed);\n    expect(clone2Result.body.id).not.toBe(clone1Result.body.id);\n    expect(clone2Result.body.jobDate).toBe(ordersData.sampleDates.saveAndCloneModified);\n    await expect(authenticatedOrdersPage.modalDialog).toBeHidden();\n  })",
       "corpus": "code",
-      "contentHash": "b7ce1eea51b5b950"
+      "contentHash": "aa3ad0072826fa20"
     },
     {
       "id": "tests/orders/ordersNewModal.spec.ts#TC-10_-_Verify_POST__api_orders_401_auth_guard__40",
@@ -18545,8 +18585,8 @@
       "kind": "test",
       "parent": "CTMQ-86 - Orders New Order Popup Modal & Create Order Functionality",
       "name": "TC-10 - Verify POST /api/orders 401 auth guard, 400 validation matrix (loop-driven) & active-only API filters",
-      "startLine": 344,
-      "endLine": 395,
+      "startLine": 347,
+      "endLine": 398,
       "fixtures": [
         "authenticatedOrdersPage",
         "cleanup"
@@ -22459,18 +22499,46 @@
       "contentHash": "424f837a4f259e81"
     },
     {
+      "id": "test-data/defaultEntities.ts#protectedBaselineIds",
+      "file": "test-data/defaultEntities.ts",
+      "kind": "data",
+      "parent": "const",
+      "name": "protectedBaselineIds",
+      "startLine": 65,
+      "endLine": 71,
+      "properties": [],
+      "signature": "const protectedBaselineIds ()",
+      "code": "export const protectedBaselineIds: Readonly<Record<ProtectedLookupEntity, readonly string[]>> = {\n  certification: ['1'], // RN\n  specialty: ['1'], // ER\n  shift: ['1'], // 8D\n  orderType: ['1', '2'], // Per Diem (#1), Travel (#2)\n  statusOption: ['1', '2', '3', '4'], // Client Active/Inactive (#1,#2), Temp Active/Inactive (#3,#4)\n} as const;",
+      "corpus": "code",
+      "contentHash": "2395e8c7d87c0e96"
+    },
+    {
       "id": "test-data/defaultEntities.ts#normalized",
       "file": "test-data/defaultEntities.ts",
       "kind": "data",
       "parent": "const",
       "name": "normalized",
-      "startLine": 65,
-      "endLine": 65,
+      "startLine": 77,
+      "endLine": 77,
       "properties": [],
       "signature": "const normalized ()",
       "code": "const normalized = name.trim().toLowerCase();",
       "corpus": "code",
       "contentHash": "593fd1926c18afab"
+    },
+    {
+      "id": "test-data/defaultEntities.ts#ids",
+      "file": "test-data/defaultEntities.ts",
+      "kind": "data",
+      "parent": "const",
+      "name": "ids",
+      "startLine": 85,
+      "endLine": 85,
+      "properties": [],
+      "signature": "const ids ()",
+      "code": "const ids = (protectedBaselineIds as Record<string, readonly string[] | undefined>)[entity];",
+      "corpus": "code",
+      "contentHash": "c8ecc1483f476c2b"
     },
     {
       "id": "test-data/deleteConfirmationData.ts#deleteConfirmationData",
@@ -24316,11 +24384,12 @@
       "kind": "util",
       "parent": "testCleanup",
       "name": "TestCleanup",
-      "startLine": 59,
-      "endLine": 272,
+      "startLine": 64,
+      "endLine": 326,
       "properties": [
         "page",
         "tracked",
+        "preTeardownHooks",
         "registeredEntities",
         "registeredRoutes",
         "routeSetupPromises"
@@ -24328,94 +24397,114 @@
       "locatorsDefined": [],
       "methodsSummary": [
         {
+          "name": "registerPreTeardown",
+          "signature": "registerPreTeardown(hook: () => Promise<void>)",
+          "startLine": 82,
+          "endLine": 84
+        },
+        {
           "name": "track",
           "signature": "track(entity: CleanupEntity, id: number | string | null | undefined)",
-          "startLine": 73,
-          "endLine": 85
+          "startLine": 90,
+          "endLine": 108
         },
         {
           "name": "untrack",
           "signature": "untrack(entity: CleanupEntity, id: number | string)",
-          "startLine": 90,
-          "endLine": 98
+          "startLine": 113,
+          "endLine": 121
         },
         {
           "name": "trackOrder",
           "signature": "trackOrder(id: number | string | null | undefined)",
-          "startLine": 100,
-          "endLine": 102
+          "startLine": 123,
+          "endLine": 125
         },
         {
           "name": "trackLongTermOrder",
           "signature": "trackLongTermOrder(id: number | string | null | undefined)",
-          "startLine": 104,
-          "endLine": 106
+          "startLine": 127,
+          "endLine": 129
         },
         {
           "name": "trackTemp",
           "signature": "trackTemp(id: number | string | null | undefined)",
-          "startLine": 108,
-          "endLine": 110
+          "startLine": 131,
+          "endLine": 133
         },
         {
           "name": "trackClient",
           "signature": "trackClient(id: number | string | null | undefined)",
-          "startLine": 112,
-          "endLine": 114
+          "startLine": 135,
+          "endLine": 137
         },
         {
           "name": "trackUser",
           "signature": "trackUser(id: number | string | null | undefined)",
-          "startLine": 116,
-          "endLine": 118
+          "startLine": 139,
+          "endLine": 141
         },
         {
           "name": "trackCertification",
           "signature": "trackCertification(id: number | string | null | undefined)",
-          "startLine": 120,
-          "endLine": 122
+          "startLine": 143,
+          "endLine": 145
         },
         {
           "name": "trackSpecialty",
           "signature": "trackSpecialty(id: number | string | null | undefined)",
-          "startLine": 124,
-          "endLine": 126
+          "startLine": 147,
+          "endLine": 149
         },
         {
           "name": "trackShift",
           "signature": "trackShift(id: number | string | null | undefined)",
-          "startLine": 128,
-          "endLine": 130
+          "startLine": 151,
+          "endLine": 153
         },
         {
           "name": "trackOrderType",
           "signature": "trackOrderType(id: number | string | null | undefined)",
-          "startLine": 132,
-          "endLine": 134
+          "startLine": 155,
+          "endLine": 157
         },
         {
           "name": "trackStatusOption",
           "signature": "trackStatusOption(id: number | string | null | undefined)",
-          "startLine": 136,
-          "endLine": 138
+          "startLine": 159,
+          "endLine": 161
         },
         {
           "name": "trackCreated",
           "signature": "trackCreated(...entities: CleanupEntity[])",
-          "startLine": 145,
-          "endLine": 203
+          "startLine": 168,
+          "endLine": 238
         },
         {
           "name": "teardown",
           "signature": "async teardown()",
-          "startLine": 209,
-          "endLine": 271
+          "startLine": 244,
+          "endLine": 325
         }
       ],
       "signature": "class TestCleanup",
-      "code": "export class TestCleanup {\n  private readonly page: Page;\n  private readonly tracked: TrackedRecord[] = [];\n  private readonly registeredEntities = new Set<CleanupEntity>();\n  private readonly registeredRoutes: RegisteredRoute[] = [];\n  private readonly routeSetupPromises: Promise<void>[] = [];\n\n  constructor(page: Page) {\n    this.page = page;\n  }\n\n  /**\n   * Explicitly track a created entity ID ...",
+      "code": "export class TestCleanup {\n  private readonly page: Page;\n  private readonly tracked: TrackedRecord[] = [];\n  private readonly preTeardownHooks: Array<() => Promise<void>> = [];\n  private readonly registeredEntities = new Set<CleanupEntity>();\n  private readonly registeredRoutes: RegisteredRoute[] = [];\n  private readonly routeSetupPromises: Promise<void>[] = [];\n\n  constructor(page: Page) {\n    t...",
       "corpus": "code",
-      "contentHash": "822d62ade27e1d03"
+      "contentHash": "546e6168d88c3039"
+    },
+    {
+      "id": "utils/testCleanup.ts#TestCleanup.registerPreTeardown",
+      "file": "utils/testCleanup.ts",
+      "kind": "method",
+      "parent": "TestCleanup",
+      "name": "registerPreTeardown",
+      "startLine": 82,
+      "endLine": 84,
+      "signature": "registerPreTeardown(hook: () => Promise<void>)",
+      "locatorsUsed": [],
+      "code": "registerPreTeardown(hook: () => Promise<void>): void {\n    this.preTeardownHooks.push(hook);\n  }",
+      "corpus": "code",
+      "contentHash": "bb1158123edeb7f2"
     },
     {
       "id": "utils/testCleanup.ts#TestCleanup.track",
@@ -24423,13 +24512,13 @@
       "kind": "method",
       "parent": "TestCleanup",
       "name": "track",
-      "startLine": 73,
-      "endLine": 85,
+      "startLine": 90,
+      "endLine": 108,
       "signature": "track(entity: CleanupEntity, id: number | string | null | undefined)",
       "locatorsUsed": [],
-      "code": "track(entity: CleanupEntity, id: number | string | null | undefined): void {\n    if (id === null || id === undefined || String(id).trim() === '') {\n      return;\n    }\n    const normalizedId = String(id).trim();\n    const existingIdx = this.tracked.findIndex(\n      (item) => item.entity === entity && item.id === normalizedId\n    );\n    if (existingIdx !== -1) {\n      this.tracked.splice(existingIdx, 1);\n    }\n    this.tracked.push({ entity, id: normalizedId });\n  }",
+      "code": "track(entity: CleanupEntity, id: number | string | null | undefined): void {\n    if (id === null || id === undefined || String(id).trim() === '') {\n      return;\n    }\n    const normalizedId = String(id).trim();\n    if (isProtectedBaselineId(entity, normalizedId)) {\n      console.warn(\n        `[TestCleanup] Refused to track protected Tier 3 baseline ${entity}#${normalizedId} for deletion.`\n      );\n      return;\n    }\n    const existingIdx = this.tracked.findIndex(\n      (item) => item.entity === entity && item.id === normalizedId\n    );\n    if (existingIdx !== -1) {\n      this.tracked.splice(existingIdx, 1);\n    }\n    this.tracked.push({ entity, id: normalizedId });\n  }",
       "corpus": "code",
-      "contentHash": "158d2a28182be411"
+      "contentHash": "dc1ea5b77dfb6190"
     },
     {
       "id": "utils/testCleanup.ts#TestCleanup.untrack",
@@ -24437,8 +24526,8 @@
       "kind": "method",
       "parent": "TestCleanup",
       "name": "untrack",
-      "startLine": 90,
-      "endLine": 98,
+      "startLine": 113,
+      "endLine": 121,
       "signature": "untrack(entity: CleanupEntity, id: number | string)",
       "locatorsUsed": [],
       "code": "untrack(entity: CleanupEntity, id: number | string): void {\n    const normalizedId = String(id).trim();\n    const idx = this.tracked.findIndex(\n      (item) => item.entity === entity && item.id === normalizedId\n    );\n    if (idx !== -1) {\n      this.tracked.splice(idx, 1);\n    }\n  }",
@@ -24451,8 +24540,8 @@
       "kind": "method",
       "parent": "TestCleanup",
       "name": "trackOrder",
-      "startLine": 100,
-      "endLine": 102,
+      "startLine": 123,
+      "endLine": 125,
       "signature": "trackOrder(id: number | string | null | undefined)",
       "locatorsUsed": [],
       "code": "trackOrder(id: number | string | null | undefined): void {\n    this.track('order', id);\n  }",
@@ -24465,8 +24554,8 @@
       "kind": "method",
       "parent": "TestCleanup",
       "name": "trackLongTermOrder",
-      "startLine": 104,
-      "endLine": 106,
+      "startLine": 127,
+      "endLine": 129,
       "signature": "trackLongTermOrder(id: number | string | null | undefined)",
       "locatorsUsed": [],
       "code": "trackLongTermOrder(id: number | string | null | undefined): void {\n    this.track('longTermOrder', id);\n  }",
@@ -24479,8 +24568,8 @@
       "kind": "method",
       "parent": "TestCleanup",
       "name": "trackTemp",
-      "startLine": 108,
-      "endLine": 110,
+      "startLine": 131,
+      "endLine": 133,
       "signature": "trackTemp(id: number | string | null | undefined)",
       "locatorsUsed": [],
       "code": "trackTemp(id: number | string | null | undefined): void {\n    this.track('temp', id);\n  }",
@@ -24493,8 +24582,8 @@
       "kind": "method",
       "parent": "TestCleanup",
       "name": "trackClient",
-      "startLine": 112,
-      "endLine": 114,
+      "startLine": 135,
+      "endLine": 137,
       "signature": "trackClient(id: number | string | null | undefined)",
       "locatorsUsed": [],
       "code": "trackClient(id: number | string | null | undefined): void {\n    this.track('client', id);\n  }",
@@ -24507,8 +24596,8 @@
       "kind": "method",
       "parent": "TestCleanup",
       "name": "trackUser",
-      "startLine": 116,
-      "endLine": 118,
+      "startLine": 139,
+      "endLine": 141,
       "signature": "trackUser(id: number | string | null | undefined)",
       "locatorsUsed": [],
       "code": "trackUser(id: number | string | null | undefined): void {\n    this.track('user', id);\n  }",
@@ -24521,8 +24610,8 @@
       "kind": "method",
       "parent": "TestCleanup",
       "name": "trackCertification",
-      "startLine": 120,
-      "endLine": 122,
+      "startLine": 143,
+      "endLine": 145,
       "signature": "trackCertification(id: number | string | null | undefined)",
       "locatorsUsed": [],
       "code": "trackCertification(id: number | string | null | undefined): void {\n    this.track('certification', id);\n  }",
@@ -24535,8 +24624,8 @@
       "kind": "method",
       "parent": "TestCleanup",
       "name": "trackSpecialty",
-      "startLine": 124,
-      "endLine": 126,
+      "startLine": 147,
+      "endLine": 149,
       "signature": "trackSpecialty(id: number | string | null | undefined)",
       "locatorsUsed": [],
       "code": "trackSpecialty(id: number | string | null | undefined): void {\n    this.track('specialty', id);\n  }",
@@ -24549,8 +24638,8 @@
       "kind": "method",
       "parent": "TestCleanup",
       "name": "trackShift",
-      "startLine": 128,
-      "endLine": 130,
+      "startLine": 151,
+      "endLine": 153,
       "signature": "trackShift(id: number | string | null | undefined)",
       "locatorsUsed": [],
       "code": "trackShift(id: number | string | null | undefined): void {\n    this.track('shift', id);\n  }",
@@ -24563,8 +24652,8 @@
       "kind": "method",
       "parent": "TestCleanup",
       "name": "trackOrderType",
-      "startLine": 132,
-      "endLine": 134,
+      "startLine": 155,
+      "endLine": 157,
       "signature": "trackOrderType(id: number | string | null | undefined)",
       "locatorsUsed": [],
       "code": "trackOrderType(id: number | string | null | undefined): void {\n    this.track('orderType', id);\n  }",
@@ -24577,8 +24666,8 @@
       "kind": "method",
       "parent": "TestCleanup",
       "name": "trackStatusOption",
-      "startLine": 136,
-      "endLine": 138,
+      "startLine": 159,
+      "endLine": 161,
       "signature": "trackStatusOption(id: number | string | null | undefined)",
       "locatorsUsed": [],
       "code": "trackStatusOption(id: number | string | null | undefined): void {\n    this.track('statusOption', id);\n  }",
@@ -24591,13 +24680,13 @@
       "kind": "method",
       "parent": "TestCleanup",
       "name": "trackCreated",
-      "startLine": 145,
-      "endLine": 203,
+      "startLine": 168,
+      "endLine": 238,
       "signature": "trackCreated(...entities: CleanupEntity[])",
       "locatorsUsed": [],
-      "code": "trackCreated(...entities: CleanupEntity[]): void {\n    for (const entity of entities) {\n      if (this.registeredEntities.has(entity)) continue;\n      this.registeredEntities.add(entity);\n\n      const endpoint = ENTITY_ENDPOINTS[entity];\n      const pattern = `**${endpoint}`;\n\n      const handler = async (route: Route): Promise<void> => {\n        if (route.request().method() !== 'POST') {\n          await route.fallback();\n          return;\n        }\n\n        let pathname: string;\n        try {\n          pathname = new URL(route.request().url()).pathname.replace(/\\/+$/, '');\n        } catch {\n          await route.fallback();\n          return;\n        }\n\n        if (pathname !== endpoint) {\n          await route.fallback();\n          return;\n        }\n\n        try {\n          const response = await route.fetch();\n          const bodyBuf = await response.body();\n\n          if (response.status() >= 200 && response.status() < 300) {\n            try {\n              const parsed = JSON.parse(bodyBuf.toString('utf-8'));\n              const id = parsed?.id ?? parsed?.data?.id;\n              if (id !== null && id !== undefined) {\n                this.track(entity, id);\n              }\n            } catch {\n              // Non-JSON body; ignore\n            }\n          }\n\n          await route.fulfill({ response, body: bodyBuf });\n        } catch {\n          // Page/context closed mid-request; abort/ignore cleanly\n          await route.abort().catch(() => {});\n        }\n      };\n\n      this.registeredRoutes.push({ pattern, handler });\n      this.routeSetupPromises.push(\n        this.page.route(pattern, handler).then(\n          () => {},\n          () => {}\n        )\n      );\n    }\n  }",
+      "code": "trackCreated(...entities: CleanupEntity[]): void {\n    for (const entity of entities) {\n      if (this.registeredEntities.has(entity)) continue;\n      this.registeredEntities.add(entity);\n\n      const endpoint = ENTITY_ENDPOINTS[entity];\n      const pattern = `**${endpoint}`;\n\n      const handler = async (route: Route): Promise<void> => {\n        if (route.request().method() !== 'POST') {\n          await route.fallback();\n          return;\n        }\n\n        let pathname: string;\n        try {\n          pathname = new URL(route.request().url()).pathname.replace(/\\/+$/, '');\n        } catch {\n          await route.fallback();\n          return;\n        }\n\n        if (pathname !== endpoint) {\n          await route.fallback();\n          return;\n        }\n\n        try {\n          const response = await route.fetch();\n          const bodyBuf = await response.body();\n\n          if (response.status() >= 200 && response.status() < 300) {\n            try {\n              const parsed = JSON.parse(bodyBuf.toString('utf-8'));\n              const id = parsed?.id ?? parsed?.data?.id;\n              const name = parsed?.name ?? parsed?.data?.name;\n              const protectedEntities: readonly string[] = [\n                'certification',\n                'specialty',\n                'shift',\n                'orderType',\n                'statusOption',\n              ];\n              const isProtectedByName =\n                typeof name === 'string' &&\n                protectedEntities.includes(entity) &&\n                isProtectedBaseline(entity as ProtectedLookupEntity, name);\n              if (id !== null && id !== undefined && !isProtectedByName) {\n                this.track(entity, id);\n              }\n            } catch {\n              // Non-JSON body; ignore\n            }\n          }\n\n          await route.fulfill({ response, body: bodyBuf });\n        } catch {\n          // Page/context closed mid-request; abort/ignore cleanly\n          await route.abort().catch(() => {});\n        }\n      };\n\n      this.registeredRoutes.push({ pattern, handler });\n      this.routeSetupPromises.push(\n        this.page.route(pattern, handler).then(\n          () => {},\n          () => {}\n        )\n      );\n    }\n  }",
       "corpus": "code",
-      "contentHash": "244ec5cf8e276353"
+      "contentHash": "0971ef654303e29e"
     },
     {
       "id": "utils/testCleanup.ts#TestCleanup.teardown",
@@ -24605,13 +24694,13 @@
       "kind": "method",
       "parent": "TestCleanup",
       "name": "teardown",
-      "startLine": 209,
-      "endLine": 271,
+      "startLine": 244,
+      "endLine": 325,
       "signature": "async teardown()",
       "locatorsUsed": [],
-      "code": "async teardown(): Promise<void> {\n    if (this.routeSetupPromises.length > 0) {\n      await Promise.allSettled(this.routeSetupPromises);\n      this.routeSetupPromises.length = 0;\n    }\n\n    for (const { pattern, handler } of this.registeredRoutes) {\n      await this.page.unroute(pattern, handler).catch(() => {});\n    }\n    this.registeredRoutes.length = 0;\n    this.registeredEntities.clear();\n\n    if (this.tracked.length === 0) {\n      return;\n    }\n\n    // Reverse to LIFO order (delete newest/child entities before parent entities)\n    let remaining = [...this.tracked].reverse();\n    this.tracked.length = 0;\n\n    const maxPasses = 3;\n    for (let pass = 0; pass < maxPasses && remaining.length > 0; pass++) {\n      const deferred: TrackedRecord[] = [];\n      let deletedInPass = 0;\n\n      for (const record of remaining) {\n        const endpoint = `${ENTITY_ENDPOINTS[record.entity]}/${record.id}`;\n        try {\n          const response = await this.page.request.delete(endpoint, { timeout: 15000 });\n          const status = response.status();\n\n          if (status >= 200 && status < 300) {\n            deletedInPass++;\n          } else if (status === 405) {\n            // DELETE API endpoint not yet available for this entity; DB is strictly read-only so skip gracefully\n            console.warn(\n              `[TestCleanup] Skipped ${record.entity}#${record.id} — DELETE ${endpoint} returned 405 (API method not yet available; direct DB deletes are strictly forbidden)`\n            );\n          } else if (status === 404) {\n            // Already deleted by the test itself (or endpoint not yet registered)\n            deletedInPass++;\n          } else if (status === 400 || status === 409) {\n            // Possibly blocked by another record in this same test that hasn't been deleted yet\n            deferred.push(record);\n          } else {\n            console.warn(`[TestCleanup] Unexpected status ${status} deleting ${endpoint}`);\n          }\n        } catch (err) {\n          console.warn(`[TestCleanup] Failed deleting ${endpoint}: ${(err as Error).message}`);\n        }\n      }\n\n      remaining = deferred;\n      if (deletedInPass === 0) {\n        break;\n      }\n    }\n\n    if (remaining.length > 0) {\n      const summary = remaining.map((r) => `${r.entity}#${r.id}`).join(', ');\n      console.warn(`[TestCleanup] Skipped protected/linked record(s): ${summary}`);\n    }\n  }",
+      "code": "async teardown(): Promise<void> {\n    if (this.routeSetupPromises.length > 0) {\n      await Promise.allSettled(this.routeSetupPromises);\n      this.routeSetupPromises.length = 0;\n    }\n\n    for (const { pattern, handler } of this.registeredRoutes) {\n      await this.page.unroute(pattern, handler).catch(() => {});\n    }\n    this.registeredRoutes.length = 0;\n    this.registeredEntities.clear();\n\n    // Run pre-teardown hooks first (e.g., reassign Orders/Long-Term Orders off throwaway lookups)\n    if (this.preTeardownHooks.length > 0) {\n      const hooks = [...this.preTeardownHooks].reverse();\n      this.preTeardownHooks.length = 0;\n      for (const hook of hooks) {\n        try {\n          await hook();\n        } catch (err) {\n          console.warn(`[TestCleanup] Pre-teardown hook failed: ${(err as Error).message}`);\n        }\n      }\n    }\n\n    if (this.tracked.length === 0) {\n      return;\n    }\n\n    // Reverse to LIFO order (delete newest/child entities before parent entities)\n    let remaining = [...this.tracked].reverse();\n    this.tracked.length = 0;\n\n    const maxPasses = 3;\n    for (let pass = 0; pass < maxPasses && remaining.length > 0; pass++) {\n      const deferred: TrackedRecord[] = [];\n      let deletedInPass = 0;\n\n      for (const record of remaining) {\n        if (isProtectedBaselineId(record.entity, record.id)) {\n          console.warn(\n            `[TestCleanup] Blocked deletion of protected Tier 3 baseline ${record.entity}#${record.id}.`\n          );\n          continue;\n        }\n        const endpoint = `${ENTITY_ENDPOINTS[record.entity]}/${record.id}`;\n        try {\n          const response = await this.page.request.delete(endpoint, { timeout: 15000 });\n          const status = response.status();\n\n          if (status >= 200 && status < 300) {\n            deletedInPass++;\n          } else if (status === 405) {\n            // DELETE API endpoint not yet available for this entity; DB is strictly read-only so skip gracefully\n            console.warn(\n              `[TestCleanup] Skipped ${record.entity}#${record.id} — DELETE ${endpoint} returned 405 (API method not yet available; direct DB deletes are strictly forbidden)`\n            );\n          } else if (status === 404) {\n            // Already deleted by the test itself (or endpoint not yet registered)\n            deletedInPass++;\n          } else if (status === 400 || status === 409) {\n            // Possibly blocked by another record in this same test that hasn't been deleted yet\n            deferred.push(record);\n          } else {\n            console.warn(`[TestCleanup] Unexpected status ${status} deleting ${endpoint}`);\n          }\n        } catch (err) {\n          console.warn(`[TestCleanup] Failed deleting ${endpoint}: ${(err as Error).message}`);\n        }\n      }\n\n      remaining = deferred;\n      if (deletedInPass === 0) {\n        break;\n      }\n    }\n\n    if (remaining.length > 0) {\n      const summary = remaining.map((r) => `${r.entity}#${r.id}`).join(', ');\n      console.warn(`[TestCleanup] Skipped protected/linked record(s): ${summary}`);\n    }\n  }",
       "corpus": "code",
-      "contentHash": "0576c1a291c0a819"
+      "contentHash": "34442f356388bd3a"
     },
     {
       "id": "utils/testCleanup.ts#TrackedRecord",
@@ -24619,8 +24708,8 @@
       "kind": "util",
       "parent": "testCleanup",
       "name": "TrackedRecord",
-      "startLine": 28,
-      "endLine": 31,
+      "startLine": 33,
+      "endLine": 36,
       "properties": [
         "entity",
         "id"
@@ -24636,8 +24725,8 @@
       "kind": "util",
       "parent": "testCleanup",
       "name": "RegisteredRoute",
-      "startLine": 33,
-      "endLine": 36,
+      "startLine": 38,
+      "endLine": 41,
       "properties": [
         "pattern",
         "handler"

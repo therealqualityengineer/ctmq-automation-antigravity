@@ -48,7 +48,7 @@ export type ProtectedLookupEntity =
 
 /**
  * Protected baseline master records on staging that shared tests depend on.
- * Automated and manual tests must NEVER edit, deactivate, or delete these rows.
+ * Automated and manual tests must NEVER edit, deactivate, hide, or delete these rows.
  */
 export const protectedBaselines: Readonly<Record<ProtectedLookupEntity, readonly string[]>> = {
   certification: [defaultEntities.certification],
@@ -59,9 +59,30 @@ export const protectedBaselines: Readonly<Record<ProtectedLookupEntity, readonly
 } as const;
 
 /**
+ * Permanent staging IDs for Tier 3 protected baselines.
+ * Runtime guard in `TestCleanup` refuses to delete these IDs even if mistakenly tracked.
+ */
+export const protectedBaselineIds: Readonly<Record<ProtectedLookupEntity, readonly string[]>> = {
+  certification: ['1'], // RN
+  specialty: ['1'], // ER
+  shift: ['1'], // 8D
+  orderType: ['1', '2'], // Per Diem (#1), Travel (#2)
+  statusOption: ['1', '2', '3', '4'], // Client Active/Inactive (#1,#2), Temp Active/Inactive (#3,#4)
+} as const;
+
+/**
  * Returns true if the given master lookup name is a protected canonical baseline.
  */
 export function isProtectedBaseline(entity: ProtectedLookupEntity, name: string): boolean {
   const normalized = name.trim().toLowerCase();
   return protectedBaselines[entity].some((baseline) => baseline.toLowerCase() === normalized);
+}
+
+/**
+ * Returns true if the given master lookup ID belongs to a protected canonical baseline.
+ */
+export function isProtectedBaselineId(entity: string, id: number | string): boolean {
+  const ids = (protectedBaselineIds as Record<string, readonly string[] | undefined>)[entity];
+  if (!ids) return false;
+  return ids.includes(String(id).trim());
 }
