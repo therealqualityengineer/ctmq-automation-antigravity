@@ -91,9 +91,14 @@ Launch a real, visible **external Google Chrome browser** (`chromium.launch({ ch
    - Observed timing/UI quirks (e.g., modal close delay, search debounce, dropdown async load)
    - Any browser console errors or failed HTTP requests (`4xx`/`5xx` when unexpected)
    - Latest screenshot paths (only cite host-verified screenshots from `BROWSER_HOST_FACTS`)
-4. **Practical QA Data Hygiene & Staging Cleanup (Strictly UI / API-Only — NEVER Direct DB Deletes)**:
-   - Follow `context_docs/test_data_strategy.md`: **reuse** canonical Tier 1 defaults (`RN`, `ER`, `Active`, `8D`, `Per Diem`, `Travel`) when manually testing Temps, Clients, Orders, or Long-Term Orders instead of creating unnecessary Certifications, Specialties, Shifts, Order Types, or Status Options.
-   - **Never edit, deactivate, or delete protected baselines** (`RN`, `ER`, `8D`, `Per Diem`, `Travel`, `Active`, `Inactive`, Admin login). When testing CRUD/edit/delete of an Admin Master, always create a dedicated `ManualQA_` throwaway lookup record first.
+4. **Practical QA Data Hygiene, Protected Baselines & Staging Cleanup (Strictly UI / API-Only — NEVER Direct DB Deletes)**:
+   - **General vs. Specific Lookup Rule (`context_docs/test_data_strategy.md` + `test-data/defaultEntities.ts`)**:
+     - For **all general / downstream testing** (Temps, Clients, Orders, Long-Term Orders, Reports, etc.), **STRICTLY REUSE** the canonical Tier 1 defaults (`RN` certification, `ER` specialty, `8D` shift, `Per Diem` & `Travel` order types, `Active` & `Inactive` status options). Do **NOT** create new Certifications, Specialties, Shifts, Order Types, or Status Options.
+     - Create a `ManualQA_*` throwaway lookup **ONLY** when the ticket or scenario **specifically** tests that master lookup's CRUD, Inactive/Hidden filtering, cert↔specialty mapping, or `409` delete protection.
+   - **STRICT DO-NOT-DELETE / DO-NOT-MODIFY PROTECTED BASELINES**:
+     - **NEVER delete, deactivate, hide, rename, or edit** the permanent protected baseline rows (`RN` `#1`, `ER` `#1`, `8D` `#1`, `Per Diem` `#1`, `Travel` `#2`, `Active` `#1`/`#3`, `Inactive` `#2`/`#4`, Admin login). These values are permanently usable across all manual and automated tests — never delete them by mistake.
+   - **No Saved/Voided Orders Left Linked to Throwaway Lookups**:
+     - Never void an Order or Long-Term Order while it references a `ManualQA_*` throwaway lookup (Voided orders cannot be edited and have no `DELETE` API, which would permanently lock the lookup behind `409 Conflict`). If an editable Order/Temp uses a `ManualQA_*` lookup, reassign it back to `RN`/`ER`/`8D`/`Per Diem`/`Travel` before deleting the lookup.
    - Tag any manually created records clearly with a `ManualQA_` prefix (e.g., `ManualQA_TestCert_01`).
    - Delete temporary records created during manual testing **exclusively through the application UI or available official REST `DELETE /api/...` endpoints** before ending the browser session so staging stays clean for Playwright automation.
    - **PERMANENT RULE**: Never execute `DELETE FROM ...`, `UPDATE ...`, `INSERT ...`, `TRUNCATE`, `DROP`, or `ALTER` against PostgreSQL in any manual test runner or probe script. If an entity does not yet have a UI delete button or official `DELETE` API endpoint (e.g., returns `405` / `404`), skip deleting it and note the remaining `ManualQA_*` record(s) in Section 5 (`Staging Test Data Cleanup`) of the report.

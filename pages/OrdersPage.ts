@@ -2141,6 +2141,75 @@ export class OrdersPage extends BasePage {
     return this.apiJson('PUT', `/api/orders/${orderId}`, payload);
   }
 
+  /**
+   * Registers a pre-teardown API reassignment on an editable Per Diem Order back to canonical
+   * Tier 1 defaults (`RN`, `ER`, `8D`, `Per Diem`) so `TestCleanup` can delete any throwaway
+   * master lookup (e.g., alternate Order Type or Certification) without hitting `409 Conflict`.
+   */
+  registerOrderResetToDefaultsOnCleanup(
+    cleanup: TestCleanup,
+    orderId: number | string | undefined | null,
+    seed: OrderSeedContext
+  ): void {
+    if (orderId === undefined || orderId === null) return;
+    cleanup.registerPreTeardown(async () => {
+      const getRes = await this.page.request.get(`/api/orders/${orderId}`, { timeout: 15000 });
+      if (!getRes.ok()) return;
+      const existing = await getRes.json().catch(() => null);
+      if (!existing || String(existing.status || '').toLowerCase() === 'voided') return;
+      await this.page.request.put(`/api/orders/${orderId}`, {
+        timeout: 15000,
+        data: {
+          clientId: Number(existing.clientId ?? seed.activeClientId),
+          tempId: existing.tempId ?? null,
+          jobDate: String(existing.jobDate || '').slice(0, 10),
+          shiftOptionId: seed.shiftId,
+          startTime: seed.shiftStart24h,
+          endTime: seed.shiftEnd24h,
+          certification: seed.baseCertName,
+          specialty: seed.baseSpecName,
+          orderTypeId: seed.defaultOrderTypeId,
+          ...(existing.notes !== undefined && existing.notes !== null ? { notes: existing.notes } : {}),
+        },
+      });
+    });
+  }
+
+  /**
+   * Registers a pre-teardown API reassignment on an editable Long-Term Order back to canonical
+   * Tier 1 defaults (`RN`, `ER`, `8D`, `Travel`) so `TestCleanup` can delete any throwaway
+   * master lookup (e.g., alternate Long Term Order Type) without hitting `409 Conflict`.
+   */
+  registerLongTermOrderResetToDefaultsOnCleanup(
+    cleanup: TestCleanup,
+    orderId: number | string | undefined | null,
+    seed: OrderSeedContext
+  ): void {
+    if (orderId === undefined || orderId === null) return;
+    cleanup.registerPreTeardown(async () => {
+      const getRes = await this.page.request.get(`/api/long-term-orders/${orderId}`, { timeout: 15000 });
+      if (!getRes.ok()) return;
+      const existing = await getRes.json().catch(() => null);
+      if (!existing || String(existing.status || '').toLowerCase() === 'voided') return;
+      await this.page.request.put(`/api/long-term-orders/${orderId}`, {
+        timeout: 15000,
+        data: {
+          clientId: Number(existing.clientId ?? seed.activeClientId),
+          tempId: existing.tempId ?? null,
+          startDate: String(existing.startDate || '').slice(0, 10),
+          endDate: String(existing.endDate || '').slice(0, 10),
+          shiftOptionId: seed.shiftId,
+          startTime: seed.shiftStart24h,
+          endTime: seed.shiftEnd24h,
+          certification: seed.baseCertName,
+          specialty: seed.baseSpecName,
+          orderTypeId: seed.defaultLongTermOrderTypeId,
+          ...(existing.notes !== undefined && existing.notes !== null ? { notes: existing.notes } : {}),
+        },
+      });
+    });
+  }
+
   async voidOrderViaApi(orderId: number | string): Promise<{ status: number; data: any }> {
     return this.apiJson('POST', `/api/orders/${orderId}/void`);
   }

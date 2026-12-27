@@ -1,4 +1,9 @@
 import { Page, Route } from '@playwright/test';
+import {
+  isProtectedBaseline,
+  isProtectedBaselineId,
+  type ProtectedLookupEntity,
+} from '../test-data/defaultEntities';
 
 export type CleanupEntity =
   | 'order'
@@ -59,6 +64,7 @@ interface RegisteredRoute {
 export class TestCleanup {
   private readonly page: Page;
   private readonly tracked: TrackedRecord[] = [];
+  private readonly preTeardownHooks: Array<() => Promise<void>> = [];
   private readonly registeredEntities = new Set<CleanupEntity>();
   private readonly registeredRoutes: RegisteredRoute[] = [];
   private readonly routeSetupPromises: Promise<void>[] = [];
@@ -68,13 +74,30 @@ export class TestCleanup {
   }
 
   /**
+   * Registers an async hook that runs BEFORE LIFO DELETE teardown (on both passed and failed tests).
+   * Use this when a test saves an editable Order or Long-Term Order against a throwaway master lookup
+   * (e.g., an alternate Order Type or Certification) so the Order is reassigned back to canonical
+   * defaults (`RN`, `ER`, `8D`, `Per Diem`, `Travel`) before `DELETE /api/admin/.../:id` runs.
+   */
+  registerPreTeardown(hook: () => Promise<void>): void {
+    this.preTeardownHooks.push(hook);
+  }
+
+  /**
    * Explicitly track a created entity ID for deletion after the current test completes.
+   * Refuses to track Tier 3 protected baseline IDs (`RN`, `ER`, `8D`, `Per Diem`, `Travel`, `Active`, `Inactive`).
    */
   track(entity: CleanupEntity, id: number | string | null | undefined): void {
     if (id === null || id === undefined || String(id).trim() === '') {
       return;
     }
     const normalizedId = String(id).trim();
+    if (isProtectedBaselineId(entity, normalizedId)) {
+      console.warn(
+        `[TestCleanup] Refused to track protected Tier 3 baseline ${entity}#${normalizedId} for deletion.`
+      );
+      return;
+    }
     const existingIdx = this.tracked.findIndex(
       (item) => item.entity === entity && item.id === normalizedId
     );
@@ -177,7 +200,19 @@ export class TestCleanup {
             try {
               const parsed = JSON.parse(bodyBuf.toString('utf-8'));
               const id = parsed?.id ?? parsed?.data?.id;
-              if (id !== null && id !== undefined) {
+              const name = parsed?.name ?? parsed?.data?.name;
+              const protectedEntities: readonly string[] = [
+                'certification',
+                'specialty',
+                'shift',
+                'orderType',
+                'statusOption',
+              ];
+              const isProtectedByName =
+                typeof name === 'string' &&
+                protectedEntities.includes(entity) &&
+                isProtectedBaseline(entity as ProtectedLookupEntity, name);
+              if (id !== null && id !== undefined && !isProtectedByName) {
                 this.track(entity, id);
               }
             } catch {
@@ -218,6 +253,19 @@ export class TestCleanup {
     this.registeredRoutes.length = 0;
     this.registeredEntities.clear();
 
+    // Run pre-teardown hooks first (e.g., reassign Orders/Long-Term Orders off throwaway lookups)
+    if (this.preTeardownHooks.length > 0) {
+      const hooks = [...this.preTeardownHooks].reverse();
+      this.preTeardownHooks.length = 0;
+      for (const hook of hooks) {
+        try {
+          await hook();
+        } catch (err) {
+          console.warn(`[TestCleanup] Pre-teardown hook failed: ${(err as Error).message}`);
+        }
+      }
+    }
+
     if (this.tracked.length === 0) {
       return;
     }
@@ -232,6 +280,12 @@ export class TestCleanup {
       let deletedInPass = 0;
 
       for (const record of remaining) {
+        if (isProtectedBaselineId(record.entity, record.id)) {
+          console.warn(
+            `[TestCleanup] Blocked deletion of protected Tier 3 baseline ${record.entity}#${record.id}.`
+          );
+          continue;
+        }
         const endpoint = `${ENTITY_ENDPOINTS[record.entity]}/${record.id}`;
         try {
           const response = await this.page.request.delete(endpoint, { timeout: 15000 });

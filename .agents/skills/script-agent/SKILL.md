@@ -126,8 +126,10 @@ Before writing a single line of Page Object or Spec code, `script-agent` **must 
      - Create an isolated throwaway lookup **ONLY** when the test specifically tests that master lookup's CRUD, Inactive/Hidden exclusion, custom cert↔specialty mapping, or `409 Conflict` protected-delete behavior.
    - **Tier 2 — Transactional Entities (CREATE FRESH per test)**:
      - Always create fresh `Temp`, `Client`, `Order`, `LongTermOrder`, and `User` records per test via `apiSeeder` (built on top of Tier 1 canonical defaults) + LIFO `cleanup` so parallel workers never collide.
-   - **Tier 3 — Protected System Baselines (NEVER mutate or delete)**:
-     - Never edit, deactivate, or delete `RN`, `ER`, `8D`, `Per Diem`, `Travel`, `Active`, `Inactive`, or the Admin login user in any test. Any edit/deactivate/delete test on Admin Masters must create its own uniquely tagged throwaway lookup first.
+   - **Tier 3 — Protected System Baselines (STRICT DO-NOT-DELETE / DO-NOT-EDIT)**:
+     - **NEVER edit, deactivate, hide, rename, or delete** `RN` (`#1`), `ER` (`#1`), `8D` (`#1`), `Per Diem` (`#1`), `Travel` (`#2`), `Active` (`#1`/`#3`), `Inactive` (`#2`/`#4`), or the Admin login user in any test. These values are always usable shared baselines — `TestCleanup` also enforces a runtime block against deleting their IDs/names. Any edit/deactivate/delete test on Admin Masters must create its own uniquely tagged throwaway lookup first and delete **only** that throwaway lookup.
+   - **No Saved/Voided Orders Left Linked to Throwaway Lookups**:
+     - Because `DELETE /api/orders/:id` and `DELETE /api/long-term-orders/:id` do not exist yet and `Voided` orders reject `PUT` edits (`400`), **never void an Order/Long-Term Order while linked to a throwaway lookup**, and whenever an editable Order/Long-Term Order is persisted with a throwaway lookup (e.g., alternate Order Type or Certification), register `cleanup.registerPreTeardown(...)` to reassign it back to canonical defaults (`RN`, `ER`, `8D`, `Per Diem`/`Travel`) before `cleanup` runs `DELETE`.
 2. **Emit a Concise Data Strategy Table (Alongside the Step 2.5 Triage Summary)**:
    - List each required entity, its Tier/Strategy (`Reuse Default`, `Create Fresh (API)`, or `Create Fresh (UI)`), and its exact source (`defaultEntities` / `apiSeeder.seedOrderPrerequisites()` / UI form).
 3. **New / Unknown Entity Resolution Protocol (Self-Resolve First → Else Ask User)**:

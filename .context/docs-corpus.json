@@ -1,7 +1,7 @@
 {
   "metadata": {
     "corpusName": "docs",
-    "generatedAt": "2026-12-21T04:30:27.805Z",
+    "generatedAt": "2026-12-27T16:27:47.273Z",
     "generator": "Domain & Evidence Doc Chunker v1.0 (Phase 5.2)",
     "totalFilesScanned": 3,
     "totalChunks": 45,
@@ -861,23 +861,23 @@
       "contentHash": "64ef485018d1bae8"
     },
     {
-      "id": "context_docs/test_data_strategy.md#5_strict_cleanup_read_only_db_compliance",
+      "id": "context_docs/test_data_strategy.md#5_strict_cleanup_runtime_baseline_protection_read_only_db_co",
       "corpus": "docs",
       "file": "context_docs/test_data_strategy.md",
       "kind": "data_strategy",
       "docType": "test_data_strategy",
       "parent": "Practical QA Test Data Strategy & Canonical Defaults",
-      "name": "5. Strict Cleanup & Read-Only DB Compliance",
-      "heading": "5. Strict Cleanup & Read-Only DB Compliance",
-      "sectionPath": "Practical QA Test Data Strategy & Canonical Defaults > 5. Strict Cleanup & Read-Only DB Compliance",
-      "module": "orders",
+      "name": "5. Strict Cleanup, Runtime Baseline Protection & Read-Only DB Compliance",
+      "heading": "5. Strict Cleanup, Runtime Baseline Protection & Read-Only DB Compliance",
+      "sectionPath": "Practical QA Test Data Strategy & Canonical Defaults > 5. Strict Cleanup, Runtime Baseline Protection & Read-Only DB Compliance",
+      "module": "admin",
       "evidenceTier": "Active",
       "evidenceWeight": 1,
       "startLine": 79,
-      "endLine": 84,
-      "signature": "[Active] Practical QA Test Data Strategy & Canonical Defaults > 5. Strict Cleanup & Read-Only DB Compliance",
-      "text": "## 5. Strict Cleanup & Read-Only DB Compliance\n\n- **Never track canonical Tier 1 defaults in `cleanup`**: Because `RN`, `ER`, `8D`, `Per Diem`, `Travel`, and `Active` are shared baselines, `AdminLookupApi` lookup resolvers only read/reuse them and never register them for deletion.\n- **Only track records created by the test itself**: Tier 2 records (`Client`, `Temp`, `Order`, `LongTermOrder`, `User`) and any isolated throwaway lookups created for Admin Master tests are registered with `cleanup` for LIFO API-only `DELETE` teardown.\n- **Rule 0 (Read-Only DB)**: All seeding, resolution, and cleanup happen exclusively through official REST APIs or UI — never via database writes.",
-      "contentHash": "cf1b2036d4e31a5c"
+      "endLine": 90,
+      "signature": "[Active] Practical QA Test Data Strategy & Canonical Defaults > 5. Strict Cleanup, Runtime Baseline Protection & Read-Only DB Compliance",
+      "text": "## 5. Strict Cleanup, Runtime Baseline Protection & Read-Only DB Compliance\n\n- **STRICT DO-NOT-DELETE GUARD ON CANONICAL TIER 1/3 BASELINES**:\n  - `RN` (`#1`), `ER` (`#1`), `8D` (`#1`), `Per Diem` (`#1`), `Travel` (`#2`), `Active` (`#1`/`#3`), and `Inactive` (`#2`/`#4`) are permanently usable shared baselines across **both** `script-agent` and `manual-qa-agent`.\n  - Never edit, deactivate, hide, rename, or delete them in any automated or manual test.\n  - `utils/testCleanup.ts` enforces a runtime safeguard (`isProtectedBaselineId` + `isProtectedBaseline` from `test-data/defaultEntities.ts`) that refuses to track or delete protected baselines even if mistakenly passed to `cleanup.track(...)`.\n- **Never Leave Saved or Voided Orders Linked to Throwaway Lookups**:\n  - Because `DELETE /api/orders/:id` and `DELETE /api/long-term-orders/:id` are not yet implemented and `Voided` orders reject `PUT` edits (`400`), **never void an Order or Long-Term Order while linked to a throwaway lookup**.\n  - Whenever a test must persist an editable Order or Long-Term Order using a throwaway lookup (for example, verifying `Save & New` / `Save & Clone` reset behavior with an alternate Order Type), register `cleanup.registerPreTeardown(...)` to reassign that Order/Long-Term Order back to canonical defaults (`RN`, `ER`, `8D`, `Per Diem` / `Travel`) via `PUT` **before** `cleanup` runs `DELETE /api/admin/.../:id`.\n- **Only track records created by the test itself**: Tier 2 records (`Client`, `Temp`, `Order`, `LongTermOrder`, `User`) and any isolated throwaway lookups created for Admin Master tests are registered with `cleanup` for LIFO API-only `DELETE` teardown.\n- **Rule 0 (Read-Only DB)**: All seeding, resolution, and cleanup happen exclusively through official REST APIs or UI — never via database writes.",
+      "contentHash": "7ffe24739b79ba4b"
     }
   ]
 }

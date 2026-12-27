@@ -314,6 +314,7 @@ test.describe('CTMQ-87 - Long Term New Long Term Order Popup Modal & Create Func
     const saveNewResult = await authenticatedLongTermPage.submitLongTermOrderAndCaptureResponse('Save & New');
     expect(saveNewResult.status).toBe(201);
     cleanup.trackLongTermOrder(saveNewResult.body?.id);
+    authenticatedLongTermPage.registerLongTermOrderResetToDefaultsOnCleanup(cleanup, saveNewResult.body?.id, seed);
 
     await expect(authenticatedLongTermPage.modalDialog).toBeVisible();
     await expect(authenticatedLongTermPage.modalFeedbackBanner).toContainText(
@@ -341,6 +342,7 @@ test.describe('CTMQ-87 - Long Term New Long Term Order Popup Modal & Create Func
     const cloneFirstResult = await authenticatedLongTermPage.submitLongTermOrderAndCaptureResponse('Save & Clone');
     expect(cloneFirstResult.status).toBe(201);
     cleanup.trackLongTermOrder(cloneFirstResult.body?.id);
+    authenticatedLongTermPage.registerLongTermOrderResetToDefaultsOnCleanup(cleanup, cloneFirstResult.body?.id, seed);
 
     await expect(authenticatedLongTermPage.modalDialog).toBeVisible();
     await expect(authenticatedLongTermPage.modalFeedbackBanner).toContainText(
@@ -359,6 +361,7 @@ test.describe('CTMQ-87 - Long Term New Long Term Order Popup Modal & Create Func
     const cloneSecondResult = await authenticatedLongTermPage.submitLongTermOrderAndCaptureResponse('Save & Done');
     expect(cloneSecondResult.status).toBe(201);
     cleanup.trackLongTermOrder(cloneSecondResult.body?.id);
+    authenticatedLongTermPage.registerLongTermOrderResetToDefaultsOnCleanup(cleanup, cloneSecondResult.body?.id, seed);
     expect(cloneSecondResult.body.id).not.toBe(cloneFirstResult.body.id);
     await expect(authenticatedLongTermPage.modalDialog).toBeHidden();
 

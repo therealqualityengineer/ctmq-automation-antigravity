@@ -288,6 +288,7 @@ test.describe('CTMQ-86 - Orders New Order Popup Modal & Create Order Functionali
     const saveNewResult = await authenticatedOrdersPage.submitAndCaptureOrderResponse('Save & New');
     expect(saveNewResult.status).toBe(201);
     cleanup.trackOrder(saveNewResult.body?.id);
+    authenticatedOrdersPage.registerOrderResetToDefaultsOnCleanup(cleanup, saveNewResult.body?.id, seed);
 
     await expect(authenticatedOrdersPage.modalDialog).toBeVisible();
     await expect(authenticatedOrdersPage.modalFeedbackBanner).toContainText(
@@ -315,6 +316,7 @@ test.describe('CTMQ-86 - Orders New Order Popup Modal & Create Order Functionali
     const clone1Result = await authenticatedOrdersPage.submitAndCaptureOrderResponse('Save & Clone');
     expect(clone1Result.status).toBe(201);
     cleanup.trackOrder(clone1Result.body?.id);
+    authenticatedOrdersPage.registerOrderResetToDefaultsOnCleanup(cleanup, clone1Result.body?.id, seed);
 
     await expect(authenticatedOrdersPage.modalDialog).toBeVisible();
     await expect(authenticatedOrdersPage.modalFeedbackBanner).toContainText(
@@ -336,6 +338,7 @@ test.describe('CTMQ-86 - Orders New Order Popup Modal & Create Order Functionali
     const clone2Result = await authenticatedOrdersPage.submitAndCaptureOrderResponse('Save & Done');
     expect(clone2Result.status).toBe(201);
     cleanup.trackOrder(clone2Result.body?.id);
+    authenticatedOrdersPage.registerOrderResetToDefaultsOnCleanup(cleanup, clone2Result.body?.id, seed);
     expect(clone2Result.body.id).not.toBe(clone1Result.body.id);
     expect(clone2Result.body.jobDate).toBe(ordersData.sampleDates.saveAndCloneModified);
     await expect(authenticatedOrdersPage.modalDialog).toBeHidden();

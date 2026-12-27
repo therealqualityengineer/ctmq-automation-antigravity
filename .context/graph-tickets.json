@@ -2,12 +2,12 @@
   "metadata": {
     "version": "1.0.0",
     "partition": "tickets",
-    "generatedAt": "2026-12-21T04:30:29.862Z",
-    "totalNodes": 293,
-    "totalEdges": 920,
+    "generatedAt": "2026-12-27T16:27:49.922Z",
+    "totalNodes": 307,
+    "totalEdges": 958,
     "nodeCountsByType": {
       "spec": 46,
-      "ticket": 108,
+      "ticket": 122,
       "module": 9,
       "subtask": 55,
       "test_plan": 47,
@@ -1289,11 +1289,156 @@
       "id": "ticket:CTMQ-130",
       "type": "ticket",
       "ticketKey": "CTMQ-130",
-      "name": "CTMQ-130: [Accounting] Add Accounting tab next to Reports with Timecard and Invoicing subtabs and landing page cards",
+      "name": "CTMQ-130",
       "status": "QA Testing",
       "issueType": "Story",
       "module": "reports",
       "chunkId": "jira#CTMQ-130"
+    },
+    "ticket:CTMQ-131": {
+      "id": "ticket:CTMQ-131",
+      "type": "ticket",
+      "ticketKey": "CTMQ-131",
+      "name": "CTMQ-131",
+      "status": "QA Testing",
+      "issueType": "Story",
+      "module": "orders",
+      "chunkId": "jira#CTMQ-131"
+    },
+    "ticket:CTMQ-132": {
+      "id": "ticket:CTMQ-132",
+      "type": "ticket",
+      "ticketKey": "CTMQ-132",
+      "name": "CTMQ-132",
+      "status": "QA Testing",
+      "issueType": "Story",
+      "module": "orders",
+      "chunkId": "jira#CTMQ-132"
+    },
+    "ticket:CTMQ-133": {
+      "id": "ticket:CTMQ-133",
+      "type": "ticket",
+      "ticketKey": "CTMQ-133",
+      "name": "CTMQ-133",
+      "status": "QA Testing",
+      "issueType": "Story",
+      "module": "reports",
+      "chunkId": "jira#CTMQ-133"
+    },
+    "ticket:CTMQ-134": {
+      "id": "ticket:CTMQ-134",
+      "type": "ticket",
+      "ticketKey": "CTMQ-134",
+      "name": "CTMQ-134",
+      "status": "QA Testing",
+      "issueType": "Bug",
+      "module": "admin",
+      "chunkId": "jira#CTMQ-134"
+    },
+    "module:clients": {
+      "id": "module:clients",
+      "type": "module",
+      "name": "clients"
+    },
+    "ticket:CTMQ-135": {
+      "id": "ticket:CTMQ-135",
+      "type": "ticket",
+      "ticketKey": "CTMQ-135",
+      "name": "CTMQ-135",
+      "status": "QA Testing",
+      "issueType": "Story",
+      "module": "clients",
+      "chunkId": "jira#CTMQ-135"
+    },
+    "ticket:CTMQ-136": {
+      "id": "ticket:CTMQ-136",
+      "type": "ticket",
+      "ticketKey": "CTMQ-136",
+      "name": "CTMQ-136",
+      "status": "QA Testing",
+      "issueType": "Story",
+      "module": "admin",
+      "chunkId": "jira#CTMQ-136"
+    },
+    "ticket:CTMQ-137": {
+      "id": "ticket:CTMQ-137",
+      "type": "ticket",
+      "ticketKey": "CTMQ-137",
+      "name": "CTMQ-137",
+      "status": "QA Testing",
+      "issueType": "Story",
+      "module": "admin",
+      "chunkId": "jira#CTMQ-137"
+    },
+    "ticket:CTMQ-138": {
+      "id": "ticket:CTMQ-138",
+      "type": "ticket",
+      "ticketKey": "CTMQ-138",
+      "name": "CTMQ-138",
+      "status": "QA Testing",
+      "issueType": "Story",
+      "module": "admin",
+      "chunkId": "jira#CTMQ-138"
+    },
+    "ticket:CTMQ-139": {
+      "id": "ticket:CTMQ-139",
+      "type": "ticket",
+      "ticketKey": "CTMQ-139",
+      "name": "CTMQ-139",
+      "status": "QA Testing",
+      "issueType": "Story",
+      "module": "admin",
+      "chunkId": "jira#CTMQ-139"
+    },
+    "ticket:CTMQ-140": {
+      "id": "ticket:CTMQ-140",
+      "type": "ticket",
+      "ticketKey": "CTMQ-140",
+      "name": "CTMQ-140",
+      "status": "QA Testing",
+      "issueType": "Story",
+      "module": "admin",
+      "chunkId": "jira#CTMQ-140"
+    },
+    "ticket:CTMQ-142": {
+      "id": "ticket:CTMQ-142",
+      "type": "ticket",
+      "ticketKey": "CTMQ-142",
+      "name": "CTMQ-142",
+      "status": "QA Testing",
+      "issueType": "Story",
+      "module": "admin",
+      "chunkId": "jira#CTMQ-142"
+    },
+    "ticket:CTMQ-141": {
+      "id": "ticket:CTMQ-141",
+      "type": "ticket",
+      "ticketKey": "CTMQ-141",
+      "name": "CTMQ-141",
+      "status": "QA Testing",
+      "issueType": "Story",
+      "module": "clients",
+      "chunkId": "jira#CTMQ-141"
+    },
+    "ticket:CTMQ-143": {
+      "id": "ticket:CTMQ-143",
+      "type": "ticket",
+      "ticketKey": "CTMQ-143",
+      "name": "CTMQ-143",
+      "status": "QA Testing",
+      "issueType": "Story",
+      "module": "admin",
+      "chunkId": "jira#CTMQ-143"
+    },
+    "ticket:CTMQ-144": {
+      "id": "ticket:CTMQ-144",
+      "type": "ticket",
+      "ticketKey": "CTMQ-144",
+      "name": "CTMQ-144: [Accounting] Calculate Timecard Hours, Multi-Shift/Weekend Splits, and Client Rate Group Pay/Bill Rates",
+      "status": "QA Testing",
+      "issueType": "Story",
+      "module": "admin",
+      "chunkId": "jira#CTMQ-144"
     },
     "ticket:CTMQ-15": {
       "id": "ticket:CTMQ-15",
@@ -1319,11 +1464,6 @@
       "issueType": "Story",
       "module": "navigation",
       "chunkId": "jira#CTMQ-16"
-    },
-    "module:clients": {
-      "id": "module:clients",
-      "type": "module",
-      "name": "clients"
     },
     "ticket:CTMQ-19": {
       "id": "ticket:CTMQ-19",
@@ -3663,6 +3803,106 @@
       "to": "module:reports"
     },
     {
+      "from": "ticket:CTMQ-131",
+      "relation": "belongs_to_module",
+      "to": "module:orders"
+    },
+    {
+      "from": "ticket:CTMQ-131",
+      "relation": "links_to",
+      "to": "ticket:CTMQ-130"
+    },
+    {
+      "from": "ticket:CTMQ-132",
+      "relation": "belongs_to_module",
+      "to": "module:orders"
+    },
+    {
+      "from": "ticket:CTMQ-132",
+      "relation": "links_to",
+      "to": "ticket:CTMQ-131"
+    },
+    {
+      "from": "ticket:CTMQ-133",
+      "relation": "belongs_to_module",
+      "to": "module:reports"
+    },
+    {
+      "from": "ticket:CTMQ-134",
+      "relation": "belongs_to_module",
+      "to": "module:admin"
+    },
+    {
+      "from": "ticket:CTMQ-134",
+      "relation": "links_to",
+      "to": "ticket:CTMQ-133"
+    },
+    {
+      "from": "ticket:CTMQ-135",
+      "relation": "belongs_to_module",
+      "to": "module:clients"
+    },
+    {
+      "from": "ticket:CTMQ-135",
+      "relation": "links_to",
+      "to": "ticket:CTMQ-133"
+    },
+    {
+      "from": "ticket:CTMQ-135",
+      "relation": "links_to",
+      "to": "ticket:CTMQ-134"
+    },
+    {
+      "from": "ticket:CTMQ-136",
+      "relation": "belongs_to_module",
+      "to": "module:admin"
+    },
+    {
+      "from": "ticket:CTMQ-136",
+      "relation": "links_to",
+      "to": "ticket:CTMQ-135"
+    },
+    {
+      "from": "ticket:CTMQ-137",
+      "relation": "belongs_to_module",
+      "to": "module:admin"
+    },
+    {
+      "from": "ticket:CTMQ-137",
+      "relation": "links_to",
+      "to": "ticket:CTMQ-136"
+    },
+    {
+      "from": "ticket:CTMQ-138",
+      "relation": "belongs_to_module",
+      "to": "module:admin"
+    },
+    {
+      "from": "ticket:CTMQ-138",
+      "relation": "links_to",
+      "to": "ticket:CTMQ-136"
+    },
+    {
+      "from": "ticket:CTMQ-138",
+      "relation": "links_to",
+      "to": "ticket:CTMQ-137"
+    },
+    {
+      "from": "ticket:CTMQ-139",
+      "relation": "belongs_to_module",
+      "to": "module:admin"
+    },
+    {
+      "from": "ticket:CTMQ-139",
+      "relation": "links_to",
+      "to": "ticket:CTMQ-140"
+    },
+    {
+      "from": "ticket:CTMQ-139",
+      "relation": "links_to",
+      "to": "ticket:CTMQ-142"
+    },
+    {
       "from": "ticket:CTMQ-14",
       "relation": "belongs_to_module",
       "to": "module:temps"
@@ -3681,6 +3921,96 @@
       "from": "ticket:CTMQ-14",
       "relation": "verified_by_spec",
       "to": "spec:tests/temps/tempDetail.spec.ts"
+    },
+    {
+      "from": "ticket:CTMQ-140",
+      "relation": "belongs_to_module",
+      "to": "module:admin"
+    },
+    {
+      "from": "ticket:CTMQ-140",
+      "relation": "links_to",
+      "to": "ticket:CTMQ-139"
+    },
+    {
+      "from": "ticket:CTMQ-141",
+      "relation": "belongs_to_module",
+      "to": "module:clients"
+    },
+    {
+      "from": "ticket:CTMQ-142",
+      "relation": "belongs_to_module",
+      "to": "module:admin"
+    },
+    {
+      "from": "ticket:CTMQ-142",
+      "relation": "links_to",
+      "to": "ticket:CTMQ-139"
+    },
+    {
+      "from": "ticket:CTMQ-142",
+      "relation": "links_to",
+      "to": "ticket:CTMQ-140"
+    },
+    {
+      "from": "ticket:CTMQ-143",
+      "relation": "belongs_to_module",
+      "to": "module:admin"
+    },
+    {
+      "from": "ticket:CTMQ-143",
+      "relation": "links_to",
+      "to": "ticket:CTMQ-136"
+    },
+    {
+      "from": "ticket:CTMQ-143",
+      "relation": "links_to",
+      "to": "ticket:CTMQ-137"
+    },
+    {
+      "from": "ticket:CTMQ-143",
+      "relation": "links_to",
+      "to": "ticket:CTMQ-140"
+    },
+    {
+      "from": "ticket:CTMQ-143",
+      "relation": "links_to",
+      "to": "ticket:CTMQ-142"
+    },
+    {
+      "from": "ticket:CTMQ-144",
+      "relation": "belongs_to_module",
+      "to": "module:admin"
+    },
+    {
+      "from": "ticket:CTMQ-144",
+      "relation": "links_to",
+      "to": "ticket:CTMQ-132"
+    },
+    {
+      "from": "ticket:CTMQ-144",
+      "relation": "links_to",
+      "to": "ticket:CTMQ-138"
+    },
+    {
+      "from": "ticket:CTMQ-144",
+      "relation": "links_to",
+      "to": "ticket:CTMQ-140"
+    },
+    {
+      "from": "ticket:CTMQ-144",
+      "relation": "links_to",
+      "to": "ticket:CTMQ-141"
+    },
+    {
+      "from": "ticket:CTMQ-144",
+      "relation": "links_to",
+      "to": "ticket:CTMQ-142"
+    },
+    {
+      "from": "ticket:CTMQ-144",
+      "relation": "links_to",
+      "to": "ticket:CTMQ-143"
     },
     {
       "from": "ticket:CTMQ-15",
@@ -8236,6 +8566,104 @@
         "to": "module:reports"
       }
     ],
+    "ticket:CTMQ-131": [
+      {
+        "relation": "belongs_to_module",
+        "to": "module:orders"
+      },
+      {
+        "relation": "links_to",
+        "to": "ticket:CTMQ-130"
+      }
+    ],
+    "ticket:CTMQ-132": [
+      {
+        "relation": "belongs_to_module",
+        "to": "module:orders"
+      },
+      {
+        "relation": "links_to",
+        "to": "ticket:CTMQ-131"
+      }
+    ],
+    "ticket:CTMQ-133": [
+      {
+        "relation": "belongs_to_module",
+        "to": "module:reports"
+      }
+    ],
+    "ticket:CTMQ-134": [
+      {
+        "relation": "belongs_to_module",
+        "to": "module:admin"
+      },
+      {
+        "relation": "links_to",
+        "to": "ticket:CTMQ-133"
+      }
+    ],
+    "ticket:CTMQ-135": [
+      {
+        "relation": "belongs_to_module",
+        "to": "module:clients"
+      },
+      {
+        "relation": "links_to",
+        "to": "ticket:CTMQ-133"
+      },
+      {
+        "relation": "links_to",
+        "to": "ticket:CTMQ-134"
+      }
+    ],
+    "ticket:CTMQ-136": [
+      {
+        "relation": "belongs_to_module",
+        "to": "module:admin"
+      },
+      {
+        "relation": "links_to",
+        "to": "ticket:CTMQ-135"
+      }
+    ],
+    "ticket:CTMQ-137": [
+      {
+        "relation": "belongs_to_module",
+        "to": "module:admin"
+      },
+      {
+        "relation": "links_to",
+        "to": "ticket:CTMQ-136"
+      }
+    ],
+    "ticket:CTMQ-138": [
+      {
+        "relation": "belongs_to_module",
+        "to": "module:admin"
+      },
+      {
+        "relation": "links_to",
+        "to": "ticket:CTMQ-136"
+      },
+      {
+        "relation": "links_to",
+        "to": "ticket:CTMQ-137"
+      }
+    ],
+    "ticket:CTMQ-139": [
+      {
+        "relation": "belongs_to_module",
+        "to": "module:admin"
+      },
+      {
+        "relation": "links_to",
+        "to": "ticket:CTMQ-140"
+      },
+      {
+        "relation": "links_to",
+        "to": "ticket:CTMQ-142"
+      }
+    ],
     "ticket:CTMQ-14": [
       {
         "relation": "belongs_to_module",
@@ -8252,6 +8680,88 @@
       {
         "relation": "verified_by_spec",
         "to": "spec:tests/temps/tempDetail.spec.ts"
+      }
+    ],
+    "ticket:CTMQ-140": [
+      {
+        "relation": "belongs_to_module",
+        "to": "module:admin"
+      },
+      {
+        "relation": "links_to",
+        "to": "ticket:CTMQ-139"
+      }
+    ],
+    "ticket:CTMQ-141": [
+      {
+        "relation": "belongs_to_module",
+        "to": "module:clients"
+      }
+    ],
+    "ticket:CTMQ-142": [
+      {
+        "relation": "belongs_to_module",
+        "to": "module:admin"
+      },
+      {
+        "relation": "links_to",
+        "to": "ticket:CTMQ-139"
+      },
+      {
+        "relation": "links_to",
+        "to": "ticket:CTMQ-140"
+      }
+    ],
+    "ticket:CTMQ-143": [
+      {
+        "relation": "belongs_to_module",
+        "to": "module:admin"
+      },
+      {
+        "relation": "links_to",
+        "to": "ticket:CTMQ-136"
+      },
+      {
+        "relation": "links_to",
+        "to": "ticket:CTMQ-137"
+      },
+      {
+        "relation": "links_to",
+        "to": "ticket:CTMQ-140"
+      },
+      {
+        "relation": "links_to",
+        "to": "ticket:CTMQ-142"
+      }
+    ],
+    "ticket:CTMQ-144": [
+      {
+        "relation": "belongs_to_module",
+        "to": "module:admin"
+      },
+      {
+        "relation": "links_to",
+        "to": "ticket:CTMQ-132"
+      },
+      {
+        "relation": "links_to",
+        "to": "ticket:CTMQ-138"
+      },
+      {
+        "relation": "links_to",
+        "to": "ticket:CTMQ-140"
+      },
+      {
+        "relation": "links_to",
+        "to": "ticket:CTMQ-141"
+      },
+      {
+        "relation": "links_to",
+        "to": "ticket:CTMQ-142"
+      },
+      {
+        "relation": "links_to",
+        "to": "ticket:CTMQ-143"
       }
     ],
     "ticket:CTMQ-15": [
@@ -11327,6 +11837,42 @@
       },
       {
         "relation": "belongs_to_module",
+        "from": "ticket:CTMQ-134"
+      },
+      {
+        "relation": "belongs_to_module",
+        "from": "ticket:CTMQ-136"
+      },
+      {
+        "relation": "belongs_to_module",
+        "from": "ticket:CTMQ-137"
+      },
+      {
+        "relation": "belongs_to_module",
+        "from": "ticket:CTMQ-138"
+      },
+      {
+        "relation": "belongs_to_module",
+        "from": "ticket:CTMQ-139"
+      },
+      {
+        "relation": "belongs_to_module",
+        "from": "ticket:CTMQ-140"
+      },
+      {
+        "relation": "belongs_to_module",
+        "from": "ticket:CTMQ-142"
+      },
+      {
+        "relation": "belongs_to_module",
+        "from": "ticket:CTMQ-143"
+      },
+      {
+        "relation": "belongs_to_module",
+        "from": "ticket:CTMQ-144"
+      },
+      {
+        "relation": "belongs_to_module",
         "from": "ticket:CTMQ-45"
       },
       {
@@ -11410,6 +11956,10 @@
       {
         "relation": "belongs_to_module",
         "from": "ticket:CTMQ-130"
+      },
+      {
+        "relation": "belongs_to_module",
+        "from": "ticket:CTMQ-133"
       },
       {
         "relation": "belongs_to_module",
@@ -11543,6 +12093,14 @@
       },
       {
         "relation": "belongs_to_module",
+        "from": "ticket:CTMQ-135"
+      },
+      {
+        "relation": "belongs_to_module",
+        "from": "ticket:CTMQ-141"
+      },
+      {
+        "relation": "belongs_to_module",
         "from": "ticket:CTMQ-17"
       },
       {
@@ -11628,6 +12186,14 @@
       {
         "relation": "belongs_to_module",
         "from": "ticket:CTMQ-129"
+      },
+      {
+        "relation": "belongs_to_module",
+        "from": "ticket:CTMQ-131"
+      },
+      {
+        "relation": "belongs_to_module",
+        "from": "ticket:CTMQ-132"
       },
       {
         "relation": "belongs_to_module",
@@ -14624,6 +15190,96 @@
         "from": "ticket:CTMQ-129"
       }
     ],
+    "ticket:CTMQ-130": [
+      {
+        "relation": "links_to",
+        "from": "ticket:CTMQ-131"
+      }
+    ],
+    "ticket:CTMQ-131": [
+      {
+        "relation": "links_to",
+        "from": "ticket:CTMQ-132"
+      }
+    ],
+    "ticket:CTMQ-133": [
+      {
+        "relation": "links_to",
+        "from": "ticket:CTMQ-134"
+      },
+      {
+        "relation": "links_to",
+        "from": "ticket:CTMQ-135"
+      }
+    ],
+    "ticket:CTMQ-134": [
+      {
+        "relation": "links_to",
+        "from": "ticket:CTMQ-135"
+      }
+    ],
+    "ticket:CTMQ-135": [
+      {
+        "relation": "links_to",
+        "from": "ticket:CTMQ-136"
+      }
+    ],
+    "ticket:CTMQ-136": [
+      {
+        "relation": "links_to",
+        "from": "ticket:CTMQ-137"
+      },
+      {
+        "relation": "links_to",
+        "from": "ticket:CTMQ-138"
+      },
+      {
+        "relation": "links_to",
+        "from": "ticket:CTMQ-143"
+      }
+    ],
+    "ticket:CTMQ-137": [
+      {
+        "relation": "links_to",
+        "from": "ticket:CTMQ-138"
+      },
+      {
+        "relation": "links_to",
+        "from": "ticket:CTMQ-143"
+      }
+    ],
+    "ticket:CTMQ-140": [
+      {
+        "relation": "links_to",
+        "from": "ticket:CTMQ-139"
+      },
+      {
+        "relation": "links_to",
+        "from": "ticket:CTMQ-142"
+      },
+      {
+        "relation": "links_to",
+        "from": "ticket:CTMQ-143"
+      },
+      {
+        "relation": "links_to",
+        "from": "ticket:CTMQ-144"
+      }
+    ],
+    "ticket:CTMQ-142": [
+      {
+        "relation": "links_to",
+        "from": "ticket:CTMQ-139"
+      },
+      {
+        "relation": "links_to",
+        "from": "ticket:CTMQ-143"
+      },
+      {
+        "relation": "links_to",
+        "from": "ticket:CTMQ-144"
+      }
+    ],
     "subtask:CTMQ-39": [
       {
         "relation": "has_subtask",
@@ -14634,6 +15290,40 @@
       {
         "relation": "has_test_plan",
         "from": "ticket:CTMQ-14"
+      }
+    ],
+    "ticket:CTMQ-139": [
+      {
+        "relation": "links_to",
+        "from": "ticket:CTMQ-140"
+      },
+      {
+        "relation": "links_to",
+        "from": "ticket:CTMQ-142"
+      }
+    ],
+    "ticket:CTMQ-132": [
+      {
+        "relation": "links_to",
+        "from": "ticket:CTMQ-144"
+      }
+    ],
+    "ticket:CTMQ-138": [
+      {
+        "relation": "links_to",
+        "from": "ticket:CTMQ-144"
+      }
+    ],
+    "ticket:CTMQ-141": [
+      {
+        "relation": "links_to",
+        "from": "ticket:CTMQ-144"
+      }
+    ],
+    "ticket:CTMQ-143": [
+      {
+        "relation": "links_to",
+        "from": "ticket:CTMQ-144"
       }
     ],
     "module:navigation": [

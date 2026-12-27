@@ -2,7 +2,7 @@
   "metadata": {
     "version": "1.0.0",
     "partition": "structural",
-    "generatedAt": "2026-12-21T04:30:29.859Z",
+    "generatedAt": "2026-12-27T16:27:49.920Z",
     "totalNodes": 215,
     "totalEdges": 469,
     "nodeCountsByType": {
@@ -154,7 +154,7 @@
       "module": "orders",
       "chunkId": "pages/OrdersPage.ts#OrdersPage",
       "startLine": 294,
-      "endLine": 3003
+      "endLine": 3072
     },
     "page:pages/ReportsPage.ts": {
       "id": "page:pages/ReportsPage.ts",
@@ -293,7 +293,7 @@
       "name": "defaultEntities",
       "file": "test-data/defaultEntities.ts",
       "module": "general",
-      "chunkId": "test-data/defaultEntities.ts#normalized"
+      "chunkId": "test-data/defaultEntities.ts#ids"
     },
     "route:/admin/certifications": {
       "id": "route:/admin/certifications",

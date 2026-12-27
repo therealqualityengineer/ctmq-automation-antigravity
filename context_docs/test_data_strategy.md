@@ -76,8 +76,14 @@ Whenever a ticket requires a prerequisite entity or lookup **not yet listed in `
 
 ---
 
-## 5. Strict Cleanup & Read-Only DB Compliance
+## 5. Strict Cleanup, Runtime Baseline Protection & Read-Only DB Compliance
 
-- **Never track canonical Tier 1 defaults in `cleanup`**: Because `RN`, `ER`, `8D`, `Per Diem`, `Travel`, and `Active` are shared baselines, `AdminLookupApi` lookup resolvers only read/reuse them and never register them for deletion.
+- **STRICT DO-NOT-DELETE GUARD ON CANONICAL TIER 1/3 BASELINES**:
+  - `RN` (`#1`), `ER` (`#1`), `8D` (`#1`), `Per Diem` (`#1`), `Travel` (`#2`), `Active` (`#1`/`#3`), and `Inactive` (`#2`/`#4`) are permanently usable shared baselines across **both** `script-agent` and `manual-qa-agent`.
+  - Never edit, deactivate, hide, rename, or delete them in any automated or manual test.
+  - `utils/testCleanup.ts` enforces a runtime safeguard (`isProtectedBaselineId` + `isProtectedBaseline` from `test-data/defaultEntities.ts`) that refuses to track or delete protected baselines even if mistakenly passed to `cleanup.track(...)`.
+- **Never Leave Saved or Voided Orders Linked to Throwaway Lookups**:
+  - Because `DELETE /api/orders/:id` and `DELETE /api/long-term-orders/:id` are not yet implemented and `Voided` orders reject `PUT` edits (`400`), **never void an Order or Long-Term Order while linked to a throwaway lookup**.
+  - Whenever a test must persist an editable Order or Long-Term Order using a throwaway lookup (for example, verifying `Save & New` / `Save & Clone` reset behavior with an alternate Order Type), register `cleanup.registerPreTeardown(...)` to reassign that Order/Long-Term Order back to canonical defaults (`RN`, `ER`, `8D`, `Per Diem` / `Travel`) via `PUT` **before** `cleanup` runs `DELETE /api/admin/.../:id`.
 - **Only track records created by the test itself**: Tier 2 records (`Client`, `Temp`, `Order`, `LongTermOrder`, `User`) and any isolated throwaway lookups created for Admin Master tests are registered with `cleanup` for LIFO API-only `DELETE` teardown.
 - **Rule 0 (Read-Only DB)**: All seeding, resolution, and cleanup happen exclusively through official REST APIs or UI — never via database writes.
