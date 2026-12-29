@@ -1,22 +1,369 @@
 {
   "metadata": {
     "corpusName": "code",
-    "generatedAt": "2026-12-29T02:10:42.137Z",
+    "generatedAt": "2026-12-29T02:58:15.731Z",
     "generator": "AST Symbol Chunker v2.0 (Phase 5.2)",
-    "totalFilesScanned": 116,
-    "totalChunks": 1312,
+    "totalFilesScanned": 119,
+    "totalChunks": 1336,
     "redactions": 0,
     "stats": {
-      "pageObjects": 22,
-      "methods": 639,
-      "tests": 456,
-      "testData": 71,
-      "fixtures": 42,
+      "pageObjects": 23,
+      "methods": 655,
+      "tests": 460,
+      "testData": 72,
+      "fixtures": 44,
       "utils": 82,
-      "filesProcessed": 116
+      "filesProcessed": 119
     }
   },
   "chunks": [
+    {
+      "id": "pages/AccountingPage.ts#AccountingPage",
+      "file": "pages/AccountingPage.ts",
+      "kind": "class",
+      "parent": "BasePage",
+      "name": "AccountingPage",
+      "startLine": 4,
+      "endLine": 115,
+      "properties": [
+        "accountingSubNav",
+        "accountingSubNavLinks",
+        "timecardSubTab",
+        "invoicingSubTab",
+        "accountingCardsGrid",
+        "timecardsCard",
+        "timecardsCardHeader",
+        "timecardsSubsectionHeading",
+        "viewEditTimeCardsLink",
+        "invoicingCard",
+        "invoicingCardHeader",
+        "invoicingSubsectionHeading",
+        "viewPrintInvoicesLink",
+        "accountingCardLinks",
+        "backToAccountingLink",
+        "pageHeading",
+        "invoicingPlaceholderText",
+        "mainInteractiveWidgets"
+      ],
+      "locatorsDefined": [
+        "page\n      .locator('div.bg-slate-100')\n      .filter({ has: page.locator('a[href=\"/accounting/timecards\"]') })\n      .first()",
+        "page\n      .locator('div.bg-slate-100')\n      .filter({ has: page.locator('a[href=\"/accounting/timecards\"]') })",
+        "page\n      .locator('div.bg-slate-100')",
+        "page.locator('a[href=\"/accounting/timecards\"]')",
+        "this.accountingSubNav.locator('a')",
+        "this.accountingSubNav.getByRole('link', { name: 'Timecard', exact: true })",
+        "this.accountingSubNav.getByRole('link', { name: 'Invoicing', exact: true })",
+        "page.locator('main div.grid').first()",
+        "page.locator('main div.grid')",
+        "page\n      .locator('main section')\n      .filter({ has: page.getByRole('link', { name: 'View/Edit Time Cards', exact: true }) })\n      .first()",
+        "page\n      .locator('main section')\n      .filter({ has: page.getByRole('link', { name: 'View/Edit Time Cards', exact: true }) })",
+        "page\n      .locator('main section')",
+        "page.getByRole('link', { name: 'View/Edit Time Cards', exact: true })",
+        "this.timecardsCard.locator('div.border-b').first()",
+        "this.timecardsCard.locator('div.border-b')",
+        "this.timecardsCard.getByRole('heading', { name: 'Timecards', exact: true })",
+        "this.timecardsCard.getByRole('link', { name: 'View/Edit Time Cards', exact: true })",
+        "page.getByRole('region', { name: 'Invoicing' })",
+        "this.invoicingCard.locator('div.border-b').first()",
+        "this.invoicingCard.locator('div.border-b')",
+        "this.invoicingCard.getByRole('heading', { name: 'Invoicing', exact: true })",
+        "this.invoicingCard.getByRole('link', { name: 'View/Print Invoices', exact: true })",
+        "page.locator('main section a')",
+        "page.locator('main').getByRole('link', { name: /Back to Accounting/i })",
+        "page.locator('main')",
+        "page.locator('main h1').first()",
+        "page.locator('main h1')",
+        "page.locator('main p').first()",
+        "page.locator('main p')",
+        "page.locator(\n      'main table, main form, main input, main select, main textarea, main button, main canvas'\n    )"
+      ],
+      "methodsSummary": [
+        {
+          "name": "gotoAccounting",
+          "signature": "async gotoAccounting()",
+          "startLine": 57,
+          "endLine": 59
+        },
+        {
+          "name": "gotoTimecards",
+          "signature": "async gotoTimecards()",
+          "startLine": 61,
+          "endLine": 63
+        },
+        {
+          "name": "gotoInvoicing",
+          "signature": "async gotoInvoicing()",
+          "startLine": 65,
+          "endLine": 67
+        },
+        {
+          "name": "gotoRoute",
+          "signature": "async gotoRoute(route: string)",
+          "startLine": 69,
+          "endLine": 71
+        },
+        {
+          "name": "clickTimecardSubTab",
+          "signature": "async clickTimecardSubTab()",
+          "startLine": 73,
+          "endLine": 75
+        },
+        {
+          "name": "clickInvoicingSubTab",
+          "signature": "async clickInvoicingSubTab()",
+          "startLine": 77,
+          "endLine": 79
+        },
+        {
+          "name": "clickViewEditTimeCards",
+          "signature": "async clickViewEditTimeCards()",
+          "startLine": 81,
+          "endLine": 83
+        },
+        {
+          "name": "clickViewPrintInvoices",
+          "signature": "async clickViewPrintInvoices()",
+          "startLine": 85,
+          "endLine": 87
+        },
+        {
+          "name": "clickBackToAccounting",
+          "signature": "async clickBackToAccounting()",
+          "startLine": 89,
+          "endLine": 91
+        },
+        {
+          "name": "getSubNavLinkTexts",
+          "signature": "async getSubNavLinkTexts()",
+          "startLine": 93,
+          "endLine": 96
+        },
+        {
+          "name": "isSubTabActive",
+          "signature": "async isSubTabActive(subTabLocator: Locator)",
+          "startLine": 98,
+          "endLine": 102
+        },
+        {
+          "name": "reloadPage",
+          "signature": "async reloadPage()",
+          "startLine": 104,
+          "endLine": 106
+        },
+        {
+          "name": "goBack",
+          "signature": "async goBack()",
+          "startLine": 108,
+          "endLine": 110
+        },
+        {
+          "name": "goForward",
+          "signature": "async goForward()",
+          "startLine": 112,
+          "endLine": 114
+        }
+      ],
+      "signature": "class AccountingPage extends BasePage",
+      "code": "export class AccountingPage extends BasePage {\n  readonly accountingSubNav: Locator;\n  readonly accountingSubNavLinks: Locator;\n  readonly timecardSubTab: Locator;\n  readonly invoicingSubTab: Locator;\n  readonly accountingCardsGrid: Locator;\n  readonly timecardsCard: Locator;\n  readonly timecardsCardHeader: Locator;\n  readonly timecardsSubsectionHeading: Locator;\n  readonly viewEditTimeCardsLink: ...",
+      "corpus": "code",
+      "contentHash": "36df7f19d954009c"
+    },
+    {
+      "id": "pages/AccountingPage.ts#AccountingPage.gotoAccounting",
+      "file": "pages/AccountingPage.ts",
+      "kind": "method",
+      "parent": "AccountingPage",
+      "name": "gotoAccounting",
+      "startLine": 57,
+      "endLine": 59,
+      "signature": "async gotoAccounting()",
+      "locatorsUsed": [],
+      "code": "async gotoAccounting(): Promise<void> {\n    await this.navigate('/accounting');\n  }",
+      "corpus": "code",
+      "contentHash": "2c6411683eed2f76"
+    },
+    {
+      "id": "pages/AccountingPage.ts#AccountingPage.gotoTimecards",
+      "file": "pages/AccountingPage.ts",
+      "kind": "method",
+      "parent": "AccountingPage",
+      "name": "gotoTimecards",
+      "startLine": 61,
+      "endLine": 63,
+      "signature": "async gotoTimecards()",
+      "locatorsUsed": [],
+      "code": "async gotoTimecards(): Promise<void> {\n    await this.navigate('/accounting/timecards');\n  }",
+      "corpus": "code",
+      "contentHash": "3655edceea789664"
+    },
+    {
+      "id": "pages/AccountingPage.ts#AccountingPage.gotoInvoicing",
+      "file": "pages/AccountingPage.ts",
+      "kind": "method",
+      "parent": "AccountingPage",
+      "name": "gotoInvoicing",
+      "startLine": 65,
+      "endLine": 67,
+      "signature": "async gotoInvoicing()",
+      "locatorsUsed": [],
+      "code": "async gotoInvoicing(): Promise<void> {\n    await this.navigate('/accounting/invoicing');\n  }",
+      "corpus": "code",
+      "contentHash": "a98264798eb08d57"
+    },
+    {
+      "id": "pages/AccountingPage.ts#AccountingPage.gotoRoute",
+      "file": "pages/AccountingPage.ts",
+      "kind": "method",
+      "parent": "AccountingPage",
+      "name": "gotoRoute",
+      "startLine": 69,
+      "endLine": 71,
+      "signature": "async gotoRoute(route: string)",
+      "locatorsUsed": [],
+      "code": "async gotoRoute(route: string): Promise<void> {\n    await this.navigate(route);\n  }",
+      "corpus": "code",
+      "contentHash": "4ee25f14f87b6a27"
+    },
+    {
+      "id": "pages/AccountingPage.ts#AccountingPage.clickTimecardSubTab",
+      "file": "pages/AccountingPage.ts",
+      "kind": "method",
+      "parent": "AccountingPage",
+      "name": "clickTimecardSubTab",
+      "startLine": 73,
+      "endLine": 75,
+      "signature": "async clickTimecardSubTab()",
+      "locatorsUsed": [],
+      "code": "async clickTimecardSubTab(): Promise<void> {\n    await this.timecardSubTab.click();\n  }",
+      "corpus": "code",
+      "contentHash": "1e5a8c95fab56d5d"
+    },
+    {
+      "id": "pages/AccountingPage.ts#AccountingPage.clickInvoicingSubTab",
+      "file": "pages/AccountingPage.ts",
+      "kind": "method",
+      "parent": "AccountingPage",
+      "name": "clickInvoicingSubTab",
+      "startLine": 77,
+      "endLine": 79,
+      "signature": "async clickInvoicingSubTab()",
+      "locatorsUsed": [],
+      "code": "async clickInvoicingSubTab(): Promise<void> {\n    await this.invoicingSubTab.click();\n  }",
+      "corpus": "code",
+      "contentHash": "a3b8761fb2585798"
+    },
+    {
+      "id": "pages/AccountingPage.ts#AccountingPage.clickViewEditTimeCards",
+      "file": "pages/AccountingPage.ts",
+      "kind": "method",
+      "parent": "AccountingPage",
+      "name": "clickViewEditTimeCards",
+      "startLine": 81,
+      "endLine": 83,
+      "signature": "async clickViewEditTimeCards()",
+      "locatorsUsed": [],
+      "code": "async clickViewEditTimeCards(): Promise<void> {\n    await this.viewEditTimeCardsLink.click();\n  }",
+      "corpus": "code",
+      "contentHash": "9db57477a32b4ba6"
+    },
+    {
+      "id": "pages/AccountingPage.ts#AccountingPage.clickViewPrintInvoices",
+      "file": "pages/AccountingPage.ts",
+      "kind": "method",
+      "parent": "AccountingPage",
+      "name": "clickViewPrintInvoices",
+      "startLine": 85,
+      "endLine": 87,
+      "signature": "async clickViewPrintInvoices()",
+      "locatorsUsed": [],
+      "code": "async clickViewPrintInvoices(): Promise<void> {\n    await this.viewPrintInvoicesLink.click();\n  }",
+      "corpus": "code",
+      "contentHash": "7c0db315795c12cb"
+    },
+    {
+      "id": "pages/AccountingPage.ts#AccountingPage.clickBackToAccounting",
+      "file": "pages/AccountingPage.ts",
+      "kind": "method",
+      "parent": "AccountingPage",
+      "name": "clickBackToAccounting",
+      "startLine": 89,
+      "endLine": 91,
+      "signature": "async clickBackToAccounting()",
+      "locatorsUsed": [],
+      "code": "async clickBackToAccounting(): Promise<void> {\n    await this.backToAccountingLink.click();\n  }",
+      "corpus": "code",
+      "contentHash": "e2a41d054d56df67"
+    },
+    {
+      "id": "pages/AccountingPage.ts#AccountingPage.getSubNavLinkTexts",
+      "file": "pages/AccountingPage.ts",
+      "kind": "method",
+      "parent": "AccountingPage",
+      "name": "getSubNavLinkTexts",
+      "startLine": 93,
+      "endLine": 96,
+      "signature": "async getSubNavLinkTexts()",
+      "locatorsUsed": [],
+      "code": "async getSubNavLinkTexts(): Promise<string[]> {\n    const texts = await this.accountingSubNavLinks.allInnerTexts();\n    return texts.map((t) => t.trim());\n  }",
+      "corpus": "code",
+      "contentHash": "711cd8313597ff1e"
+    },
+    {
+      "id": "pages/AccountingPage.ts#AccountingPage.isSubTabActive",
+      "file": "pages/AccountingPage.ts",
+      "kind": "method",
+      "parent": "AccountingPage",
+      "name": "isSubTabActive",
+      "startLine": 98,
+      "endLine": 102,
+      "signature": "async isSubTabActive(subTabLocator: Locator)",
+      "locatorsUsed": [],
+      "code": "async isSubTabActive(subTabLocator: Locator): Promise<boolean> {\n    const ariaCurrent = await subTabLocator.getAttribute('aria-current');\n    const className = await subTabLocator.getAttribute('class');\n    return ariaCurrent === 'page' || (className ? className.includes('bg-blue-900') : false);\n  }",
+      "corpus": "code",
+      "contentHash": "7c28ac88ea5082e8"
+    },
+    {
+      "id": "pages/AccountingPage.ts#AccountingPage.reloadPage",
+      "file": "pages/AccountingPage.ts",
+      "kind": "method",
+      "parent": "AccountingPage",
+      "name": "reloadPage",
+      "startLine": 104,
+      "endLine": 106,
+      "signature": "async reloadPage()",
+      "locatorsUsed": [],
+      "code": "async reloadPage(): Promise<void> {\n    await this.page.reload({ waitUntil: 'domcontentloaded' });\n  }",
+      "corpus": "code",
+      "contentHash": "aeb87b0bf7432e3c"
+    },
+    {
+      "id": "pages/AccountingPage.ts#AccountingPage.goBack",
+      "file": "pages/AccountingPage.ts",
+      "kind": "method",
+      "parent": "AccountingPage",
+      "name": "goBack",
+      "startLine": 108,
+      "endLine": 110,
+      "signature": "async goBack()",
+      "locatorsUsed": [],
+      "code": "async goBack(): Promise<void> {\n    await this.page.goBack();\n  }",
+      "corpus": "code",
+      "contentHash": "bdf4d3c1bf4b4cd4"
+    },
+    {
+      "id": "pages/AccountingPage.ts#AccountingPage.goForward",
+      "file": "pages/AccountingPage.ts",
+      "kind": "method",
+      "parent": "AccountingPage",
+      "name": "goForward",
+      "startLine": 112,
+      "endLine": 114,
+      "signature": "async goForward()",
+      "locatorsUsed": [],
+      "code": "async goForward(): Promise<void> {\n    await this.page.goForward();\n  }",
+      "corpus": "code",
+      "contentHash": "146435e3baa5a72b"
+    },
     {
       "id": "pages/AddTempPage.ts#AddTempPage",
       "file": "pages/AddTempPage.ts",
@@ -5603,7 +5950,7 @@
       "parent": "BasePage",
       "name": "NavigationPage",
       "startLine": 4,
-      "endLine": 142,
+      "endLine": 152,
       "properties": [
         "navContainer",
         "appShellRoot",
@@ -5613,6 +5960,7 @@
         "tempLink",
         "clientLink",
         "reportsLink",
+        "accountingLink",
         "adminLink",
         "headerLogo",
         "logoutButton",
@@ -5633,6 +5981,7 @@
         "page.getByRole('link', { name: 'Temp', exact: true })",
         "page.getByRole('link', { name: 'Client', exact: true })",
         "page.getByRole('link', { name: 'Reports', exact: true })",
+        "page.getByRole('link', { name: 'Accounting', exact: true })",
         "page.getByRole('link', { name: 'Admin', exact: true })",
         "page.getByAltText('CTMQ — Contractor & Talent Management')",
         "page.getByRole('button', { name: /Logout/i })",
@@ -5649,146 +5998,158 @@
         {
           "name": "gotoHome",
           "signature": "async gotoHome()",
-          "startLine": 42,
-          "endLine": 44
+          "startLine": 44,
+          "endLine": 46
         },
         {
           "name": "gotoOrders",
           "signature": "async gotoOrders()",
-          "startLine": 46,
-          "endLine": 48
+          "startLine": 48,
+          "endLine": 50
         },
         {
           "name": "gotoLongTerm",
           "signature": "async gotoLongTerm()",
-          "startLine": 50,
-          "endLine": 52
+          "startLine": 52,
+          "endLine": 54
         },
         {
           "name": "gotoTemp",
           "signature": "async gotoTemp()",
-          "startLine": 54,
-          "endLine": 56
+          "startLine": 56,
+          "endLine": 58
         },
         {
           "name": "gotoClient",
           "signature": "async gotoClient()",
-          "startLine": 58,
-          "endLine": 60
+          "startLine": 60,
+          "endLine": 62
         },
         {
           "name": "gotoReports",
           "signature": "async gotoReports()",
-          "startLine": 62,
-          "endLine": 64
+          "startLine": 64,
+          "endLine": 66
+        },
+        {
+          "name": "gotoAccounting",
+          "signature": "async gotoAccounting()",
+          "startLine": 68,
+          "endLine": 70
         },
         {
           "name": "gotoAdmin",
           "signature": "async gotoAdmin()",
-          "startLine": 66,
-          "endLine": 68
+          "startLine": 72,
+          "endLine": 74
         },
         {
           "name": "gotoAdminUsers",
           "signature": "async gotoAdminUsers()",
-          "startLine": 70,
-          "endLine": 72
+          "startLine": 76,
+          "endLine": 78
         },
         {
           "name": "clickHome",
           "signature": "async clickHome()",
-          "startLine": 74,
-          "endLine": 76
+          "startLine": 80,
+          "endLine": 82
         },
         {
           "name": "clickOrders",
           "signature": "async clickOrders()",
-          "startLine": 78,
-          "endLine": 80
+          "startLine": 84,
+          "endLine": 86
         },
         {
           "name": "clickLongTerm",
           "signature": "async clickLongTerm()",
-          "startLine": 82,
-          "endLine": 84
+          "startLine": 88,
+          "endLine": 90
         },
         {
           "name": "getPrimaryTabLink",
           "signature": "getPrimaryTabLink(name: string)",
-          "startLine": 86,
-          "endLine": 88
+          "startLine": 92,
+          "endLine": 94
         },
         {
           "name": "clickPrimaryTab",
           "signature": "async clickPrimaryTab(name: string)",
-          "startLine": 90,
-          "endLine": 92
+          "startLine": 96,
+          "endLine": 98
         },
         {
           "name": "clickTemp",
           "signature": "async clickTemp()",
-          "startLine": 94,
-          "endLine": 96
+          "startLine": 100,
+          "endLine": 102
         },
         {
           "name": "clickClient",
           "signature": "async clickClient()",
-          "startLine": 98,
-          "endLine": 100
+          "startLine": 104,
+          "endLine": 106
         },
         {
           "name": "clickReports",
           "signature": "async clickReports()",
-          "startLine": 102,
-          "endLine": 104
+          "startLine": 108,
+          "endLine": 110
+        },
+        {
+          "name": "clickAccounting",
+          "signature": "async clickAccounting()",
+          "startLine": 112,
+          "endLine": 114
         },
         {
           "name": "clickAdmin",
           "signature": "async clickAdmin()",
-          "startLine": 106,
-          "endLine": 108
+          "startLine": 116,
+          "endLine": 118
         },
         {
           "name": "clickLogout",
           "signature": "async clickLogout()",
-          "startLine": 110,
-          "endLine": 112
+          "startLine": 120,
+          "endLine": 122
         },
         {
           "name": "getPrimaryTabNames",
           "signature": "async getPrimaryTabNames()",
-          "startLine": 114,
-          "endLine": 123
+          "startLine": 124,
+          "endLine": 133
         },
         {
           "name": "isTabActive",
           "signature": "async isTabActive(tabLocator: Locator)",
-          "startLine": 125,
-          "endLine": 129
+          "startLine": 135,
+          "endLine": 139
         },
         {
           "name": "reloadPage",
           "signature": "async reloadPage()",
-          "startLine": 131,
-          "endLine": 133
+          "startLine": 141,
+          "endLine": 143
         },
         {
           "name": "goBack",
           "signature": "async goBack()",
-          "startLine": 135,
-          "endLine": 137
+          "startLine": 145,
+          "endLine": 147
         },
         {
           "name": "goForward",
           "signature": "async goForward()",
-          "startLine": 139,
-          "endLine": 141
+          "startLine": 149,
+          "endLine": 151
         }
       ],
       "signature": "class NavigationPage extends BasePage",
-      "code": "export class NavigationPage extends BasePage {\n  readonly navContainer: Locator;\n  readonly appShellRoot: Locator;\n  readonly homeLink: Locator;\n  readonly ordersLink: Locator;\n  readonly longTermLink: Locator;\n  readonly tempLink: Locator;\n  readonly clientLink: Locator;\n  readonly reportsLink: Locator;\n  readonly adminLink: Locator;\n  readonly headerLogo: Locator;\n  readonly logoutButton: Locato...",
+      "code": "export class NavigationPage extends BasePage {\n  readonly navContainer: Locator;\n  readonly appShellRoot: Locator;\n  readonly homeLink: Locator;\n  readonly ordersLink: Locator;\n  readonly longTermLink: Locator;\n  readonly tempLink: Locator;\n  readonly clientLink: Locator;\n  readonly reportsLink: Locator;\n  readonly accountingLink: Locator;\n  readonly adminLink: Locator;\n  readonly headerLogo: Loca...",
       "corpus": "code",
-      "contentHash": "ee55e5d38a2bb1e1"
+      "contentHash": "9e2afda06c16d398"
     },
     {
       "id": "pages/NavigationPage.ts#NavigationPage.gotoHome",
@@ -5796,8 +6157,8 @@
       "kind": "method",
       "parent": "NavigationPage",
       "name": "gotoHome",
-      "startLine": 42,
-      "endLine": 44,
+      "startLine": 44,
+      "endLine": 46,
       "signature": "async gotoHome()",
       "locatorsUsed": [],
       "code": "async gotoHome(): Promise<void> {\n    await this.navigate('/');\n  }",
@@ -5810,8 +6171,8 @@
       "kind": "method",
       "parent": "NavigationPage",
       "name": "gotoOrders",
-      "startLine": 46,
-      "endLine": 48,
+      "startLine": 48,
+      "endLine": 50,
       "signature": "async gotoOrders()",
       "locatorsUsed": [],
       "code": "async gotoOrders(): Promise<void> {\n    await this.navigate('/orders');\n  }",
@@ -5824,8 +6185,8 @@
       "kind": "method",
       "parent": "NavigationPage",
       "name": "gotoLongTerm",
-      "startLine": 50,
-      "endLine": 52,
+      "startLine": 52,
+      "endLine": 54,
       "signature": "async gotoLongTerm()",
       "locatorsUsed": [],
       "code": "async gotoLongTerm(): Promise<void> {\n    await this.navigate('/long-term');\n  }",
@@ -5838,8 +6199,8 @@
       "kind": "method",
       "parent": "NavigationPage",
       "name": "gotoTemp",
-      "startLine": 54,
-      "endLine": 56,
+      "startLine": 56,
+      "endLine": 58,
       "signature": "async gotoTemp()",
       "locatorsUsed": [],
       "code": "async gotoTemp(): Promise<void> {\n    await this.navigate('/temp');\n  }",
@@ -5852,8 +6213,8 @@
       "kind": "method",
       "parent": "NavigationPage",
       "name": "gotoClient",
-      "startLine": 58,
-      "endLine": 60,
+      "startLine": 60,
+      "endLine": 62,
       "signature": "async gotoClient()",
       "locatorsUsed": [],
       "code": "async gotoClient(): Promise<void> {\n    await this.navigate('/client');\n  }",
@@ -5866,8 +6227,8 @@
       "kind": "method",
       "parent": "NavigationPage",
       "name": "gotoReports",
-      "startLine": 62,
-      "endLine": 64,
+      "startLine": 64,
+      "endLine": 66,
       "signature": "async gotoReports()",
       "locatorsUsed": [],
       "code": "async gotoReports(): Promise<void> {\n    await this.navigate('/reports');\n  }",
@@ -5875,13 +6236,27 @@
       "contentHash": "4e814c4033ed8319"
     },
     {
+      "id": "pages/NavigationPage.ts#NavigationPage.gotoAccounting",
+      "file": "pages/NavigationPage.ts",
+      "kind": "method",
+      "parent": "NavigationPage",
+      "name": "gotoAccounting",
+      "startLine": 68,
+      "endLine": 70,
+      "signature": "async gotoAccounting()",
+      "locatorsUsed": [],
+      "code": "async gotoAccounting(): Promise<void> {\n    await this.navigate('/accounting');\n  }",
+      "corpus": "code",
+      "contentHash": "2108eccb82920cec"
+    },
+    {
       "id": "pages/NavigationPage.ts#NavigationPage.gotoAdmin",
       "file": "pages/NavigationPage.ts",
       "kind": "method",
       "parent": "NavigationPage",
       "name": "gotoAdmin",
-      "startLine": 66,
-      "endLine": 68,
+      "startLine": 72,
+      "endLine": 74,
       "signature": "async gotoAdmin()",
       "locatorsUsed": [],
       "code": "async gotoAdmin(): Promise<void> {\n    await this.navigate('/admin');\n  }",
@@ -5894,8 +6269,8 @@
       "kind": "method",
       "parent": "NavigationPage",
       "name": "gotoAdminUsers",
-      "startLine": 70,
-      "endLine": 72,
+      "startLine": 76,
+      "endLine": 78,
       "signature": "async gotoAdminUsers()",
       "locatorsUsed": [],
       "code": "async gotoAdminUsers(): Promise<void> {\n    await this.navigate('/admin/users');\n  }",
@@ -5908,8 +6283,8 @@
       "kind": "method",
       "parent": "NavigationPage",
       "name": "clickHome",
-      "startLine": 74,
-      "endLine": 76,
+      "startLine": 80,
+      "endLine": 82,
       "signature": "async clickHome()",
       "locatorsUsed": [],
       "code": "async clickHome(): Promise<void> {\n    await this.homeLink.click();\n  }",
@@ -5922,8 +6297,8 @@
       "kind": "method",
       "parent": "NavigationPage",
       "name": "clickOrders",
-      "startLine": 78,
-      "endLine": 80,
+      "startLine": 84,
+      "endLine": 86,
       "signature": "async clickOrders()",
       "locatorsUsed": [],
       "code": "async clickOrders(): Promise<void> {\n    await this.ordersLink.click();\n  }",
@@ -5936,8 +6311,8 @@
       "kind": "method",
       "parent": "NavigationPage",
       "name": "clickLongTerm",
-      "startLine": 82,
-      "endLine": 84,
+      "startLine": 88,
+      "endLine": 90,
       "signature": "async clickLongTerm()",
       "locatorsUsed": [],
       "code": "async clickLongTerm(): Promise<void> {\n    await this.longTermLink.click();\n  }",
@@ -5950,8 +6325,8 @@
       "kind": "method",
       "parent": "NavigationPage",
       "name": "getPrimaryTabLink",
-      "startLine": 86,
-      "endLine": 88,
+      "startLine": 92,
+      "endLine": 94,
       "signature": "getPrimaryTabLink(name: string)",
       "locatorsUsed": [
         "this.page.getByRole('link', { name, exact: true })"
@@ -5966,8 +6341,8 @@
       "kind": "method",
       "parent": "NavigationPage",
       "name": "clickPrimaryTab",
-      "startLine": 90,
-      "endLine": 92,
+      "startLine": 96,
+      "endLine": 98,
       "signature": "async clickPrimaryTab(name: string)",
       "locatorsUsed": [],
       "code": "async clickPrimaryTab(name: string): Promise<void> {\n    await this.getPrimaryTabLink(name).click();\n  }",
@@ -5980,8 +6355,8 @@
       "kind": "method",
       "parent": "NavigationPage",
       "name": "clickTemp",
-      "startLine": 94,
-      "endLine": 96,
+      "startLine": 100,
+      "endLine": 102,
       "signature": "async clickTemp()",
       "locatorsUsed": [],
       "code": "async clickTemp(): Promise<void> {\n    await this.tempLink.click();\n  }",
@@ -5994,8 +6369,8 @@
       "kind": "method",
       "parent": "NavigationPage",
       "name": "clickClient",
-      "startLine": 98,
-      "endLine": 100,
+      "startLine": 104,
+      "endLine": 106,
       "signature": "async clickClient()",
       "locatorsUsed": [],
       "code": "async clickClient(): Promise<void> {\n    await this.clientLink.click();\n  }",
@@ -6008,8 +6383,8 @@
       "kind": "method",
       "parent": "NavigationPage",
       "name": "clickReports",
-      "startLine": 102,
-      "endLine": 104,
+      "startLine": 108,
+      "endLine": 110,
       "signature": "async clickReports()",
       "locatorsUsed": [],
       "code": "async clickReports(): Promise<void> {\n    await this.reportsLink.click();\n  }",
@@ -6017,13 +6392,27 @@
       "contentHash": "40910a940df7a138"
     },
     {
+      "id": "pages/NavigationPage.ts#NavigationPage.clickAccounting",
+      "file": "pages/NavigationPage.ts",
+      "kind": "method",
+      "parent": "NavigationPage",
+      "name": "clickAccounting",
+      "startLine": 112,
+      "endLine": 114,
+      "signature": "async clickAccounting()",
+      "locatorsUsed": [],
+      "code": "async clickAccounting(): Promise<void> {\n    await this.accountingLink.click();\n  }",
+      "corpus": "code",
+      "contentHash": "07bd6decc08dfeb7"
+    },
+    {
       "id": "pages/NavigationPage.ts#NavigationPage.clickAdmin",
       "file": "pages/NavigationPage.ts",
       "kind": "method",
       "parent": "NavigationPage",
       "name": "clickAdmin",
-      "startLine": 106,
-      "endLine": 108,
+      "startLine": 116,
+      "endLine": 118,
       "signature": "async clickAdmin()",
       "locatorsUsed": [],
       "code": "async clickAdmin(): Promise<void> {\n    await this.adminLink.click();\n  }",
@@ -6036,8 +6425,8 @@
       "kind": "method",
       "parent": "NavigationPage",
       "name": "clickLogout",
-      "startLine": 110,
-      "endLine": 112,
+      "startLine": 120,
+      "endLine": 122,
       "signature": "async clickLogout()",
       "locatorsUsed": [],
       "code": "async clickLogout(): Promise<void> {\n    await this.logoutButton.click();\n  }",
@@ -6050,8 +6439,8 @@
       "kind": "method",
       "parent": "NavigationPage",
       "name": "getPrimaryTabNames",
-      "startLine": 114,
-      "endLine": 123,
+      "startLine": 124,
+      "endLine": 133,
       "signature": "async getPrimaryTabNames()",
       "locatorsUsed": [
         "this.navContainer.locator('a')"
@@ -6066,8 +6455,8 @@
       "kind": "method",
       "parent": "NavigationPage",
       "name": "isTabActive",
-      "startLine": 125,
-      "endLine": 129,
+      "startLine": 135,
+      "endLine": 139,
       "signature": "async isTabActive(tabLocator: Locator)",
       "locatorsUsed": [],
       "code": "async isTabActive(tabLocator: Locator): Promise<boolean> {\n    const ariaCurrent = await tabLocator.getAttribute('aria-current');\n    const className = await tabLocator.getAttribute('class');\n    return ariaCurrent === 'page' || (className ? className.includes('border-blue-900') : false);\n  }",
@@ -6080,8 +6469,8 @@
       "kind": "method",
       "parent": "NavigationPage",
       "name": "reloadPage",
-      "startLine": 131,
-      "endLine": 133,
+      "startLine": 141,
+      "endLine": 143,
       "signature": "async reloadPage()",
       "locatorsUsed": [],
       "code": "async reloadPage(): Promise<void> {\n    await this.page.reload({ waitUntil: 'domcontentloaded' });\n  }",
@@ -6094,8 +6483,8 @@
       "kind": "method",
       "parent": "NavigationPage",
       "name": "goBack",
-      "startLine": 135,
-      "endLine": 137,
+      "startLine": 145,
+      "endLine": 147,
       "signature": "async goBack()",
       "locatorsUsed": [],
       "code": "async goBack(): Promise<void> {\n    await this.page.goBack();\n  }",
@@ -6108,8 +6497,8 @@
       "kind": "method",
       "parent": "NavigationPage",
       "name": "goForward",
-      "startLine": 139,
-      "endLine": 141,
+      "startLine": 149,
+      "endLine": 151,
       "signature": "async goForward()",
       "locatorsUsed": [],
       "code": "async goForward(): Promise<void> {\n    await this.page.goForward();\n  }",
@@ -13548,6 +13937,81 @@
       "code": "async hasHorizontalScrollBar(): Promise<boolean> {\n    return await this.page.evaluate(() => {\n      return document.documentElement.scrollWidth > window.innerWidth;\n    });\n  }",
       "corpus": "code",
       "contentHash": "c36bc362c91486c7"
+    },
+    {
+      "id": "tests/accounting/accountingNavigation.spec.ts#TC-01___TC-02_-_Accounting_primary_tab_placement__",
+      "file": "tests/accounting/accountingNavigation.spec.ts",
+      "kind": "test",
+      "parent": "CTMQ-130 - Accounting Primary Tab, Submenu & Landing Page Cards",
+      "name": "TC-01 & TC-02 - Accounting primary tab placement, style parity, landing page cards, and conditional AccountingSubNav",
+      "startLine": 8,
+      "endLine": 118,
+      "fixtures": [
+        "authenticatedNavigationPage",
+        "accountingPage",
+        "adminPage",
+        "page"
+      ],
+      "locatorsUsed": [],
+      "code": "test('TC-01 & TC-02 - Accounting primary tab placement, style parity, landing page cards, and conditional AccountingSubNav', async ({\n      authenticatedNavigationPage,\n      accountingPage,\n      adminPage,\n      page,\n    }) => {\n      // TC-01: Verify Accounting tab sits strictly right of Reports and left of Admin with identical tab styling\n      await expect(authenticatedNavigationPage.accountingLink).toBeVisible();\n      await expect(authenticatedNavigationPage.accountingLink).toHaveAttribute(\n        'href',\n        accountingNavData.urls.accounting\n      );\n\n      const tabNames = await authenticatedNavigationPage.getPrimaryTabNames();\n      const homeIdx = tabNames.indexOf(accountingNavData.tabs.home);\n      const ordersIdx = tabNames.indexOf(accountingNavData.tabs.orders);\n      const longTermIdx = tabNames.indexOf(accountingNavData.tabs.longTerm);\n      const tempIdx = tabNames.indexOf(accountingNavData.tabs.temp);\n      const clientIdx = tabNames.indexOf(accountingNavData.tabs.client);\n      const reportsIdx = tabNames.indexOf(accountingNavData.tabs.reports);\n      const accountingIdx = tabNames.indexOf(accountingNavData.tabs.accounting);\n      const adminIdx = tabNames.indexOf(accountingNavData.tabs.admin);\n\n      expect(homeIdx).toBe(0);\n      expect(ordersIdx).toBe(homeIdx + 1);\n      expect(longTermIdx).toBe(ordersIdx + 1);\n      expect(tempIdx).toBe(longTermIdx + 1);\n      expect(clientIdx).toBe(tempIdx + 1);\n      expect(reportsIdx).toBe(clientIdx + 1);\n      expect(accountingIdx).toBe(reportsIdx + 1);\n      expect(adminIdx).toBe(accountingIdx + 1);\n\n      const reportsStyles = await authenticatedNavigationPage.getElementComputedStyles(\n        authenticatedNavigationPage.reportsLink,\n        accountingNavData.computedStyleProps\n      );\n      const accountingStyles = await authenticatedNavigationPage.getElementComputedStyles(\n        authenticatedNavigationPage.accountingLink,\n        accountingNavData.computedStyleProps\n      );\n      expect(accountingStyles).toEqual(reportsStyles);\n\n      // Shell chrome & no-sidebar check\n      await expect(authenticatedNavigationPage.headerLogo).toBeVisible();\n      await expect(authenticatedNavigationPage.logoutButton).toBeVisible();\n      await expect(authenticatedNavigationPage.leftSidebar).toHaveCount(0);\n      const shellClass = await authenticatedNavigationPage.getElementClassName(\n        authenticatedNavigationPage.appShellRoot\n      );\n      expect(shellClass).toContain(accountingNavData.styles.shellSelectNoneClass);\n\n      // Capture Admin General Settings card computed styles for parity check\n      await authenticatedNavigationPage.clickAdmin();\n      await expect(page).toHaveURL(accountingNavData.urls.adminPattern);\n      const adminCardStyles = await adminPage.getElementComputedStyles(\n        adminPage.generalSettingsCard,\n        accountingNavData.styles.cardParityProps\n      );\n      const adminHeaderStyles = await adminPage.getElementComputedStyles(\n        adminPage.generalSettingsHeader,\n        accountingNavData.styles.headerParityProps\n      );\n\n      // TC-02: Click Accounting tab -> /accounting\n      await authenticatedNavigationPage.clickAccounting();\n      await expect(page).toHaveURL(accountingNavData.urls.accountingPattern);\n      await expect(authenticatedNavigationPage.accountingLink).toHaveAttribute('aria-current', 'page');\n      await expect(authenticatedNavigationPage.accountingLink).toHaveClass(\n        accountingNavData.styles.primaryTabActivePattern\n      );\n      await expect(authenticatedNavigationPage.reportsLink).not.toHaveAttribute('aria-current', 'page');\n      await expect(authenticatedNavigationPage.adminLink).not.toHaveAttribute('aria-current', 'page');\n\n      // Conditional horizontal AccountingSubNav shows only Timecard & Invoicing (AdminSubNav hidden)\n      await expect(accountingPage.accountingSubNav).toBeVisible();\n      expect(await accountingPage.getSubNavLinkTexts()).toEqual(accountingNavData.subTabs.expectedOrder);\n      await expect(accountingPage.timecardSubTab).toHaveAttribute('href', accountingNavData.urls.timecards);\n      await expect(accountingPage.invoicingSubTab).toHaveAttribute('href', accountingNavData.urls.invoicing);\n      await expect(adminPage.userManagerSubTab).toBeHidden();\n\n      // Responsive grid + TIMECARDS and INVOICING category cards\n      const gridClass = await accountingPage.getElementClassName(accountingPage.accountingCardsGrid);\n      for (const token of accountingNavData.styles.gridClassTokens) {\n        expect(gridClass).toContain(token);\n      }\n\n      await expect(accountingPage.timecardsCard).toBeVisible();\n      await expect(accountingPage.timecardsCardHeader).toHaveText(accountingNavData.cards.timecardsHeaderPattern);\n      await expect(accountingPage.timecardsSubsectionHeading).toBeVisible();\n      await expect(accountingPage.viewEditTimeCardsLink).toBeVisible();\n      await expect(accountingPage.viewEditTimeCardsLink).toHaveAttribute('href', accountingNavData.urls.timecards);\n\n      await expect(accountingPage.invoicingCard).toBeVisible();\n      await expect(accountingPage.invoicingCardHeader).toHaveText(accountingNavData.cards.invoicingHeaderText);\n      await expect(accountingPage.invoicingSubsectionHeading).toBeVisible();\n      await expect(accountingPage.viewPrintInvoicesLink).toBeVisible();\n      await expect(accountingPage.viewPrintInvoicesLink).toHaveAttribute('href', accountingNavData.urls.invoicing);\n\n      // Verify AdminPage computed style parity on Accounting category cards\n      const invoicingCardStyles = await accountingPage.getElementComputedStyles(\n        accountingPage.invoicingCard,\n        accountingNavData.styles.cardParityProps\n      );\n      const invoicingHeaderStyles = await accountingPage.getElementComputedStyles(\n        accountingPage.invoicingCardHeader,\n        accountingNavData.styles.headerParityProps\n      );\n      expect(invoicingCardStyles).toEqual(adminCardStyles);\n      expect(invoicingHeaderStyles).toEqual(adminHeaderStyles);\n      await expect(authenticatedNavigationPage.leftSidebar).toHaveCount(0);\n    })",
+      "corpus": "code",
+      "contentHash": "ea21fab2bf9f74f1"
+    },
+    {
+      "id": "tests/accounting/accountingNavigation.spec.ts#TC-03_-_Timecard_and_Invoicing_navigation_via_land",
+      "file": "tests/accounting/accountingNavigation.spec.ts",
+      "kind": "test",
+      "parent": "CTMQ-130 - Accounting Primary Tab, Submenu & Landing Page Cards",
+      "name": "TC-03 - Timecard and Invoicing navigation via landing cards, subtabs, active highlights, and Back to Accounting return",
+      "startLine": 120,
+      "endLine": 179,
+      "fixtures": [
+        "authenticatedAccountingPage",
+        "navigationPage",
+        "adminPage",
+        "page"
+      ],
+      "locatorsUsed": [],
+      "code": "test('TC-03 - Timecard and Invoicing navigation via landing cards, subtabs, active highlights, and Back to Accounting return', async ({\n      authenticatedAccountingPage,\n      navigationPage,\n      adminPage,\n      page,\n    }) => {\n      // Navigate via View/Edit Time Cards card link\n      await authenticatedAccountingPage.clickViewEditTimeCards();\n      await expect(page).toHaveURL(accountingNavData.urls.timecardsPattern);\n      await expect(navigationPage.accountingLink).toHaveAttribute('aria-current', 'page');\n      await expect(authenticatedAccountingPage.timecardSubTab).toHaveAttribute('aria-current', 'page');\n      await expect(authenticatedAccountingPage.timecardSubTab).toHaveClass(accountingNavData.styles.subTabActivePattern);\n      await expect(authenticatedAccountingPage.invoicingSubTab).not.toHaveAttribute('aria-current', 'page');\n      await expect(adminPage.userManagerSubTab).toBeHidden();\n      await expect(authenticatedAccountingPage.pageHeading).toBeVisible();\n      await expect(authenticatedAccountingPage.backToAccountingLink).toBeVisible();\n      await expect(authenticatedAccountingPage.backToAccountingLink).toHaveText(\n        accountingNavData.childPages.backLinkText\n      );\n\n      // Return via ← Back to Accounting\n      await authenticatedAccountingPage.clickBackToAccounting();\n      await expect(page).toHaveURL(accountingNavData.urls.accountingPattern);\n      await expect(authenticatedAccountingPage.invoicingCard).toBeVisible();\n\n      // Navigate via View/Print Invoices card link\n      await authenticatedAccountingPage.clickViewPrintInvoices();\n      await expect(page).toHaveURL(accountingNavData.urls.invoicingPattern);\n      await expect(navigationPage.accountingLink).toHaveAttribute('aria-current', 'page');\n      await expect(authenticatedAccountingPage.invoicingSubTab).toHaveAttribute('aria-current', 'page');\n      await expect(authenticatedAccountingPage.invoicingSubTab).toHaveClass(\n        accountingNavData.styles.subTabActivePattern\n      );\n      await expect(authenticatedAccountingPage.timecardSubTab).not.toHaveAttribute('aria-current', 'page');\n      await expect(authenticatedAccountingPage.pageHeading).toHaveText(accountingNavData.childPages.invoicingHeading);\n      await expect(authenticatedAccountingPage.invoicingPlaceholderText).toHaveText(\n        accountingNavData.childPages.invoicingPlaceholderBody\n      );\n      await expect(authenticatedAccountingPage.mainInteractiveWidgets).toHaveCount(0);\n      await expect(authenticatedAccountingPage.backToAccountingLink).toBeVisible();\n\n      // Return via ← Back to Accounting\n      await authenticatedAccountingPage.clickBackToAccounting();\n      await expect(page).toHaveURL(accountingNavData.urls.accountingPattern);\n\n      // Navigate directly via horizontal AccountingSubNav subtabs and toggle active state\n      await authenticatedAccountingPage.clickTimecardSubTab();\n      await expect(page).toHaveURL(accountingNavData.urls.timecardsPattern);\n      await expect(authenticatedAccountingPage.timecardSubTab).toHaveAttribute('aria-current', 'page');\n      await expect(authenticatedAccountingPage.timecardSubTab).toHaveClass(accountingNavData.styles.subTabActivePattern);\n      await expect(authenticatedAccountingPage.invoicingSubTab).not.toHaveAttribute('aria-current', 'page');\n\n      await authenticatedAccountingPage.clickInvoicingSubTab();\n      await expect(page).toHaveURL(accountingNavData.urls.invoicingPattern);\n      await expect(authenticatedAccountingPage.invoicingSubTab).toHaveAttribute('aria-current', 'page');\n      await expect(authenticatedAccountingPage.invoicingSubTab).toHaveClass(\n        accountingNavData.styles.subTabActivePattern\n      );\n      await expect(authenticatedAccountingPage.timecardSubTab).not.toHaveAttribute('aria-current', 'page');\n    })",
+      "corpus": "code",
+      "contentHash": "5056016d7740a6db"
+    },
+    {
+      "id": "tests/accounting/accountingNavigation.spec.ts#TC-04_-_Direct_URL_navigation__full_page_reload__b",
+      "file": "tests/accounting/accountingNavigation.spec.ts",
+      "kind": "test",
+      "parent": "CTMQ-130 - Accounting Primary Tab, Submenu & Landing Page Cards",
+      "name": "TC-04 - Direct URL navigation, full page reload, browser back/forward, and conditional submenu isolation",
+      "startLine": 181,
+      "endLine": 241,
+      "fixtures": [
+        "authenticatedAccountingPage",
+        "navigationPage",
+        "adminPage",
+        "page"
+      ],
+      "locatorsUsed": [],
+      "code": "test('TC-04 - Direct URL navigation, full page reload, browser back/forward, and conditional submenu isolation', async ({\n      authenticatedAccountingPage,\n      navigationPage,\n      adminPage,\n      page,\n    }) => {\n      // Loop across all 3 Accounting routes: direct navigation + full page reload\n      for (const route of accountingNavData.reloadRoutes) {\n        await authenticatedAccountingPage.gotoRoute(route.path);\n        await expect(page).toHaveURL(route.urlPattern);\n        await authenticatedAccountingPage.reloadPage();\n        await expect(page).toHaveURL(route.urlPattern);\n        await expect(navigationPage.accountingLink).toHaveAttribute('aria-current', 'page');\n        await expect(authenticatedAccountingPage.accountingSubNav).toBeVisible();\n        await expect(adminPage.userManagerSubTab).toBeHidden();\n\n        if (route.activeSubTab === 'timecard') {\n          await expect(authenticatedAccountingPage.timecardSubTab).toHaveAttribute('aria-current', 'page');\n          await expect(authenticatedAccountingPage.timecardSubTab).toHaveClass(\n            accountingNavData.styles.subTabActivePattern\n          );\n          await expect(authenticatedAccountingPage.invoicingSubTab).not.toHaveAttribute('aria-current', 'page');\n        } else if (route.activeSubTab === 'invoicing') {\n          await expect(authenticatedAccountingPage.invoicingSubTab).toHaveAttribute('aria-current', 'page');\n          await expect(authenticatedAccountingPage.invoicingSubTab).toHaveClass(\n            accountingNavData.styles.subTabActivePattern\n          );\n          await expect(authenticatedAccountingPage.timecardSubTab).not.toHaveAttribute('aria-current', 'page');\n        }\n      }\n\n      // Cross-module submenu isolation: /accounting/timecards -> /admin -> /reports -> Back -> Back -> Forward\n      await authenticatedAccountingPage.gotoTimecards();\n      await expect(authenticatedAccountingPage.accountingSubNav).toBeVisible();\n\n      await navigationPage.clickAdmin();\n      await expect(page).toHaveURL(accountingNavData.urls.adminPattern);\n      await expect(authenticatedAccountingPage.accountingSubNav).toBeHidden();\n      await expect(adminPage.userManagerSubTab).toBeVisible();\n\n      await navigationPage.clickReports();\n      await expect(page).toHaveURL(accountingNavData.urls.reportsPattern);\n      await expect(authenticatedAccountingPage.accountingSubNav).toBeHidden();\n      await expect(adminPage.userManagerSubTab).toBeHidden();\n\n      await authenticatedAccountingPage.goBack();\n      await expect(page).toHaveURL(accountingNavData.urls.adminPattern);\n      await expect(adminPage.userManagerSubTab).toBeVisible();\n      await expect(authenticatedAccountingPage.accountingSubNav).toBeHidden();\n\n      await authenticatedAccountingPage.goBack();\n      await expect(page).toHaveURL(accountingNavData.urls.timecardsPattern);\n      await expect(authenticatedAccountingPage.accountingSubNav).toBeVisible();\n      await expect(navigationPage.accountingLink).toHaveAttribute('aria-current', 'page');\n      await expect(authenticatedAccountingPage.timecardSubTab).toHaveAttribute('aria-current', 'page');\n      await expect(authenticatedAccountingPage.timecardSubTab).toHaveClass(accountingNavData.styles.subTabActivePattern);\n\n      await authenticatedAccountingPage.goForward();\n      await expect(page).toHaveURL(accountingNavData.urls.adminPattern);\n      await expect(adminPage.userManagerSubTab).toBeVisible();\n    })",
+      "corpus": "code",
+      "contentHash": "bb24381d65195a81"
+    },
+    {
+      "id": "tests/accounting/accountingNavigation.spec.ts#TC-05_-_Unauthenticated_direct_access_to_all__acco",
+      "file": "tests/accounting/accountingNavigation.spec.ts",
+      "kind": "test",
+      "parent": "CTMQ-130 - Accounting Primary Tab, Submenu & Landing Page Cards",
+      "name": "TC-05 - Unauthenticated direct access to all /accounting* routes redirects to /login",
+      "startLine": 243,
+      "endLine": 254,
+      "fixtures": [
+        "accountingPage",
+        "navigationPage",
+        "page"
+      ],
+      "locatorsUsed": [],
+      "code": "test('TC-05 - Unauthenticated direct access to all /accounting* routes redirects to /login', async ({\n      accountingPage,\n      navigationPage,\n      page,\n    }) => {\n      for (const route of accountingNavData.protectedRoutes) {\n        await accountingPage.gotoRoute(route);\n        await expect(page).toHaveURL(accountingNavData.urls.loginPattern);\n        await expect(navigationPage.accountingLink).toBeHidden();\n        await expect(accountingPage.accountingSubNav).toBeHidden();\n      }\n    })",
+      "corpus": "code",
+      "contentHash": "5639963e5a89b0d8"
     },
     {
       "id": "tests/admin/adminGeneralSettings.spec.ts#TC-01_-_Verify_General_Settings_card_container_lay",
@@ -21155,8 +21619,8 @@
       "kind": "fixture",
       "parent": "FixtureHelper",
       "name": "ensureAuthenticated",
-      "startLine": 41,
-      "endLine": 106,
+      "startLine": 42,
+      "endLine": 107,
       "signature": "async function ensureAuthenticated(page: any, context: any, role: AuthRole = 'admin', forceRefresh: boolean = false)",
       "locatorsUsed": [
         "page.locator('header nav, header span').first()",
@@ -21173,8 +21637,8 @@
       "kind": "fixture",
       "parent": "TestFixturesType",
       "name": "TestFixtures",
-      "startLine": 108,
-      "endLine": 149,
+      "startLine": 109,
+      "endLine": 152,
       "properties": [
         "loginPage",
         "userManagerPage",
@@ -21214,6 +21678,8 @@
         "authenticatedLongTermPage",
         "reportsPage",
         "authenticatedReportsPage",
+        "accountingPage",
+        "authenticatedAccountingPage",
         "cleanup",
         "apiSeeder"
       ],
@@ -21256,13 +21722,15 @@
         "authenticatedLongTermPage",
         "reportsPage",
         "authenticatedReportsPage",
+        "accountingPage",
+        "authenticatedAccountingPage",
         "cleanup",
         "apiSeeder"
       ],
-      "signature": "type TestFixtures (40 fixtures)",
-      "code": "type TestFixtures = {\n  loginPage: LoginPage;\n  userManagerPage: UserManagerPage;\n  authenticatedUserManagerPage: UserManagerPage;\n  addUserPage: AddUserPage;\n  authenticatedAddUserPage: AddUserPage;\n  navigationPage: NavigationPage;\n  authenticatedNavigationPage: NavigationPage;\n  tempPage: TempPage;\n  authenticatedTempPage: TempPage;\n  addTempPage: AddTempPage;\n  authenticatedAddTempPage: AddTempPage;\n  tempDetailPage: TempDetailPage;\n  authenticatedTempDetailPage: TempDetailPage;\n  clientPage: ClientPage;\n  authenticatedClientPage: ClientPage;\n  clientDetailPage: ClientDetailPage;\n  authenticatedClientDetailPage: ClientDetailPage;\n  layoutPage: LayoutPage;\n  authenticatedLayoutPage: LayoutPage;\n  adminPage: AdminPage;\n  authenticatedAdminPage: AdminPage;\n  specialtiesPage: SpecialtiesPage;\n  authenticatedSpecialtiesPage: SpecialtiesPage;\n  certificationsPage: CertificationsPage;\n  authenticatedCertificationsPage: CertificationsPage;\n  shiftsPage: ShiftsPage;\n  authenticatedShiftsPage: ShiftsPage;\n  orderTypesPage: OrderTypesPage;\n  authenticatedOrderTypesPage: OrderTypesPage;\n  statusOptionsPage: StatusOptionsPage;\n  authenticatedStatusOptionsPage: StatusOptionsPage;\n  userDetailPage: UserDetailPage;\n  authenticatedUserDetailPage: UserDetailPage;\n  ordersPage: OrdersPage;\n  authenticatedOrdersPage: OrdersPage;\n  authenticatedLongTermPage: OrdersPage;\n  reportsPage: ReportsPage;\n  authenticatedReportsPage: ReportsPage;\n  cleanup: TestCleanup;\n  apiSeeder: ApiSeeder;\n};",
+      "signature": "type TestFixtures (42 fixtures)",
+      "code": "type TestFixtures = {\n  loginPage: LoginPage;\n  userManagerPage: UserManagerPage;\n  authenticatedUserManagerPage: UserManagerPage;\n  addUserPage: AddUserPage;\n  authenticatedAddUserPage: AddUserPage;\n  navigationPage: NavigationPage;\n  authenticatedNavigationPage: NavigationPage;\n  tempPage: TempPage;\n  authenticatedTempPage: TempPage;\n  addTempPage: AddTempPage;\n  authenticatedAddTempPage: AddTempPage;\n  tempDetailPage: TempDetailPage;\n  authenticatedTempDetailPage: TempDetailPage;\n  clientPage: ClientPage;\n  authenticatedClientPage: ClientPage;\n  clientDetailPage: ClientDetailPage;\n  authenticatedClientDetailPage: ClientDetailPage;\n  layoutPage: LayoutPage;\n  authenticatedLayoutPage: LayoutPage;\n  adminPage: AdminPage;\n  authenticatedAdminPage: AdminPage;\n  specialtiesPage: SpecialtiesPage;\n  authenticatedSpecialtiesPage: SpecialtiesPage;\n  certificationsPage: CertificationsPage;\n  authenticatedCertificationsPage: CertificationsPage;\n  shiftsPage: ShiftsPage;\n  authenticatedShiftsPage: ShiftsPage;\n  orderTypesPage: OrderTypesPage;\n  authenticatedOrderTypesPage: OrderTypesPage;\n  statusOptionsPage: StatusOptionsPage;\n  authenticatedStatusOptionsPage: StatusOptionsPage;\n  userDetailPage: UserDetailPage;\n  authenticatedUserDetailPage: UserDetailPage;\n  ordersPage: OrdersPage;\n  authenticatedOrdersPage: OrdersPage;\n  authenticatedLongTermPage: OrdersPage;\n  reportsPage: ReportsPage;\n  authenticatedReportsPage: ReportsPage;\n  accountingPage: AccountingPage;\n  authenticatedAccountingPage: AccountingPage;\n  cleanup: TestCleanup;\n  apiSeeder: ApiSeeder;\n};",
       "corpus": "code",
-      "contentHash": "6c6d9850561ad1f6"
+      "contentHash": "a6fd2f73ef3ca2bb"
     },
     {
       "id": "fixtures/customFixtures.ts#fixture.loginPage",
@@ -21270,8 +21738,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "loginPage",
-      "startLine": 152,
-      "endLine": 155,
+      "startLine": 155,
+      "endLine": 158,
       "fixtures": [
         "loginPage"
       ],
@@ -21287,8 +21755,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "userManagerPage",
-      "startLine": 156,
-      "endLine": 159,
+      "startLine": 159,
+      "endLine": 162,
       "fixtures": [
         "userManagerPage"
       ],
@@ -21304,8 +21772,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "addUserPage",
-      "startLine": 160,
-      "endLine": 163,
+      "startLine": 163,
+      "endLine": 166,
       "fixtures": [
         "addUserPage"
       ],
@@ -21321,8 +21789,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedUserManagerPage",
-      "startLine": 164,
-      "endLine": 170,
+      "startLine": 167,
+      "endLine": 173,
       "fixtures": [
         "authenticatedUserManagerPage"
       ],
@@ -21338,8 +21806,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedAddUserPage",
-      "startLine": 171,
-      "endLine": 177,
+      "startLine": 174,
+      "endLine": 180,
       "fixtures": [
         "authenticatedAddUserPage"
       ],
@@ -21355,8 +21823,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "navigationPage",
-      "startLine": 178,
-      "endLine": 181,
+      "startLine": 181,
+      "endLine": 184,
       "fixtures": [
         "navigationPage"
       ],
@@ -21372,8 +21840,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedNavigationPage",
-      "startLine": 182,
-      "endLine": 187,
+      "startLine": 185,
+      "endLine": 190,
       "fixtures": [
         "authenticatedNavigationPage"
       ],
@@ -21389,8 +21857,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "tempPage",
-      "startLine": 188,
-      "endLine": 191,
+      "startLine": 191,
+      "endLine": 194,
       "fixtures": [
         "tempPage"
       ],
@@ -21406,8 +21874,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedTempPage",
-      "startLine": 192,
-      "endLine": 198,
+      "startLine": 195,
+      "endLine": 201,
       "fixtures": [
         "authenticatedTempPage"
       ],
@@ -21423,8 +21891,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "addTempPage",
-      "startLine": 199,
-      "endLine": 202,
+      "startLine": 202,
+      "endLine": 205,
       "fixtures": [
         "addTempPage"
       ],
@@ -21440,8 +21908,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedAddTempPage",
-      "startLine": 203,
-      "endLine": 214,
+      "startLine": 206,
+      "endLine": 217,
       "fixtures": [
         "authenticatedAddTempPage"
       ],
@@ -21457,8 +21925,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "tempDetailPage",
-      "startLine": 215,
-      "endLine": 218,
+      "startLine": 218,
+      "endLine": 221,
       "fixtures": [
         "tempDetailPage"
       ],
@@ -21474,8 +21942,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedTempDetailPage",
-      "startLine": 219,
-      "endLine": 223,
+      "startLine": 222,
+      "endLine": 226,
       "fixtures": [
         "authenticatedTempDetailPage"
       ],
@@ -21491,8 +21959,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "clientPage",
-      "startLine": 224,
-      "endLine": 227,
+      "startLine": 227,
+      "endLine": 230,
       "fixtures": [
         "clientPage"
       ],
@@ -21508,8 +21976,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedClientPage",
-      "startLine": 228,
-      "endLine": 234,
+      "startLine": 231,
+      "endLine": 237,
       "fixtures": [
         "authenticatedClientPage"
       ],
@@ -21525,8 +21993,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "clientDetailPage",
-      "startLine": 235,
-      "endLine": 238,
+      "startLine": 238,
+      "endLine": 241,
       "fixtures": [
         "clientDetailPage"
       ],
@@ -21542,8 +22010,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedClientDetailPage",
-      "startLine": 239,
-      "endLine": 243,
+      "startLine": 242,
+      "endLine": 246,
       "fixtures": [
         "authenticatedClientDetailPage"
       ],
@@ -21559,8 +22027,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "layoutPage",
-      "startLine": 244,
-      "endLine": 247,
+      "startLine": 247,
+      "endLine": 250,
       "fixtures": [
         "layoutPage"
       ],
@@ -21576,8 +22044,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedLayoutPage",
-      "startLine": 248,
-      "endLine": 253,
+      "startLine": 251,
+      "endLine": 256,
       "fixtures": [
         "authenticatedLayoutPage"
       ],
@@ -21593,8 +22061,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "adminPage",
-      "startLine": 254,
-      "endLine": 257,
+      "startLine": 257,
+      "endLine": 260,
       "fixtures": [
         "adminPage"
       ],
@@ -21610,8 +22078,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedAdminPage",
-      "startLine": 258,
-      "endLine": 264,
+      "startLine": 261,
+      "endLine": 267,
       "fixtures": [
         "authenticatedAdminPage"
       ],
@@ -21627,8 +22095,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "specialtiesPage",
-      "startLine": 265,
-      "endLine": 268,
+      "startLine": 268,
+      "endLine": 271,
       "fixtures": [
         "specialtiesPage"
       ],
@@ -21644,8 +22112,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedSpecialtiesPage",
-      "startLine": 269,
-      "endLine": 275,
+      "startLine": 272,
+      "endLine": 278,
       "fixtures": [
         "authenticatedSpecialtiesPage"
       ],
@@ -21661,8 +22129,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "certificationsPage",
-      "startLine": 276,
-      "endLine": 279,
+      "startLine": 279,
+      "endLine": 282,
       "fixtures": [
         "certificationsPage"
       ],
@@ -21678,8 +22146,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedCertificationsPage",
-      "startLine": 280,
-      "endLine": 286,
+      "startLine": 283,
+      "endLine": 289,
       "fixtures": [
         "authenticatedCertificationsPage"
       ],
@@ -21695,8 +22163,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "shiftsPage",
-      "startLine": 287,
-      "endLine": 290,
+      "startLine": 290,
+      "endLine": 293,
       "fixtures": [
         "shiftsPage"
       ],
@@ -21712,8 +22180,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedShiftsPage",
-      "startLine": 291,
-      "endLine": 297,
+      "startLine": 294,
+      "endLine": 300,
       "fixtures": [
         "authenticatedShiftsPage"
       ],
@@ -21729,8 +22197,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "orderTypesPage",
-      "startLine": 298,
-      "endLine": 301,
+      "startLine": 301,
+      "endLine": 304,
       "fixtures": [
         "orderTypesPage"
       ],
@@ -21746,8 +22214,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedOrderTypesPage",
-      "startLine": 302,
-      "endLine": 308,
+      "startLine": 305,
+      "endLine": 311,
       "fixtures": [
         "authenticatedOrderTypesPage"
       ],
@@ -21763,8 +22231,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "statusOptionsPage",
-      "startLine": 309,
-      "endLine": 312,
+      "startLine": 312,
+      "endLine": 315,
       "fixtures": [
         "statusOptionsPage"
       ],
@@ -21780,8 +22248,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedStatusOptionsPage",
-      "startLine": 313,
-      "endLine": 319,
+      "startLine": 316,
+      "endLine": 322,
       "fixtures": [
         "authenticatedStatusOptionsPage"
       ],
@@ -21797,8 +22265,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "userDetailPage",
-      "startLine": 320,
-      "endLine": 323,
+      "startLine": 323,
+      "endLine": 326,
       "fixtures": [
         "userDetailPage"
       ],
@@ -21814,8 +22282,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedUserDetailPage",
-      "startLine": 324,
-      "endLine": 328,
+      "startLine": 327,
+      "endLine": 331,
       "fixtures": [
         "authenticatedUserDetailPage"
       ],
@@ -21831,8 +22299,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "ordersPage",
-      "startLine": 329,
-      "endLine": 332,
+      "startLine": 332,
+      "endLine": 335,
       "fixtures": [
         "ordersPage"
       ],
@@ -21848,8 +22316,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedOrdersPage",
-      "startLine": 333,
-      "endLine": 339,
+      "startLine": 336,
+      "endLine": 342,
       "fixtures": [
         "authenticatedOrdersPage"
       ],
@@ -21865,8 +22333,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedLongTermPage",
-      "startLine": 340,
-      "endLine": 346,
+      "startLine": 343,
+      "endLine": 349,
       "fixtures": [
         "authenticatedLongTermPage"
       ],
@@ -21882,8 +22350,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "reportsPage",
-      "startLine": 347,
-      "endLine": 350,
+      "startLine": 350,
+      "endLine": 353,
       "fixtures": [
         "reportsPage"
       ],
@@ -21899,8 +22367,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedReportsPage",
-      "startLine": 351,
-      "endLine": 357,
+      "startLine": 354,
+      "endLine": 360,
       "fixtures": [
         "authenticatedReportsPage"
       ],
@@ -21911,13 +22379,47 @@
       "contentHash": "3b2c9ff740949eb2"
     },
     {
+      "id": "fixtures/customFixtures.ts#fixture.accountingPage",
+      "file": "fixtures/customFixtures.ts",
+      "kind": "fixture",
+      "parent": "customFixtures",
+      "name": "accountingPage",
+      "startLine": 361,
+      "endLine": 364,
+      "fixtures": [
+        "accountingPage"
+      ],
+      "signature": "fixture accountingPage: AccountingPage",
+      "locatorsUsed": [],
+      "code": "accountingPage: async ({ page }, use) => {\n    const accountingPage = new AccountingPage(page);\n    await use(accountingPage);\n  }",
+      "corpus": "code",
+      "contentHash": "0e3c445303d8a301"
+    },
+    {
+      "id": "fixtures/customFixtures.ts#fixture.authenticatedAccountingPage",
+      "file": "fixtures/customFixtures.ts",
+      "kind": "fixture",
+      "parent": "customFixtures",
+      "name": "authenticatedAccountingPage",
+      "startLine": 365,
+      "endLine": 371,
+      "fixtures": [
+        "authenticatedAccountingPage"
+      ],
+      "signature": "fixture authenticatedAccountingPage: AccountingPage",
+      "locatorsUsed": [],
+      "code": "authenticatedAccountingPage: async ({ page, context }, use) => {\n    const accountingPage = new AccountingPage(page);\n    await ensureAuthenticated(page, context);\n    await accountingPage.gotoAccounting();\n    await page.waitForURL(/.*\\/accounting.*/);\n    await use(accountingPage);\n  }",
+      "corpus": "code",
+      "contentHash": "b8f99789eddff74c"
+    },
+    {
       "id": "fixtures/customFixtures.ts#fixture.cleanup",
       "file": "fixtures/customFixtures.ts",
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "cleanup",
-      "startLine": 358,
-      "endLine": 365,
+      "startLine": 372,
+      "endLine": 379,
       "fixtures": [
         "cleanup"
       ],
@@ -21933,8 +22435,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "apiSeeder",
-      "startLine": 366,
-      "endLine": 369,
+      "startLine": 380,
+      "endLine": 383,
       "fixtures": [
         "apiSeeder"
       ],
@@ -21943,6 +22445,30 @@
       "code": "apiSeeder: async ({ page, cleanup }, use) => {\n    const seeder = new ApiSeeder(page.request, cleanup);\n    await use(seeder);\n  }",
       "corpus": "code",
       "contentHash": "49e7efe787a242e3"
+    },
+    {
+      "id": "test-data/accountingNavData.ts#accountingNavData",
+      "file": "test-data/accountingNavData.ts",
+      "kind": "data",
+      "parent": "const",
+      "name": "accountingNavData",
+      "startLine": 4,
+      "endLine": 60,
+      "properties": [
+        "tabs",
+        "subTabs",
+        "urls",
+        "cards",
+        "childPages",
+        "reloadRoutes",
+        "protectedRoutes",
+        "styles",
+        "computedStyleProps"
+      ],
+      "signature": "const accountingNavData (tabs, subTabs, urls, cards, childPages, reloadRoutes, protectedRoutes, styles, computedStyleProps)",
+      "code": "export const accountingNavData = {\n  tabs: {\n    ...reportsNavData.tabs,\n    accounting: 'Accounting',\n  },\n  subTabs: {\n    timecard: 'Timecard',\n    invoicing: 'Invoicing',\n    expectedOrder: ['Timecard', 'Invoicing'],\n  },\n  urls: {\n    ...reportsNavData.urls,\n    accounting: '/accounting',\n    accountingPattern: /\\/accounting\\/?$/,\n    timecards: '/accounting/timecards',\n    timecardsPattern: ",
+      "corpus": "code",
+      "contentHash": "94a073ceb4b1eb79"
     },
     {
       "id": "test-data/addTempData.ts#TempPayload",
