@@ -44,6 +44,12 @@ export class ClientDetailPage extends BasePage {
   readonly noCountyFoundMessage: Locator;
   readonly duplicateEmailError: Locator;
 
+  // Rate Group Assignment
+  readonly addRateGroupButton: Locator;
+  readonly assignRateGroupDialog: Locator;
+  readonly assignRateGroupSelect: Locator;
+  readonly assignRateGroupOkButton: Locator;
+
   constructor(page: Page) {
     super(page);
     this.pageHeading = page.getByRole('heading', { level: 1 });
@@ -81,11 +87,17 @@ export class ClientDetailPage extends BasePage {
     this.saveSuccessBanner = page.locator('p[role="status"]').filter({ hasText: 'Client saved successfully.' });
     this.deleteSuccessBanner = page.getByText('Client deleted successfully.');
     this.serverErrorBanner = page.locator('p.text-red-700, [role="alert"]').filter({ hasText: /Internal Server Error|failed|error/i });
-    this.deleteErrorBanner = page.locator('[role="alert"], p.text-red-600, p.text-red-700');
+    this.deleteErrorBanner = page.locator('[role="alert"]');
     this.feedbackErrorBanner = page.locator('[role="alert"]');
     this.feedbackSuccessBanner = page.locator('[role="status"]');
     this.noCountyFoundMessage = page.getByText('No county found for this ZIP — please check the ZIP.');
     this.duplicateEmailError = page.getByText('That email address is already in use.');
+
+    // Rate Group Assignment
+    this.addRateGroupButton = page.getByRole('button', { name: /Add Rate Group|Change Rate Group/i }).first();
+    this.assignRateGroupDialog = page.locator('[role="dialog"]').first();
+    this.assignRateGroupSelect = this.assignRateGroupDialog.locator('select').first();
+    this.assignRateGroupOkButton = this.assignRateGroupDialog.getByRole('button', { name: 'OK', exact: true });
   }
 
   async gotoAddClient(): Promise<void> {
@@ -328,6 +340,31 @@ export class ClientDetailPage extends BasePage {
     const items: any[] = Array.isArray(body) ? body : body.items ?? body.data ?? [];
     const totalCount = typeof body.totalCount === 'number' ? body.totalCount : items.length;
     return { status: response.status(), body, items, totalCount };
+  }
+
+  async assignRateGroupViaUi(clientId: number | string, rateGroupName: string): Promise<{ status: number; options: string[] }> {
+    await this.gotoClientDetail(clientId);
+    await this.page.waitForLoadState('networkidle');
+    await this.addRateGroupButton.click();
+    await this.assignRateGroupDialog.waitFor({ state: 'visible' });
+    await this.assignRateGroupSelect
+      .locator('option', { hasText: rateGroupName })
+      .first()
+      .waitFor({ state: 'attached', timeout: 10000 });
+    const options = await this.assignRateGroupSelect.locator('option').allTextContents();
+    const matchingOption = options.find((opt) => opt.includes(rateGroupName));
+    if (!matchingOption) {
+      throw new Error(`Rate Group "${rateGroupName}" not found in AssignRateGroupModal options: ${options.join(', ')}`);
+    }
+    await this.assignRateGroupSelect.selectOption({ label: matchingOption });
+    const [resp] = await Promise.all([
+      this.page.waitForResponse(
+        (r) => r.url().includes(`/api/clients/${clientId}/rate-group`) && r.request().method() === 'PUT'
+      ),
+      this.assignRateGroupOkButton.click(),
+    ]);
+    await this.page.waitForLoadState('networkidle');
+    return { status: resp.status(), options };
   }
 }
 

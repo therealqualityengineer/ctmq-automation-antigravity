@@ -368,7 +368,23 @@ This living register records practical DOM quirks, timing workarounds, locator p
 
 ---
 
-## 30. How to Add New Learnings Here
+## 30. Rate Group Publishing, Async `AssignRateGroupModal`, Shift 3/1 Boundary & Staging UI Evolution (`CTMQ-141`, `CTMQ-142`, `CTMQ-145`, `CTMQ-146`)
+- **Symptom / Quirk**:
+  1. **Async `AssignRateGroupModal` `<select>` Hydration**: Opening `Add Rate Group` on `/client/:id` initially renders a single placeholder option `"Loading rate groups…"` while `GET /api/accounting/rate-groups` resolves asynchronously. Reading `<option>` values immediately after dialog visibility fails to find newly created Rate Groups.
+  2. **Shift 1/2/3 Boundaries (`CTMQ-142` / `CTMQ-144`)**: Staging maps Shift 1 to `08:00–16:00`, Shift 2 to `16:00–00:00`, and Shift 3 to `00:00–08:00`. Consequently, a canonical `8D` Order (`07:00 AM–03:00 PM`) splits into `1h` Shift 3 (`3R`/`3W`) + `7h` Shift 1 (`1R`/`1W`).
+  3. **Default `"No Selections"` Specialty Row**: Adding a Certification (e.g., `RN`) on `/accounting/rate-groups/:id` automatically creates a `"No Selections"` row alongside any explicitly added Specialty row (e.g., `ER`), producing two `Edit Rates` buttons under that Certification.
+  4. **Staging UI Evolutions Affecting Existing Regression Specs**:
+     - `CTMQ-145` intentionally removed `select-none` from `AppShell` so users can copy text across CTMQ.
+     - `/client` list table evolved to include a leading `CLIENT ID` column with clickable `<a href="/client/:id">` links (removing `tr[tabindex="0"]`).
+     - `CTMQ-141` added `<p class="text-sm font-medium text-red-600">No Rate Group Assigned.</p>` to `/client/:id`, colliding in strict mode with overly broad `p.text-red-600` error-banner selectors.
+- **Solution**:
+  - In `ClientDetailPage.assignRateGroupViaUi`, wait for the target `<option>` to attach (`assignRateGroupSelect.locator('option', { hasText: rateGroupName }).first().waitFor({ state: 'attached' })`) before reading options or calling `selectOption`.
+  - In `RateGroupsPage.editSpecialtyRatesViaUi`, target `.last()` `Edit Rates` button for the newly added Specialty row and use exact accessible input labels (`"${specialty} Reg Pay Week Day Shift 1"`, etc.), populating both Shift 1 and Shift 3 when verifying `8D` (`07:00–15:00`) Timecard calculations.
+  - Scope `ClientDetailPage.deleteErrorBanner` strictly to `page.locator('[role="alert"]')`, update `ClientPage.tableRows` to `table tbody tr` containing `a[href^="/client/"]`, and assert `expect(shellClass).not.toContain('select-none')` in `accountingNavigation.spec.ts`.
+
+---
+
+## 31. How to Add New Learnings Here
 When you complete RCA on a failed test or discover an application quirk:
 1. Provide a clear **Symptom / Quirk** description.
 2. Provide the verified **Solution / Workaround** implemented in Page Objects or fixtures.

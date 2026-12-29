@@ -54,7 +54,8 @@ test.describe(
       const shellClass = await authenticatedNavigationPage.getElementClassName(
         authenticatedNavigationPage.appShellRoot
       );
-      expect(shellClass).toContain(accountingNavData.styles.shellSelectNoneClass);
+      // CTMQ-145 removed global `select-none` so users can select and copy text across CTMQ
+      expect(shellClass).not.toContain(accountingNavData.styles.shellSelectNoneClass);
 
       // Capture Admin General Settings card computed styles for parity check
       await authenticatedNavigationPage.clickAdmin();

@@ -2,17 +2,17 @@
   "metadata": {
     "version": "1.0.0",
     "partition": "structural",
-    "generatedAt": "2026-12-29T02:58:20.966Z",
-    "totalNodes": 224,
-    "totalEdges": 489,
+    "generatedAt": "2026-12-29T05:01:16.729Z",
+    "totalNodes": 240,
+    "totalEdges": 520,
     "nodeCountsByType": {
-      "page_object": 23,
-      "route": 34,
+      "page_object": 25,
+      "route": 41,
       "util": 11,
-      "test_data": 35,
-      "fixture": 44,
-      "spec": 47,
-      "gotcha": 30
+      "test_data": 36,
+      "fixture": 48,
+      "spec": 48,
+      "gotcha": 31
     }
   },
   "nodes": {
@@ -104,7 +104,7 @@
       "module": "clients",
       "chunkId": "pages/ClientDetailPage.ts#ClientDetailPage",
       "startLine": 5,
-      "endLine": 332
+      "endLine": 369
     },
     "page:pages/ClientPage.ts": {
       "id": "page:pages/ClientPage.ts",
@@ -166,6 +166,16 @@
       "startLine": 294,
       "endLine": 3072
     },
+    "page:pages/RateGroupsPage.ts": {
+      "id": "page:pages/RateGroupsPage.ts",
+      "type": "page_object",
+      "name": "RateGroupsPage",
+      "file": "pages/RateGroupsPage.ts",
+      "module": "general",
+      "chunkId": "pages/RateGroupsPage.ts#RateGroupsPage",
+      "startLine": 25,
+      "endLine": 299
+    },
     "page:pages/ReportsPage.ts": {
       "id": "page:pages/ReportsPage.ts",
       "type": "page_object",
@@ -225,6 +235,16 @@
       "chunkId": "pages/TempPage.ts#TempPage",
       "startLine": 4,
       "endLine": 39
+    },
+    "page:pages/TimecardsPage.ts": {
+      "id": "page:pages/TimecardsPage.ts",
+      "type": "page_object",
+      "name": "TimecardsPage",
+      "file": "pages/TimecardsPage.ts",
+      "module": "general",
+      "chunkId": "pages/TimecardsPage.ts#TimecardsPage",
+      "startLine": 4,
+      "endLine": 87
     },
     "page:pages/UserDetailPage.ts": {
       "id": "page:pages/UserDetailPage.ts",
@@ -442,6 +462,56 @@
       "name": "testCleanup",
       "file": "utils/testCleanup.ts",
       "chunkId": "utils/testCleanup.ts#RegisteredRoute"
+    },
+    "route:/accounting/rate-groups": {
+      "id": "route:/accounting/rate-groups",
+      "type": "route",
+      "name": "/accounting/rate-groups",
+      "module": "general"
+    },
+    "route:/accounting/rate-groups/new": {
+      "id": "route:/accounting/rate-groups/new",
+      "type": "route",
+      "name": "/accounting/rate-groups/new",
+      "module": "general"
+    },
+    "route:/api/accounting/rate-groups": {
+      "id": "route:/api/accounting/rate-groups",
+      "type": "route",
+      "name": "/api/accounting/rate-groups",
+      "module": "general"
+    },
+    "route:/certifications": {
+      "id": "route:/certifications",
+      "type": "route",
+      "name": "/certifications",
+      "module": "certifications"
+    },
+    "route:/publish": {
+      "id": "route:/publish",
+      "type": "route",
+      "name": "/publish",
+      "module": "general"
+    },
+    "route:/rates": {
+      "id": "route:/rates",
+      "type": "route",
+      "name": "/rates",
+      "module": "general"
+    },
+    "route:/specialty-rows": {
+      "id": "route:/specialty-rows",
+      "type": "route",
+      "name": "/specialty-rows",
+      "module": "specialties"
+    },
+    "data:test-data/rateGroupPublishingData.ts": {
+      "id": "data:test-data/rateGroupPublishingData.ts",
+      "type": "test_data",
+      "name": "rateGroupPublishingData",
+      "file": "test-data/rateGroupPublishingData.ts",
+      "module": "general",
+      "chunkId": "test-data/rateGroupPublishingData.ts#suffix"
     },
     "route:/reports/temp-profile": {
       "id": "route:/reports/temp-profile",
@@ -789,8 +859,8 @@
       "name": "ensureAuthenticated",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#ensureAuthenticated",
-      "startLine": 42,
-      "endLine": 107
+      "startLine": 44,
+      "endLine": 109
     },
     "fixture:TestFixtures": {
       "id": "fixture:TestFixtures",
@@ -798,8 +868,8 @@
       "name": "TestFixtures",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#TestFixtures",
-      "startLine": 109,
-      "endLine": 152
+      "startLine": 111,
+      "endLine": 158
     },
     "fixture:loginPage": {
       "id": "fixture:loginPage",
@@ -807,8 +877,8 @@
       "name": "loginPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.loginPage",
-      "startLine": 155,
-      "endLine": 158
+      "startLine": 161,
+      "endLine": 164
     },
     "fixture:userManagerPage": {
       "id": "fixture:userManagerPage",
@@ -816,8 +886,8 @@
       "name": "userManagerPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.userManagerPage",
-      "startLine": 159,
-      "endLine": 162
+      "startLine": 165,
+      "endLine": 168
     },
     "fixture:addUserPage": {
       "id": "fixture:addUserPage",
@@ -825,8 +895,8 @@
       "name": "addUserPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.addUserPage",
-      "startLine": 163,
-      "endLine": 166
+      "startLine": 169,
+      "endLine": 172
     },
     "fixture:authenticatedUserManagerPage": {
       "id": "fixture:authenticatedUserManagerPage",
@@ -834,8 +904,8 @@
       "name": "authenticatedUserManagerPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedUserManagerPage",
-      "startLine": 167,
-      "endLine": 173
+      "startLine": 173,
+      "endLine": 179
     },
     "fixture:authenticatedAddUserPage": {
       "id": "fixture:authenticatedAddUserPage",
@@ -843,8 +913,8 @@
       "name": "authenticatedAddUserPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedAddUserPage",
-      "startLine": 174,
-      "endLine": 180
+      "startLine": 180,
+      "endLine": 186
     },
     "fixture:navigationPage": {
       "id": "fixture:navigationPage",
@@ -852,8 +922,8 @@
       "name": "navigationPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.navigationPage",
-      "startLine": 181,
-      "endLine": 184
+      "startLine": 187,
+      "endLine": 190
     },
     "fixture:authenticatedNavigationPage": {
       "id": "fixture:authenticatedNavigationPage",
@@ -861,8 +931,8 @@
       "name": "authenticatedNavigationPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedNavigationPage",
-      "startLine": 185,
-      "endLine": 190
+      "startLine": 191,
+      "endLine": 196
     },
     "fixture:tempPage": {
       "id": "fixture:tempPage",
@@ -870,8 +940,8 @@
       "name": "tempPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.tempPage",
-      "startLine": 191,
-      "endLine": 194
+      "startLine": 197,
+      "endLine": 200
     },
     "fixture:authenticatedTempPage": {
       "id": "fixture:authenticatedTempPage",
@@ -879,8 +949,8 @@
       "name": "authenticatedTempPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedTempPage",
-      "startLine": 195,
-      "endLine": 201
+      "startLine": 201,
+      "endLine": 207
     },
     "fixture:addTempPage": {
       "id": "fixture:addTempPage",
@@ -888,8 +958,8 @@
       "name": "addTempPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.addTempPage",
-      "startLine": 202,
-      "endLine": 205
+      "startLine": 208,
+      "endLine": 211
     },
     "fixture:authenticatedAddTempPage": {
       "id": "fixture:authenticatedAddTempPage",
@@ -897,8 +967,8 @@
       "name": "authenticatedAddTempPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedAddTempPage",
-      "startLine": 206,
-      "endLine": 217
+      "startLine": 212,
+      "endLine": 223
     },
     "fixture:tempDetailPage": {
       "id": "fixture:tempDetailPage",
@@ -906,8 +976,8 @@
       "name": "tempDetailPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.tempDetailPage",
-      "startLine": 218,
-      "endLine": 221
+      "startLine": 224,
+      "endLine": 227
     },
     "fixture:authenticatedTempDetailPage": {
       "id": "fixture:authenticatedTempDetailPage",
@@ -915,8 +985,8 @@
       "name": "authenticatedTempDetailPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedTempDetailPage",
-      "startLine": 222,
-      "endLine": 226
+      "startLine": 228,
+      "endLine": 232
     },
     "fixture:clientPage": {
       "id": "fixture:clientPage",
@@ -924,8 +994,8 @@
       "name": "clientPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.clientPage",
-      "startLine": 227,
-      "endLine": 230
+      "startLine": 233,
+      "endLine": 236
     },
     "fixture:authenticatedClientPage": {
       "id": "fixture:authenticatedClientPage",
@@ -933,8 +1003,8 @@
       "name": "authenticatedClientPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedClientPage",
-      "startLine": 231,
-      "endLine": 237
+      "startLine": 237,
+      "endLine": 243
     },
     "fixture:clientDetailPage": {
       "id": "fixture:clientDetailPage",
@@ -942,8 +1012,8 @@
       "name": "clientDetailPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.clientDetailPage",
-      "startLine": 238,
-      "endLine": 241
+      "startLine": 244,
+      "endLine": 247
     },
     "fixture:authenticatedClientDetailPage": {
       "id": "fixture:authenticatedClientDetailPage",
@@ -951,8 +1021,8 @@
       "name": "authenticatedClientDetailPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedClientDetailPage",
-      "startLine": 242,
-      "endLine": 246
+      "startLine": 248,
+      "endLine": 252
     },
     "fixture:layoutPage": {
       "id": "fixture:layoutPage",
@@ -960,8 +1030,8 @@
       "name": "layoutPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.layoutPage",
-      "startLine": 247,
-      "endLine": 250
+      "startLine": 253,
+      "endLine": 256
     },
     "fixture:authenticatedLayoutPage": {
       "id": "fixture:authenticatedLayoutPage",
@@ -969,8 +1039,8 @@
       "name": "authenticatedLayoutPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedLayoutPage",
-      "startLine": 251,
-      "endLine": 256
+      "startLine": 257,
+      "endLine": 262
     },
     "fixture:adminPage": {
       "id": "fixture:adminPage",
@@ -978,8 +1048,8 @@
       "name": "adminPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.adminPage",
-      "startLine": 257,
-      "endLine": 260
+      "startLine": 263,
+      "endLine": 266
     },
     "fixture:authenticatedAdminPage": {
       "id": "fixture:authenticatedAdminPage",
@@ -987,8 +1057,8 @@
       "name": "authenticatedAdminPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedAdminPage",
-      "startLine": 261,
-      "endLine": 267
+      "startLine": 267,
+      "endLine": 273
     },
     "fixture:specialtiesPage": {
       "id": "fixture:specialtiesPage",
@@ -996,8 +1066,8 @@
       "name": "specialtiesPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.specialtiesPage",
-      "startLine": 268,
-      "endLine": 271
+      "startLine": 274,
+      "endLine": 277
     },
     "fixture:authenticatedSpecialtiesPage": {
       "id": "fixture:authenticatedSpecialtiesPage",
@@ -1005,8 +1075,8 @@
       "name": "authenticatedSpecialtiesPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedSpecialtiesPage",
-      "startLine": 272,
-      "endLine": 278
+      "startLine": 278,
+      "endLine": 284
     },
     "fixture:certificationsPage": {
       "id": "fixture:certificationsPage",
@@ -1014,8 +1084,8 @@
       "name": "certificationsPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.certificationsPage",
-      "startLine": 279,
-      "endLine": 282
+      "startLine": 285,
+      "endLine": 288
     },
     "fixture:authenticatedCertificationsPage": {
       "id": "fixture:authenticatedCertificationsPage",
@@ -1023,8 +1093,8 @@
       "name": "authenticatedCertificationsPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedCertificationsPage",
-      "startLine": 283,
-      "endLine": 289
+      "startLine": 289,
+      "endLine": 295
     },
     "fixture:shiftsPage": {
       "id": "fixture:shiftsPage",
@@ -1032,8 +1102,8 @@
       "name": "shiftsPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.shiftsPage",
-      "startLine": 290,
-      "endLine": 293
+      "startLine": 296,
+      "endLine": 299
     },
     "fixture:authenticatedShiftsPage": {
       "id": "fixture:authenticatedShiftsPage",
@@ -1041,8 +1111,8 @@
       "name": "authenticatedShiftsPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedShiftsPage",
-      "startLine": 294,
-      "endLine": 300
+      "startLine": 300,
+      "endLine": 306
     },
     "fixture:orderTypesPage": {
       "id": "fixture:orderTypesPage",
@@ -1050,8 +1120,8 @@
       "name": "orderTypesPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.orderTypesPage",
-      "startLine": 301,
-      "endLine": 304
+      "startLine": 307,
+      "endLine": 310
     },
     "fixture:authenticatedOrderTypesPage": {
       "id": "fixture:authenticatedOrderTypesPage",
@@ -1059,8 +1129,8 @@
       "name": "authenticatedOrderTypesPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedOrderTypesPage",
-      "startLine": 305,
-      "endLine": 311
+      "startLine": 311,
+      "endLine": 317
     },
     "fixture:statusOptionsPage": {
       "id": "fixture:statusOptionsPage",
@@ -1068,8 +1138,8 @@
       "name": "statusOptionsPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.statusOptionsPage",
-      "startLine": 312,
-      "endLine": 315
+      "startLine": 318,
+      "endLine": 321
     },
     "fixture:authenticatedStatusOptionsPage": {
       "id": "fixture:authenticatedStatusOptionsPage",
@@ -1077,8 +1147,8 @@
       "name": "authenticatedStatusOptionsPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedStatusOptionsPage",
-      "startLine": 316,
-      "endLine": 322
+      "startLine": 322,
+      "endLine": 328
     },
     "fixture:userDetailPage": {
       "id": "fixture:userDetailPage",
@@ -1086,8 +1156,8 @@
       "name": "userDetailPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.userDetailPage",
-      "startLine": 323,
-      "endLine": 326
+      "startLine": 329,
+      "endLine": 332
     },
     "fixture:authenticatedUserDetailPage": {
       "id": "fixture:authenticatedUserDetailPage",
@@ -1095,8 +1165,8 @@
       "name": "authenticatedUserDetailPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedUserDetailPage",
-      "startLine": 327,
-      "endLine": 331
+      "startLine": 333,
+      "endLine": 337
     },
     "fixture:ordersPage": {
       "id": "fixture:ordersPage",
@@ -1104,8 +1174,8 @@
       "name": "ordersPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.ordersPage",
-      "startLine": 332,
-      "endLine": 335
+      "startLine": 338,
+      "endLine": 341
     },
     "fixture:authenticatedOrdersPage": {
       "id": "fixture:authenticatedOrdersPage",
@@ -1113,8 +1183,8 @@
       "name": "authenticatedOrdersPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedOrdersPage",
-      "startLine": 336,
-      "endLine": 342
+      "startLine": 342,
+      "endLine": 348
     },
     "fixture:authenticatedLongTermPage": {
       "id": "fixture:authenticatedLongTermPage",
@@ -1122,8 +1192,8 @@
       "name": "authenticatedLongTermPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedLongTermPage",
-      "startLine": 343,
-      "endLine": 349
+      "startLine": 349,
+      "endLine": 355
     },
     "fixture:reportsPage": {
       "id": "fixture:reportsPage",
@@ -1131,8 +1201,8 @@
       "name": "reportsPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.reportsPage",
-      "startLine": 350,
-      "endLine": 353
+      "startLine": 356,
+      "endLine": 359
     },
     "fixture:authenticatedReportsPage": {
       "id": "fixture:authenticatedReportsPage",
@@ -1140,8 +1210,8 @@
       "name": "authenticatedReportsPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedReportsPage",
-      "startLine": 354,
-      "endLine": 360
+      "startLine": 360,
+      "endLine": 366
     },
     "fixture:accountingPage": {
       "id": "fixture:accountingPage",
@@ -1149,8 +1219,8 @@
       "name": "accountingPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.accountingPage",
-      "startLine": 361,
-      "endLine": 364
+      "startLine": 367,
+      "endLine": 370
     },
     "fixture:authenticatedAccountingPage": {
       "id": "fixture:authenticatedAccountingPage",
@@ -1158,8 +1228,44 @@
       "name": "authenticatedAccountingPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedAccountingPage",
-      "startLine": 365,
-      "endLine": 371
+      "startLine": 371,
+      "endLine": 377
+    },
+    "fixture:rateGroupsPage": {
+      "id": "fixture:rateGroupsPage",
+      "type": "fixture",
+      "name": "rateGroupsPage",
+      "file": "fixtures/customFixtures.ts",
+      "chunkId": "fixtures/customFixtures.ts#fixture.rateGroupsPage",
+      "startLine": 378,
+      "endLine": 381
+    },
+    "fixture:authenticatedRateGroupsPage": {
+      "id": "fixture:authenticatedRateGroupsPage",
+      "type": "fixture",
+      "name": "authenticatedRateGroupsPage",
+      "file": "fixtures/customFixtures.ts",
+      "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedRateGroupsPage",
+      "startLine": 382,
+      "endLine": 388
+    },
+    "fixture:timecardsPage": {
+      "id": "fixture:timecardsPage",
+      "type": "fixture",
+      "name": "timecardsPage",
+      "file": "fixtures/customFixtures.ts",
+      "chunkId": "fixtures/customFixtures.ts#fixture.timecardsPage",
+      "startLine": 389,
+      "endLine": 392
+    },
+    "fixture:authenticatedTimecardsPage": {
+      "id": "fixture:authenticatedTimecardsPage",
+      "type": "fixture",
+      "name": "authenticatedTimecardsPage",
+      "file": "fixtures/customFixtures.ts",
+      "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedTimecardsPage",
+      "startLine": 393,
+      "endLine": 399
     },
     "fixture:cleanup": {
       "id": "fixture:cleanup",
@@ -1167,8 +1273,8 @@
       "name": "cleanup",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.cleanup",
-      "startLine": 372,
-      "endLine": 379
+      "startLine": 400,
+      "endLine": 407
     },
     "fixture:apiSeeder": {
       "id": "fixture:apiSeeder",
@@ -1176,8 +1282,8 @@
       "name": "apiSeeder",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.apiSeeder",
-      "startLine": 380,
-      "endLine": 383
+      "startLine": 408,
+      "endLine": 411
     },
     "spec:tests/accounting/accountingNavigation.spec.ts": {
       "id": "spec:tests/accounting/accountingNavigation.spec.ts",
@@ -1194,6 +1300,22 @@
         "tests/accounting/accountingNavigation.spec.ts#TC-03_-_Timecard_and_Invoicing_navigation_via_land",
         "tests/accounting/accountingNavigation.spec.ts#TC-04_-_Direct_URL_navigation__full_page_reload__b",
         "tests/accounting/accountingNavigation.spec.ts#TC-05_-_Unauthenticated_direct_access_to_all__acco"
+      ]
+    },
+    "spec:tests/accounting/rateGroupPublishing.spec.ts": {
+      "id": "spec:tests/accounting/rateGroupPublishing.spec.ts",
+      "type": "spec",
+      "name": "rateGroupPublishing.spec.ts",
+      "file": "tests/accounting/rateGroupPublishing.spec.ts",
+      "module": "general",
+      "testCount": 3,
+      "describes": [
+        "CTMQ-146 - Accounting Rate Card Publish Workflow & Timecard Versioning"
+      ],
+      "chunkIds": [
+        "tests/accounting/rateGroupPublishing.spec.ts#TC-01__TC-05___TC-08_-_Full_Rate_Card_publish_life",
+        "tests/accounting/rateGroupPublishing.spec.ts#TC-06_-_Cloning_a_published_Rate_Group_creates_the",
+        "tests/accounting/rateGroupPublishing.spec.ts#TC-07_-_Publish_endpoint_enforces_401_unauthentica"
       ]
     },
     "spec:tests/admin/adminGeneralSettings.spec.ts": {
@@ -2594,16 +2716,27 @@
       "startLine": 358,
       "endLine": 370
     },
-    "gotcha:context_docs/app_gotchas.md#30_how_to_add_new_learnings_here": {
-      "id": "gotcha:context_docs/app_gotchas.md#30_how_to_add_new_learnings_here",
+    "gotcha:context_docs/app_gotchas.md#30_rate_group_publishing_async_assignrategroupmodal_shift_3_": {
+      "id": "gotcha:context_docs/app_gotchas.md#30_rate_group_publishing_async_assignrategroupmodal_shift_3_",
       "type": "gotcha",
-      "name": "30. How to Add New Learnings Here",
+      "name": "30. Rate Group Publishing, Async `AssignRateGroupModal`, Shift 3/1 Boundary & Staging UI Evolution (`CTMQ-141`, `CTMQ-142`, `CTMQ-145`, `CTMQ-146`)",
       "file": "context_docs/app_gotchas.md",
-      "module": "general",
-      "chunkId": "context_docs/app_gotchas.md#30_how_to_add_new_learnings_here",
+      "module": "admin",
+      "chunkId": "context_docs/app_gotchas.md#30_rate_group_publishing_async_assignrategroupmodal_shift_3_",
       "evidenceTier": "Active",
       "startLine": 371,
-      "endLine": 376
+      "endLine": 386
+    },
+    "gotcha:context_docs/app_gotchas.md#31_how_to_add_new_learnings_here": {
+      "id": "gotcha:context_docs/app_gotchas.md#31_how_to_add_new_learnings_here",
+      "type": "gotcha",
+      "name": "31. How to Add New Learnings Here",
+      "file": "context_docs/app_gotchas.md",
+      "module": "general",
+      "chunkId": "context_docs/app_gotchas.md#31_how_to_add_new_learnings_here",
+      "evidenceTier": "Active",
+      "startLine": 387,
+      "endLine": 392
     }
   },
   "edges": [
@@ -2688,6 +2821,11 @@
       "to": "page:pages/OrderTypesPage.ts"
     },
     {
+      "from": "fixture:authenticatedRateGroupsPage",
+      "relation": "instantiates",
+      "to": "page:pages/RateGroupsPage.ts"
+    },
+    {
       "from": "fixture:authenticatedReportsPage",
       "relation": "instantiates",
       "to": "page:pages/ReportsPage.ts"
@@ -2716,6 +2854,11 @@
       "from": "fixture:authenticatedTempPage",
       "relation": "instantiates",
       "to": "page:pages/TempPage.ts"
+    },
+    {
+      "from": "fixture:authenticatedTimecardsPage",
+      "relation": "instantiates",
+      "to": "page:pages/TimecardsPage.ts"
     },
     {
       "from": "fixture:authenticatedUserDetailPage",
@@ -2776,6 +2919,11 @@
       "from": "fixture:orderTypesPage",
       "relation": "instantiates",
       "to": "page:pages/OrderTypesPage.ts"
+    },
+    {
+      "from": "fixture:rateGroupsPage",
+      "relation": "instantiates",
+      "to": "page:pages/RateGroupsPage.ts"
     },
     {
       "from": "fixture:reportsPage",
@@ -2870,6 +3018,11 @@
     {
       "from": "fixture:TestFixtures",
       "relation": "instantiates",
+      "to": "page:pages/RateGroupsPage.ts"
+    },
+    {
+      "from": "fixture:TestFixtures",
+      "relation": "instantiates",
       "to": "page:pages/ReportsPage.ts"
     },
     {
@@ -2900,6 +3053,11 @@
     {
       "from": "fixture:TestFixtures",
       "relation": "instantiates",
+      "to": "page:pages/TimecardsPage.ts"
+    },
+    {
+      "from": "fixture:TestFixtures",
+      "relation": "instantiates",
       "to": "page:pages/UserDetailPage.ts"
     },
     {
@@ -2911,6 +3069,11 @@
       "from": "fixture:TestFixtures",
       "relation": "uses_util",
       "to": "util:utils/testCleanup.ts"
+    },
+    {
+      "from": "fixture:timecardsPage",
+      "relation": "instantiates",
+      "to": "page:pages/TimecardsPage.ts"
     },
     {
       "from": "fixture:userDetailPage",
@@ -3061,6 +3224,11 @@
       "from": "page:pages/AdminPage.ts",
       "relation": "has_gotcha",
       "to": "gotcha:context_docs/app_gotchas.md#3_admin_status_options_modal_dialogs"
+    },
+    {
+      "from": "page:pages/AdminPage.ts",
+      "relation": "has_gotcha",
+      "to": "gotcha:context_docs/app_gotchas.md#30_rate_group_publishing_async_assignrategroupmodal_shift_3_"
     },
     {
       "from": "page:pages/AdminPage.ts",
@@ -3220,6 +3388,11 @@
     {
       "from": "page:pages/ClientDetailPage.ts",
       "relation": "has_gotcha",
+      "to": "gotcha:context_docs/app_gotchas.md#30_rate_group_publishing_async_assignrategroupmodal_shift_3_"
+    },
+    {
+      "from": "page:pages/ClientDetailPage.ts",
+      "relation": "has_gotcha",
       "to": "gotcha:context_docs/app_gotchas.md#7_dynamic_status_options_temp_client_status_length_constrain"
     },
     {
@@ -3251,6 +3424,11 @@
       "from": "page:pages/ClientPage.ts",
       "relation": "extends",
       "to": "page:pages/BasePage.ts"
+    },
+    {
+      "from": "page:pages/ClientPage.ts",
+      "relation": "has_gotcha",
+      "to": "gotcha:context_docs/app_gotchas.md#30_rate_group_publishing_async_assignrategroupmodal_shift_3_"
     },
     {
       "from": "page:pages/ClientPage.ts",
@@ -3563,6 +3741,71 @@
       "to": "route:/api/admin/order-types"
     },
     {
+      "from": "page:pages/RateGroupsPage.ts",
+      "relation": "extends",
+      "to": "page:pages/BasePage.ts"
+    },
+    {
+      "from": "page:pages/RateGroupsPage.ts",
+      "relation": "has_gotcha",
+      "to": "gotcha:context_docs/app_gotchas.md#30_rate_group_publishing_async_assignrategroupmodal_shift_3_"
+    },
+    {
+      "from": "page:pages/RateGroupsPage.ts",
+      "relation": "imports_data",
+      "to": "data:test-data/rateGroupPublishingData.ts"
+    },
+    {
+      "from": "page:pages/RateGroupsPage.ts",
+      "relation": "imports_page",
+      "to": "page:pages/BasePage.ts"
+    },
+    {
+      "from": "page:pages/RateGroupsPage.ts",
+      "relation": "imports_util",
+      "to": "util:utils/dbClient.ts"
+    },
+    {
+      "from": "page:pages/RateGroupsPage.ts",
+      "relation": "imports_util",
+      "to": "util:utils/envConfig.ts"
+    },
+    {
+      "from": "page:pages/RateGroupsPage.ts",
+      "relation": "navigates_route",
+      "to": "route:/accounting/rate-groups"
+    },
+    {
+      "from": "page:pages/RateGroupsPage.ts",
+      "relation": "navigates_route",
+      "to": "route:/accounting/rate-groups/new"
+    },
+    {
+      "from": "page:pages/RateGroupsPage.ts",
+      "relation": "navigates_route",
+      "to": "route:/api/accounting/rate-groups"
+    },
+    {
+      "from": "page:pages/RateGroupsPage.ts",
+      "relation": "navigates_route",
+      "to": "route:/certifications"
+    },
+    {
+      "from": "page:pages/RateGroupsPage.ts",
+      "relation": "navigates_route",
+      "to": "route:/publish"
+    },
+    {
+      "from": "page:pages/RateGroupsPage.ts",
+      "relation": "navigates_route",
+      "to": "route:/rates"
+    },
+    {
+      "from": "page:pages/RateGroupsPage.ts",
+      "relation": "navigates_route",
+      "to": "route:/specialty-rows"
+    },
+    {
       "from": "page:pages/ReportsPage.ts",
       "relation": "extends",
       "to": "page:pages/BasePage.ts"
@@ -3723,6 +3966,21 @@
       "to": "route:/temp"
     },
     {
+      "from": "page:pages/TimecardsPage.ts",
+      "relation": "extends",
+      "to": "page:pages/BasePage.ts"
+    },
+    {
+      "from": "page:pages/TimecardsPage.ts",
+      "relation": "imports_page",
+      "to": "page:pages/BasePage.ts"
+    },
+    {
+      "from": "page:pages/TimecardsPage.ts",
+      "relation": "navigates_route",
+      "to": "route:/accounting/timecards"
+    },
+    {
       "from": "page:pages/UserDetailPage.ts",
       "relation": "extends",
       "to": "page:pages/BasePage.ts"
@@ -3856,6 +4114,36 @@
       "from": "spec:tests/accounting/accountingNavigation.spec.ts",
       "relation": "uses_fixture",
       "to": "fixture:navigationPage"
+    },
+    {
+      "from": "spec:tests/accounting/rateGroupPublishing.spec.ts",
+      "relation": "imports_data",
+      "to": "data:test-data/defaultEntities.ts"
+    },
+    {
+      "from": "spec:tests/accounting/rateGroupPublishing.spec.ts",
+      "relation": "imports_data",
+      "to": "data:test-data/rateGroupPublishingData.ts"
+    },
+    {
+      "from": "spec:tests/accounting/rateGroupPublishing.spec.ts",
+      "relation": "uses_fixture",
+      "to": "fixture:apiSeeder"
+    },
+    {
+      "from": "spec:tests/accounting/rateGroupPublishing.spec.ts",
+      "relation": "uses_fixture",
+      "to": "fixture:authenticatedRateGroupsPage"
+    },
+    {
+      "from": "spec:tests/accounting/rateGroupPublishing.spec.ts",
+      "relation": "uses_fixture",
+      "to": "fixture:clientDetailPage"
+    },
+    {
+      "from": "spec:tests/accounting/rateGroupPublishing.spec.ts",
+      "relation": "uses_fixture",
+      "to": "fixture:timecardsPage"
     },
     {
       "from": "spec:tests/admin/adminGeneralSettings.spec.ts",
@@ -5150,6 +5438,12 @@
         "to": "page:pages/OrderTypesPage.ts"
       }
     ],
+    "fixture:authenticatedRateGroupsPage": [
+      {
+        "relation": "instantiates",
+        "to": "page:pages/RateGroupsPage.ts"
+      }
+    ],
     "fixture:authenticatedReportsPage": [
       {
         "relation": "instantiates",
@@ -5184,6 +5478,12 @@
       {
         "relation": "instantiates",
         "to": "page:pages/TempPage.ts"
+      }
+    ],
+    "fixture:authenticatedTimecardsPage": [
+      {
+        "relation": "instantiates",
+        "to": "page:pages/TimecardsPage.ts"
       }
     ],
     "fixture:authenticatedUserDetailPage": [
@@ -5256,6 +5556,12 @@
       {
         "relation": "instantiates",
         "to": "page:pages/OrderTypesPage.ts"
+      }
+    ],
+    "fixture:rateGroupsPage": [
+      {
+        "relation": "instantiates",
+        "to": "page:pages/RateGroupsPage.ts"
       }
     ],
     "fixture:reportsPage": [
@@ -5345,6 +5651,10 @@
       },
       {
         "relation": "instantiates",
+        "to": "page:pages/RateGroupsPage.ts"
+      },
+      {
+        "relation": "instantiates",
         "to": "page:pages/ReportsPage.ts"
       },
       {
@@ -5369,6 +5679,10 @@
       },
       {
         "relation": "instantiates",
+        "to": "page:pages/TimecardsPage.ts"
+      },
+      {
+        "relation": "instantiates",
         "to": "page:pages/UserDetailPage.ts"
       },
       {
@@ -5378,6 +5692,12 @@
       {
         "relation": "uses_util",
         "to": "util:utils/testCleanup.ts"
+      }
+    ],
+    "fixture:timecardsPage": [
+      {
+        "relation": "instantiates",
+        "to": "page:pages/TimecardsPage.ts"
       }
     ],
     "fixture:userDetailPage": [
@@ -5510,6 +5830,10 @@
       {
         "relation": "has_gotcha",
         "to": "gotcha:context_docs/app_gotchas.md#3_admin_status_options_modal_dialogs"
+      },
+      {
+        "relation": "has_gotcha",
+        "to": "gotcha:context_docs/app_gotchas.md#30_rate_group_publishing_async_assignrategroupmodal_shift_3_"
       },
       {
         "relation": "has_gotcha",
@@ -5647,6 +5971,10 @@
       },
       {
         "relation": "has_gotcha",
+        "to": "gotcha:context_docs/app_gotchas.md#30_rate_group_publishing_async_assignrategroupmodal_shift_3_"
+      },
+      {
+        "relation": "has_gotcha",
         "to": "gotcha:context_docs/app_gotchas.md#7_dynamic_status_options_temp_client_status_length_constrain"
       },
       {
@@ -5674,6 +6002,10 @@
       {
         "relation": "extends",
         "to": "page:pages/BasePage.ts"
+      },
+      {
+        "relation": "has_gotcha",
+        "to": "gotcha:context_docs/app_gotchas.md#30_rate_group_publishing_async_assignrategroupmodal_shift_3_"
       },
       {
         "relation": "imports_page",
@@ -5934,6 +6266,60 @@
         "to": "route:/api/admin/order-types"
       }
     ],
+    "page:pages/RateGroupsPage.ts": [
+      {
+        "relation": "extends",
+        "to": "page:pages/BasePage.ts"
+      },
+      {
+        "relation": "has_gotcha",
+        "to": "gotcha:context_docs/app_gotchas.md#30_rate_group_publishing_async_assignrategroupmodal_shift_3_"
+      },
+      {
+        "relation": "imports_data",
+        "to": "data:test-data/rateGroupPublishingData.ts"
+      },
+      {
+        "relation": "imports_page",
+        "to": "page:pages/BasePage.ts"
+      },
+      {
+        "relation": "imports_util",
+        "to": "util:utils/dbClient.ts"
+      },
+      {
+        "relation": "imports_util",
+        "to": "util:utils/envConfig.ts"
+      },
+      {
+        "relation": "navigates_route",
+        "to": "route:/accounting/rate-groups"
+      },
+      {
+        "relation": "navigates_route",
+        "to": "route:/accounting/rate-groups/new"
+      },
+      {
+        "relation": "navigates_route",
+        "to": "route:/api/accounting/rate-groups"
+      },
+      {
+        "relation": "navigates_route",
+        "to": "route:/certifications"
+      },
+      {
+        "relation": "navigates_route",
+        "to": "route:/publish"
+      },
+      {
+        "relation": "navigates_route",
+        "to": "route:/rates"
+      },
+      {
+        "relation": "navigates_route",
+        "to": "route:/specialty-rows"
+      }
+    ],
     "page:pages/ReportsPage.ts": [
       {
         "relation": "extends",
@@ -6074,6 +6460,20 @@
         "to": "route:/temp"
       }
     ],
+    "page:pages/TimecardsPage.ts": [
+      {
+        "relation": "extends",
+        "to": "page:pages/BasePage.ts"
+      },
+      {
+        "relation": "imports_page",
+        "to": "page:pages/BasePage.ts"
+      },
+      {
+        "relation": "navigates_route",
+        "to": "route:/accounting/timecards"
+      }
+    ],
     "page:pages/UserDetailPage.ts": [
       {
         "relation": "extends",
@@ -6196,6 +6596,32 @@
       {
         "relation": "uses_fixture",
         "to": "fixture:navigationPage"
+      }
+    ],
+    "spec:tests/accounting/rateGroupPublishing.spec.ts": [
+      {
+        "relation": "imports_data",
+        "to": "data:test-data/defaultEntities.ts"
+      },
+      {
+        "relation": "imports_data",
+        "to": "data:test-data/rateGroupPublishingData.ts"
+      },
+      {
+        "relation": "uses_fixture",
+        "to": "fixture:apiSeeder"
+      },
+      {
+        "relation": "uses_fixture",
+        "to": "fixture:authenticatedRateGroupsPage"
+      },
+      {
+        "relation": "uses_fixture",
+        "to": "fixture:clientDetailPage"
+      },
+      {
+        "relation": "uses_fixture",
+        "to": "fixture:timecardsPage"
       }
     ],
     "spec:tests/admin/adminGeneralSettings.spec.ts": [
@@ -7406,6 +7832,20 @@
         "from": "fixture:TestFixtures"
       }
     ],
+    "page:pages/RateGroupsPage.ts": [
+      {
+        "relation": "instantiates",
+        "from": "fixture:authenticatedRateGroupsPage"
+      },
+      {
+        "relation": "instantiates",
+        "from": "fixture:rateGroupsPage"
+      },
+      {
+        "relation": "instantiates",
+        "from": "fixture:TestFixtures"
+      }
+    ],
     "page:pages/ReportsPage.ts": [
       {
         "relation": "instantiates",
@@ -7488,6 +7928,20 @@
       {
         "relation": "instantiates",
         "from": "fixture:TestFixtures"
+      }
+    ],
+    "page:pages/TimecardsPage.ts": [
+      {
+        "relation": "instantiates",
+        "from": "fixture:authenticatedTimecardsPage"
+      },
+      {
+        "relation": "instantiates",
+        "from": "fixture:TestFixtures"
+      },
+      {
+        "relation": "instantiates",
+        "from": "fixture:timecardsPage"
       }
     ],
     "page:pages/UserDetailPage.ts": [
@@ -7637,6 +8091,14 @@
       },
       {
         "relation": "extends",
+        "from": "page:pages/RateGroupsPage.ts"
+      },
+      {
+        "relation": "imports_page",
+        "from": "page:pages/RateGroupsPage.ts"
+      },
+      {
+        "relation": "extends",
         "from": "page:pages/ReportsPage.ts"
       },
       {
@@ -7650,6 +8112,14 @@
       {
         "relation": "imports_page",
         "from": "page:pages/TempPage.ts"
+      },
+      {
+        "relation": "extends",
+        "from": "page:pages/TimecardsPage.ts"
+      },
+      {
+        "relation": "imports_page",
+        "from": "page:pages/TimecardsPage.ts"
       },
       {
         "relation": "extends",
@@ -7710,6 +8180,10 @@
       {
         "relation": "navigates_route",
         "from": "page:pages/AccountingPage.ts"
+      },
+      {
+        "relation": "navigates_route",
+        "from": "page:pages/TimecardsPage.ts"
       }
     ],
     "page:pages/BaseTempFormPage.ts": [
@@ -7992,6 +8466,24 @@
         "from": "spec:tests/admin/adminPageHeadings.spec.ts"
       }
     ],
+    "gotcha:context_docs/app_gotchas.md#30_rate_group_publishing_async_assignrategroupmodal_shift_3_": [
+      {
+        "relation": "has_gotcha",
+        "from": "page:pages/AdminPage.ts"
+      },
+      {
+        "relation": "has_gotcha",
+        "from": "page:pages/ClientDetailPage.ts"
+      },
+      {
+        "relation": "has_gotcha",
+        "from": "page:pages/ClientPage.ts"
+      },
+      {
+        "relation": "has_gotcha",
+        "from": "page:pages/RateGroupsPage.ts"
+      }
+    ],
     "gotcha:context_docs/app_gotchas.md#5_form_field_validation_html5_validity_state": [
       {
         "relation": "has_gotcha",
@@ -8082,6 +8574,10 @@
       {
         "relation": "imports_util",
         "from": "page:pages/OrdersPage.ts"
+      },
+      {
+        "relation": "imports_util",
+        "from": "page:pages/RateGroupsPage.ts"
       }
     ],
     "gotcha:context_docs/app_gotchas.md#18_admin_table_pagination_past_page_1_parallel_db_count_race": [
@@ -8136,6 +8632,10 @@
       {
         "relation": "imports_data",
         "from": "page:pages/OrdersPage.ts"
+      },
+      {
+        "relation": "imports_data",
+        "from": "spec:tests/accounting/rateGroupPublishing.spec.ts"
       },
       {
         "relation": "imports_data",
@@ -8480,6 +8980,10 @@
       {
         "relation": "imports_util",
         "from": "page:pages/OrdersPage.ts"
+      },
+      {
+        "relation": "imports_util",
+        "from": "page:pages/RateGroupsPage.ts"
       }
     ],
     "route:/api/admin/order-types": [
@@ -8522,6 +9026,58 @@
       {
         "relation": "navigates_route",
         "from": "page:pages/OrderTypesPage.ts"
+      }
+    ],
+    "data:test-data/rateGroupPublishingData.ts": [
+      {
+        "relation": "imports_data",
+        "from": "page:pages/RateGroupsPage.ts"
+      },
+      {
+        "relation": "imports_data",
+        "from": "spec:tests/accounting/rateGroupPublishing.spec.ts"
+      }
+    ],
+    "route:/accounting/rate-groups": [
+      {
+        "relation": "navigates_route",
+        "from": "page:pages/RateGroupsPage.ts"
+      }
+    ],
+    "route:/accounting/rate-groups/new": [
+      {
+        "relation": "navigates_route",
+        "from": "page:pages/RateGroupsPage.ts"
+      }
+    ],
+    "route:/api/accounting/rate-groups": [
+      {
+        "relation": "navigates_route",
+        "from": "page:pages/RateGroupsPage.ts"
+      }
+    ],
+    "route:/certifications": [
+      {
+        "relation": "navigates_route",
+        "from": "page:pages/RateGroupsPage.ts"
+      }
+    ],
+    "route:/publish": [
+      {
+        "relation": "navigates_route",
+        "from": "page:pages/RateGroupsPage.ts"
+      }
+    ],
+    "route:/rates": [
+      {
+        "relation": "navigates_route",
+        "from": "page:pages/RateGroupsPage.ts"
+      }
+    ],
+    "route:/specialty-rows": [
+      {
+        "relation": "navigates_route",
+        "from": "page:pages/RateGroupsPage.ts"
       }
     ],
     "route:/reports/temp-profile": [
@@ -8676,6 +9232,50 @@
       {
         "relation": "uses_fixture",
         "from": "spec:tests/temps/tempNavigation.spec.ts"
+      }
+    ],
+    "fixture:apiSeeder": [
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/accounting/rateGroupPublishing.spec.ts"
+      },
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/long-term-orders/longTermLinkedShifts.spec.ts"
+      },
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/long-term-orders/longTermOrdersModalView.spec.ts"
+      }
+    ],
+    "fixture:authenticatedRateGroupsPage": [
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/accounting/rateGroupPublishing.spec.ts"
+      }
+    ],
+    "fixture:clientDetailPage": [
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/accounting/rateGroupPublishing.spec.ts"
+      },
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/admin/dynamicStatusOptions.spec.ts"
+      },
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/clients/clientManagement.spec.ts"
+      },
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/common/postCreateViewMode.spec.ts"
+      }
+    ],
+    "fixture:timecardsPage": [
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/accounting/rateGroupPublishing.spec.ts"
       }
     ],
     "data:test-data/adminGeneralSettingsData.ts": [
@@ -9124,20 +9724,6 @@
         "from": "spec:tests/temps/tempSaveFeedbackAndUniqueEmail.spec.ts"
       }
     ],
-    "fixture:clientDetailPage": [
-      {
-        "relation": "uses_fixture",
-        "from": "spec:tests/admin/dynamicStatusOptions.spec.ts"
-      },
-      {
-        "relation": "uses_fixture",
-        "from": "spec:tests/clients/clientManagement.spec.ts"
-      },
-      {
-        "relation": "uses_fixture",
-        "from": "spec:tests/common/postCreateViewMode.spec.ts"
-      }
-    ],
     "fixture:tempDetailPage": [
       {
         "relation": "uses_fixture",
@@ -9364,16 +9950,6 @@
       {
         "relation": "uses_fixture",
         "from": "spec:tests/temps/tempDetail.spec.ts"
-      }
-    ],
-    "fixture:apiSeeder": [
-      {
-        "relation": "uses_fixture",
-        "from": "spec:tests/long-term-orders/longTermLinkedShifts.spec.ts"
-      },
-      {
-        "relation": "uses_fixture",
-        "from": "spec:tests/long-term-orders/longTermOrdersModalView.spec.ts"
       }
     ],
     "fixture:authenticatedLongTermPage": [

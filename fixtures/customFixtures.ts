@@ -19,6 +19,8 @@ import { UserDetailPage } from '../pages/UserDetailPage';
 import { OrdersPage } from '../pages/OrdersPage';
 import { ReportsPage } from '../pages/ReportsPage';
 import { AccountingPage } from '../pages/AccountingPage';
+import { RateGroupsPage } from '../pages/RateGroupsPage';
+import { TimecardsPage } from '../pages/TimecardsPage';
 import { authData } from '../test-data/authData';
 import { TestCleanup } from '../utils/testCleanup';
 import { getStagingHostname } from '../utils/envConfig';
@@ -147,6 +149,10 @@ type TestFixtures = {
   authenticatedReportsPage: ReportsPage;
   accountingPage: AccountingPage;
   authenticatedAccountingPage: AccountingPage;
+  rateGroupsPage: RateGroupsPage;
+  authenticatedRateGroupsPage: RateGroupsPage;
+  timecardsPage: TimecardsPage;
+  authenticatedTimecardsPage: TimecardsPage;
   cleanup: TestCleanup;
   apiSeeder: ApiSeeder;
 };
@@ -368,6 +374,28 @@ export const test = baseTest.extend<TestFixtures>({
     await accountingPage.gotoAccounting();
     await page.waitForURL(/.*\/accounting.*/);
     await use(accountingPage);
+  },
+  rateGroupsPage: async ({ page }, use) => {
+    const rateGroupsPage = new RateGroupsPage(page);
+    await use(rateGroupsPage);
+  },
+  authenticatedRateGroupsPage: async ({ page, context }, use) => {
+    const rateGroupsPage = new RateGroupsPage(page);
+    await ensureAuthenticated(page, context);
+    await rateGroupsPage.gotoRateGroups();
+    await page.waitForURL(/.*\/accounting\/rate-groups.*/);
+    await use(rateGroupsPage);
+  },
+  timecardsPage: async ({ page }, use) => {
+    const timecardsPage = new TimecardsPage(page);
+    await use(timecardsPage);
+  },
+  authenticatedTimecardsPage: async ({ page, context }, use) => {
+    const timecardsPage = new TimecardsPage(page);
+    await ensureAuthenticated(page, context);
+    await timecardsPage.gotoTimecards();
+    await page.waitForURL(/.*\/accounting\/timecards.*/);
+    await use(timecardsPage);
   },
   cleanup: async ({ page }, use) => {
     const cleanup = new TestCleanup(page);

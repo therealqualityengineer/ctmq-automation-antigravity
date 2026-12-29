@@ -165,6 +165,24 @@ CTMQ is a healthcare staffing and facility management platform managing temps (h
       - `Reset Form` and `Save & New` restore parent LT Order pre-filled defaults while keeping `longTermOrderId`; `Save & Clone` retains edited values with `longTermOrderId`; `Close (X)` returns to and refreshes the parent `Orders` view.
       - Clicking a linked `Order ID` opens `Edit Order #<orderId>` retaining parent LT date-range validation and edit/void support, returning to and refreshing the `Orders` view on `Save & Done` or `Close`.
 
+### G. Accounting — Rate Cards (Rate Groups) Publish Workflow & Timecard Versioning (`/accounting/rate-groups/:id`, `CTMQ-146`)
+- **Draft vs. Published Snapshots**:
+  - Working Rate Group tables (`rate_groups`, `rate_group_certifications`, `rate_group_specialty_rows`, `rate_group_rate_cells`) store the editable draft copy.
+  - `rate_groups` tracks `published_version` (int, default `0`), `published_at_utc` (nullable UTC timestamp), and `has_unpublished_changes` (bool, default `false`).
+  - `rate_group_published_versions` keyed by `(rate_group_id, version_number)` stores immutable snapshots of each published version (`1, 2, 3, ...`), including Weekend Period settings (`weekend_start_day`, `weekend_start_shift`, `weekend_end_day`, `weekend_end_shift`), Certifications, Specialty rows (including default `"No Selections"` rows), and Shift (`1`, `2`, `3`) / DayType (`WeekDay`, `WeekEnd`) / RateType (`RegPay`, `RegBill`, `OtBill`, `DoubleBill`, `OtherBill`, `OnCallPay`, `OnCallBill`) rates.
+  - Newly created or cloned Rate Groups always start unpublished (`publishedVersion = 0`, `publishedAtUtc = null`).
+- **Publish & Read Endpoints (`[Authorize]`)**:
+  - `POST /api/accounting/rate-groups/{id}/publish` (`401` unauthenticated, `404` missing) atomically captures the current saved draft snapshot, increments `published_version`, sets `published_at_utc = DateTime.UtcNow`, sets `has_unpublished_changes = false`, and returns `RateGroupDetailDto`.
+  - Draft save endpoints (`PUT /api/accounting/rate-groups/{id}`, `POST/DELETE .../certifications`, `POST/PUT/DELETE .../specialty-rows`, `PUT .../rates`) mutate only draft tables and set `has_unpublished_changes = true` when published (`published_version > 0`) without altering published snapshots.
+  - `GET /api/accounting/rate-groups` and `GET /api/accounting/rate-groups/{id}` expose `publishedVersion`, `publishedAtUtc`, and `hasUnpublishedChanges`.
+- **Client Assignment & Timecard Calculation**:
+  - All saved Rate Groups (published or unpublished) remain selectable and assignable on Client detail (`AssignRateGroupModal` / `PUT /api/clients/{id}/rate-group`).
+  - `GET /api/accounting/timecards/order/{orderId}` (`TimecardRateCalculator`) resolves Weekend Period boundaries and `RegPay`/`RegBill` rates **exclusively** from the latest published snapshot.
+  - If the Client's assigned Rate Group has never been published (`publishedVersion == 0`), all Pay/Bill rates default to `0.00`, API returns `rateMatchSource = "NotPublished"` and `rateGroupPublishedVersion = null`, and `TimecardPopupModal` renders a non-blocking not-published notice.
+  - Once published (`v1`, `v2`, ...), Timecards strictly use the latest published version and display it (e.g., `v1`), ignoring any subsequent saved draft edits until re-published.
+- **UI Controls (`RateGroupDetailPage`)**:
+  - Top of `/accounting/rate-groups/:id` shows `"Publish this rate card"` link/action, current status (`Not Published` or `v1`, `v2`, ... + timestamp), `Unpublished changes` indicator when draft edits exist after publishing, and a confirmation `FeedbackBanner` on publish.
+
 ---
 
 ## 4. Test Environment, Data & State Dependencies

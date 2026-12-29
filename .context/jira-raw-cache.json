@@ -1,10 +1,10 @@
 {
   "metadata": {
     "project": "CTMQ",
-    "lastSyncedAt": "2026-12-29T02:46:34.639Z",
-    "highWaterUpdated": "2026-12-29T08:15:00+05:30",
-    "source": "import:jira-upsert-CTMQ-130.json",
-    "issueCount": 144
+    "lastSyncedAt": "2026-12-29T04:36:52.634Z",
+    "highWaterUpdated": "2026-12-29T10:10:00+05:30",
+    "source": "import:jira-upsert-CTMQ-146.json",
+    "issueCount": 146
   },
   "issues": {
     "CTMQ-88": {
@@ -2593,6 +2593,36 @@
       "linkedIssues": [],
       "createdAt": null,
       "updatedAt": "2026-12-29T08:15:00+05:30",
+      "comments": []
+    },
+    "CTMQ-146": {
+      "key": "CTMQ-146",
+      "id": "CTMQ-146",
+      "summary": "[Accounting] Introduce Rate Card Publish Workflow and Versioning so Orders/Timecards Use Only Published Rates",
+      "description": "",
+      "issueType": "Story",
+      "status": "QA Testing",
+      "priority": null,
+      "labels": [],
+      "parentKey": null,
+      "linkedIssues": [],
+      "createdAt": null,
+      "updatedAt": "2026-12-29T08:07:00+05:30",
+      "comments": []
+    },
+    "CTMQ-148": {
+      "key": "CTMQ-148",
+      "id": "CTMQ-148",
+      "summary": "QA Testing Antigravity",
+      "description": "",
+      "issueType": "Subtask",
+      "status": "To Do",
+      "priority": null,
+      "labels": [],
+      "parentKey": "CTMQ-146",
+      "linkedIssues": [],
+      "createdAt": null,
+      "updatedAt": "2026-12-29T10:10:00+05:30",
       "comments": []
     }
   }
