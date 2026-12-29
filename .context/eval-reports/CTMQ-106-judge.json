@@ -1,0 +1,57 @@
+{
+  "ticket": "CTMQ-106",
+  "evaluatedAt": "2026-12-29T02:11:31.757Z",
+  "provider": "deterministic-rubric-v1",
+  "passed": true,
+  "averageScore": 4.8,
+  "threshold": 3.5,
+  "rubric": {
+    "acFaithfulness": 5,
+    "coverageCompleteness": 5,
+    "decisionSoundness": 4.2,
+    "assertionMeaningfulness": 5
+  },
+  "details": {
+    "acFaithfulness": {
+      "score": 5,
+      "clausesChecked": 1,
+      "matchedClauses": 1,
+      "missedClauses": [],
+      "note": "1/1 Jira requirement clauses grounded in test plan & specs."
+    },
+    "coverageCompleteness": {
+      "score": 5,
+      "signals": {
+        "hasPositive": true,
+        "hasNegative": true,
+        "hasEdge": true,
+        "hasMultipleTests": true,
+        "hasCleanup": true
+      },
+      "gaps": []
+    },
+    "decisionSoundness": {
+      "score": 4.2,
+      "hasManualReport": true,
+      "notes": [
+        "2 rework/heal loop(s)"
+      ]
+    },
+    "assertionMeaningfulness": {
+      "score": 5,
+      "expectsPerTest": 21.1,
+      "notes": [
+        "422 strict assertions across 28 test(s) (21.1 expects/test, weak=2%)"
+      ]
+    }
+  },
+  "misreadFlags": [],
+  "linkedSpecs": [
+    "tests/long-term-orders/longTermList.spec.ts",
+    "tests/long-term-orders/longTermNewModal.spec.ts",
+    "tests/orders/ordersList.spec.ts",
+    "tests/orders/ordersModalActionBar.spec.ts",
+    "tests/orders/ordersNewModal.spec.ts",
+    "tests/orders/ordersStatus.spec.ts"
+  ]
+}

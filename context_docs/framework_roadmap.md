@@ -366,10 +366,13 @@ flowchart TD
    - **Why QA Needs It:** Understanding how AI agents actually talk to external systems (Jira, GitHub, DBs, internal tools) — and how to test MCP tool schemas, auth boundaries, and error handling.
    - **Practical Build in This Repo:** Expose our own CTMQ intelligence (`rag_query`, `affected_specs`, `selector_bandit`, `triage_analyze`, `staging_health`) as a real **MCP Server** callable directly from Antigravity or any MCP-compatible IDE!
 
-2. **⬜ 16.2 — Full AI EvalOps & Prompt Regression CI (`scripts/context-engine/eval-ops.js`)** *(Balance: Deep Engineering Sprint)*
-   - **Blind Spot Demystified:** Testing non-deterministic AI systems in CI — **LLM-as-a-Judge**, **Faithfulness**, **Answer Relevancy**, **Context Precision/Recall**, **Hallucination Rate**, and **Latency/Cost Budgets**.
-   - **Why QA Needs It:** Enterprise AI products cannot be tested with exact `expect(text).toBe(...)` string matches — EvalOps is the future of QA for AI systems.
-   - **Practical Build in This Repo:** Upgrade our Phase 7 `rag:eval` into a full **EvalOps Gate** benchmarking CRAG + Local SLM outputs on Faithfulness, Groundedness, Schema Validity, and Latency, blocking PRs on quality regressions and plotting trends in the `:5174` Dashboard & Grafana.
+2. **✅ 16.2 — Full AI EvalOps & Prompt Regression CI (`scripts/evalops/` + `ctx:gate --with-evalops`)** *(Phase 16.2 Complete)*
+   - **Blind Spot Demystified:** Testing non-deterministic AI systems in CI — **Line-by-Line JSONL Decision Traces**, **Trajectory Evals (`Pass@1`, Rework Loops, Protocol Adherence)**, **Rubric-Based AC Faithfulness / Misread Detection (with optional Local SLM / LLM-as-a-Judge)**, **Mutation Kill Proof**, and **Human-vs-Judge Calibration**.
+   - **Completed Deliverables:**
+     - Fixed RAG `Recall@8` drift (`73.6% → 75.0%`, `9/9 PASS` via structural graph POM inclusion + low-rank anchor dampening).
+     - Canonical Error Taxonomy & Schema (`scripts/evalops/schema.js`) + Live Append-Only JSONL Decision Trace Logger (`scripts/evalops/trace-logger.js` → `.context/eval-traces/<Ticket>.jsonl`, auto-wired into `rag-query.js`, `telemetry/emit.js`, and `heal-governor.js`).
+     - Tier 1 Deterministic Trajectory Grader (`scripts/evalops/grade-trajectory.js` / `npm run eval:agent`), Tier 2 Semantic Rubric Judge (`scripts/evalops/judge-rubric.js` / `npm run eval:judge`) + Spec Mutation Kill Probe (`scripts/evalops/mutation-probe.js` / `npm run eval:mutate`), Tier 3 Human Golden Audit & Calibration (`scripts/evalops/human-audit.js` / `npm run eval:audit` + `golden-agent-set.json`), and unified `npm run eval:ops`.
+     - Fail-closed `npm run ctx:gate -- --with-evalops` integration + `:5174` Live Dashboard **EvalOps** tab (5-Number AI Trust Scorecard, Live Streaming JSONL Decision Trace Viewer, Error Taxonomy breakdown & Human Audit form) verified by `npm run phase16:verify` (`8/8` positive + negative tamper proofs).
 
 ---
 
@@ -404,7 +407,7 @@ flowchart TD
 | **Phase 15.2** | Track B — SRE/Sec Blind Spots | Performance, Load & Chaos Engineering (`k6` Load Suite + Fault-Injection Middleware) | Quick Practical Win | ⬜ Pending |
 | **Phase 15.3** | Track B — SRE/Sec Blind Spots | AppSec, Auth Internals & AI Security Gates (JWT/OAuth2, OWASP Headers, Prompt-Injection Suite) | Quick High-Impact Win | ⬜ Pending |
 | **Phase 16.1** | Track A+B Capstone | Build Your Own Custom CTMQ MCP Server (JSON-RPC 2.0 Tools & Resources) | Balanced Practical Lab | ⬜ Pending |
-| **Phase 16.2** | Track A+B Capstone | Full AI EvalOps & Prompt Regression CI (LLM-as-a-Judge, Faithfulness & Cost/Latency Budgets) | Deep Engineering Sprint | ⬜ Pending |
+| **Phase 16.2** | Track A+B Capstone | Full AI EvalOps & Live JSONL Decision Traces (`eval:ops`, `ctx:gate --with-evalops`, `:5174` EvalOps UI) | Deep Engineering Sprint | ✅ Complete |
 
 ---
 

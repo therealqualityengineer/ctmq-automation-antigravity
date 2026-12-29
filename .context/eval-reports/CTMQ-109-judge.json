@@ -1,0 +1,50 @@
+{
+  "ticket": "CTMQ-109",
+  "evaluatedAt": "2026-12-29T02:11:31.816Z",
+  "provider": "deterministic-rubric-v1",
+  "passed": true,
+  "averageScore": 5,
+  "threshold": 3.5,
+  "rubric": {
+    "acFaithfulness": 5,
+    "coverageCompleteness": 5,
+    "decisionSoundness": 5,
+    "assertionMeaningfulness": 5
+  },
+  "details": {
+    "acFaithfulness": {
+      "score": 5,
+      "clausesChecked": 1,
+      "matchedClauses": 1,
+      "missedClauses": [],
+      "note": "1/1 Jira requirement clauses grounded in test plan & specs."
+    },
+    "coverageCompleteness": {
+      "score": 5,
+      "signals": {
+        "hasPositive": true,
+        "hasNegative": true,
+        "hasEdge": true,
+        "hasMultipleTests": true,
+        "hasCleanup": true
+      },
+      "gaps": []
+    },
+    "decisionSoundness": {
+      "score": 5,
+      "hasManualReport": true,
+      "notes": []
+    },
+    "assertionMeaningfulness": {
+      "score": 5,
+      "expectsPerTest": 16.3,
+      "notes": [
+        "42 strict assertions across 3 test(s) (16.3 expects/test, weak=0%)"
+      ]
+    }
+  },
+  "misreadFlags": [],
+  "linkedSpecs": [
+    "tests/long-term-orders/longTermOrdersModalView.spec.ts"
+  ]
+}

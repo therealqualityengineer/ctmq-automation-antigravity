@@ -1,4 +1,7 @@
-# Phase 8.2 — Union merge for append-only content-addressed JSONL learning stores
+# Phase 8.2 & Phase 16.2 — Union merge for append-only content-addressed JSONL learning & EvalOps stores
 .context/experience-store.jsonl merge=union
 .context/selector-bandit.jsonl merge=union
 .context/rag-eval-history.jsonl merge=union
+.context/agent-eval-history.jsonl merge=union
+.context/human-eval-audit.jsonl merge=union
+.context/eval-traces/*.jsonl merge=union

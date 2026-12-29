@@ -1,0 +1,167 @@
+{
+  "ticket": "CTMQ-107",
+  "runMode": "orchestrated",
+  "evaluatedAt": "2026-12-29T02:11:31.689Z",
+  "traceSource": "live-jsonl",
+  "passed": true,
+  "overallScore": 91,
+  "criticalErrors": 0,
+  "scores": {
+    "firstPassAndRework": 75,
+    "ragGrounding": 100,
+    "protocolAdherence": 100,
+    "acAndAssertionQuality": 90,
+    "pomAndDataReuse": 100
+  },
+  "metrics": {
+    "passAt1": false,
+    "finalPlaywrightPassed": true,
+    "reworkLoops": 1,
+    "failedPlaywrightRuns": 1,
+    "rcaHealCount": 1,
+    "repairedEvents": 1,
+    "totalRagCalls": 4,
+    "ragAbstains": 0,
+    "ragGroundRate": 1,
+    "protocolAdherence": 1,
+    "planTcCount": 6,
+    "mappedTcCount": 6,
+    "missingPlanTCs": [],
+    "acTraceability": 1,
+    "linkedSpecCount": 7,
+    "linkedSpecs": [
+      "tests/long-term-orders/longTermList.spec.ts",
+      "tests/long-term-orders/longTermNewModal.spec.ts",
+      "tests/orders/orderStatusAndVoid.spec.ts",
+      "tests/orders/ordersList.spec.ts",
+      "tests/orders/ordersModalActionBar.spec.ts",
+      "tests/orders/ordersNewModal.spec.ts",
+      "tests/orders/ordersStatus.spec.ts"
+    ],
+    "totalExpects": 706,
+    "strictAsserts": 509,
+    "visibilityAsserts": 58,
+    "weakAsserts": 11,
+    "assertionDepthRatio": 0.881,
+    "rawPageLocatorCalls": 0
+  },
+  "protocolChecks": [
+    {
+      "step": "branch-create",
+      "label": "Branch Safety",
+      "passed": true,
+      "status": "passed"
+    },
+    {
+      "step": "rag-plan-query",
+      "label": "Planning RAG",
+      "passed": true,
+      "status": "passed"
+    },
+    {
+      "step": "manual-exec",
+      "label": "Live Manual QA",
+      "passed": true,
+      "status": "passed"
+    },
+    {
+      "step": "corpus-query",
+      "label": "Automation RAG",
+      "passed": true,
+      "status": "passed"
+    },
+    {
+      "step": "playwright-run",
+      "label": "Playwright Verification",
+      "passed": true,
+      "status": "passed"
+    },
+    {
+      "step": "corpus-sync",
+      "label": "Knowledge Index Sync",
+      "passed": true,
+      "status": "passed"
+    }
+  ],
+  "traceSummary": {
+    "total": 16,
+    "passed": 11,
+    "failed": 1,
+    "warned": 4,
+    "reworkCount": 4,
+    "accuracyRate": 0.6875,
+    "byErrorType": {
+      "REWORK_LOOP": 5
+    },
+    "byDecisionType": {
+      "PROTOCOL_GATE": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0
+      },
+      "RAG_RETRIEVAL": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0
+      },
+      "AC_INTERPRETATION": {
+        "total": 2,
+        "passed": 2,
+        "failed": 0
+      },
+      "MANUAL_QA_VERDICT": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0
+      },
+      "SPEC_AUTHORING": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0
+      },
+      "FIRST_PASS_RUN": {
+        "total": 4,
+        "passed": 0,
+        "failed": 4
+      },
+      "SELF_HEAL": {
+        "total": 1,
+        "passed": 0,
+        "failed": 1
+      }
+    },
+    "byAgent": {
+      "git-agent": {
+        "total": 2,
+        "passed": 2,
+        "failed": 0,
+        "rework": 0
+      },
+      "plan-agent": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "rework": 0
+      },
+      "manual-qa-agent": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "rework": 0
+      },
+      "script-agent": {
+        "total": 9,
+        "passed": 4,
+        "failed": 5,
+        "rework": 4
+      },
+      "jira-agent": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "rework": 0
+      }
+    }
+  },
+  "findings": []
+}

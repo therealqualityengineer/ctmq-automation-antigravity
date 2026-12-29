@@ -1,0 +1,70 @@
+{
+  "ticket": "CTMQ-25",
+  "evaluatedAt": "2026-12-29T02:11:31.711Z",
+  "provider": "deterministic-rubric-v1",
+  "passed": true,
+  "averageScore": 4.39,
+  "threshold": 3.5,
+  "rubric": {
+    "acFaithfulness": 3.93,
+    "coverageCompleteness": 5,
+    "decisionSoundness": 3.8,
+    "assertionMeaningfulness": 4.84
+  },
+  "details": {
+    "acFaithfulness": {
+      "score": 3.93,
+      "clausesChecked": 15,
+      "matchedClauses": 11,
+      "missedClauses": [
+        {
+          "clause": "Linked Issues: CTMQ-9",
+          "coverage": 33
+        },
+        {
+          "clause": "Found during ManualTester run 2026-10-23 (CTMQ-9, case TC-008)",
+          "coverage": 44
+        },
+        {
+          "clause": "## Steps to reproduce",
+          "coverage": 0
+        },
+        {
+          "clause": "## Expected result (as requested by the product owner, 2026-10-23)",
+          "coverage": 33
+        }
+      ],
+      "note": "11/15 Jira requirement clauses grounded in test plan & specs."
+    },
+    "coverageCompleteness": {
+      "score": 5,
+      "signals": {
+        "hasPositive": true,
+        "hasNegative": true,
+        "hasEdge": true,
+        "hasMultipleTests": true,
+        "hasCleanup": true
+      },
+      "gaps": []
+    },
+    "decisionSoundness": {
+      "score": 3.8,
+      "hasManualReport": false,
+      "notes": [
+        "3 rework/heal loop(s)"
+      ]
+    },
+    "assertionMeaningfulness": {
+      "score": 4.84,
+      "expectsPerTest": 3.5,
+      "notes": [
+        "67 strict assertions across 27 test(s) (3.5 expects/test, weak=0%)"
+      ]
+    }
+  },
+  "misreadFlags": [],
+  "linkedSpecs": [
+    "tests/temps/addTemp.spec.ts",
+    "tests/temps/tempCountyZipSync.spec.ts"
+  ]
+}

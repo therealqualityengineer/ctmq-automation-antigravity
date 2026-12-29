@@ -1,0 +1,57 @@
+{
+  "ticket": "CTMQ-110",
+  "evaluatedAt": "2026-12-29T02:11:31.827Z",
+  "provider": "deterministic-rubric-v1",
+  "passed": true,
+  "averageScore": 4.71,
+  "threshold": 3.5,
+  "rubric": {
+    "acFaithfulness": 4.73,
+    "coverageCompleteness": 5,
+    "decisionSoundness": 4.6,
+    "assertionMeaningfulness": 4.5
+  },
+  "details": {
+    "acFaithfulness": {
+      "score": 4.73,
+      "clausesChecked": 15,
+      "matchedClauses": 14,
+      "missedClauses": [
+        {
+          "clause": "Scope1. Database Schema & Non-Destructive MigrationAdd a nullable foreign key column",
+          "coverage": 43
+        }
+      ],
+      "note": "14/15 Jira requirement clauses grounded in test plan & specs."
+    },
+    "coverageCompleteness": {
+      "score": 5,
+      "signals": {
+        "hasPositive": true,
+        "hasNegative": true,
+        "hasEdge": true,
+        "hasMultipleTests": true,
+        "hasCleanup": true
+      },
+      "gaps": []
+    },
+    "decisionSoundness": {
+      "score": 4.6,
+      "hasManualReport": true,
+      "notes": [
+        "1 rework/heal loop(s)"
+      ]
+    },
+    "assertionMeaningfulness": {
+      "score": 4.5,
+      "expectsPerTest": 27,
+      "notes": [
+        "112 strict assertions across 5 test(s) (27.0 expects/test, weak=4%)"
+      ]
+    }
+  },
+  "misreadFlags": [],
+  "linkedSpecs": [
+    "tests/long-term-orders/longTermLinkedShifts.spec.ts"
+  ]
+}
