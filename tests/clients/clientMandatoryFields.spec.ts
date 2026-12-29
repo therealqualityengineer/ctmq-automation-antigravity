@@ -349,8 +349,10 @@ test.describe('CTMQ-80 - Client Mandatory Fields & Red Asterisk Indicators', { t
   }) => {
     const beforeList = await authenticatedClientDetailPage.getClientsListViaApi();
     expect(beforeList.status).toBe(200);
+    const isTransientTestClient = (name: string) =>
+      /(Global Client tc0|ApiClient_|Delete|Client_tc|Client_\d|Auto_)/i.test(name);
     const baselinePermanentIds = beforeList.items
-      .filter((c: any) => !String(c.fullName || '').includes('Global Client tc0'))
+      .filter((c: any) => !isTransientTestClient(String(c.fullName || '')))
       .map((c: any) => c.id);
 
     const payload = clientData.generateClient('tc09');
@@ -383,9 +385,11 @@ test.describe('CTMQ-80 - Client Mandatory Fields & Red Asterisk Indicators', { t
 
     const afterList = await authenticatedClientDetailPage.getClientsListViaApi();
     expect(afterList.status).toBe(200);
+    const baselinePermanentSet = new Set(baselinePermanentIds);
     const afterPermanentIds = afterList.items
-      .filter((c: any) => !String(c.fullName || '').includes('Global Client tc0'))
+      .filter((c: any) => baselinePermanentSet.has(c.id))
       .map((c: any) => c.id);
     expect(afterPermanentIds).toEqual(baselinePermanentIds);
+    expect(afterList.items.some((c: any) => c.id === created.id)).toBe(false);
   });
 });

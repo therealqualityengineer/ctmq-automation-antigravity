@@ -24,7 +24,7 @@ export const clientData = {
     viewClient: 'View Client',
     editClient: 'Edit Client',
   },
-  tableHeaders: ['FULL NAME', 'EMAIL', 'STATUS'],
+  tableHeaders: ['CLIENT ID', 'FULL NAME', 'EMAIL', 'STATUS'],
   statuses: {
     active: defaultEntities.status.active,
     inactive: defaultEntities.status.inactive,

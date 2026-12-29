@@ -2,17 +2,17 @@
   "metadata": {
     "version": "1.0.0",
     "partition": "tickets",
-    "generatedAt": "2026-12-29T02:58:20.968Z",
-    "totalNodes": 311,
-    "totalEdges": 983,
+    "generatedAt": "2026-12-29T05:01:16.730Z",
+    "totalNodes": 318,
+    "totalEdges": 1000,
     "nodeCountsByType": {
-      "spec": 47,
-      "ticket": 122,
+      "spec": 48,
+      "ticket": 124,
       "module": 9,
-      "subtask": 56,
-      "test_plan": 48,
-      "manual_report": 18,
-      "domain_doc": 11
+      "subtask": 57,
+      "test_plan": 49,
+      "manual_report": 19,
+      "domain_doc": 12
     }
   },
   "nodes": {
@@ -33,6 +33,12 @@
       "issueType": "Story",
       "module": "reports",
       "chunkId": "jira#CTMQ-130"
+    },
+    "ticket:CTMQ-145": {
+      "id": "ticket:CTMQ-145",
+      "type": "ticket",
+      "ticketKey": "CTMQ-145",
+      "name": "CTMQ-145"
     },
     "ticket:TC-01": {
       "id": "ticket:TC-01",
@@ -64,23 +70,23 @@
       "ticketKey": "TC-05",
       "name": "TC-05"
     },
-    "spec:tests/admin/adminGeneralSettings.spec.ts": {
-      "id": "spec:tests/admin/adminGeneralSettings.spec.ts",
+    "spec:tests/accounting/rateGroupPublishing.spec.ts": {
+      "id": "spec:tests/accounting/rateGroupPublishing.spec.ts",
       "type": "spec",
-      "name": "adminGeneralSettings.spec.ts",
-      "file": "tests/admin/adminGeneralSettings.spec.ts",
-      "module": "admin",
-      "testCount": 10
+      "name": "rateGroupPublishing.spec.ts",
+      "file": "tests/accounting/rateGroupPublishing.spec.ts",
+      "module": "general",
+      "testCount": 3
     },
-    "ticket:CTMQ-45": {
-      "id": "ticket:CTMQ-45",
+    "ticket:CTMQ-146": {
+      "id": "ticket:CTMQ-146",
       "type": "ticket",
-      "ticketKey": "CTMQ-45",
-      "name": "CTMQ-45",
-      "status": "Completed",
+      "ticketKey": "CTMQ-146",
+      "name": "CTMQ-146",
+      "status": "QA Testing",
       "issueType": "Story",
-      "module": "admin",
-      "chunkId": "jira#CTMQ-45"
+      "module": "orders",
+      "chunkId": "jira#CTMQ-146"
     },
     "ticket:TC-06": {
       "id": "ticket:TC-06",
@@ -99,6 +105,24 @@
       "type": "ticket",
       "ticketKey": "TC-08",
       "name": "TC-08"
+    },
+    "spec:tests/admin/adminGeneralSettings.spec.ts": {
+      "id": "spec:tests/admin/adminGeneralSettings.spec.ts",
+      "type": "spec",
+      "name": "adminGeneralSettings.spec.ts",
+      "file": "tests/admin/adminGeneralSettings.spec.ts",
+      "module": "admin",
+      "testCount": 10
+    },
+    "ticket:CTMQ-45": {
+      "id": "ticket:CTMQ-45",
+      "type": "ticket",
+      "ticketKey": "CTMQ-45",
+      "name": "CTMQ-45",
+      "status": "Completed",
+      "issueType": "Story",
+      "module": "admin",
+      "chunkId": "jira#CTMQ-45"
     },
     "ticket:TC-09": {
       "id": "ticket:TC-09",
@@ -1457,6 +1481,15 @@
       "parentTicket": "CTMQ-130",
       "chunkId": "jira#CTMQ-147"
     },
+    "subtask:CTMQ-148": {
+      "id": "subtask:CTMQ-148",
+      "type": "subtask",
+      "ticketKey": "CTMQ-148",
+      "name": "CTMQ-148: QA Testing Antigravity",
+      "status": "To Do",
+      "parentTicket": "CTMQ-146",
+      "chunkId": "jira#CTMQ-148"
+    },
     "ticket:CTMQ-15": {
       "id": "ticket:CTMQ-15",
       "type": "ticket",
@@ -2219,6 +2252,29 @@
       "startLine": 1,
       "endLine": 60
     },
+    "manual_report:test-plans/CTMQ-146-manual-report.md": {
+      "id": "manual_report:test-plans/CTMQ-146-manual-report.md",
+      "type": "manual_report",
+      "ticketKey": "CTMQ-146",
+      "name": "Manual QA Verification Report — CTMQ-146",
+      "file": "test-plans/CTMQ-146-manual-report.md",
+      "module": "reports",
+      "chunkId": "test-plans/CTMQ-146-manual-report.md#report",
+      "evidenceTier": "Observed",
+      "startLine": 1,
+      "endLine": 66
+    },
+    "plan:test-plans/CTMQ-146.md": {
+      "id": "plan:test-plans/CTMQ-146.md",
+      "type": "test_plan",
+      "ticketKey": "CTMQ-146",
+      "name": "Test Plan: CTMQ-146 - [Accounting] Introduce Rate Card Publish Workflow and Versioning so Orders/Timecards Use Only Published Rates",
+      "file": "test-plans/CTMQ-146.md",
+      "module": "orders",
+      "chunkId": "test-plans/CTMQ-146.md#overview",
+      "startLine": 1,
+      "endLine": 51
+    },
     "plan:test-plans/CTMQ-17.md": {
       "id": "plan:test-plans/CTMQ-17.md",
       "type": "test_plan",
@@ -2877,7 +2933,18 @@
       "chunkId": "context_docs/application_knowledge.md#f_long_term_orders_creation_long_term_post_api_long_term_ord",
       "evidenceTier": "Active",
       "startLine": 131,
-      "endLine": 169
+      "endLine": 167
+    },
+    "doc:context_docs/application_knowledge.md#g_accounting_rate_cards_rate_groups_publish_workflow_timecar": {
+      "id": "doc:context_docs/application_knowledge.md#g_accounting_rate_cards_rate_groups_publish_workflow_timecar",
+      "type": "domain_doc",
+      "name": "G. Accounting — Rate Cards (Rate Groups) Publish Workflow & Timecard Versioning (`/accounting/rate-groups/:id`, `CTMQ-146`)",
+      "file": "context_docs/application_knowledge.md",
+      "module": "admin",
+      "chunkId": "context_docs/application_knowledge.md#g_accounting_rate_cards_rate_groups_publish_workflow_timecar",
+      "evidenceTier": "Active",
+      "startLine": 168,
+      "endLine": 187
     },
     "doc:context_docs/application_knowledge.md#4_test_environment_data_state_dependencies": {
       "id": "doc:context_docs/application_knowledge.md#4_test_environment_data_state_dependencies",
@@ -2887,8 +2954,8 @@
       "module": "temps",
       "chunkId": "context_docs/application_knowledge.md#4_test_environment_data_state_dependencies",
       "evidenceTier": "Active",
-      "startLine": 170,
-      "endLine": 177
+      "startLine": 188,
+      "endLine": 195
     }
   },
   "edges": [
@@ -3016,6 +3083,16 @@
       "from": "doc:context_docs/application_knowledge.md#f_long_term_orders_creation_long_term_post_api_long_term_ord",
       "relation": "references_ticket",
       "to": "ticket:CTMQ-97"
+    },
+    {
+      "from": "doc:context_docs/application_knowledge.md#g_accounting_rate_cards_rate_groups_publish_workflow_timecar",
+      "relation": "documents_module",
+      "to": "module:admin"
+    },
+    {
+      "from": "doc:context_docs/application_knowledge.md#g_accounting_rate_cards_rate_groups_publish_workflow_timecar",
+      "relation": "references_ticket",
+      "to": "ticket:CTMQ-146"
     },
     {
       "from": "doc:context_docs/application_knowledge.md#user_roles_access_hierarchy",
@@ -3196,6 +3273,11 @@
       "from": "plan:test-plans/CTMQ-14.md",
       "relation": "verified_by_spec",
       "to": "spec:tests/temps/tempDetail.spec.ts"
+    },
+    {
+      "from": "plan:test-plans/CTMQ-146.md",
+      "relation": "verified_by_spec",
+      "to": "spec:tests/accounting/rateGroupPublishing.spec.ts"
     },
     {
       "from": "plan:test-plans/CTMQ-17.md",
@@ -4151,6 +4233,36 @@
       "from": "ticket:CTMQ-144",
       "relation": "links_to",
       "to": "ticket:CTMQ-143"
+    },
+    {
+      "from": "ticket:CTMQ-145",
+      "relation": "verified_by_spec",
+      "to": "spec:tests/accounting/accountingNavigation.spec.ts"
+    },
+    {
+      "from": "ticket:CTMQ-146",
+      "relation": "belongs_to_module",
+      "to": "module:orders"
+    },
+    {
+      "from": "ticket:CTMQ-146",
+      "relation": "has_manual_report",
+      "to": "manual_report:test-plans/CTMQ-146-manual-report.md"
+    },
+    {
+      "from": "ticket:CTMQ-146",
+      "relation": "has_subtask",
+      "to": "subtask:CTMQ-148"
+    },
+    {
+      "from": "ticket:CTMQ-146",
+      "relation": "has_test_plan",
+      "to": "plan:test-plans/CTMQ-146.md"
+    },
+    {
+      "from": "ticket:CTMQ-146",
+      "relation": "verified_by_spec",
+      "to": "spec:tests/accounting/rateGroupPublishing.spec.ts"
     },
     {
       "from": "ticket:CTMQ-15",
@@ -5360,6 +5472,11 @@
     {
       "from": "ticket:TC-01",
       "relation": "verified_by_spec",
+      "to": "spec:tests/accounting/rateGroupPublishing.spec.ts"
+    },
+    {
+      "from": "ticket:TC-01",
+      "relation": "verified_by_spec",
       "to": "spec:tests/admin/adminGeneralSettings.spec.ts"
     },
     {
@@ -5595,6 +5712,11 @@
     {
       "from": "ticket:TC-02",
       "relation": "verified_by_spec",
+      "to": "spec:tests/accounting/rateGroupPublishing.spec.ts"
+    },
+    {
+      "from": "ticket:TC-02",
+      "relation": "verified_by_spec",
       "to": "spec:tests/admin/adminGeneralSettings.spec.ts"
     },
     {
@@ -5830,6 +5952,11 @@
     {
       "from": "ticket:TC-03",
       "relation": "verified_by_spec",
+      "to": "spec:tests/accounting/rateGroupPublishing.spec.ts"
+    },
+    {
+      "from": "ticket:TC-03",
+      "relation": "verified_by_spec",
       "to": "spec:tests/admin/adminGeneralSettings.spec.ts"
     },
     {
@@ -6065,6 +6192,11 @@
     {
       "from": "ticket:TC-04",
       "relation": "verified_by_spec",
+      "to": "spec:tests/accounting/rateGroupPublishing.spec.ts"
+    },
+    {
+      "from": "ticket:TC-04",
+      "relation": "verified_by_spec",
       "to": "spec:tests/admin/adminGeneralSettings.spec.ts"
     },
     {
@@ -6281,6 +6413,11 @@
       "from": "ticket:TC-05",
       "relation": "verified_by_spec",
       "to": "spec:tests/accounting/accountingNavigation.spec.ts"
+    },
+    {
+      "from": "ticket:TC-05",
+      "relation": "verified_by_spec",
+      "to": "spec:tests/accounting/rateGroupPublishing.spec.ts"
     },
     {
       "from": "ticket:TC-05",
@@ -6505,6 +6642,11 @@
     {
       "from": "ticket:TC-06",
       "relation": "verified_by_spec",
+      "to": "spec:tests/accounting/rateGroupPublishing.spec.ts"
+    },
+    {
+      "from": "ticket:TC-06",
+      "relation": "verified_by_spec",
       "to": "spec:tests/admin/adminGeneralSettings.spec.ts"
     },
     {
@@ -6710,6 +6852,11 @@
     {
       "from": "ticket:TC-07",
       "relation": "verified_by_spec",
+      "to": "spec:tests/accounting/rateGroupPublishing.spec.ts"
+    },
+    {
+      "from": "ticket:TC-07",
+      "relation": "verified_by_spec",
       "to": "spec:tests/admin/adminGeneralSettings.spec.ts"
     },
     {
@@ -6886,6 +7033,11 @@
       "from": "ticket:TC-07",
       "relation": "verified_by_spec",
       "to": "spec:tests/users/userMandatoryFields.spec.ts"
+    },
+    {
+      "from": "ticket:TC-08",
+      "relation": "verified_by_spec",
+      "to": "spec:tests/accounting/rateGroupPublishing.spec.ts"
     },
     {
       "from": "ticket:TC-08",
@@ -7927,6 +8079,16 @@
         "to": "ticket:CTMQ-97"
       }
     ],
+    "doc:context_docs/application_knowledge.md#g_accounting_rate_cards_rate_groups_publish_workflow_timecar": [
+      {
+        "relation": "documents_module",
+        "to": "module:admin"
+      },
+      {
+        "relation": "references_ticket",
+        "to": "ticket:CTMQ-146"
+      }
+    ],
     "doc:context_docs/application_knowledge.md#user_roles_access_hierarchy": [
       {
         "relation": "documents_module",
@@ -8091,6 +8253,12 @@
       {
         "relation": "verified_by_spec",
         "to": "spec:tests/temps/tempDetail.spec.ts"
+      }
+    ],
+    "plan:test-plans/CTMQ-146.md": [
+      {
+        "relation": "verified_by_spec",
+        "to": "spec:tests/accounting/rateGroupPublishing.spec.ts"
       }
     ],
     "plan:test-plans/CTMQ-17.md": [
@@ -9009,6 +9177,34 @@
       {
         "relation": "links_to",
         "to": "ticket:CTMQ-143"
+      }
+    ],
+    "ticket:CTMQ-145": [
+      {
+        "relation": "verified_by_spec",
+        "to": "spec:tests/accounting/accountingNavigation.spec.ts"
+      }
+    ],
+    "ticket:CTMQ-146": [
+      {
+        "relation": "belongs_to_module",
+        "to": "module:orders"
+      },
+      {
+        "relation": "has_manual_report",
+        "to": "manual_report:test-plans/CTMQ-146-manual-report.md"
+      },
+      {
+        "relation": "has_subtask",
+        "to": "subtask:CTMQ-148"
+      },
+      {
+        "relation": "has_test_plan",
+        "to": "plan:test-plans/CTMQ-146.md"
+      },
+      {
+        "relation": "verified_by_spec",
+        "to": "spec:tests/accounting/rateGroupPublishing.spec.ts"
       }
     ],
     "ticket:CTMQ-15": [
@@ -10076,6 +10272,10 @@
       },
       {
         "relation": "verified_by_spec",
+        "to": "spec:tests/accounting/rateGroupPublishing.spec.ts"
+      },
+      {
+        "relation": "verified_by_spec",
         "to": "spec:tests/admin/adminGeneralSettings.spec.ts"
       },
       {
@@ -10263,6 +10463,10 @@
       {
         "relation": "verified_by_spec",
         "to": "spec:tests/accounting/accountingNavigation.spec.ts"
+      },
+      {
+        "relation": "verified_by_spec",
+        "to": "spec:tests/accounting/rateGroupPublishing.spec.ts"
       },
       {
         "relation": "verified_by_spec",
@@ -10456,6 +10660,10 @@
       },
       {
         "relation": "verified_by_spec",
+        "to": "spec:tests/accounting/rateGroupPublishing.spec.ts"
+      },
+      {
+        "relation": "verified_by_spec",
         "to": "spec:tests/admin/adminGeneralSettings.spec.ts"
       },
       {
@@ -10646,6 +10854,10 @@
       },
       {
         "relation": "verified_by_spec",
+        "to": "spec:tests/accounting/rateGroupPublishing.spec.ts"
+      },
+      {
+        "relation": "verified_by_spec",
         "to": "spec:tests/admin/adminGeneralSettings.spec.ts"
       },
       {
@@ -10821,6 +11033,10 @@
       {
         "relation": "verified_by_spec",
         "to": "spec:tests/accounting/accountingNavigation.spec.ts"
+      },
+      {
+        "relation": "verified_by_spec",
+        "to": "spec:tests/accounting/rateGroupPublishing.spec.ts"
       },
       {
         "relation": "verified_by_spec",
@@ -11002,6 +11218,10 @@
     "ticket:TC-06": [
       {
         "relation": "verified_by_spec",
+        "to": "spec:tests/accounting/rateGroupPublishing.spec.ts"
+      },
+      {
+        "relation": "verified_by_spec",
         "to": "spec:tests/admin/adminGeneralSettings.spec.ts"
       },
       {
@@ -11168,6 +11388,10 @@
     "ticket:TC-07": [
       {
         "relation": "verified_by_spec",
+        "to": "spec:tests/accounting/rateGroupPublishing.spec.ts"
+      },
+      {
+        "relation": "verified_by_spec",
         "to": "spec:tests/admin/adminGeneralSettings.spec.ts"
       },
       {
@@ -11312,6 +11536,10 @@
       }
     ],
     "ticket:TC-08": [
+      {
+        "relation": "verified_by_spec",
+        "to": "spec:tests/accounting/rateGroupPublishing.spec.ts"
+      },
       {
         "relation": "verified_by_spec",
         "to": "spec:tests/admin/adminGeneralSettings.spec.ts"
@@ -12088,6 +12316,10 @@
       },
       {
         "relation": "documents_module",
+        "from": "doc:context_docs/application_knowledge.md#g_accounting_rate_cards_rate_groups_publish_workflow_timecar"
+      },
+      {
+        "relation": "documents_module",
         "from": "doc:context_docs/application_knowledge.md#user_roles_access_hierarchy"
       },
       {
@@ -12474,6 +12706,10 @@
       },
       {
         "relation": "belongs_to_module",
+        "from": "ticket:CTMQ-146"
+      },
+      {
+        "relation": "belongs_to_module",
         "from": "ticket:CTMQ-86"
       },
       {
@@ -12583,6 +12819,12 @@
       {
         "relation": "references_ticket",
         "from": "doc:context_docs/application_knowledge.md#f_long_term_orders_creation_long_term_post_api_long_term_ord"
+      }
+    ],
+    "ticket:CTMQ-146": [
+      {
+        "relation": "references_ticket",
+        "from": "doc:context_docs/application_knowledge.md#g_accounting_rate_cards_rate_groups_publish_workflow_timecar"
       }
     ],
     "spec:tests/common/layoutFullWidth.spec.ts": [
@@ -13272,6 +13514,10 @@
       },
       {
         "relation": "verified_by_spec",
+        "from": "ticket:CTMQ-145"
+      },
+      {
+        "relation": "verified_by_spec",
         "from": "ticket:TC-01"
       },
       {
@@ -13721,6 +13967,48 @@
       {
         "relation": "verified_by_spec",
         "from": "ticket:TC-20"
+      }
+    ],
+    "spec:tests/accounting/rateGroupPublishing.spec.ts": [
+      {
+        "relation": "verified_by_spec",
+        "from": "plan:test-plans/CTMQ-146.md"
+      },
+      {
+        "relation": "verified_by_spec",
+        "from": "ticket:CTMQ-146"
+      },
+      {
+        "relation": "verified_by_spec",
+        "from": "ticket:TC-01"
+      },
+      {
+        "relation": "verified_by_spec",
+        "from": "ticket:TC-02"
+      },
+      {
+        "relation": "verified_by_spec",
+        "from": "ticket:TC-03"
+      },
+      {
+        "relation": "verified_by_spec",
+        "from": "ticket:TC-04"
+      },
+      {
+        "relation": "verified_by_spec",
+        "from": "ticket:TC-05"
+      },
+      {
+        "relation": "verified_by_spec",
+        "from": "ticket:TC-06"
+      },
+      {
+        "relation": "verified_by_spec",
+        "from": "ticket:TC-07"
+      },
+      {
+        "relation": "verified_by_spec",
+        "from": "ticket:TC-08"
       }
     ],
     "spec:tests/clients/clientManagement.spec.ts": [
@@ -15699,6 +15987,24 @@
       {
         "relation": "links_to",
         "from": "ticket:CTMQ-144"
+      }
+    ],
+    "manual_report:test-plans/CTMQ-146-manual-report.md": [
+      {
+        "relation": "has_manual_report",
+        "from": "ticket:CTMQ-146"
+      }
+    ],
+    "subtask:CTMQ-148": [
+      {
+        "relation": "has_subtask",
+        "from": "ticket:CTMQ-146"
+      }
+    ],
+    "plan:test-plans/CTMQ-146.md": [
+      {
+        "relation": "has_test_plan",
+        "from": "ticket:CTMQ-146"
       }
     ],
     "module:navigation": [

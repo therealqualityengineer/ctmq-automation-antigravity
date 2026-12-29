@@ -21,7 +21,7 @@ export class ClientPage extends BasePage {
     this.searchButton = page.getByRole('button', { name: 'Search', exact: true });
     this.clientsTable = page.getByRole('table');
     this.tableHeaders = page.locator('table thead th');
-    this.tableRows = page.locator('table tbody tr[tabindex="0"]');
+    this.tableRows = page.locator('table tbody tr').filter({ has: page.locator('a[href^="/client/"]') });
     this.noRecordsMessage = page.getByText('No records found.');
     this.prevButton = page.getByRole('button', { name: 'Previous', exact: true });
     this.nextButton = page.getByRole('button', { name: 'Next', exact: true });
@@ -61,15 +61,15 @@ export class ClientPage extends BasePage {
   }
 
   async clickFirstRow(): Promise<void> {
-    const firstRow = this.tableRows.first();
-    await firstRow.waitFor({ state: 'visible' });
-    await firstRow.click();
+    const firstRowLink = this.tableRows.first().locator('a[href^="/client/"]').first();
+    await firstRowLink.waitFor({ state: 'visible' });
+    await firstRowLink.click();
   }
 
   async clickRowByText(text: string): Promise<void> {
-    const row = this.tableRows.filter({ hasText: text }).first();
-    await row.waitFor({ state: 'visible' });
-    await row.click();
+    const rowLink = this.tableRows.filter({ hasText: text }).first().locator('a[href^="/client/"]').first();
+    await rowLink.waitFor({ state: 'visible' });
+    await rowLink.click();
   }
 
   async getFirstRowText(): Promise<string> {

@@ -1,19 +1,19 @@
 {
   "metadata": {
     "corpusName": "code",
-    "generatedAt": "2026-12-29T02:58:15.731Z",
+    "generatedAt": "2026-12-29T05:01:15.925Z",
     "generator": "AST Symbol Chunker v2.0 (Phase 5.2)",
-    "totalFilesScanned": 119,
-    "totalChunks": 1336,
+    "totalFilesScanned": 123,
+    "totalChunks": 1373,
     "redactions": 0,
     "stats": {
-      "pageObjects": 23,
-      "methods": 655,
-      "tests": 460,
-      "testData": 72,
-      "fixtures": 44,
+      "pageObjects": 25,
+      "methods": 679,
+      "tests": 463,
+      "testData": 76,
+      "fixtures": 48,
       "utils": 82,
-      "filesProcessed": 119
+      "filesProcessed": 123
     }
   },
   "chunks": [
@@ -4139,7 +4139,7 @@
       "parent": "BasePage",
       "name": "ClientDetailPage",
       "startLine": 5,
-      "endLine": 332,
+      "endLine": 369,
       "properties": [
         "pageHeading",
         "leftBox",
@@ -4170,7 +4170,11 @@
         "feedbackErrorBanner",
         "feedbackSuccessBanner",
         "noCountyFoundMessage",
-        "duplicateEmailError"
+        "duplicateEmailError",
+        "addRateGroupButton",
+        "assignRateGroupDialog",
+        "assignRateGroupSelect",
+        "assignRateGroupOkButton"
       ],
       "locatorsDefined": [
         "page.getByRole('heading', { level: 1 })",
@@ -4202,234 +4206,246 @@
         "page.getByText('Client deleted successfully.')",
         "page.locator('p.text-red-700, [role=\"alert\"]').filter({ hasText: /Internal Server Error|failed|error/i })",
         "page.locator('p.text-red-700, [role=\"alert\"]')",
-        "page.locator('[role=\"alert\"], p.text-red-600, p.text-red-700')",
         "page.locator('[role=\"alert\"]')",
         "page.locator('[role=\"status\"]')",
         "page.getByText('No county found for this ZIP — please check the ZIP.')",
-        "page.getByText('That email address is already in use.')"
+        "page.getByText('That email address is already in use.')",
+        "page.getByRole('button', { name: /Add Rate Group|Change Rate Group/i }).first()",
+        "page.getByRole('button', { name: /Add Rate Group|Change Rate Group/i })",
+        "page.locator('[role=\"dialog\"]').first()",
+        "page.locator('[role=\"dialog\"]')",
+        "this.assignRateGroupDialog.locator('select').first()",
+        "this.assignRateGroupDialog.locator('select')",
+        "this.assignRateGroupDialog.getByRole('button', { name: 'OK', exact: true })"
       ],
       "methodsSummary": [
         {
           "name": "gotoAddClient",
           "signature": "async gotoAddClient()",
-          "startLine": 91,
-          "endLine": 93
+          "startLine": 103,
+          "endLine": 105
         },
         {
           "name": "gotoClientDetail",
           "signature": "async gotoClientDetail(id: number | string)",
-          "startLine": 95,
-          "endLine": 97
+          "startLine": 107,
+          "endLine": 109
         },
         {
           "name": "fillForm",
           "signature": "async fillForm(data: Partial<ClientPayload>)",
-          "startLine": 99,
-          "endLine": 113
+          "startLine": 111,
+          "endLine": 125
         },
         {
           "name": "clickSave",
           "signature": "async clickSave()",
-          "startLine": 115,
-          "endLine": 117
+          "startLine": 127,
+          "endLine": 129
         },
         {
           "name": "clickCancel",
           "signature": "async clickCancel()",
-          "startLine": 119,
-          "endLine": 121
+          "startLine": 131,
+          "endLine": 133
         },
         {
           "name": "clickEdit",
           "signature": "async clickEdit()",
-          "startLine": 123,
-          "endLine": 125
+          "startLine": 135,
+          "endLine": 137
         },
         {
           "name": "fillZip",
           "signature": "async fillZip(zip: string)",
-          "startLine": 127,
-          "endLine": 130
+          "startLine": 139,
+          "endLine": 142
         },
         {
           "name": "clearZip",
           "signature": "async clearZip()",
-          "startLine": 132,
-          "endLine": 135
+          "startLine": 144,
+          "endLine": 147
         },
         {
           "name": "isTwoColumnLayout",
           "signature": "async isTwoColumnLayout()",
-          "startLine": 137,
-          "endLine": 142
+          "startLine": 149,
+          "endLine": 154
         },
         {
           "name": "getClientFormFields",
           "signature": "getClientFormFields()",
-          "startLine": 144,
-          "endLine": 155
+          "startLine": 156,
+          "endLine": 167
         },
         {
           "name": "areAllFieldsDisabled",
           "signature": "async areAllFieldsDisabled()",
-          "startLine": 157,
-          "endLine": 159
+          "startLine": 169,
+          "endLine": 171
         },
         {
           "name": "areAllFieldsEnabled",
           "signature": "async areAllFieldsEnabled()",
-          "startLine": 161,
-          "endLine": 163
+          "startLine": 173,
+          "endLine": 175
         },
         {
           "name": "saveAndInterceptPostResponse",
           "signature": "async saveAndInterceptPostResponse()",
-          "startLine": 165,
-          "endLine": 178
+          "startLine": 177,
+          "endLine": 190
         },
         {
           "name": "saveAndInterceptPutResponse",
           "signature": "async saveAndInterceptPutResponse()",
-          "startLine": 180,
-          "endLine": 193
+          "startLine": 192,
+          "endLine": 205
         },
         {
           "name": "getStateOptionValues",
           "signature": "async getStateOptionValues()",
-          "startLine": 195,
-          "endLine": 198
+          "startLine": 207,
+          "endLine": 210
         },
         {
           "name": "getCountyOptionTexts",
           "signature": "async getCountyOptionTexts()",
-          "startLine": 200,
-          "endLine": 202
+          "startLine": 212,
+          "endLine": 214
         },
         {
           "name": "getStatusOptionTexts",
           "signature": "async getStatusOptionTexts()",
-          "startLine": 204,
-          "endLine": 208
+          "startLine": 216,
+          "endLine": 220
         },
         {
           "name": "getSelectedStatus",
           "signature": "async getSelectedStatus()",
-          "startLine": 210,
-          "endLine": 213
+          "startLine": 222,
+          "endLine": 225
         },
         {
           "name": "selectStatus",
           "signature": "async selectStatus(status: string)",
-          "startLine": 215,
-          "endLine": 217
+          "startLine": 227,
+          "endLine": 229
         },
         {
           "name": "fillAddress",
           "signature": "async fillAddress(address: string)",
-          "startLine": 219,
-          "endLine": 221
+          "startLine": 231,
+          "endLine": 233
         },
         {
           "name": "createClientRawViaApi",
           "signature": "async createClientRawViaApi(payload: Partial<ClientPayload> & Record<string, any>)",
-          "startLine": 223,
-          "endLine": 232
+          "startLine": 235,
+          "endLine": 244
         },
         {
           "name": "updateClientRawViaApi",
           "signature": "async updateClientRawViaApi(id: number | string, payload: Partial<ClientPayload> & Record<string, any>)",
-          "startLine": 234,
-          "endLine": 246
+          "startLine": 246,
+          "endLine": 258
         },
         {
           "name": "clickDelete",
           "signature": "async clickDelete()",
-          "startLine": 248,
-          "endLine": 250
-        },
-        {
-          "name": "confirmDelete",
-          "signature": "async confirmDelete()",
-          "startLine": 252,
-          "endLine": 254
-        },
-        {
-          "name": "cancelDeleteModal",
-          "signature": "async cancelDeleteModal()",
-          "startLine": 256,
-          "endLine": 258
-        },
-        {
-          "name": "closeDeleteModal",
-          "signature": "async closeDeleteModal()",
           "startLine": 260,
           "endLine": 262
         },
         {
+          "name": "confirmDelete",
+          "signature": "async confirmDelete()",
+          "startLine": 264,
+          "endLine": 266
+        },
+        {
+          "name": "cancelDeleteModal",
+          "signature": "async cancelDeleteModal()",
+          "startLine": 268,
+          "endLine": 270
+        },
+        {
+          "name": "closeDeleteModal",
+          "signature": "async closeDeleteModal()",
+          "startLine": 272,
+          "endLine": 274
+        },
+        {
           "name": "deleteAndInterceptResponse",
           "signature": "async deleteAndInterceptResponse()",
-          "startLine": 264,
-          "endLine": 277
+          "startLine": 276,
+          "endLine": 289
         },
         {
           "name": "createClientViaApi",
           "signature": "async createClientViaApi(payload: ClientPayload)",
-          "startLine": 279,
-          "endLine": 282
+          "startLine": 291,
+          "endLine": 294
         },
         {
           "name": "deleteClientViaApi",
           "signature": "async deleteClientViaApi(id: number | string)",
-          "startLine": 284,
-          "endLine": 287
+          "startLine": 296,
+          "endLine": 299
         },
         {
           "name": "clearFullName",
           "signature": "async clearFullName()",
-          "startLine": 289,
-          "endLine": 291
-        },
-        {
-          "name": "clearEmail",
-          "signature": "async clearEmail()",
-          "startLine": 293,
-          "endLine": 295
-        },
-        {
-          "name": "clearAddress",
-          "signature": "async clearAddress()",
-          "startLine": 297,
-          "endLine": 299
-        },
-        {
-          "name": "clearCity",
-          "signature": "async clearCity()",
           "startLine": 301,
           "endLine": 303
         },
         {
-          "name": "clearState",
-          "signature": "async clearState()",
+          "name": "clearEmail",
+          "signature": "async clearEmail()",
           "startLine": 305,
           "endLine": 307
         },
         {
+          "name": "clearAddress",
+          "signature": "async clearAddress()",
+          "startLine": 309,
+          "endLine": 311
+        },
+        {
+          "name": "clearCity",
+          "signature": "async clearCity()",
+          "startLine": 313,
+          "endLine": 315
+        },
+        {
+          "name": "clearState",
+          "signature": "async clearState()",
+          "startLine": 317,
+          "endLine": 319
+        },
+        {
           "name": "getClientViaApi",
           "signature": "async getClientViaApi(id: number | string)",
-          "startLine": 309,
-          "endLine": 318
+          "startLine": 321,
+          "endLine": 330
         },
         {
           "name": "getClientsListViaApi",
           "signature": "async getClientsListViaApi()",
-          "startLine": 320,
-          "endLine": 331
+          "startLine": 332,
+          "endLine": 343
+        },
+        {
+          "name": "assignRateGroupViaUi",
+          "signature": "async assignRateGroupViaUi(clientId: number | string, rateGroupName: string)",
+          "startLine": 345,
+          "endLine": 368
         }
       ],
       "signature": "class ClientDetailPage extends BasePage",
       "code": "export class ClientDetailPage extends BasePage {\n  readonly pageHeading: Locator;\n  readonly leftBox: Locator;\n  readonly rightBox: Locator;\n\n  // Left Box Form Fields\n  readonly fullNameInput: Locator;\n  readonly emailInput: Locator;\n  readonly addressInput: Locator;\n  readonly cityInput: Locator;\n  readonly stateSelect: Locator;\n  readonly zipInput: Locator;\n  readonly countySelect: Locator;\n\n  ...",
       "corpus": "code",
-      "contentHash": "f10e05277bc7638d"
+      "contentHash": "0bda0aa61e510c83"
     },
     {
       "id": "pages/ClientDetailPage.ts#ClientDetailPage.gotoAddClient",
@@ -4437,8 +4453,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "gotoAddClient",
-      "startLine": 91,
-      "endLine": 93,
+      "startLine": 103,
+      "endLine": 105,
       "signature": "async gotoAddClient()",
       "locatorsUsed": [],
       "code": "async gotoAddClient(): Promise<void> {\n    await this.navigate('/client/new');\n  }",
@@ -4451,8 +4467,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "gotoClientDetail",
-      "startLine": 95,
-      "endLine": 97,
+      "startLine": 107,
+      "endLine": 109,
       "signature": "async gotoClientDetail(id: number | string)",
       "locatorsUsed": [],
       "code": "async gotoClientDetail(id: number | string): Promise<void> {\n    await this.navigate(`/client/${id}`);\n  }",
@@ -4465,8 +4481,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "fillForm",
-      "startLine": 99,
-      "endLine": 113,
+      "startLine": 111,
+      "endLine": 125,
       "signature": "async fillForm(data: Partial<ClientPayload>)",
       "locatorsUsed": [],
       "code": "async fillForm(data: Partial<ClientPayload>): Promise<void> {\n    if (data.fullName !== undefined) await this.fullNameInput.fill(data.fullName);\n    if (data.email !== undefined) await this.emailInput.fill(data.email);\n    if (data.address !== undefined) await this.addressInput.fill(data.address);\n    if (data.city !== undefined) await this.cityInput.fill(data.city);\n    if (data.state !== undefined) await this.stateSelect.selectOption(data.state);\n    if (data.zip !== undefined) {\n      await this.zipInput.fill(data.zip);\n      await this.page.waitForTimeout(300);\n    }\n    if (data.county !== undefined && data.county !== '') {\n      await this.countySelect.selectOption(data.county);\n    }\n    if (data.status !== undefined) await this.statusSelect.selectOption(data.status);\n  }",
@@ -4479,8 +4495,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "clickSave",
-      "startLine": 115,
-      "endLine": 117,
+      "startLine": 127,
+      "endLine": 129,
       "signature": "async clickSave()",
       "locatorsUsed": [],
       "code": "async clickSave(): Promise<void> {\n    await this.saveButton.click();\n  }",
@@ -4493,8 +4509,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "clickCancel",
-      "startLine": 119,
-      "endLine": 121,
+      "startLine": 131,
+      "endLine": 133,
       "signature": "async clickCancel()",
       "locatorsUsed": [],
       "code": "async clickCancel(): Promise<void> {\n    await this.cancelButton.click();\n  }",
@@ -4507,8 +4523,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "clickEdit",
-      "startLine": 123,
-      "endLine": 125,
+      "startLine": 135,
+      "endLine": 137,
       "signature": "async clickEdit()",
       "locatorsUsed": [],
       "code": "async clickEdit(): Promise<void> {\n    await this.editButton.click();\n  }",
@@ -4521,8 +4537,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "fillZip",
-      "startLine": 127,
-      "endLine": 130,
+      "startLine": 139,
+      "endLine": 142,
       "signature": "async fillZip(zip: string)",
       "locatorsUsed": [],
       "code": "async fillZip(zip: string): Promise<void> {\n    await this.zipInput.fill(zip);\n    await this.page.waitForTimeout(300);\n  }",
@@ -4535,8 +4551,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "clearZip",
-      "startLine": 132,
-      "endLine": 135,
+      "startLine": 144,
+      "endLine": 147,
       "signature": "async clearZip()",
       "locatorsUsed": [],
       "code": "async clearZip(): Promise<void> {\n    await this.zipInput.clear();\n    await this.page.waitForTimeout(300);\n  }",
@@ -4549,8 +4565,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "isTwoColumnLayout",
-      "startLine": 137,
-      "endLine": 142,
+      "startLine": 149,
+      "endLine": 154,
       "signature": "async isTwoColumnLayout()",
       "locatorsUsed": [],
       "code": "async isTwoColumnLayout(): Promise<boolean> {\n    const left = await this.leftBox.boundingBox();\n    const right = await this.rightBox.boundingBox();\n    if (!left || !right) return false;\n    return left.y === right.y && left.x < right.x;\n  }",
@@ -4563,8 +4579,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "getClientFormFields",
-      "startLine": 144,
-      "endLine": 155,
+      "startLine": 156,
+      "endLine": 167,
       "signature": "getClientFormFields()",
       "locatorsUsed": [],
       "code": "getClientFormFields(): Locator[] {\n    return [\n      this.fullNameInput,\n      this.emailInput,\n      this.addressInput,\n      this.cityInput,\n      this.stateSelect,\n      this.zipInput,\n      this.countySelect,\n      this.statusSelect,\n    ];\n  }",
@@ -4577,8 +4593,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "areAllFieldsDisabled",
-      "startLine": 157,
-      "endLine": 159,
+      "startLine": 169,
+      "endLine": 171,
       "signature": "async areAllFieldsDisabled()",
       "locatorsUsed": [],
       "code": "async areAllFieldsDisabled(): Promise<boolean> {\n    return await super.areAllFieldsDisabled(this.getClientFormFields());\n  }",
@@ -4591,8 +4607,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "areAllFieldsEnabled",
-      "startLine": 161,
-      "endLine": 163,
+      "startLine": 173,
+      "endLine": 175,
       "signature": "async areAllFieldsEnabled()",
       "locatorsUsed": [],
       "code": "async areAllFieldsEnabled(): Promise<boolean> {\n    return await super.areAllFieldsEnabled(this.getClientFormFields());\n  }",
@@ -4605,8 +4621,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "saveAndInterceptPostResponse",
-      "startLine": 165,
-      "endLine": 178,
+      "startLine": 177,
+      "endLine": 190,
       "signature": "async saveAndInterceptPostResponse()",
       "locatorsUsed": [],
       "code": "async saveAndInterceptPostResponse(): Promise<{ status: number; body: any }> {\n    const responsePromise = this.page.waitForResponse(\n      (resp) => resp.url().includes('/api/clients') && resp.request().method() === 'POST'\n    );\n    await this.saveButton.click();\n    const response = await responsePromise;\n    let body = {};\n    try {\n      body = await response.json();\n    } catch {\n      // response body not json\n    }\n    return { status: response.status(), body };\n  }",
@@ -4619,8 +4635,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "saveAndInterceptPutResponse",
-      "startLine": 180,
-      "endLine": 193,
+      "startLine": 192,
+      "endLine": 205,
       "signature": "async saveAndInterceptPutResponse()",
       "locatorsUsed": [],
       "code": "async saveAndInterceptPutResponse(): Promise<{ status: number; body: any }> {\n    const responsePromise = this.page.waitForResponse(\n      (resp) => resp.url().includes('/api/clients') && resp.request().method() === 'PUT'\n    );\n    await this.saveButton.click();\n    const response = await responsePromise;\n    let body = {};\n    try {\n      body = await response.json();\n    } catch {\n      // response body not json\n    }\n    return { status: response.status(), body };\n  }",
@@ -4633,8 +4649,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "getStateOptionValues",
-      "startLine": 195,
-      "endLine": 198,
+      "startLine": 207,
+      "endLine": 210,
       "signature": "async getStateOptionValues()",
       "locatorsUsed": [
         "this.stateSelect.locator('option[value=\"AL\"]').waitFor({ state: 'attached' })",
@@ -4650,8 +4666,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "getCountyOptionTexts",
-      "startLine": 200,
-      "endLine": 202,
+      "startLine": 212,
+      "endLine": 214,
       "signature": "async getCountyOptionTexts()",
       "locatorsUsed": [],
       "code": "async getCountyOptionTexts(): Promise<string[]> {\n    return await this.getSelectOptionTexts(this.countySelect);\n  }",
@@ -4664,8 +4680,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "getStatusOptionTexts",
-      "startLine": 204,
-      "endLine": 208,
+      "startLine": 216,
+      "endLine": 220,
       "signature": "async getStatusOptionTexts()",
       "locatorsUsed": [
         "this.statusSelect.locator('option').first().waitFor({ state: 'attached', timeout: 5000 }).catch(() => {})",
@@ -4683,8 +4699,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "getSelectedStatus",
-      "startLine": 210,
-      "endLine": 213,
+      "startLine": 222,
+      "endLine": 225,
       "signature": "async getSelectedStatus()",
       "locatorsUsed": [],
       "code": "async getSelectedStatus(): Promise<string> {\n    await this.page.waitForLoadState('networkidle').catch(() => {});\n    return await this.statusSelect.inputValue();\n  }",
@@ -4697,8 +4713,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "selectStatus",
-      "startLine": 215,
-      "endLine": 217,
+      "startLine": 227,
+      "endLine": 229,
       "signature": "async selectStatus(status: string)",
       "locatorsUsed": [],
       "code": "async selectStatus(status: string): Promise<void> {\n    await this.statusSelect.selectOption(status);\n  }",
@@ -4711,8 +4727,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "fillAddress",
-      "startLine": 219,
-      "endLine": 221,
+      "startLine": 231,
+      "endLine": 233,
       "signature": "async fillAddress(address: string)",
       "locatorsUsed": [],
       "code": "async fillAddress(address: string): Promise<void> {\n    await this.addressInput.fill(address);\n  }",
@@ -4725,8 +4741,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "createClientRawViaApi",
-      "startLine": 223,
-      "endLine": 232,
+      "startLine": 235,
+      "endLine": 244,
       "signature": "async createClientRawViaApi(payload: Partial<ClientPayload> & Record<string, any>)",
       "locatorsUsed": [],
       "code": "async createClientRawViaApi(payload: Partial<ClientPayload> & Record<string, any>): Promise<{ status: number; body: any }> {\n    const response = await this.page.request.post('/api/clients', { data: payload });\n    let body: any = {};\n    try {\n      body = await response.json();\n    } catch {\n      body = { rawText: await response.text() };\n    }\n    return { status: response.status(), body };\n  }",
@@ -4739,8 +4755,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "updateClientRawViaApi",
-      "startLine": 234,
-      "endLine": 246,
+      "startLine": 246,
+      "endLine": 258,
       "signature": "async updateClientRawViaApi(id: number | string, payload: Partial<ClientPayload> & Record<string, any>)",
       "locatorsUsed": [],
       "code": "async updateClientRawViaApi(\n    id: number | string,\n    payload: Partial<ClientPayload> & Record<string, any>\n  ): Promise<{ status: number; body: any }> {\n    const response = await this.page.request.put(`/api/clients/${id}`, { data: payload });\n    let body: any = {};\n    try {\n      body = await response.json();\n    } catch {\n      body = { rawText: await response.text() };\n    }\n    return { status: response.status(), body };\n  }",
@@ -4753,8 +4769,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "clickDelete",
-      "startLine": 248,
-      "endLine": 250,
+      "startLine": 260,
+      "endLine": 262,
       "signature": "async clickDelete()",
       "locatorsUsed": [],
       "code": "async clickDelete(): Promise<void> {\n    await this.deleteButton.click();\n  }",
@@ -4767,8 +4783,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "confirmDelete",
-      "startLine": 252,
-      "endLine": 254,
+      "startLine": 264,
+      "endLine": 266,
       "signature": "async confirmDelete()",
       "locatorsUsed": [],
       "code": "async confirmDelete(): Promise<void> {\n    await this.modalConfirmDeleteButton.click();\n  }",
@@ -4781,8 +4797,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "cancelDeleteModal",
-      "startLine": 256,
-      "endLine": 258,
+      "startLine": 268,
+      "endLine": 270,
       "signature": "async cancelDeleteModal()",
       "locatorsUsed": [],
       "code": "async cancelDeleteModal(): Promise<void> {\n    await this.modalCancelButton.click();\n  }",
@@ -4795,8 +4811,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "closeDeleteModal",
-      "startLine": 260,
-      "endLine": 262,
+      "startLine": 272,
+      "endLine": 274,
       "signature": "async closeDeleteModal()",
       "locatorsUsed": [],
       "code": "async closeDeleteModal(): Promise<void> {\n    await this.modalCloseButton.click();\n  }",
@@ -4809,8 +4825,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "deleteAndInterceptResponse",
-      "startLine": 264,
-      "endLine": 277,
+      "startLine": 276,
+      "endLine": 289,
       "signature": "async deleteAndInterceptResponse()",
       "locatorsUsed": [],
       "code": "async deleteAndInterceptResponse(): Promise<{ status: number; body: any }> {\n    const responsePromise = this.page.waitForResponse(\n      (resp) => resp.url().includes('/api/clients') && resp.request().method() === 'DELETE'\n    );\n    await this.confirmDelete();\n    const response = await responsePromise;\n    let body = {};\n    try {\n      body = await response.json();\n    } catch {\n      // response body not json\n    }\n    return { status: response.status(), body };\n  }",
@@ -4823,8 +4839,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "createClientViaApi",
-      "startLine": 279,
-      "endLine": 282,
+      "startLine": 291,
+      "endLine": 294,
       "signature": "async createClientViaApi(payload: ClientPayload)",
       "locatorsUsed": [],
       "code": "async createClientViaApi(payload: ClientPayload): Promise<any> {\n    const response = await this.page.request.post('/api/clients', { data: payload });\n    return await response.json();\n  }",
@@ -4837,8 +4853,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "deleteClientViaApi",
-      "startLine": 284,
-      "endLine": 287,
+      "startLine": 296,
+      "endLine": 299,
       "signature": "async deleteClientViaApi(id: number | string)",
       "locatorsUsed": [],
       "code": "async deleteClientViaApi(id: number | string): Promise<any> {\n    const response = await this.page.request.delete(`/api/clients/${id}`);\n    return response.status();\n  }",
@@ -4851,8 +4867,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "clearFullName",
-      "startLine": 289,
-      "endLine": 291,
+      "startLine": 301,
+      "endLine": 303,
       "signature": "async clearFullName()",
       "locatorsUsed": [],
       "code": "async clearFullName(): Promise<void> {\n    await this.fullNameInput.clear();\n  }",
@@ -4865,8 +4881,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "clearEmail",
-      "startLine": 293,
-      "endLine": 295,
+      "startLine": 305,
+      "endLine": 307,
       "signature": "async clearEmail()",
       "locatorsUsed": [],
       "code": "async clearEmail(): Promise<void> {\n    await this.emailInput.clear();\n  }",
@@ -4879,8 +4895,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "clearAddress",
-      "startLine": 297,
-      "endLine": 299,
+      "startLine": 309,
+      "endLine": 311,
       "signature": "async clearAddress()",
       "locatorsUsed": [],
       "code": "async clearAddress(): Promise<void> {\n    await this.addressInput.clear();\n  }",
@@ -4893,8 +4909,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "clearCity",
-      "startLine": 301,
-      "endLine": 303,
+      "startLine": 313,
+      "endLine": 315,
       "signature": "async clearCity()",
       "locatorsUsed": [],
       "code": "async clearCity(): Promise<void> {\n    await this.cityInput.clear();\n  }",
@@ -4907,8 +4923,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "clearState",
-      "startLine": 305,
-      "endLine": 307,
+      "startLine": 317,
+      "endLine": 319,
       "signature": "async clearState()",
       "locatorsUsed": [],
       "code": "async clearState(): Promise<void> {\n    await this.clearSelect(this.stateSelect);\n  }",
@@ -4921,8 +4937,8 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "getClientViaApi",
-      "startLine": 309,
-      "endLine": 318,
+      "startLine": 321,
+      "endLine": 330,
       "signature": "async getClientViaApi(id: number | string)",
       "locatorsUsed": [],
       "code": "async getClientViaApi(id: number | string): Promise<{ status: number; body: any }> {\n    const response = await this.page.request.get(`/api/clients/${id}`);\n    let body: any = {};\n    try {\n      body = await response.json();\n    } catch {\n      body = { rawText: await response.text() };\n    }\n    return { status: response.status(), body };\n  }",
@@ -4935,13 +4951,33 @@
       "kind": "method",
       "parent": "ClientDetailPage",
       "name": "getClientsListViaApi",
-      "startLine": 320,
-      "endLine": 331,
+      "startLine": 332,
+      "endLine": 343,
       "signature": "async getClientsListViaApi()",
       "locatorsUsed": [],
       "code": "async getClientsListViaApi(): Promise<{ status: number; body: any; items: any[]; totalCount: number }> {\n    const response = await this.page.request.get('/api/clients?pageSize=200');\n    let body: any = {};\n    try {\n      body = await response.json();\n    } catch {\n      body = { rawText: await response.text() };\n    }\n    const items: any[] = Array.isArray(body) ? body : body.items ?? body.data ?? [];\n    const totalCount = typeof body.totalCount === 'number' ? body.totalCount : items.length;\n    return { status: response.status(), body, items, totalCount };\n  }",
       "corpus": "code",
       "contentHash": "78a79fd970de6c09"
+    },
+    {
+      "id": "pages/ClientDetailPage.ts#ClientDetailPage.assignRateGroupViaUi",
+      "file": "pages/ClientDetailPage.ts",
+      "kind": "method",
+      "parent": "ClientDetailPage",
+      "name": "assignRateGroupViaUi",
+      "startLine": 345,
+      "endLine": 368,
+      "signature": "async assignRateGroupViaUi(clientId: number | string, rateGroupName: string)",
+      "locatorsUsed": [
+        "this.assignRateGroupSelect\n      .locator('option', { hasText: rateGroupName })\n      .first()\n      .waitFor({ state: 'attached', timeout: 10000 })",
+        "this.assignRateGroupSelect\n      .locator('option', { hasText: rateGroupName })\n      .first()",
+        "this.assignRateGroupSelect\n      .locator('option', { hasText: rateGroupName })",
+        "this.assignRateGroupSelect.locator('option').allTextContents()",
+        "this.assignRateGroupSelect.locator('option')"
+      ],
+      "code": "async assignRateGroupViaUi(clientId: number | string, rateGroupName: string): Promise<{ status: number; options: string[] }> {\n    await this.gotoClientDetail(clientId);\n    await this.page.waitForLoadState('networkidle');\n    await this.addRateGroupButton.click();\n    await this.assignRateGroupDialog.waitFor({ state: 'visible' });\n    await this.assignRateGroupSelect\n      .locator('option', { hasText: rateGroupName })\n      .first()\n      .waitFor({ state: 'attached', timeout: 10000 });\n    const options = await this.assignRateGroupSelect.locator('option').allTextContents();\n    const matchingOption = options.find((opt) => opt.includes(rateGroupName));\n    if (!matchingOption) {\n      throw new Error(`Rate Group \"${rateGroupName}\" not found in AssignRateGroupModal options: ${options.join(', ')}`);\n    }\n    await this.assignRateGroupSelect.selectOption({ label: matchingOption });\n    const [resp] = await Promise.all([\n      this.page.waitForResponse(\n        (r) => r.url().includes(`/api/clients/${clientId}/rate-group`) && r.request().method() === 'PUT'\n      ),\n      this.assignRateGroupOkButton.click(),\n    ]);\n    await this.page.waitForLoadState('networkidle');\n    return { status: resp.status(), options };\n  }",
+      "corpus": "code",
+      "contentHash": "18f2dd4d171a87dc"
     },
     {
       "id": "pages/ClientPage.ts#ClientPage",
@@ -4970,7 +5006,9 @@
         "page.getByRole('button', { name: 'Search', exact: true })",
         "page.getByRole('table')",
         "page.locator('table thead th')",
-        "page.locator('table tbody tr[tabindex=\"0\"]')",
+        "page.locator('table tbody tr').filter({ has: page.locator('a[href^=\"/client/\"]') })",
+        "page.locator('table tbody tr')",
+        "page.locator('a[href^=\"/client/\"]')",
         "page.getByText('No records found.')",
         "page.getByRole('button', { name: 'Previous', exact: true })",
         "page.getByRole('button', { name: 'Next', exact: true })"
@@ -5109,10 +5147,13 @@
       "startLine": 63,
       "endLine": 67,
       "signature": "async clickFirstRow()",
-      "locatorsUsed": [],
-      "code": "async clickFirstRow(): Promise<void> {\n    const firstRow = this.tableRows.first();\n    await firstRow.waitFor({ state: 'visible' });\n    await firstRow.click();\n  }",
+      "locatorsUsed": [
+        "this.tableRows.first().locator('a[href^=\"/client/\"]').first()",
+        "this.tableRows.first().locator('a[href^=\"/client/\"]')"
+      ],
+      "code": "async clickFirstRow(): Promise<void> {\n    const firstRowLink = this.tableRows.first().locator('a[href^=\"/client/\"]').first();\n    await firstRowLink.waitFor({ state: 'visible' });\n    await firstRowLink.click();\n  }",
       "corpus": "code",
-      "contentHash": "efcf1043241f0834"
+      "contentHash": "3e0120acadb1e2cd"
     },
     {
       "id": "pages/ClientPage.ts#ClientPage.clickRowByText",
@@ -5123,10 +5164,13 @@
       "startLine": 69,
       "endLine": 73,
       "signature": "async clickRowByText(text: string)",
-      "locatorsUsed": [],
-      "code": "async clickRowByText(text: string): Promise<void> {\n    const row = this.tableRows.filter({ hasText: text }).first();\n    await row.waitFor({ state: 'visible' });\n    await row.click();\n  }",
+      "locatorsUsed": [
+        "this.tableRows.filter({ hasText: text }).first().locator('a[href^=\"/client/\"]').first()",
+        "this.tableRows.filter({ hasText: text }).first().locator('a[href^=\"/client/\"]')"
+      ],
+      "code": "async clickRowByText(text: string): Promise<void> {\n    const rowLink = this.tableRows.filter({ hasText: text }).first().locator('a[href^=\"/client/\"]').first();\n    await rowLink.waitFor({ state: 'visible' });\n    await rowLink.click();\n  }",
       "corpus": "code",
-      "contentHash": "3625fdeefa0411be"
+      "contentHash": "b2b9f97a8a738fd2"
     },
     {
       "id": "pages/ClientPage.ts#ClientPage.getFirstRowText",
@@ -10172,6 +10216,432 @@
       "contentHash": "2d3d7b4c2556ba0a"
     },
     {
+      "id": "pages/RateGroupsPage.ts#RateGroupsPage",
+      "file": "pages/RateGroupsPage.ts",
+      "kind": "class",
+      "parent": "BasePage",
+      "name": "RateGroupsPage",
+      "startLine": 25,
+      "endLine": 299,
+      "properties": [
+        "newRateGroupLink",
+        "listSearchInput",
+        "listSearchButton",
+        "createNameInput",
+        "createDescriptionInput",
+        "cloneRateGroupSelect",
+        "createGroupButton",
+        "publishRateCardButton",
+        "publishHeaderContainer",
+        "notPublishedBadge",
+        "unpublishedChangesBadge",
+        "draftOnlyNotice",
+        "unpublishedChangesNotice",
+        "feedbackStatusBanner",
+        "settingsNameInput",
+        "settingsDescriptionInput",
+        "weekendStartDaySelect",
+        "weekendStartShiftSelect",
+        "weekendEndDaySelect",
+        "weekendEndShiftSelect",
+        "saveGroupSettingsButton",
+        "newCertificationRowButton",
+        "newCertSelect",
+        "addCertificationConfirmButton",
+        "addNewSpecialtyRowButton",
+        "saveRatesButton"
+      ],
+      "locatorsDefined": [
+        "page.getByRole('link', { name: 'New Rate Group' })",
+        "page.locator('input[type=\"search\"], input[placeholder*=\"Search\"]').first()",
+        "page.locator('input[type=\"search\"], input[placeholder*=\"Search\"]')",
+        "page.getByRole('button', { name: 'Search', exact: true })",
+        "page.locator('#rate-group-name')",
+        "page.locator('#rate-group-description')",
+        "page.locator('#clone-rate-group')",
+        "page.getByRole('button', { name: 'Create Group' })",
+        "page.getByRole('button', { name: 'Publish this rate card' })",
+        "this.publishRateCardButton.locator('..')",
+        "this.publishHeaderContainer.getByText('Not Published', { exact: true })",
+        "this.publishHeaderContainer.getByText('Unpublished changes', { exact: true })",
+        "page.getByText(\n      'Draft only — saving updates this rate card, but Orders/Timecards will not use these rates until you click Publish this rate card.'\n    )",
+        "page.getByText(/Unpublished changes saved — Orders\\/Timecards currently use Published v\\d+/)",
+        "page.locator('[role=\"status\"]')",
+        "page.locator('#rg-settings-name')",
+        "page.locator('#rg-settings-description')",
+        "page.locator('#rg-weekend-start-day')",
+        "page.locator('#rg-weekend-start-shift')",
+        "page.locator('#rg-weekend-end-day')",
+        "page.locator('#rg-weekend-end-shift')",
+        "page.getByRole('button', { name: 'Save Group Settings' })",
+        "page.getByRole('button', { name: 'New Certification Row' })",
+        "page.locator('#new-cert-row-select')",
+        "page.getByRole('button', { name: 'Add Certification' })",
+        "page.getByRole('button', { name: 'Add New Specialty Row' }).first()",
+        "page.getByRole('button', { name: 'Add New Specialty Row' })",
+        "page.getByRole('button', { name: /Save Rates/i }).last()",
+        "page.getByRole('button', { name: /Save Rates/i })"
+      ],
+      "methodsSummary": [
+        {
+          "name": "gotoRateGroups",
+          "signature": "async gotoRateGroups()",
+          "startLine": 104,
+          "endLine": 107
+        },
+        {
+          "name": "gotoNewRateGroup",
+          "signature": "async gotoNewRateGroup()",
+          "startLine": 109,
+          "endLine": 112
+        },
+        {
+          "name": "gotoRateGroupDetail",
+          "signature": "async gotoRateGroupDetail(id: number | string)",
+          "startLine": 114,
+          "endLine": 117
+        },
+        {
+          "name": "getPublishedVersionBadge",
+          "signature": "getPublishedVersionBadge(version: number)",
+          "startLine": 119,
+          "endLine": 121
+        },
+        {
+          "name": "getRateGroupListRow",
+          "signature": "getRateGroupListRow(name: string)",
+          "startLine": 123,
+          "endLine": 125
+        },
+        {
+          "name": "searchRateGroupInList",
+          "signature": "async searchRateGroupInList(name: string)",
+          "startLine": 127,
+          "endLine": 134
+        },
+        {
+          "name": "createRateGroupViaUi",
+          "signature": "async createRateGroupViaUi(name: string, description?: string, cloneFromName?: string)",
+          "startLine": 136,
+          "endLine": 159
+        },
+        {
+          "name": "addCertificationAndSpecialtyViaUi",
+          "signature": "async addCertificationAndSpecialtyViaUi(certName: string, specialtyName: string)",
+          "startLine": 161,
+          "endLine": 185
+        },
+        {
+          "name": "editSpecialtyRatesViaUi",
+          "signature": "async editSpecialtyRatesViaUi(specialtyName: string, rates: RateCellSet)",
+          "startLine": 187,
+          "endLine": 206
+        },
+        {
+          "name": "saveGroupSettingsViaUi",
+          "signature": "async saveGroupSettingsViaUi(options: {\n    description?: string;\n    weekend?: WeekendPeriodConfig;\n  })",
+          "startLine": 208,
+          "endLine": 231
+        },
+        {
+          "name": "publishRateCardViaUi",
+          "signature": "async publishRateCardViaUi()",
+          "startLine": 233,
+          "endLine": 243
+        },
+        {
+          "name": "getRateGroupDetailViaApi",
+          "signature": "async getRateGroupDetailViaApi(id: number | string)",
+          "startLine": 245,
+          "endLine": 249
+        },
+        {
+          "name": "getRateGroupsListViaApi",
+          "signature": "async getRateGroupsListViaApi(search?: string)",
+          "startLine": 251,
+          "endLine": 258
+        },
+        {
+          "name": "publishRateGroupViaApi",
+          "signature": "async publishRateGroupViaApi(id: number | string)",
+          "startLine": 260,
+          "endLine": 264
+        },
+        {
+          "name": "publishRateGroupUnauthenticated",
+          "signature": "async publishRateGroupUnauthenticated(id: number | string)",
+          "startLine": 266,
+          "endLine": 274
+        },
+        {
+          "name": "queryRateGroupPublishStateFromDb",
+          "signature": "async queryRateGroupPublishStateFromDb(id: number)",
+          "startLine": 279,
+          "endLine": 298
+        }
+      ],
+      "signature": "class RateGroupsPage extends BasePage",
+      "code": "export class RateGroupsPage extends BasePage {\n  // List Page (/accounting/rate-groups)\n  readonly newRateGroupLink: Locator;\n  readonly listSearchInput: Locator;\n  readonly listSearchButton: Locator;\n\n  // Create / Clone Page (/accounting/rate-groups/new)\n  readonly createNameInput: Locator;\n  readonly createDescriptionInput: Locator;\n  readonly cloneRateGroupSelect: Locator;\n  readonly createGro...",
+      "corpus": "code",
+      "contentHash": "f7b1bdbe8e8c10cb"
+    },
+    {
+      "id": "pages/RateGroupsPage.ts#RateGroupsPage.gotoRateGroups",
+      "file": "pages/RateGroupsPage.ts",
+      "kind": "method",
+      "parent": "RateGroupsPage",
+      "name": "gotoRateGroups",
+      "startLine": 104,
+      "endLine": 107,
+      "signature": "async gotoRateGroups()",
+      "locatorsUsed": [],
+      "code": "async gotoRateGroups(): Promise<void> {\n    await this.navigate('/accounting/rate-groups');\n    await this.page.waitForLoadState('networkidle');\n  }",
+      "corpus": "code",
+      "contentHash": "d8590e42dfca54ad"
+    },
+    {
+      "id": "pages/RateGroupsPage.ts#RateGroupsPage.gotoNewRateGroup",
+      "file": "pages/RateGroupsPage.ts",
+      "kind": "method",
+      "parent": "RateGroupsPage",
+      "name": "gotoNewRateGroup",
+      "startLine": 109,
+      "endLine": 112,
+      "signature": "async gotoNewRateGroup()",
+      "locatorsUsed": [],
+      "code": "async gotoNewRateGroup(): Promise<void> {\n    await this.navigate('/accounting/rate-groups/new');\n    await this.page.waitForLoadState('networkidle');\n  }",
+      "corpus": "code",
+      "contentHash": "3a552559990241ba"
+    },
+    {
+      "id": "pages/RateGroupsPage.ts#RateGroupsPage.gotoRateGroupDetail",
+      "file": "pages/RateGroupsPage.ts",
+      "kind": "method",
+      "parent": "RateGroupsPage",
+      "name": "gotoRateGroupDetail",
+      "startLine": 114,
+      "endLine": 117,
+      "signature": "async gotoRateGroupDetail(id: number | string)",
+      "locatorsUsed": [],
+      "code": "async gotoRateGroupDetail(id: number | string): Promise<void> {\n    await this.navigate(`/accounting/rate-groups/${id}`);\n    await this.page.waitForLoadState('networkidle');\n  }",
+      "corpus": "code",
+      "contentHash": "8bd7120bf8d24e73"
+    },
+    {
+      "id": "pages/RateGroupsPage.ts#RateGroupsPage.getPublishedVersionBadge",
+      "file": "pages/RateGroupsPage.ts",
+      "kind": "method",
+      "parent": "RateGroupsPage",
+      "name": "getPublishedVersionBadge",
+      "startLine": 119,
+      "endLine": 121,
+      "signature": "getPublishedVersionBadge(version: number)",
+      "locatorsUsed": [
+        "this.publishHeaderContainer.getByText(`Published v${version}`, { exact: true })"
+      ],
+      "code": "getPublishedVersionBadge(version: number): Locator {\n    return this.publishHeaderContainer.getByText(`Published v${version}`, { exact: true });\n  }",
+      "corpus": "code",
+      "contentHash": "b1b62a0931c2fd76"
+    },
+    {
+      "id": "pages/RateGroupsPage.ts#RateGroupsPage.getRateGroupListRow",
+      "file": "pages/RateGroupsPage.ts",
+      "kind": "method",
+      "parent": "RateGroupsPage",
+      "name": "getRateGroupListRow",
+      "startLine": 123,
+      "endLine": 125,
+      "signature": "getRateGroupListRow(name: string)",
+      "locatorsUsed": [
+        "this.page.locator('tbody tr').filter({ hasText: name }).first()",
+        "this.page.locator('tbody tr').filter({ hasText: name })",
+        "this.page.locator('tbody tr')"
+      ],
+      "code": "getRateGroupListRow(name: string): Locator {\n    return this.page.locator('tbody tr').filter({ hasText: name }).first();\n  }",
+      "corpus": "code",
+      "contentHash": "9fbcc0b73df65b0a"
+    },
+    {
+      "id": "pages/RateGroupsPage.ts#RateGroupsPage.searchRateGroupInList",
+      "file": "pages/RateGroupsPage.ts",
+      "kind": "method",
+      "parent": "RateGroupsPage",
+      "name": "searchRateGroupInList",
+      "startLine": 127,
+      "endLine": 134,
+      "signature": "async searchRateGroupInList(name: string)",
+      "locatorsUsed": [],
+      "code": "async searchRateGroupInList(name: string): Promise<void> {\n    await this.gotoRateGroups();\n    if (await this.listSearchInput.isVisible().catch(() => false)) {\n      await this.listSearchInput.fill(name);\n      await this.listSearchButton.click();\n      await this.page.waitForLoadState('networkidle');\n    }\n  }",
+      "corpus": "code",
+      "contentHash": "eadfc0b8a8a1ad90"
+    },
+    {
+      "id": "pages/RateGroupsPage.ts#RateGroupsPage.createRateGroupViaUi",
+      "file": "pages/RateGroupsPage.ts",
+      "kind": "method",
+      "parent": "RateGroupsPage",
+      "name": "createRateGroupViaUi",
+      "startLine": 136,
+      "endLine": 159,
+      "signature": "async createRateGroupViaUi(name: string, description?: string, cloneFromName?: string)",
+      "locatorsUsed": [],
+      "code": "async createRateGroupViaUi(\n    name: string,\n    description?: string,\n    cloneFromName?: string\n  ): Promise<any> {\n    await this.gotoNewRateGroup();\n    await this.createNameInput.fill(name);\n    if (description !== undefined) {\n      await this.createDescriptionInput.fill(description);\n    }\n    if (cloneFromName) {\n      await this.cloneRateGroupSelect.selectOption({ label: cloneFromName });\n    }\n    const [response] = await Promise.all([\n      this.page.waitForResponse(\n        (r) => r.url().includes('/api/accounting/rate-groups') && r.request().method() === 'POST'\n      ),\n      this.createGroupButton.click(),\n    ]);\n    const body = await response.json();\n    await this.page.waitForURL(new RegExp(`/accounting/rate-groups/${body.id}`), { timeout: 15000 });\n    await this.page.waitForLoadState('networkidle');\n    return body;\n  }",
+      "corpus": "code",
+      "contentHash": "8087d3427d1486d1"
+    },
+    {
+      "id": "pages/RateGroupsPage.ts#RateGroupsPage.addCertificationAndSpecialtyViaUi",
+      "file": "pages/RateGroupsPage.ts",
+      "kind": "method",
+      "parent": "RateGroupsPage",
+      "name": "addCertificationAndSpecialtyViaUi",
+      "startLine": 161,
+      "endLine": 185,
+      "signature": "async addCertificationAndSpecialtyViaUi(certName: string, specialtyName: string)",
+      "locatorsUsed": [
+        "this.page.locator('select').filter({ hasText: new RegExp(`\\\\b${specialtyName}\\\\b`) }).last()",
+        "this.page.locator('select').filter({ hasText: new RegExp(`\\\\b${specialtyName}\\\\b`) })",
+        "this.page.locator('select')",
+        "this.page.getByRole('button', { name: /Add Specialty|Save Specialty|Add$/i }).last()",
+        "this.page.getByRole('button', { name: /Add Specialty|Save Specialty|Add$/i })"
+      ],
+      "code": "async addCertificationAndSpecialtyViaUi(certName: string, specialtyName: string): Promise<void> {\n    await this.newCertificationRowButton.click();\n    await this.newCertSelect.waitFor({ state: 'visible' });\n    await this.newCertSelect.selectOption({ label: certName });\n    await Promise.all([\n      this.page.waitForResponse(\n        (r) => r.url().includes('/certifications') && r.request().method() === 'POST'\n      ),\n      this.addCertificationConfirmButton.click(),\n    ]);\n    await this.page.waitForLoadState('networkidle');\n\n    await this.addNewSpecialtyRowButton.click();\n    const specSelect = this.page.locator('select').filter({ hasText: new RegExp(`\\\\b${specialtyName}\\\\b`) }).last();\n    await specSelect.waitFor({ state: 'visible' });\n    await specSelect.selectOption({ label: specialtyName });\n    const confirmSpecBtn = this.page.getByRole('button', { name: /Add Specialty|Save Specialty|Add$/i }).last();\n    await Promise.all([\n      this.page.waitForResponse(\n        (r) => r.url().includes('/specialty-rows') && r.request().method() === 'POST'\n      ),\n      confirmSpecBtn.click(),\n    ]);\n    await this.page.waitForLoadState('networkidle');\n  }",
+      "corpus": "code",
+      "contentHash": "0ee4382301ea6ae1"
+    },
+    {
+      "id": "pages/RateGroupsPage.ts#RateGroupsPage.editSpecialtyRatesViaUi",
+      "file": "pages/RateGroupsPage.ts",
+      "kind": "method",
+      "parent": "RateGroupsPage",
+      "name": "editSpecialtyRatesViaUi",
+      "startLine": 187,
+      "endLine": 206,
+      "signature": "async editSpecialtyRatesViaUi(specialtyName: string, rates: RateCellSet)",
+      "locatorsUsed": [
+        "this.page.getByRole('button', { name: 'Edit Rates' }).last().click()",
+        "this.page.getByRole('button', { name: 'Edit Rates' }).last()",
+        "this.page.getByRole('button', { name: 'Edit Rates' })",
+        "this.page.getByLabel(`${specialtyName} Reg Pay Week Day Shift 1`).fill(rates.regPayWeekDayShift1)",
+        "this.page.getByLabel(`${specialtyName} Reg Pay Week Day Shift 1`)",
+        "this.page.getByLabel(`${specialtyName} Reg Bill Week Day Shift 1`).fill(rates.regBillWeekDayShift1)",
+        "this.page.getByLabel(`${specialtyName} Reg Bill Week Day Shift 1`)",
+        "this.page.getByLabel(`${specialtyName} Reg Pay Week Day Shift 3`).fill(rates.regPayWeekDayShift3)",
+        "this.page.getByLabel(`${specialtyName} Reg Pay Week Day Shift 3`)",
+        "this.page.getByLabel(`${specialtyName} Reg Bill Week Day Shift 3`).fill(rates.regBillWeekDayShift3)",
+        "this.page.getByLabel(`${specialtyName} Reg Bill Week Day Shift 3`)",
+        "this.page.getByLabel(`${specialtyName} Reg Pay Week End Shift 1`).fill(rates.regPayWeekEndShift1)",
+        "this.page.getByLabel(`${specialtyName} Reg Pay Week End Shift 1`)",
+        "this.page.getByLabel(`${specialtyName} Reg Bill Week End Shift 1`).fill(rates.regBillWeekEndShift1)",
+        "this.page.getByLabel(`${specialtyName} Reg Bill Week End Shift 1`)",
+        "this.page.getByLabel(`${specialtyName} Reg Pay Week End Shift 3`).fill(rates.regPayWeekEndShift3)",
+        "this.page.getByLabel(`${specialtyName} Reg Pay Week End Shift 3`)",
+        "this.page.getByLabel(`${specialtyName} Reg Bill Week End Shift 3`).fill(rates.regBillWeekEndShift3)",
+        "this.page.getByLabel(`${specialtyName} Reg Bill Week End Shift 3`)"
+      ],
+      "code": "async editSpecialtyRatesViaUi(specialtyName: string, rates: RateCellSet): Promise<number> {\n    // The added specialty row appears after the default \"No Selections\" row under the certification\n    await this.page.getByRole('button', { name: 'Edit Rates' }).last().click();\n\n    await this.page.getByLabel(`${specialtyName} Reg Pay Week Day Shift 1`).fill(rates.regPayWeekDayShift1);\n    await this.page.getByLabel(`${specialtyName} Reg Bill Week Day Shift 1`).fill(rates.regBillWeekDayShift1);\n    await this.page.getByLabel(`${specialtyName} Reg Pay Week Day Shift 3`).fill(rates.regPayWeekDayShift3);\n    await this.page.getByLabel(`${specialtyName} Reg Bill Week Day Shift 3`).fill(rates.regBillWeekDayShift3);\n    await this.page.getByLabel(`${specialtyName} Reg Pay Week End Shift 1`).fill(rates.regPayWeekEndShift1);\n    await this.page.getByLabel(`${specialtyName} Reg Bill Week End Shift 1`).fill(rates.regBillWeekEndShift1);\n    await this.page.getByLabel(`${specialtyName} Reg Pay Week End Shift 3`).fill(rates.regPayWeekEndShift3);\n    await this.page.getByLabel(`${specialtyName} Reg Bill Week End Shift 3`).fill(rates.regBillWeekEndShift3);\n\n    const [putResp] = await Promise.all([\n      this.page.waitForResponse((r) => r.url().includes('/rates') && r.request().method() === 'PUT'),\n      this.saveRatesButton.click(),\n    ]);\n    await this.page.waitForLoadState('networkidle');\n    return putResp.status();\n  }",
+      "corpus": "code",
+      "contentHash": "aa1bd299aae3cfbb"
+    },
+    {
+      "id": "pages/RateGroupsPage.ts#RateGroupsPage.saveGroupSettingsViaUi",
+      "file": "pages/RateGroupsPage.ts",
+      "kind": "method",
+      "parent": "RateGroupsPage",
+      "name": "saveGroupSettingsViaUi",
+      "startLine": 208,
+      "endLine": 231,
+      "signature": "async saveGroupSettingsViaUi(options: {\n    description?: string;\n    weekend?: WeekendPeriodConfig;\n  })",
+      "locatorsUsed": [],
+      "code": "async saveGroupSettingsViaUi(options: {\n    description?: string;\n    weekend?: WeekendPeriodConfig;\n  }): Promise<number> {\n    if (options.description !== undefined) {\n      await this.settingsDescriptionInput.fill(options.description);\n    }\n    if (options.weekend) {\n      await this.weekendStartDaySelect.selectOption(options.weekend.weekendStartDay);\n      await this.weekendStartShiftSelect.selectOption(options.weekend.weekendStartShift);\n      await this.weekendEndDaySelect.selectOption(options.weekend.weekendEndDay);\n      await this.weekendEndShiftSelect.selectOption(options.weekend.weekendEndShift);\n    }\n    const [putResp] = await Promise.all([\n      this.page.waitForResponse(\n        (r) =>\n          /\\/api\\/accounting\\/rate-groups\\/\\d+$/.test(new URL(r.url()).pathname) &&\n          r.request().method() === 'PUT'\n      ),\n      this.saveGroupSettingsButton.click(),\n    ]);\n    await this.page.waitForLoadState('networkidle');\n    return putResp.status();\n  }",
+      "corpus": "code",
+      "contentHash": "86025f84fda36ea9"
+    },
+    {
+      "id": "pages/RateGroupsPage.ts#RateGroupsPage.publishRateCardViaUi",
+      "file": "pages/RateGroupsPage.ts",
+      "kind": "method",
+      "parent": "RateGroupsPage",
+      "name": "publishRateCardViaUi",
+      "startLine": 233,
+      "endLine": 243,
+      "signature": "async publishRateCardViaUi()",
+      "locatorsUsed": [],
+      "code": "async publishRateCardViaUi(): Promise<{ status: number; body: any }> {\n    const [resp] = await Promise.all([\n      this.page.waitForResponse(\n        (r) => r.url().includes('/publish') && r.request().method() === 'POST'\n      ),\n      this.publishRateCardButton.click(),\n    ]);\n    const body = await resp.json().catch(() => ({}));\n    await this.page.waitForLoadState('networkidle');\n    return { status: resp.status(), body };\n  }",
+      "corpus": "code",
+      "contentHash": "d5cb22016cb44383"
+    },
+    {
+      "id": "pages/RateGroupsPage.ts#RateGroupsPage.getRateGroupDetailViaApi",
+      "file": "pages/RateGroupsPage.ts",
+      "kind": "method",
+      "parent": "RateGroupsPage",
+      "name": "getRateGroupDetailViaApi",
+      "startLine": 245,
+      "endLine": 249,
+      "signature": "async getRateGroupDetailViaApi(id: number | string)",
+      "locatorsUsed": [],
+      "code": "async getRateGroupDetailViaApi(id: number | string): Promise<{ status: number; body: any }> {\n    const res = await this.page.request.get(`/api/accounting/rate-groups/${id}`);\n    const body = await res.json().catch(() => ({}));\n    return { status: res.status(), body };\n  }",
+      "corpus": "code",
+      "contentHash": "7efe63492e783375"
+    },
+    {
+      "id": "pages/RateGroupsPage.ts#RateGroupsPage.getRateGroupsListViaApi",
+      "file": "pages/RateGroupsPage.ts",
+      "kind": "method",
+      "parent": "RateGroupsPage",
+      "name": "getRateGroupsListViaApi",
+      "startLine": 251,
+      "endLine": 258,
+      "signature": "async getRateGroupsListViaApi(search?: string)",
+      "locatorsUsed": [],
+      "code": "async getRateGroupsListViaApi(search?: string): Promise<{ status: number; body: any }> {\n    const url = search\n      ? `/api/accounting/rate-groups?search=${encodeURIComponent(search)}`\n      : '/api/accounting/rate-groups';\n    const res = await this.page.request.get(url);\n    const body = await res.json().catch(() => ({}));\n    return { status: res.status(), body };\n  }",
+      "corpus": "code",
+      "contentHash": "20e4dbd27f685a8b"
+    },
+    {
+      "id": "pages/RateGroupsPage.ts#RateGroupsPage.publishRateGroupViaApi",
+      "file": "pages/RateGroupsPage.ts",
+      "kind": "method",
+      "parent": "RateGroupsPage",
+      "name": "publishRateGroupViaApi",
+      "startLine": 260,
+      "endLine": 264,
+      "signature": "async publishRateGroupViaApi(id: number | string)",
+      "locatorsUsed": [],
+      "code": "async publishRateGroupViaApi(id: number | string): Promise<{ status: number; body: any }> {\n    const res = await this.page.request.post(`/api/accounting/rate-groups/${id}/publish`);\n    const body = await res.json().catch(() => ({}));\n    return { status: res.status(), body };\n  }",
+      "corpus": "code",
+      "contentHash": "b12bc544ea361f7e"
+    },
+    {
+      "id": "pages/RateGroupsPage.ts#RateGroupsPage.publishRateGroupUnauthenticated",
+      "file": "pages/RateGroupsPage.ts",
+      "kind": "method",
+      "parent": "RateGroupsPage",
+      "name": "publishRateGroupUnauthenticated",
+      "startLine": 266,
+      "endLine": 274,
+      "signature": "async publishRateGroupUnauthenticated(id: number | string)",
+      "locatorsUsed": [],
+      "code": "async publishRateGroupUnauthenticated(id: number | string): Promise<number> {\n    const unauthContext = await playwrightRequest.newContext({ baseURL: getStagingOrigin() });\n    try {\n      const res = await unauthContext.post(`/api/accounting/rate-groups/${id}/publish`);\n      return res.status();\n    } finally {\n      await unauthContext.dispose();\n    }\n  }",
+      "corpus": "code",
+      "contentHash": "7eb17ef412d22ece"
+    },
+    {
+      "id": "pages/RateGroupsPage.ts#RateGroupsPage.queryRateGroupPublishStateFromDb",
+      "file": "pages/RateGroupsPage.ts",
+      "kind": "method",
+      "parent": "RateGroupsPage",
+      "name": "queryRateGroupPublishStateFromDb",
+      "startLine": 279,
+      "endLine": 298,
+      "signature": "async queryRateGroupPublishStateFromDb(id: number)",
+      "locatorsUsed": [],
+      "code": "async queryRateGroupPublishStateFromDb(id: number): Promise<RateGroupPublishDbState> {\n    const rgRows = await queryDb(\n      `SELECT id, published_version, published_at_utc, has_unpublished_changes\n       FROM rate_groups\n       WHERE id = $1`,\n      [id]\n    );\n    const snapshotRows = await queryDb(\n      `SELECT version_number, weekend_start_day, weekend_start_shift,\n              weekend_end_day, weekend_end_shift, published_at_utc, snapshot_json\n       FROM rate_group_published_versions\n       WHERE rate_group_id = $1\n       ORDER BY version_number ASC`,\n      [id]\n    );\n    return {\n      rateGroup: (rgRows[0] as any) || null,\n      snapshots: snapshotRows as any[],\n    };\n  }",
+      "corpus": "code",
+      "contentHash": "9bd030ffa407e9c6"
+    },
+    {
       "id": "pages/ReportsPage.ts#ReportsPage",
       "file": "pages/ReportsPage.ts",
       "kind": "class",
@@ -13076,6 +13546,190 @@
       "contentHash": "e44c8d16e00e920c"
     },
     {
+      "id": "pages/TimecardsPage.ts#TimecardsPage",
+      "file": "pages/TimecardsPage.ts",
+      "kind": "class",
+      "parent": "BasePage",
+      "name": "TimecardsPage",
+      "startLine": 4,
+      "endLine": 87,
+      "properties": [
+        "orderIdInput",
+        "showTimecardsButton",
+        "resetFiltersButton",
+        "modalDialog",
+        "modalTitle",
+        "summaryCard",
+        "summaryPayBillHours",
+        "summaryPayBillAmounts",
+        "refreshButton",
+        "closeButton"
+      ],
+      "locatorsDefined": [
+        "page.locator('#timecard-order-id')",
+        "page.getByRole('button', { name: 'Show Timecards' })",
+        "page.getByRole('button', { name: 'Reset Filters' })",
+        "page.locator('[role=\"dialog\"]').first()",
+        "page.locator('[role=\"dialog\"]')",
+        "this.modalDialog.locator('#timecard-popup-title')",
+        "this.modalDialog.locator('[aria-label=\"Timecard summary card\"]')",
+        "this.summaryCard.locator('[title=\"Total Pay Hours | Total Billing Hours\"]')",
+        "this.summaryCard.locator('[title=\"Total Pay Amount | Total Billing Amount\"]')",
+        "this.modalDialog.getByRole('button', { name: 'Refresh', exact: true })",
+        "this.modalDialog.getByRole('button', { name: 'Close', exact: true })"
+      ],
+      "methodsSummary": [
+        {
+          "name": "gotoTimecards",
+          "signature": "async gotoTimecards()",
+          "startLine": 35,
+          "endLine": 38
+        },
+        {
+          "name": "openTimecardByOrderId",
+          "signature": "async openTimecardByOrderId(orderId: number | string)",
+          "startLine": 40,
+          "endLine": 54
+        },
+        {
+          "name": "refreshOpenTimecard",
+          "signature": "async refreshOpenTimecard(orderId: number | string)",
+          "startLine": 56,
+          "endLine": 67
+        },
+        {
+          "name": "closeTimecardModal",
+          "signature": "async closeTimecardModal()",
+          "startLine": 69,
+          "endLine": 72
+        },
+        {
+          "name": "getRateGroupVersionInModal",
+          "signature": "getRateGroupVersionInModal(version: number)",
+          "startLine": 74,
+          "endLine": 76
+        },
+        {
+          "name": "getNotPublishedNoticeInModal",
+          "signature": "getNotPublishedNoticeInModal()",
+          "startLine": 78,
+          "endLine": 80
+        },
+        {
+          "name": "getOrderTimecardViaApi",
+          "signature": "async getOrderTimecardViaApi(orderId: number | string)",
+          "startLine": 82,
+          "endLine": 86
+        }
+      ],
+      "signature": "class TimecardsPage extends BasePage",
+      "code": "export class TimecardsPage extends BasePage {\n  // Timecard Manager filters (/accounting/timecards)\n  readonly orderIdInput: Locator;\n  readonly showTimecardsButton: Locator;\n  readonly resetFiltersButton: Locator;\n\n  // Timecard Detail Modal\n  readonly modalDialog: Locator;\n  readonly modalTitle: Locator;\n  readonly summaryCard: Locator;\n  readonly summaryPayBillHours: Locator;\n  readonly summary...",
+      "corpus": "code",
+      "contentHash": "3e5f86619cedffb2"
+    },
+    {
+      "id": "pages/TimecardsPage.ts#TimecardsPage.gotoTimecards",
+      "file": "pages/TimecardsPage.ts",
+      "kind": "method",
+      "parent": "TimecardsPage",
+      "name": "gotoTimecards",
+      "startLine": 35,
+      "endLine": 38,
+      "signature": "async gotoTimecards()",
+      "locatorsUsed": [],
+      "code": "async gotoTimecards(): Promise<void> {\n    await this.navigate('/accounting/timecards');\n    await this.page.waitForLoadState('networkidle');\n  }",
+      "corpus": "code",
+      "contentHash": "f890d91ed70b9216"
+    },
+    {
+      "id": "pages/TimecardsPage.ts#TimecardsPage.openTimecardByOrderId",
+      "file": "pages/TimecardsPage.ts",
+      "kind": "method",
+      "parent": "TimecardsPage",
+      "name": "openTimecardByOrderId",
+      "startLine": 40,
+      "endLine": 54,
+      "signature": "async openTimecardByOrderId(orderId: number | string)",
+      "locatorsUsed": [],
+      "code": "async openTimecardByOrderId(orderId: number | string): Promise<{ status: number; body: any }> {\n    await this.gotoTimecards();\n    await this.orderIdInput.fill(String(orderId));\n    const [resp] = await Promise.all([\n      this.page.waitForResponse(\n        (r) =>\n          r.url().includes(`/api/accounting/timecards/order/${orderId}`) &&\n          r.request().method() === 'GET'\n      ),\n      this.showTimecardsButton.click(),\n    ]);\n    await this.modalDialog.waitFor({ state: 'visible' });\n    const body = await resp.json().catch(() => ({}));\n    return { status: resp.status(), body };\n  }",
+      "corpus": "code",
+      "contentHash": "115d1e06cd8fecb1"
+    },
+    {
+      "id": "pages/TimecardsPage.ts#TimecardsPage.refreshOpenTimecard",
+      "file": "pages/TimecardsPage.ts",
+      "kind": "method",
+      "parent": "TimecardsPage",
+      "name": "refreshOpenTimecard",
+      "startLine": 56,
+      "endLine": 67,
+      "signature": "async refreshOpenTimecard(orderId: number | string)",
+      "locatorsUsed": [],
+      "code": "async refreshOpenTimecard(orderId: number | string): Promise<{ status: number; body: any }> {\n    const [resp] = await Promise.all([\n      this.page.waitForResponse(\n        (r) =>\n          r.url().includes(`/api/accounting/timecards/order/${orderId}`) &&\n          r.request().method() === 'GET'\n      ),\n      this.refreshButton.click(),\n    ]);\n    const body = await resp.json().catch(() => ({}));\n    return { status: resp.status(), body };\n  }",
+      "corpus": "code",
+      "contentHash": "a86392e6b306911f"
+    },
+    {
+      "id": "pages/TimecardsPage.ts#TimecardsPage.closeTimecardModal",
+      "file": "pages/TimecardsPage.ts",
+      "kind": "method",
+      "parent": "TimecardsPage",
+      "name": "closeTimecardModal",
+      "startLine": 69,
+      "endLine": 72,
+      "signature": "async closeTimecardModal()",
+      "locatorsUsed": [],
+      "code": "async closeTimecardModal(): Promise<void> {\n    await this.closeButton.click();\n    await this.modalDialog.waitFor({ state: 'hidden' });\n  }",
+      "corpus": "code",
+      "contentHash": "276bc823f5c68ce9"
+    },
+    {
+      "id": "pages/TimecardsPage.ts#TimecardsPage.getRateGroupVersionInModal",
+      "file": "pages/TimecardsPage.ts",
+      "kind": "method",
+      "parent": "TimecardsPage",
+      "name": "getRateGroupVersionInModal",
+      "startLine": 74,
+      "endLine": 76,
+      "signature": "getRateGroupVersionInModal(version: number)",
+      "locatorsUsed": [
+        "this.modalDialog.getByText(`v${version}`, { exact: true })"
+      ],
+      "code": "getRateGroupVersionInModal(version: number): Locator {\n    return this.modalDialog.getByText(`v${version}`, { exact: true });\n  }",
+      "corpus": "code",
+      "contentHash": "6b58417e585ad030"
+    },
+    {
+      "id": "pages/TimecardsPage.ts#TimecardsPage.getNotPublishedNoticeInModal",
+      "file": "pages/TimecardsPage.ts",
+      "kind": "method",
+      "parent": "TimecardsPage",
+      "name": "getNotPublishedNoticeInModal",
+      "startLine": 78,
+      "endLine": 80,
+      "signature": "getNotPublishedNoticeInModal()",
+      "locatorsUsed": [
+        "this.modalDialog.getByText('(Rate Group not published — 0.00)')"
+      ],
+      "code": "getNotPublishedNoticeInModal(): Locator {\n    return this.modalDialog.getByText('(Rate Group not published — 0.00)');\n  }",
+      "corpus": "code",
+      "contentHash": "db8070ab88d940c8"
+    },
+    {
+      "id": "pages/TimecardsPage.ts#TimecardsPage.getOrderTimecardViaApi",
+      "file": "pages/TimecardsPage.ts",
+      "kind": "method",
+      "parent": "TimecardsPage",
+      "name": "getOrderTimecardViaApi",
+      "startLine": 82,
+      "endLine": 86,
+      "signature": "async getOrderTimecardViaApi(orderId: number | string)",
+      "locatorsUsed": [],
+      "code": "async getOrderTimecardViaApi(orderId: number | string): Promise<{ status: number; body: any }> {\n    const res = await this.page.request.get(`/api/accounting/timecards/order/${orderId}`);\n    const body = await res.json().catch(() => ({}));\n    return { status: res.status(), body };\n  }",
+      "corpus": "code",
+      "contentHash": "47ff3541a0c081a8"
+    },
+    {
       "id": "pages/UserDetailPage.ts#UserDetailPage",
       "file": "pages/UserDetailPage.ts",
       "kind": "class",
@@ -13945,7 +14599,7 @@
       "parent": "CTMQ-130 - Accounting Primary Tab, Submenu & Landing Page Cards",
       "name": "TC-01 & TC-02 - Accounting primary tab placement, style parity, landing page cards, and conditional AccountingSubNav",
       "startLine": 8,
-      "endLine": 118,
+      "endLine": 119,
       "fixtures": [
         "authenticatedNavigationPage",
         "accountingPage",
@@ -13953,9 +14607,9 @@
         "page"
       ],
       "locatorsUsed": [],
-      "code": "test('TC-01 & TC-02 - Accounting primary tab placement, style parity, landing page cards, and conditional AccountingSubNav', async ({\n      authenticatedNavigationPage,\n      accountingPage,\n      adminPage,\n      page,\n    }) => {\n      // TC-01: Verify Accounting tab sits strictly right of Reports and left of Admin with identical tab styling\n      await expect(authenticatedNavigationPage.accountingLink).toBeVisible();\n      await expect(authenticatedNavigationPage.accountingLink).toHaveAttribute(\n        'href',\n        accountingNavData.urls.accounting\n      );\n\n      const tabNames = await authenticatedNavigationPage.getPrimaryTabNames();\n      const homeIdx = tabNames.indexOf(accountingNavData.tabs.home);\n      const ordersIdx = tabNames.indexOf(accountingNavData.tabs.orders);\n      const longTermIdx = tabNames.indexOf(accountingNavData.tabs.longTerm);\n      const tempIdx = tabNames.indexOf(accountingNavData.tabs.temp);\n      const clientIdx = tabNames.indexOf(accountingNavData.tabs.client);\n      const reportsIdx = tabNames.indexOf(accountingNavData.tabs.reports);\n      const accountingIdx = tabNames.indexOf(accountingNavData.tabs.accounting);\n      const adminIdx = tabNames.indexOf(accountingNavData.tabs.admin);\n\n      expect(homeIdx).toBe(0);\n      expect(ordersIdx).toBe(homeIdx + 1);\n      expect(longTermIdx).toBe(ordersIdx + 1);\n      expect(tempIdx).toBe(longTermIdx + 1);\n      expect(clientIdx).toBe(tempIdx + 1);\n      expect(reportsIdx).toBe(clientIdx + 1);\n      expect(accountingIdx).toBe(reportsIdx + 1);\n      expect(adminIdx).toBe(accountingIdx + 1);\n\n      const reportsStyles = await authenticatedNavigationPage.getElementComputedStyles(\n        authenticatedNavigationPage.reportsLink,\n        accountingNavData.computedStyleProps\n      );\n      const accountingStyles = await authenticatedNavigationPage.getElementComputedStyles(\n        authenticatedNavigationPage.accountingLink,\n        accountingNavData.computedStyleProps\n      );\n      expect(accountingStyles).toEqual(reportsStyles);\n\n      // Shell chrome & no-sidebar check\n      await expect(authenticatedNavigationPage.headerLogo).toBeVisible();\n      await expect(authenticatedNavigationPage.logoutButton).toBeVisible();\n      await expect(authenticatedNavigationPage.leftSidebar).toHaveCount(0);\n      const shellClass = await authenticatedNavigationPage.getElementClassName(\n        authenticatedNavigationPage.appShellRoot\n      );\n      expect(shellClass).toContain(accountingNavData.styles.shellSelectNoneClass);\n\n      // Capture Admin General Settings card computed styles for parity check\n      await authenticatedNavigationPage.clickAdmin();\n      await expect(page).toHaveURL(accountingNavData.urls.adminPattern);\n      const adminCardStyles = await adminPage.getElementComputedStyles(\n        adminPage.generalSettingsCard,\n        accountingNavData.styles.cardParityProps\n      );\n      const adminHeaderStyles = await adminPage.getElementComputedStyles(\n        adminPage.generalSettingsHeader,\n        accountingNavData.styles.headerParityProps\n      );\n\n      // TC-02: Click Accounting tab -> /accounting\n      await authenticatedNavigationPage.clickAccounting();\n      await expect(page).toHaveURL(accountingNavData.urls.accountingPattern);\n      await expect(authenticatedNavigationPage.accountingLink).toHaveAttribute('aria-current', 'page');\n      await expect(authenticatedNavigationPage.accountingLink).toHaveClass(\n        accountingNavData.styles.primaryTabActivePattern\n      );\n      await expect(authenticatedNavigationPage.reportsLink).not.toHaveAttribute('aria-current', 'page');\n      await expect(authenticatedNavigationPage.adminLink).not.toHaveAttribute('aria-current', 'page');\n\n      // Conditional horizontal AccountingSubNav shows only Timecard & Invoicing (AdminSubNav hidden)\n      await expect(accountingPage.accountingSubNav).toBeVisible();\n      expect(await accountingPage.getSubNavLinkTexts()).toEqual(accountingNavData.subTabs.expectedOrder);\n      await expect(accountingPage.timecardSubTab).toHaveAttribute('href', accountingNavData.urls.timecards);\n      await expect(accountingPage.invoicingSubTab).toHaveAttribute('href', accountingNavData.urls.invoicing);\n      await expect(adminPage.userManagerSubTab).toBeHidden();\n\n      // Responsive grid + TIMECARDS and INVOICING category cards\n      const gridClass = await accountingPage.getElementClassName(accountingPage.accountingCardsGrid);\n      for (const token of accountingNavData.styles.gridClassTokens) {\n        expect(gridClass).toContain(token);\n      }\n\n      await expect(accountingPage.timecardsCard).toBeVisible();\n      await expect(accountingPage.timecardsCardHeader).toHaveText(accountingNavData.cards.timecardsHeaderPattern);\n      await expect(accountingPage.timecardsSubsectionHeading).toBeVisible();\n      await expect(accountingPage.viewEditTimeCardsLink).toBeVisible();\n      await expect(accountingPage.viewEditTimeCardsLink).toHaveAttribute('href', accountingNavData.urls.timecards);\n\n      await expect(accountingPage.invoicingCard).toBeVisible();\n      await expect(accountingPage.invoicingCardHeader).toHaveText(accountingNavData.cards.invoicingHeaderText);\n      await expect(accountingPage.invoicingSubsectionHeading).toBeVisible();\n      await expect(accountingPage.viewPrintInvoicesLink).toBeVisible();\n      await expect(accountingPage.viewPrintInvoicesLink).toHaveAttribute('href', accountingNavData.urls.invoicing);\n\n      // Verify AdminPage computed style parity on Accounting category cards\n      const invoicingCardStyles = await accountingPage.getElementComputedStyles(\n        accountingPage.invoicingCard,\n        accountingNavData.styles.cardParityProps\n      );\n      const invoicingHeaderStyles = await accountingPage.getElementComputedStyles(\n        accountingPage.invoicingCardHeader,\n        accountingNavData.styles.headerParityProps\n      );\n      expect(invoicingCardStyles).toEqual(adminCardStyles);\n      expect(invoicingHeaderStyles).toEqual(adminHeaderStyles);\n      await expect(authenticatedNavigationPage.leftSidebar).toHaveCount(0);\n    })",
+      "code": "test('TC-01 & TC-02 - Accounting primary tab placement, style parity, landing page cards, and conditional AccountingSubNav', async ({\n      authenticatedNavigationPage,\n      accountingPage,\n      adminPage,\n      page,\n    }) => {\n      // TC-01: Verify Accounting tab sits strictly right of Reports and left of Admin with identical tab styling\n      await expect(authenticatedNavigationPage.accountingLink).toBeVisible();\n      await expect(authenticatedNavigationPage.accountingLink).toHaveAttribute(\n        'href',\n        accountingNavData.urls.accounting\n      );\n\n      const tabNames = await authenticatedNavigationPage.getPrimaryTabNames();\n      const homeIdx = tabNames.indexOf(accountingNavData.tabs.home);\n      const ordersIdx = tabNames.indexOf(accountingNavData.tabs.orders);\n      const longTermIdx = tabNames.indexOf(accountingNavData.tabs.longTerm);\n      const tempIdx = tabNames.indexOf(accountingNavData.tabs.temp);\n      const clientIdx = tabNames.indexOf(accountingNavData.tabs.client);\n      const reportsIdx = tabNames.indexOf(accountingNavData.tabs.reports);\n      const accountingIdx = tabNames.indexOf(accountingNavData.tabs.accounting);\n      const adminIdx = tabNames.indexOf(accountingNavData.tabs.admin);\n\n      expect(homeIdx).toBe(0);\n      expect(ordersIdx).toBe(homeIdx + 1);\n      expect(longTermIdx).toBe(ordersIdx + 1);\n      expect(tempIdx).toBe(longTermIdx + 1);\n      expect(clientIdx).toBe(tempIdx + 1);\n      expect(reportsIdx).toBe(clientIdx + 1);\n      expect(accountingIdx).toBe(reportsIdx + 1);\n      expect(adminIdx).toBe(accountingIdx + 1);\n\n      const reportsStyles = await authenticatedNavigationPage.getElementComputedStyles(\n        authenticatedNavigationPage.reportsLink,\n        accountingNavData.computedStyleProps\n      );\n      const accountingStyles = await authenticatedNavigationPage.getElementComputedStyles(\n        authenticatedNavigationPage.accountingLink,\n        accountingNavData.computedStyleProps\n      );\n      expect(accountingStyles).toEqual(reportsStyles);\n\n      // Shell chrome & no-sidebar check\n      await expect(authenticatedNavigationPage.headerLogo).toBeVisible();\n      await expect(authenticatedNavigationPage.logoutButton).toBeVisible();\n      await expect(authenticatedNavigationPage.leftSidebar).toHaveCount(0);\n      const shellClass = await authenticatedNavigationPage.getElementClassName(\n        authenticatedNavigationPage.appShellRoot\n      );\n      // CTMQ-145 removed global `select-none` so users can select and copy text across CTMQ\n      expect(shellClass).not.toContain(accountingNavData.styles.shellSelectNoneClass);\n\n      // Capture Admin General Settings card computed styles for parity check\n      await authenticatedNavigationPage.clickAdmin();\n      await expect(page).toHaveURL(accountingNavData.urls.adminPattern);\n      const adminCardStyles = await adminPage.getElementComputedStyles(\n        adminPage.generalSettingsCard,\n        accountingNavData.styles.cardParityProps\n      );\n      const adminHeaderStyles = await adminPage.getElementComputedStyles(\n        adminPage.generalSettingsHeader,\n        accountingNavData.styles.headerParityProps\n      );\n\n      // TC-02: Click Accounting tab -> /accounting\n      await authenticatedNavigationPage.clickAccounting();\n      await expect(page).toHaveURL(accountingNavData.urls.accountingPattern);\n      await expect(authenticatedNavigationPage.accountingLink).toHaveAttribute('aria-current', 'page');\n      await expect(authenticatedNavigationPage.accountingLink).toHaveClass(\n        accountingNavData.styles.primaryTabActivePattern\n      );\n      await expect(authenticatedNavigationPage.reportsLink).not.toHaveAttribute('aria-current', 'page');\n      await expect(authenticatedNavigationPage.adminLink).not.toHaveAttribute('aria-current', 'page');\n\n      // Conditional horizontal AccountingSubNav shows only Timecard & Invoicing (AdminSubNav hidden)\n      await expect(accountingPage.accountingSubNav).toBeVisible();\n      expect(await accountingPage.getSubNavLinkTexts()).toEqual(accountingNavData.subTabs.expectedOrder);\n      await expect(accountingPage.timecardSubTab).toHaveAttribute('href', accountingNavData.urls.timecards);\n      await expect(accountingPage.invoicingSubTab).toHaveAttribute('href', accountingNavData.urls.invoicing);\n      await expect(adminPage.userManagerSubTab).toBeHidden();\n\n      // Responsive grid + TIMECARDS and INVOICING category cards\n      const gridClass = await accountingPage.getElementClassName(accountingPage.accountingCardsGrid);\n      for (const token of accountingNavData.styles.gridClassTokens) {\n        expect(gridClass).toContain(token);\n      }\n\n      await expect(accountingPage.timecardsCard).toBeVisible();\n      await expect(accountingPage.timecardsCardHeader).toHaveText(accountingNavData.cards.timecardsHeaderPattern);\n      await expect(accountingPage.timecardsSubsectionHeading).toBeVisible();\n      await expect(accountingPage.viewEditTimeCardsLink).toBeVisible();\n      await expect(accountingPage.viewEditTimeCardsLink).toHaveAttribute('href', accountingNavData.urls.timecards);\n\n      await expect(accountingPage.invoicingCard).toBeVisible();\n      await expect(accountingPage.invoicingCardHeader).toHaveText(accountingNavData.cards.invoicingHeaderText);\n      await expect(accountingPage.invoicingSubsectionHeading).toBeVisible();\n      await expect(accountingPage.viewPrintInvoicesLink).toBeVisible();\n      await expect(accountingPage.viewPrintInvoicesLink).toHaveAttribute('href', accountingNavData.urls.invoicing);\n\n      // Verify AdminPage computed style parity on Accounting category cards\n      const invoicingCardStyles = await accountingPage.getElementComputedStyles(\n        accountingPage.invoicingCard,\n        accountingNavData.styles.cardParityProps\n      );\n      const invoicingHeaderStyles = await accountingPage.getElementComputedStyles(\n        accountingPage.invoicingCardHeader,\n        accountingNavData.styles.headerParityProps\n      );\n      expect(invoicingCardStyles).toEqual(adminCardStyles);\n      expect(invoicingHeaderStyles).toEqual(adminHeaderStyles);\n      await expect(authenticatedNavigationPage.leftSidebar).toHaveCount(0);\n    })",
       "corpus": "code",
-      "contentHash": "ea21fab2bf9f74f1"
+      "contentHash": "8d78973ff8213196"
     },
     {
       "id": "tests/accounting/accountingNavigation.spec.ts#TC-03_-_Timecard_and_Invoicing_navigation_via_land",
@@ -13963,8 +14617,8 @@
       "kind": "test",
       "parent": "CTMQ-130 - Accounting Primary Tab, Submenu & Landing Page Cards",
       "name": "TC-03 - Timecard and Invoicing navigation via landing cards, subtabs, active highlights, and Back to Accounting return",
-      "startLine": 120,
-      "endLine": 179,
+      "startLine": 121,
+      "endLine": 180,
       "fixtures": [
         "authenticatedAccountingPage",
         "navigationPage",
@@ -13982,8 +14636,8 @@
       "kind": "test",
       "parent": "CTMQ-130 - Accounting Primary Tab, Submenu & Landing Page Cards",
       "name": "TC-04 - Direct URL navigation, full page reload, browser back/forward, and conditional submenu isolation",
-      "startLine": 181,
-      "endLine": 241,
+      "startLine": 182,
+      "endLine": 242,
       "fixtures": [
         "authenticatedAccountingPage",
         "navigationPage",
@@ -14001,8 +14655,8 @@
       "kind": "test",
       "parent": "CTMQ-130 - Accounting Primary Tab, Submenu & Landing Page Cards",
       "name": "TC-05 - Unauthenticated direct access to all /accounting* routes redirects to /login",
-      "startLine": 243,
-      "endLine": 254,
+      "startLine": 244,
+      "endLine": 255,
       "fixtures": [
         "accountingPage",
         "navigationPage",
@@ -14012,6 +14666,57 @@
       "code": "test('TC-05 - Unauthenticated direct access to all /accounting* routes redirects to /login', async ({\n      accountingPage,\n      navigationPage,\n      page,\n    }) => {\n      for (const route of accountingNavData.protectedRoutes) {\n        await accountingPage.gotoRoute(route);\n        await expect(page).toHaveURL(accountingNavData.urls.loginPattern);\n        await expect(navigationPage.accountingLink).toBeHidden();\n        await expect(accountingPage.accountingSubNav).toBeHidden();\n      }\n    })",
       "corpus": "code",
       "contentHash": "5639963e5a89b0d8"
+    },
+    {
+      "id": "tests/accounting/rateGroupPublishing.spec.ts#TC-01__TC-05___TC-08_-_Full_Rate_Card_publish_life",
+      "file": "tests/accounting/rateGroupPublishing.spec.ts",
+      "kind": "test",
+      "parent": "CTMQ-146 - Accounting Rate Card Publish Workflow & Timecard Versioning",
+      "name": "TC-01..TC-05 & TC-08 - Full Rate Card publish lifecycle, draft isolation, weekend split versioning, immutable DB snapshots & monotonic v3",
+      "startLine": 9,
+      "endLine": 218,
+      "fixtures": [
+        "authenticatedRateGroupsPage",
+        "clientDetailPage",
+        "timecardsPage",
+        "apiSeeder"
+      ],
+      "locatorsUsed": [],
+      "code": "test('TC-01..TC-05 & TC-08 - Full Rate Card publish lifecycle, draft isolation, weekend split versioning, immutable DB snapshots & monotonic v3', async ({\n      authenticatedRateGroupsPage,\n      clientDetailPage,\n      timecardsPage,\n      apiSeeder,\n    }) => {\n      test.setTimeout(120000);\n\n      // 1. Seed fresh isolated Client + Temp + canonical defaults (RN, ER, 8D, Per Diem)\n      const prereqs = await apiSeeder.seedOrderPrerequisites();\n      const rgName = rateGroupPublishingData.buildUniqueRateGroupName('Auto_CTMQ146_RG');\n\n      // TC-01: Create fresh Rate Group via UI -> starts unpublished (v0)\n      const createdRg = await authenticatedRateGroupsPage.createRateGroupViaUi(\n        rgName,\n        rateGroupPublishingData.v1.description\n      );\n      expect(createdRg.publishedVersion).toBe(0);\n      expect(createdRg.publishedAtUtc).toBeNull();\n      expect(createdRg.hasUnpublishedChanges).toBe(false);\n\n      await expect(authenticatedRateGroupsPage.notPublishedBadge).toBeVisible();\n      await expect(authenticatedRateGroupsPage.publishRateCardButton).toBeVisible();\n      await expect(authenticatedRateGroupsPage.draftOnlyNotice).toBeVisible();\n\n      // Add canonical RN cert + ER specialty and save v1 draft rates + weekend period (Friday S3 -> Sunday S2)\n      await authenticatedRateGroupsPage.addCertificationAndSpecialtyViaUi(\n        defaultEntities.certification,\n        defaultEntities.specialty\n      );\n      const putV1RatesStatus = await authenticatedRateGroupsPage.editSpecialtyRatesViaUi(\n        defaultEntities.specialty,\n        rateGroupPublishingData.v1.rates\n      );\n      expect(putV1RatesStatus).toBe(200);\n\n      const putV1SettingsStatus = await authenticatedRateGroupsPage.saveGroupSettingsViaUi({\n        description: rateGroupPublishingData.v1.description,\n        weekend: rateGroupPublishingData.v1.weekend,\n      });\n      expect(putV1SettingsStatus).toBe(200);\n\n      // Assign the unpublished Rate Group to our fresh Client via Client Detail AssignRateGroupModal UI\n      const assignRes = await clientDetailPage.assignRateGroupViaUi(prereqs.client.id, rgName);\n      expect(assignRes.status).toBe(200);\n      expect(assignRes.options.some((opt) => opt.includes(rgName))).toBe(true);\n\n      // Seed Weekday (Wednesday) & Weekend (Saturday) Per Diem Orders linked to the Client\n      const weekdayOrder = await apiSeeder.seedOrder({\n        clientId: prereqs.client.id,\n        tempId: prereqs.temp.id,\n        jobDate: rateGroupPublishingData.orders.weekdayDate,\n        shiftOptionId: prereqs.shiftId,\n        startTime: rateGroupPublishingData.orders.startTime,\n        endTime: rateGroupPublishingData.orders.endTime,\n        certification: prereqs.certification,\n        specialty: prereqs.specialty,\n        orderTypeId: prereqs.perDiemOrderTypeId,\n      });\n      const saturdayOrder = await apiSeeder.seedOrder({\n        clientId: prereqs.client.id,\n        tempId: prereqs.temp.id,\n        jobDate: rateGroupPublishingData.orders.saturdayDate,\n        shiftOptionId: prereqs.shiftId,\n        startTime: rateGroupPublishingData.orders.startTime,\n        endTime: rateGroupPublishingData.orders.endTime,\n        certification: prereqs.certification,\n        specialty: prereqs.specialty,\n        orderTypeId: prereqs.perDiemOrderTypeId,\n      });\n\n      // TC-02: Unpublished Rate Group must NOT apply draft rates -> 0.00 & NotPublished notice\n      const unpubTcRes = await timecardsPage.openTimecardByOrderId(weekdayOrder.id);\n      expect(unpubTcRes.status).toBe(200);\n      expect(unpubTcRes.body.rateMatchSource).toBe(rateGroupPublishingData.api.matchSourceNotPublished);\n      expect(unpubTcRes.body.rateGroupPublishedVersion).toBeNull();\n      for (const seg of unpubTcRes.body.segments) {\n        expect(seg.payRate).toBe(0);\n        expect(seg.billRate).toBe(0);\n      }\n      await expect(timecardsPage.summaryPayBillHours).toHaveText(rateGroupPublishingData.orders.expectedHoursSummary);\n      await expect(timecardsPage.summaryPayBillAmounts).toHaveText(\n        rateGroupPublishingData.orders.expectedZeroAmountsSummary\n      );\n      await expect(timecardsPage.getNotPublishedNoticeInModal()).toBeVisible();\n      await timecardsPage.closeTimecardModal();\n\n      // TC-03: Publish Rate Card as v1 -> badge, banner, list column, and Timecard v1 calculation\n      await authenticatedRateGroupsPage.gotoRateGroupDetail(createdRg.id);\n      const pubV1 = await authenticatedRateGroupsPage.publishRateCardViaUi();\n      expect(pubV1.status).toBe(200);\n      expect(pubV1.body.publishedVersion).toBe(1);\n      expect(pubV1.body.publishedAtUtc).toBeTruthy();\n      expect(pubV1.body.hasUnpublishedChanges).toBe(false);\n\n      await expect(authenticatedRateGroupsPage.getPublishedVersionBadge(1)).toBeVisible();\n      await expect(authenticatedRateGroupsPage.unpublishedChangesBadge).toBeHidden();\n      await expect(authenticatedRateGroupsPage.feedbackStatusBanner).toContainText(\n        rateGroupPublishingData.messages.publishSuccess(1)\n      );\n\n      // Verify Manage Rate Groups list shows v1\n      await authenticatedRateGroupsPage.searchRateGroupInList(rgName);\n      await expect(authenticatedRateGroupsPage.getRateGroupListRow(rgName)).toContainText('v1');\n\n      // Verify Timecard UI & API reflect v1 Weekday AND Saturday (WeekEnd) rates\n      const tcV1Wkday = await timecardsPage.openTimecardByOrderId(weekdayOrder.id);\n      expect(tcV1Wkday.body.rateMatchSource).toBe(rateGroupPublishingData.api.matchSourceExact);\n      expect(tcV1Wkday.body.rateGroupPublishedVersion).toBe(1);\n      await expect(timecardsPage.getRateGroupVersionInModal(1)).toBeVisible();\n      await expect(timecardsPage.summaryPayBillAmounts).toHaveText(\n        rateGroupPublishingData.v1.expectedWeekday.amountsSummary\n      );\n      await timecardsPage.closeTimecardModal();\n\n      const tcV1Sat = await timecardsPage.getOrderTimecardViaApi(saturdayOrder.id);\n      expect(tcV1Sat.body.rateGroupPublishedVersion).toBe(1);\n      const v1SatShift1 = tcV1Sat.body.segments.find((s: any) => s.shiftNumber === 1);\n      expect(v1SatShift1.dayType).toBe(rateGroupPublishingData.v1.expectedSaturday.dayType);\n      expect(v1SatShift1.payRate).toBe(rateGroupPublishingData.v1.expectedSaturday.shift1Pay);\n      expect(v1SatShift1.billRate).toBe(rateGroupPublishingData.v1.expectedSaturday.shift1Bill);\n\n      // TC-04: Save post-publish draft edits (Weekend Period + Rates) WITHOUT publishing -> Timecard stays v1\n      await authenticatedRateGroupsPage.gotoRateGroupDetail(createdRg.id);\n      await authenticatedRateGroupsPage.saveGroupSettingsViaUi({\n        description: rateGroupPublishingData.v2.description,\n        weekend: rateGroupPublishingData.v2.weekend,\n      });\n      await authenticatedRateGroupsPage.editSpecialtyRatesViaUi(\n        defaultEntities.specialty,\n        rateGroupPublishingData.v2.rates\n      );\n\n      // Reload & verify v1 remains published alongside \"Unpublished changes\" indicator\n      await authenticatedRateGroupsPage.gotoRateGroupDetail(createdRg.id);\n      await expect(authenticatedRateGroupsPage.getPublishedVersionBadge(1)).toBeVisible();\n      await expect(authenticatedRateGroupsPage.unpublishedChangesBadge).toBeVisible();\n      await expect(authenticatedRateGroupsPage.unpublishedChangesNotice).toBeVisible();\n\n      const draftDetail = await authenticatedRateGroupsPage.getRateGroupDetailViaApi(createdRg.id);\n      expect(draftDetail.body.publishedVersion).toBe(1);\n      expect(draftDetail.body.hasUnpublishedChanges).toBe(true);\n\n      // Verify BOTH Weekday & Saturday Timecards STILL compute strictly from v1 (ignoring unpublished edits)\n      const tcDuringDraftWkday = await timecardsPage.getOrderTimecardViaApi(weekdayOrder.id);\n      expect(tcDuringDraftWkday.body.rateGroupPublishedVersion).toBe(1);\n      const draftWkdayS1 = tcDuringDraftWkday.body.segments.find((s: any) => s.shiftNumber === 1);\n      expect(draftWkdayS1.payRate).toBe(rateGroupPublishingData.v1.expectedWeekday.shift1Pay);\n      expect(draftWkdayS1.billRate).toBe(rateGroupPublishingData.v1.expectedWeekday.shift1Bill);\n\n      const tcDuringDraftSat = await timecardsPage.getOrderTimecardViaApi(saturdayOrder.id);\n      expect(tcDuringDraftSat.body.rateGroupPublishedVersion).toBe(1);\n      const draftSatS1 = tcDuringDraftSat.body.segments.find((s: any) => s.shiftNumber === 1);\n      expect(draftSatS1.dayType).toBe(rateGroupPublishingData.v1.expectedSaturday.dayType);\n      expect(draftSatS1.payRate).toBe(rateGroupPublishingData.v1.expectedSaturday.shift1Pay);\n      expect(draftSatS1.billRate).toBe(rateGroupPublishingData.v1.expectedSaturday.shift1Bill);\n\n      // TC-05: Re-publish as v2 -> clears Unpublished changes, Timecard switches to v2 (incl. Saturday WeekDay flip) & DB snapshots immutable\n      const pubV2 = await authenticatedRateGroupsPage.publishRateCardViaUi();\n      expect(pubV2.status).toBe(200);\n      expect(pubV2.body.publishedVersion).toBe(2);\n      expect(pubV2.body.hasUnpublishedChanges).toBe(false);\n      await expect(authenticatedRateGroupsPage.getPublishedVersionBadge(2)).toBeVisible();\n      await expect(authenticatedRateGroupsPage.unpublishedChangesBadge).toBeHidden();\n      await expect(authenticatedRateGroupsPage.feedbackStatusBanner).toContainText(\n        rateGroupPublishingData.messages.publishSuccess(2)\n      );\n\n      // Open Saturday Timecard popup & verify Refresh + v2 WeekDay flip (60/95, 65/100 -> 485.00 | 765.00)\n      const tcV2Sat = await timecardsPage.openTimecardByOrderId(saturdayOrder.id);\n      expect(tcV2Sat.body.rateGroupPublishedVersion).toBe(2);\n      const v2SatS1 = tcV2Sat.body.segments.find((s: any) => s.shiftNumber === 1);\n      expect(v2SatS1.dayType).toBe(rateGroupPublishingData.v2.expectedWeekdayAndSaturday.dayType);\n      expect(v2SatS1.payRate).toBe(rateGroupPublishingData.v2.expectedWeekdayAndSaturday.shift1Pay);\n      expect(v2SatS1.billRate).toBe(rateGroupPublishingData.v2.expectedWeekdayAndSaturday.shift1Bill);\n      await expect(timecardsPage.getRateGroupVersionInModal(2)).toBeVisible();\n      await expect(timecardsPage.summaryPayBillAmounts).toHaveText(\n        rateGroupPublishingData.v2.expectedWeekdayAndSaturday.amountsSummary\n      );\n\n      const refreshedV2 = await timecardsPage.refreshOpenTimecard(saturdayOrder.id);\n      expect(refreshedV2.status).toBe(200);\n      expect(refreshedV2.body.rateGroupPublishedVersion).toBe(2);\n      await timecardsPage.closeTimecardModal();\n\n      // Strictly read-only DB verification of rate_groups & immutable v1/v2 snapshots in rate_group_published_versions\n      const dbState = await authenticatedRateGroupsPage.queryRateGroupPublishStateFromDb(createdRg.id);\n      expect(dbState.rateGroup).not.toBeNull();\n      expect(dbState.rateGroup!.published_version).toBe(2);\n      expect(dbState.rateGroup!.published_at_utc).toBeTruthy();\n      expect(dbState.rateGroup!.has_unpublished_changes).toBe(false);\n      expect(dbState.snapshots).toHaveLength(2);\n      expect(dbState.snapshots[0].version_number).toBe(1);\n      expect(dbState.snapshots[0].weekend_start_day).toBe(rateGroupPublishingData.v1.weekend.weekendStartDay);\n      expect(dbState.snapshots[0].weekend_end_day).toBe(rateGroupPublishingData.v1.weekend.weekendEndDay);\n      expect(dbState.snapshots[1].version_number).toBe(2);\n      expect(dbState.snapshots[1].weekend_start_day).toBe(rateGroupPublishingData.v2.weekend.weekendStartDay);\n      expect(dbState.snapshots[1].weekend_end_day).toBe(rateGroupPublishingData.v2.weekend.weekendEndDay);\n\n      // TC-08: Re-publish without new draft changes -> monotonic v2 -> v3 increment\n      await authenticatedRateGroupsPage.gotoRateGroupDetail(createdRg.id);\n      const pubV3 = await authenticatedRateGroupsPage.publishRateCardViaUi();\n      expect(pubV3.status).toBe(200);\n      expect(pubV3.body.publishedVersion).toBe(3);\n      expect(pubV3.body.hasUnpublishedChanges).toBe(false);\n      await expect(authenticatedRateGroupsPage.getPublishedVersionBadge(3)).toBeVisible();\n      await expect(authenticatedRateGroupsPage.feedbackStatusBanner).toContainText(\n        rateGroupPublishingData.messages.publishSuccess(3)\n      );\n    })",
+      "corpus": "code",
+      "contentHash": "2cc9bca20c689c85"
+    },
+    {
+      "id": "tests/accounting/rateGroupPublishing.spec.ts#TC-06_-_Cloning_a_published_Rate_Group_creates_the",
+      "file": "tests/accounting/rateGroupPublishing.spec.ts",
+      "kind": "test",
+      "parent": "CTMQ-146 - Accounting Rate Card Publish Workflow & Timecard Versioning",
+      "name": "TC-06 - Cloning a published Rate Group creates the clone in unpublished draft state (v0)",
+      "startLine": 220,
+      "endLine": 257,
+      "fixtures": [
+        "authenticatedRateGroupsPage"
+      ],
+      "locatorsUsed": [],
+      "code": "test('TC-06 - Cloning a published Rate Group creates the clone in unpublished draft state (v0)', async ({\n      authenticatedRateGroupsPage,\n    }) => {\n      const sourceName = rateGroupPublishingData.buildUniqueRateGroupName('Auto_CTMQ146_CloneSrc');\n      const cloneName = rateGroupPublishingData.buildUniqueRateGroupName('Auto_CTMQ146_CloneCopy');\n\n      const sourceRg = await authenticatedRateGroupsPage.createRateGroupViaUi(\n        sourceName,\n        rateGroupPublishingData.v1.description\n      );\n      await authenticatedRateGroupsPage.addCertificationAndSpecialtyViaUi(\n        defaultEntities.certification,\n        defaultEntities.specialty\n      );\n      await authenticatedRateGroupsPage.editSpecialtyRatesViaUi(\n        defaultEntities.specialty,\n        rateGroupPublishingData.v1.rates\n      );\n\n      // Publish source as v1 first\n      const pubRes = await authenticatedRateGroupsPage.publishRateCardViaUi();\n      expect(pubRes.status).toBe(200);\n      expect(pubRes.body.publishedVersion).toBe(1);\n\n      // Clone published source -> clone must reset to publishedVersion = 0\n      const clonedRg = await authenticatedRateGroupsPage.createRateGroupViaUi(\n        cloneName,\n        undefined,\n        sourceName\n      );\n      expect(clonedRg.publishedVersion).toBe(0);\n      expect(clonedRg.publishedAtUtc).toBeNull();\n      expect(clonedRg.hasUnpublishedChanges).toBe(false);\n      expect(clonedRg.certifications.length).toBeGreaterThanOrEqual(1);\n\n      await expect(authenticatedRateGroupsPage.notPublishedBadge).toBeVisible();\n      await expect(authenticatedRateGroupsPage.draftOnlyNotice).toBeVisible();\n    })",
+      "corpus": "code",
+      "contentHash": "47f5767d7376f670"
+    },
+    {
+      "id": "tests/accounting/rateGroupPublishing.spec.ts#TC-07_-_Publish_endpoint_enforces_401_unauthentica",
+      "file": "tests/accounting/rateGroupPublishing.spec.ts",
+      "kind": "test",
+      "parent": "CTMQ-146 - Accounting Rate Card Publish Workflow & Timecard Versioning",
+      "name": "TC-07 - Publish endpoint enforces 401 unauthenticated, 404 missing ID & list/detail publish metadata parity",
+      "startLine": 259,
+      "endLine": 290,
+      "fixtures": [
+        "authenticatedRateGroupsPage"
+      ],
+      "locatorsUsed": [],
+      "code": "test('TC-07 - Publish endpoint enforces 401 unauthenticated, 404 missing ID & list/detail publish metadata parity', async ({\n      authenticatedRateGroupsPage,\n    }) => {\n      // List endpoint exposes publish metadata on existing Rate Groups\n      const listRes = await authenticatedRateGroupsPage.getRateGroupsListViaApi();\n      expect(listRes.status).toBe(200);\n      const items = listRes.body.items ?? [];\n      expect(items.length).toBeGreaterThan(0);\n\n      const sampleItem = items[0];\n      expect(typeof sampleItem.publishedVersion).toBe('number');\n      expect('publishedAtUtc' in sampleItem).toBe(true);\n      expect(typeof sampleItem.hasUnpublishedChanges).toBe('boolean');\n\n      // Detail endpoint exposes matching publish metadata\n      const detailRes = await authenticatedRateGroupsPage.getRateGroupDetailViaApi(sampleItem.id);\n      expect(detailRes.status).toBe(200);\n      expect(detailRes.body.publishedVersion).toBe(sampleItem.publishedVersion);\n      expect(detailRes.body.publishedAtUtc).toBe(sampleItem.publishedAtUtc);\n      expect(detailRes.body.hasUnpublishedChanges).toBe(sampleItem.hasUnpublishedChanges);\n\n      // Unauthenticated POST /publish -> 401 Unauthorized\n      const unauthStatus = await authenticatedRateGroupsPage.publishRateGroupUnauthenticated(sampleItem.id);\n      expect(unauthStatus).toBe(401);\n\n      // Authenticated POST /publish for non-existent ID -> 404 Not Found\n      const notFoundRes = await authenticatedRateGroupsPage.publishRateGroupViaApi(\n        rateGroupPublishingData.api.nonExistentRateGroupId\n      );\n      expect(notFoundRes.status).toBe(404);\n      expect(notFoundRes.body.message).toBe(rateGroupPublishingData.messages.notFoundError);\n    })",
+      "corpus": "code",
+      "contentHash": "d7220167b20ac2ea"
     },
     {
       "id": "tests/admin/adminGeneralSettings.spec.ts#TC-01_-_Verify_General_Settings_card_container_lay",
@@ -17606,14 +18311,14 @@
       "parent": "CTMQ-80 - Client Mandatory Fields & Red Asterisk Indicators",
       "name": "TC-09 - Zero Data Loss & two-column FieldRow layout integrity across View/Edit mode transitions",
       "startLine": 347,
-      "endLine": 390,
+      "endLine": 394,
       "fixtures": [
         "authenticatedClientDetailPage"
       ],
       "locatorsUsed": [],
-      "code": "test('TC-09 - Zero Data Loss & two-column FieldRow layout integrity across View/Edit mode transitions', async ({\n    authenticatedClientDetailPage,\n  }) => {\n    const beforeList = await authenticatedClientDetailPage.getClientsListViaApi();\n    expect(beforeList.status).toBe(200);\n    const baselinePermanentIds = beforeList.items\n      .filter((c: any) => !String(c.fullName || '').includes('Global Client tc0'))\n      .map((c: any) => c.id);\n\n    const payload = clientData.generateClient('tc09');\n    const created = await authenticatedClientDetailPage.createClientViaApi(payload);\n    expect(created.id).toBeTruthy();\n\n    try {\n      await authenticatedClientDetailPage.gotoClientDetail(created.id);\n      await expect(authenticatedClientDetailPage.editButton).toBeVisible();\n      expect(await authenticatedClientDetailPage.isTwoColumnLayout()).toBe(true);\n      expect(await authenticatedClientDetailPage.areAllFieldsDisabled()).toBe(true);\n\n      // Enter Edit mode, trigger required field validation error, then Cancel back to View mode\n      await authenticatedClientDetailPage.clickEdit();\n      await expect(authenticatedClientDetailPage.saveButton).toBeVisible();\n      expect(await authenticatedClientDetailPage.areAllFieldsEnabled()).toBe(true);\n\n      await authenticatedClientDetailPage.clearFullName();\n      await authenticatedClientDetailPage.clickSave();\n      await expect(authenticatedClientDetailPage.feedbackErrorBanner).toBeVisible();\n\n      await authenticatedClientDetailPage.clickCancel();\n      await expect(authenticatedClientDetailPage.editButton).toBeVisible();\n      expect(await authenticatedClientDetailPage.areAllFieldsDisabled()).toBe(true);\n      expect(await authenticatedClientDetailPage.isTwoColumnLayout()).toBe(true);\n      await expect(authenticatedClientDetailPage.fullNameInput).toHaveValue(payload.fullName);\n    } finally {\n      await authenticatedClientDetailPage.deleteClientViaApi(created.id);\n    }\n\n    const afterList = await authenticatedClientDetailPage.getClientsListViaApi();\n    expect(afterList.status).toBe(200);\n    const afterPermanentIds = afterList.items\n      .filter((c: any) => !String(c.fullName || '').includes('Global Client tc0'))\n      .map((c: any) => c.id);\n    expect(afterPermanentIds).toEqual(baselinePermanentIds);\n  })",
+      "code": "test('TC-09 - Zero Data Loss & two-column FieldRow layout integrity across View/Edit mode transitions', async ({\n    authenticatedClientDetailPage,\n  }) => {\n    const beforeList = await authenticatedClientDetailPage.getClientsListViaApi();\n    expect(beforeList.status).toBe(200);\n    const isTransientTestClient = (name: string) =>\n      /(Global Client tc0|ApiClient_|Delete|Client_tc|Client_\\d|Auto_)/i.test(name);\n    const baselinePermanentIds = beforeList.items\n      .filter((c: any) => !isTransientTestClient(String(c.fullName || '')))\n      .map((c: any) => c.id);\n\n    const payload = clientData.generateClient('tc09');\n    const created = await authenticatedClientDetailPage.createClientViaApi(payload);\n    expect(created.id).toBeTruthy();\n\n    try {\n      await authenticatedClientDetailPage.gotoClientDetail(created.id);\n      await expect(authenticatedClientDetailPage.editButton).toBeVisible();\n      expect(await authenticatedClientDetailPage.isTwoColumnLayout()).toBe(true);\n      expect(await authenticatedClientDetailPage.areAllFieldsDisabled()).toBe(true);\n\n      // Enter Edit mode, trigger required field validation error, then Cancel back to View mode\n      await authenticatedClientDetailPage.clickEdit();\n      await expect(authenticatedClientDetailPage.saveButton).toBeVisible();\n      expect(await authenticatedClientDetailPage.areAllFieldsEnabled()).toBe(true);\n\n      await authenticatedClientDetailPage.clearFullName();\n      await authenticatedClientDetailPage.clickSave();\n      await expect(authenticatedClientDetailPage.feedbackErrorBanner).toBeVisible();\n\n      await authenticatedClientDetailPage.clickCancel();\n      await expect(authenticatedClientDetailPage.editButton).toBeVisible();\n      expect(await authenticatedClientDetailPage.areAllFieldsDisabled()).toBe(true);\n      expect(await authenticatedClientDetailPage.isTwoColumnLayout()).toBe(true);\n      await expect(authenticatedClientDetailPage.fullNameInput).toHaveValue(payload.fullName);\n    } finally {\n      await authenticatedClientDetailPage.deleteClientViaApi(created.id);\n    }\n\n    const afterList = await authenticatedClientDetailPage.getClientsListViaApi();\n    expect(afterList.status).toBe(200);\n    const baselinePermanentSet = new Set(baselinePermanentIds);\n    const afterPermanentIds = afterList.items\n      .filter((c: any) => baselinePermanentSet.has(c.id))\n      .map((c: any) => c.id);\n    expect(afterPermanentIds).toEqual(baselinePermanentIds);\n    expect(afterList.items.some((c: any) => c.id === created.id)).toBe(false);\n  })",
       "corpus": "code",
-      "contentHash": "a945215ce16895c4"
+      "contentHash": "1a2c57694f6440c2"
     },
     {
       "id": "tests/clients/clientNavigation.spec.ts#TC-01_-_Primary_navigation_tab_order_and_visibilit",
@@ -21619,8 +22324,8 @@
       "kind": "fixture",
       "parent": "FixtureHelper",
       "name": "ensureAuthenticated",
-      "startLine": 42,
-      "endLine": 107,
+      "startLine": 44,
+      "endLine": 109,
       "signature": "async function ensureAuthenticated(page: any, context: any, role: AuthRole = 'admin', forceRefresh: boolean = false)",
       "locatorsUsed": [
         "page.locator('header nav, header span').first()",
@@ -21637,8 +22342,8 @@
       "kind": "fixture",
       "parent": "TestFixturesType",
       "name": "TestFixtures",
-      "startLine": 109,
-      "endLine": 152,
+      "startLine": 111,
+      "endLine": 158,
       "properties": [
         "loginPage",
         "userManagerPage",
@@ -21680,6 +22385,10 @@
         "authenticatedReportsPage",
         "accountingPage",
         "authenticatedAccountingPage",
+        "rateGroupsPage",
+        "authenticatedRateGroupsPage",
+        "timecardsPage",
+        "authenticatedTimecardsPage",
         "cleanup",
         "apiSeeder"
       ],
@@ -21724,13 +22433,17 @@
         "authenticatedReportsPage",
         "accountingPage",
         "authenticatedAccountingPage",
+        "rateGroupsPage",
+        "authenticatedRateGroupsPage",
+        "timecardsPage",
+        "authenticatedTimecardsPage",
         "cleanup",
         "apiSeeder"
       ],
-      "signature": "type TestFixtures (42 fixtures)",
-      "code": "type TestFixtures = {\n  loginPage: LoginPage;\n  userManagerPage: UserManagerPage;\n  authenticatedUserManagerPage: UserManagerPage;\n  addUserPage: AddUserPage;\n  authenticatedAddUserPage: AddUserPage;\n  navigationPage: NavigationPage;\n  authenticatedNavigationPage: NavigationPage;\n  tempPage: TempPage;\n  authenticatedTempPage: TempPage;\n  addTempPage: AddTempPage;\n  authenticatedAddTempPage: AddTempPage;\n  tempDetailPage: TempDetailPage;\n  authenticatedTempDetailPage: TempDetailPage;\n  clientPage: ClientPage;\n  authenticatedClientPage: ClientPage;\n  clientDetailPage: ClientDetailPage;\n  authenticatedClientDetailPage: ClientDetailPage;\n  layoutPage: LayoutPage;\n  authenticatedLayoutPage: LayoutPage;\n  adminPage: AdminPage;\n  authenticatedAdminPage: AdminPage;\n  specialtiesPage: SpecialtiesPage;\n  authenticatedSpecialtiesPage: SpecialtiesPage;\n  certificationsPage: CertificationsPage;\n  authenticatedCertificationsPage: CertificationsPage;\n  shiftsPage: ShiftsPage;\n  authenticatedShiftsPage: ShiftsPage;\n  orderTypesPage: OrderTypesPage;\n  authenticatedOrderTypesPage: OrderTypesPage;\n  statusOptionsPage: StatusOptionsPage;\n  authenticatedStatusOptionsPage: StatusOptionsPage;\n  userDetailPage: UserDetailPage;\n  authenticatedUserDetailPage: UserDetailPage;\n  ordersPage: OrdersPage;\n  authenticatedOrdersPage: OrdersPage;\n  authenticatedLongTermPage: OrdersPage;\n  reportsPage: ReportsPage;\n  authenticatedReportsPage: ReportsPage;\n  accountingPage: AccountingPage;\n  authenticatedAccountingPage: AccountingPage;\n  cleanup: TestCleanup;\n  apiSeeder: ApiSeeder;\n};",
+      "signature": "type TestFixtures (46 fixtures)",
+      "code": "type TestFixtures = {\n  loginPage: LoginPage;\n  userManagerPage: UserManagerPage;\n  authenticatedUserManagerPage: UserManagerPage;\n  addUserPage: AddUserPage;\n  authenticatedAddUserPage: AddUserPage;\n  navigationPage: NavigationPage;\n  authenticatedNavigationPage: NavigationPage;\n  tempPage: TempPage;\n  authenticatedTempPage: TempPage;\n  addTempPage: AddTempPage;\n  authenticatedAddTempPage: AddTempPage;\n  tempDetailPage: TempDetailPage;\n  authenticatedTempDetailPage: TempDetailPage;\n  clientPage: ClientPage;\n  authenticatedClientPage: ClientPage;\n  clientDetailPage: ClientDetailPage;\n  authenticatedClientDetailPage: ClientDetailPage;\n  layoutPage: LayoutPage;\n  authenticatedLayoutPage: LayoutPage;\n  adminPage: AdminPage;\n  authenticatedAdminPage: AdminPage;\n  specialtiesPage: SpecialtiesPage;\n  authenticatedSpecialtiesPage: SpecialtiesPage;\n  certificationsPage: CertificationsPage;\n  authenticatedCertificationsPage: CertificationsPage;\n  shiftsPage: ShiftsPage;\n  authenticatedShiftsPage: ShiftsPage;\n  orderTypesPage: OrderTypesPage;\n  authenticatedOrderTypesPage: OrderTypesPage;\n  statusOptionsPage: StatusOptionsPage;\n  authenticatedStatusOptionsPage: StatusOptionsPage;\n  userDetailPage: UserDetailPage;\n  authenticatedUserDetailPage: UserDetailPage;\n  ordersPage: OrdersPage;\n  authenticatedOrdersPage: OrdersPage;\n  authenticatedLongTermPage: OrdersPage;\n  reportsPage: ReportsPage;\n  authenticatedReportsPage: ReportsPage;\n  accountingPage: AccountingPage;\n  authenticatedAccountingPage: AccountingPage;\n  rateGroupsPage: RateGroupsPage;\n  authenticatedRateGroupsPage: RateGroupsPage;\n  timecardsPage: TimecardsPage;\n  authenticatedTimecardsPage: TimecardsPage;\n  cleanup: TestCleanup;\n  apiSeeder: ApiSeeder;\n};",
       "corpus": "code",
-      "contentHash": "a6fd2f73ef3ca2bb"
+      "contentHash": "8b1005994f86870b"
     },
     {
       "id": "fixtures/customFixtures.ts#fixture.loginPage",
@@ -21738,8 +22451,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "loginPage",
-      "startLine": 155,
-      "endLine": 158,
+      "startLine": 161,
+      "endLine": 164,
       "fixtures": [
         "loginPage"
       ],
@@ -21755,8 +22468,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "userManagerPage",
-      "startLine": 159,
-      "endLine": 162,
+      "startLine": 165,
+      "endLine": 168,
       "fixtures": [
         "userManagerPage"
       ],
@@ -21772,8 +22485,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "addUserPage",
-      "startLine": 163,
-      "endLine": 166,
+      "startLine": 169,
+      "endLine": 172,
       "fixtures": [
         "addUserPage"
       ],
@@ -21789,8 +22502,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedUserManagerPage",
-      "startLine": 167,
-      "endLine": 173,
+      "startLine": 173,
+      "endLine": 179,
       "fixtures": [
         "authenticatedUserManagerPage"
       ],
@@ -21806,8 +22519,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedAddUserPage",
-      "startLine": 174,
-      "endLine": 180,
+      "startLine": 180,
+      "endLine": 186,
       "fixtures": [
         "authenticatedAddUserPage"
       ],
@@ -21823,8 +22536,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "navigationPage",
-      "startLine": 181,
-      "endLine": 184,
+      "startLine": 187,
+      "endLine": 190,
       "fixtures": [
         "navigationPage"
       ],
@@ -21840,8 +22553,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedNavigationPage",
-      "startLine": 185,
-      "endLine": 190,
+      "startLine": 191,
+      "endLine": 196,
       "fixtures": [
         "authenticatedNavigationPage"
       ],
@@ -21857,8 +22570,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "tempPage",
-      "startLine": 191,
-      "endLine": 194,
+      "startLine": 197,
+      "endLine": 200,
       "fixtures": [
         "tempPage"
       ],
@@ -21874,8 +22587,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedTempPage",
-      "startLine": 195,
-      "endLine": 201,
+      "startLine": 201,
+      "endLine": 207,
       "fixtures": [
         "authenticatedTempPage"
       ],
@@ -21891,8 +22604,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "addTempPage",
-      "startLine": 202,
-      "endLine": 205,
+      "startLine": 208,
+      "endLine": 211,
       "fixtures": [
         "addTempPage"
       ],
@@ -21908,8 +22621,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedAddTempPage",
-      "startLine": 206,
-      "endLine": 217,
+      "startLine": 212,
+      "endLine": 223,
       "fixtures": [
         "authenticatedAddTempPage"
       ],
@@ -21925,8 +22638,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "tempDetailPage",
-      "startLine": 218,
-      "endLine": 221,
+      "startLine": 224,
+      "endLine": 227,
       "fixtures": [
         "tempDetailPage"
       ],
@@ -21942,8 +22655,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedTempDetailPage",
-      "startLine": 222,
-      "endLine": 226,
+      "startLine": 228,
+      "endLine": 232,
       "fixtures": [
         "authenticatedTempDetailPage"
       ],
@@ -21959,8 +22672,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "clientPage",
-      "startLine": 227,
-      "endLine": 230,
+      "startLine": 233,
+      "endLine": 236,
       "fixtures": [
         "clientPage"
       ],
@@ -21976,8 +22689,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedClientPage",
-      "startLine": 231,
-      "endLine": 237,
+      "startLine": 237,
+      "endLine": 243,
       "fixtures": [
         "authenticatedClientPage"
       ],
@@ -21993,8 +22706,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "clientDetailPage",
-      "startLine": 238,
-      "endLine": 241,
+      "startLine": 244,
+      "endLine": 247,
       "fixtures": [
         "clientDetailPage"
       ],
@@ -22010,8 +22723,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedClientDetailPage",
-      "startLine": 242,
-      "endLine": 246,
+      "startLine": 248,
+      "endLine": 252,
       "fixtures": [
         "authenticatedClientDetailPage"
       ],
@@ -22027,8 +22740,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "layoutPage",
-      "startLine": 247,
-      "endLine": 250,
+      "startLine": 253,
+      "endLine": 256,
       "fixtures": [
         "layoutPage"
       ],
@@ -22044,8 +22757,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedLayoutPage",
-      "startLine": 251,
-      "endLine": 256,
+      "startLine": 257,
+      "endLine": 262,
       "fixtures": [
         "authenticatedLayoutPage"
       ],
@@ -22061,8 +22774,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "adminPage",
-      "startLine": 257,
-      "endLine": 260,
+      "startLine": 263,
+      "endLine": 266,
       "fixtures": [
         "adminPage"
       ],
@@ -22078,8 +22791,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedAdminPage",
-      "startLine": 261,
-      "endLine": 267,
+      "startLine": 267,
+      "endLine": 273,
       "fixtures": [
         "authenticatedAdminPage"
       ],
@@ -22095,8 +22808,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "specialtiesPage",
-      "startLine": 268,
-      "endLine": 271,
+      "startLine": 274,
+      "endLine": 277,
       "fixtures": [
         "specialtiesPage"
       ],
@@ -22112,8 +22825,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedSpecialtiesPage",
-      "startLine": 272,
-      "endLine": 278,
+      "startLine": 278,
+      "endLine": 284,
       "fixtures": [
         "authenticatedSpecialtiesPage"
       ],
@@ -22129,8 +22842,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "certificationsPage",
-      "startLine": 279,
-      "endLine": 282,
+      "startLine": 285,
+      "endLine": 288,
       "fixtures": [
         "certificationsPage"
       ],
@@ -22146,8 +22859,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedCertificationsPage",
-      "startLine": 283,
-      "endLine": 289,
+      "startLine": 289,
+      "endLine": 295,
       "fixtures": [
         "authenticatedCertificationsPage"
       ],
@@ -22163,8 +22876,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "shiftsPage",
-      "startLine": 290,
-      "endLine": 293,
+      "startLine": 296,
+      "endLine": 299,
       "fixtures": [
         "shiftsPage"
       ],
@@ -22180,8 +22893,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedShiftsPage",
-      "startLine": 294,
-      "endLine": 300,
+      "startLine": 300,
+      "endLine": 306,
       "fixtures": [
         "authenticatedShiftsPage"
       ],
@@ -22197,8 +22910,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "orderTypesPage",
-      "startLine": 301,
-      "endLine": 304,
+      "startLine": 307,
+      "endLine": 310,
       "fixtures": [
         "orderTypesPage"
       ],
@@ -22214,8 +22927,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedOrderTypesPage",
-      "startLine": 305,
-      "endLine": 311,
+      "startLine": 311,
+      "endLine": 317,
       "fixtures": [
         "authenticatedOrderTypesPage"
       ],
@@ -22231,8 +22944,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "statusOptionsPage",
-      "startLine": 312,
-      "endLine": 315,
+      "startLine": 318,
+      "endLine": 321,
       "fixtures": [
         "statusOptionsPage"
       ],
@@ -22248,8 +22961,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedStatusOptionsPage",
-      "startLine": 316,
-      "endLine": 322,
+      "startLine": 322,
+      "endLine": 328,
       "fixtures": [
         "authenticatedStatusOptionsPage"
       ],
@@ -22265,8 +22978,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "userDetailPage",
-      "startLine": 323,
-      "endLine": 326,
+      "startLine": 329,
+      "endLine": 332,
       "fixtures": [
         "userDetailPage"
       ],
@@ -22282,8 +22995,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedUserDetailPage",
-      "startLine": 327,
-      "endLine": 331,
+      "startLine": 333,
+      "endLine": 337,
       "fixtures": [
         "authenticatedUserDetailPage"
       ],
@@ -22299,8 +23012,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "ordersPage",
-      "startLine": 332,
-      "endLine": 335,
+      "startLine": 338,
+      "endLine": 341,
       "fixtures": [
         "ordersPage"
       ],
@@ -22316,8 +23029,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedOrdersPage",
-      "startLine": 336,
-      "endLine": 342,
+      "startLine": 342,
+      "endLine": 348,
       "fixtures": [
         "authenticatedOrdersPage"
       ],
@@ -22333,8 +23046,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedLongTermPage",
-      "startLine": 343,
-      "endLine": 349,
+      "startLine": 349,
+      "endLine": 355,
       "fixtures": [
         "authenticatedLongTermPage"
       ],
@@ -22350,8 +23063,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "reportsPage",
-      "startLine": 350,
-      "endLine": 353,
+      "startLine": 356,
+      "endLine": 359,
       "fixtures": [
         "reportsPage"
       ],
@@ -22367,8 +23080,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedReportsPage",
-      "startLine": 354,
-      "endLine": 360,
+      "startLine": 360,
+      "endLine": 366,
       "fixtures": [
         "authenticatedReportsPage"
       ],
@@ -22384,8 +23097,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "accountingPage",
-      "startLine": 361,
-      "endLine": 364,
+      "startLine": 367,
+      "endLine": 370,
       "fixtures": [
         "accountingPage"
       ],
@@ -22401,8 +23114,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "authenticatedAccountingPage",
-      "startLine": 365,
-      "endLine": 371,
+      "startLine": 371,
+      "endLine": 377,
       "fixtures": [
         "authenticatedAccountingPage"
       ],
@@ -22413,13 +23126,81 @@
       "contentHash": "b8f99789eddff74c"
     },
     {
+      "id": "fixtures/customFixtures.ts#fixture.rateGroupsPage",
+      "file": "fixtures/customFixtures.ts",
+      "kind": "fixture",
+      "parent": "customFixtures",
+      "name": "rateGroupsPage",
+      "startLine": 378,
+      "endLine": 381,
+      "fixtures": [
+        "rateGroupsPage"
+      ],
+      "signature": "fixture rateGroupsPage: RateGroupsPage",
+      "locatorsUsed": [],
+      "code": "rateGroupsPage: async ({ page }, use) => {\n    const rateGroupsPage = new RateGroupsPage(page);\n    await use(rateGroupsPage);\n  }",
+      "corpus": "code",
+      "contentHash": "2b683b114b0327e5"
+    },
+    {
+      "id": "fixtures/customFixtures.ts#fixture.authenticatedRateGroupsPage",
+      "file": "fixtures/customFixtures.ts",
+      "kind": "fixture",
+      "parent": "customFixtures",
+      "name": "authenticatedRateGroupsPage",
+      "startLine": 382,
+      "endLine": 388,
+      "fixtures": [
+        "authenticatedRateGroupsPage"
+      ],
+      "signature": "fixture authenticatedRateGroupsPage: RateGroupsPage",
+      "locatorsUsed": [],
+      "code": "authenticatedRateGroupsPage: async ({ page, context }, use) => {\n    const rateGroupsPage = new RateGroupsPage(page);\n    await ensureAuthenticated(page, context);\n    await rateGroupsPage.gotoRateGroups();\n    await page.waitForURL(/.*\\/accounting\\/rate-groups.*/);\n    await use(rateGroupsPage);\n  }",
+      "corpus": "code",
+      "contentHash": "c787ab13233a44a5"
+    },
+    {
+      "id": "fixtures/customFixtures.ts#fixture.timecardsPage",
+      "file": "fixtures/customFixtures.ts",
+      "kind": "fixture",
+      "parent": "customFixtures",
+      "name": "timecardsPage",
+      "startLine": 389,
+      "endLine": 392,
+      "fixtures": [
+        "timecardsPage"
+      ],
+      "signature": "fixture timecardsPage: TimecardsPage",
+      "locatorsUsed": [],
+      "code": "timecardsPage: async ({ page }, use) => {\n    const timecardsPage = new TimecardsPage(page);\n    await use(timecardsPage);\n  }",
+      "corpus": "code",
+      "contentHash": "67543a64787f6875"
+    },
+    {
+      "id": "fixtures/customFixtures.ts#fixture.authenticatedTimecardsPage",
+      "file": "fixtures/customFixtures.ts",
+      "kind": "fixture",
+      "parent": "customFixtures",
+      "name": "authenticatedTimecardsPage",
+      "startLine": 393,
+      "endLine": 399,
+      "fixtures": [
+        "authenticatedTimecardsPage"
+      ],
+      "signature": "fixture authenticatedTimecardsPage: TimecardsPage",
+      "locatorsUsed": [],
+      "code": "authenticatedTimecardsPage: async ({ page, context }, use) => {\n    const timecardsPage = new TimecardsPage(page);\n    await ensureAuthenticated(page, context);\n    await timecardsPage.gotoTimecards();\n    await page.waitForURL(/.*\\/accounting\\/timecards.*/);\n    await use(timecardsPage);\n  }",
+      "corpus": "code",
+      "contentHash": "50c6ae21e41ee6ab"
+    },
+    {
       "id": "fixtures/customFixtures.ts#fixture.cleanup",
       "file": "fixtures/customFixtures.ts",
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "cleanup",
-      "startLine": 372,
-      "endLine": 379,
+      "startLine": 400,
+      "endLine": 407,
       "fixtures": [
         "cleanup"
       ],
@@ -22435,8 +23216,8 @@
       "kind": "fixture",
       "parent": "customFixtures",
       "name": "apiSeeder",
-      "startLine": 380,
-      "endLine": 383,
+      "startLine": 408,
+      "endLine": 411,
       "fixtures": [
         "apiSeeder"
       ],
@@ -22938,9 +23719,9 @@
         "invalidEmails"
       ],
       "signature": "const clientData (urls, headings, tableHeaders, statuses, mandatoryLabels, nonMarkedLabels, invalidValues, messages, zipLookups, viewports, generateClient, invalidEmails)",
-      "code": "export const clientData = {\n  urls: {\n    client: '/client',\n    clientNew: '/client/new',\n    apiClients: '/api/clients',\n    login: '/login',\n  },\n  headings: {\n    client: 'Client',\n    addClient: 'Add Client',\n    viewClient: 'View Client',\n    editClient: 'Edit Client',\n  },\n  tableHeaders: ['FULL NAME', 'EMAIL', 'STATUS'],\n  statuses: {\n    active: defaultEntities.status.active,\n    inactive",
+      "code": "export const clientData = {\n  urls: {\n    client: '/client',\n    clientNew: '/client/new',\n    apiClients: '/api/clients',\n    login: '/login',\n  },\n  headings: {\n    client: 'Client',\n    addClient: 'Add Client',\n    viewClient: 'View Client',\n    editClient: 'Edit Client',\n  },\n  tableHeaders: ['CLIENT ID', 'FULL NAME', 'EMAIL', 'STATUS'],\n  statuses: {\n    active: defaultEntities.status.active,",
       "corpus": "code",
-      "contentHash": "2d3503f14fa40f24"
+      "contentHash": "032916746a74924d"
     },
     {
       "id": "test-data/clientData.ts#timestamp",
@@ -23477,6 +24258,76 @@
       "code": "export const postCreateViewModeData = {\n  temp: {\n    urls: {\n      list: addTempData.urls.tempList,\n      create: addTempData.urls.addTemp,\n      detailPattern: (id: number | string) => new RegExp(`/temp/${id}$`),\n      listPattern: /\\/temp\\/?$/,\n    },\n    headings: {\n      create: addTempData.headings.addTemp,\n      view: 'View Temp',\n      edit: 'Edit Temp',\n    },\n    messages: {\n      create",
       "corpus": "code",
       "contentHash": "922ebe275b74829c"
+    },
+    {
+      "id": "test-data/rateGroupPublishingData.ts#RateCellSet",
+      "file": "test-data/rateGroupPublishingData.ts",
+      "kind": "data",
+      "parent": "interface",
+      "name": "RateCellSet",
+      "startLine": 1,
+      "endLine": 10,
+      "properties": [
+        "regPayWeekDayShift1",
+        "regBillWeekDayShift1",
+        "regPayWeekDayShift3",
+        "regBillWeekDayShift3",
+        "regPayWeekEndShift1",
+        "regBillWeekEndShift1",
+        "regPayWeekEndShift3",
+        "regBillWeekEndShift3"
+      ],
+      "signature": "interface RateCellSet { regPayWeekDayShift1, regBillWeekDayShift1, regPayWeekDayShift3, regBillWeekDayShift3, regPayWeekEndShift1, regBillWeekEndShift1, regPayWeekEndShift3, regBillWeekEndShift3 }",
+      "code": "export interface RateCellSet {\n  regPayWeekDayShift1: string;\n  regBillWeekDayShift1: string;\n  regPayWeekDayShift3: string;\n  regBillWeekDayShift3: string;\n  regPayWeekEndShift1: string;\n  regBillWeekEndShift1: string;\n  regPayWeekEndShift3: string;\n  regBillWeekEndShift3: string;\n}",
+      "corpus": "code",
+      "contentHash": "81891aff7d78358f"
+    },
+    {
+      "id": "test-data/rateGroupPublishingData.ts#WeekendPeriodConfig",
+      "file": "test-data/rateGroupPublishingData.ts",
+      "kind": "data",
+      "parent": "interface",
+      "name": "WeekendPeriodConfig",
+      "startLine": 12,
+      "endLine": 17,
+      "properties": [
+        "weekendStartDay",
+        "weekendStartShift",
+        "weekendEndDay",
+        "weekendEndShift"
+      ],
+      "signature": "interface WeekendPeriodConfig { weekendStartDay, weekendStartShift, weekendEndDay, weekendEndShift }",
+      "code": "export interface WeekendPeriodConfig {\n  weekendStartDay: 'Friday' | 'Saturday' | 'Sunday';\n  weekendStartShift: '1' | '2' | '3';\n  weekendEndDay: 'Friday' | 'Saturday' | 'Sunday';\n  weekendEndShift: '1' | '2' | '3';\n}",
+      "corpus": "code",
+      "contentHash": "ba72bff93da06a73"
+    },
+    {
+      "id": "test-data/rateGroupPublishingData.ts#rateGroupPublishingData",
+      "file": "test-data/rateGroupPublishingData.ts",
+      "kind": "data",
+      "parent": "const",
+      "name": "rateGroupPublishingData",
+      "startLine": 19,
+      "endLine": 115,
+      "properties": [],
+      "signature": "const rateGroupPublishingData ()",
+      "code": "export const rateGroupPublishingData = {\n  routes: {\n    rateGroupsList: '/accounting/rate-groups',\n    rateGroupsNew: '/accounting/rate-groups/new',\n    timecards: '/accounting/timecards',\n  },\n  labels: {\n    publishButton: 'Publish this rate card',\n    notPublishedBadge: 'Not Published',\n    unpublishedChangesBadge: 'Unpublished changes',\n    draftOnlyNotice:\n      'Draft only — saving updates ",
+      "corpus": "code",
+      "contentHash": "c53bd21d4dfe7f5a"
+    },
+    {
+      "id": "test-data/rateGroupPublishingData.ts#suffix",
+      "file": "test-data/rateGroupPublishingData.ts",
+      "kind": "data",
+      "parent": "const",
+      "name": "suffix",
+      "startLine": 112,
+      "endLine": 112,
+      "properties": [],
+      "signature": "const suffix ()",
+      "code": "const suffix = `${Date.now()}_${Math.floor(Math.random() * 10000)}`;",
+      "corpus": "code",
+      "contentHash": "8fbd559ae14014a2"
     },
     {
       "id": "test-data/reportsNavData.ts#reportsNavData",
