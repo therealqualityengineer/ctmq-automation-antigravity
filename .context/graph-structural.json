@@ -2,20 +2,30 @@
   "metadata": {
     "version": "1.0.0",
     "partition": "structural",
-    "generatedAt": "2026-12-29T02:10:42.764Z",
-    "totalNodes": 215,
-    "totalEdges": 469,
+    "generatedAt": "2026-12-29T02:58:20.966Z",
+    "totalNodes": 224,
+    "totalEdges": 489,
     "nodeCountsByType": {
-      "page_object": 22,
-      "route": 31,
+      "page_object": 23,
+      "route": 34,
       "util": 11,
-      "test_data": 34,
-      "fixture": 42,
-      "spec": 46,
-      "gotcha": 29
+      "test_data": 35,
+      "fixture": 44,
+      "spec": 47,
+      "gotcha": 30
     }
   },
   "nodes": {
+    "page:pages/AccountingPage.ts": {
+      "id": "page:pages/AccountingPage.ts",
+      "type": "page_object",
+      "name": "AccountingPage",
+      "file": "pages/AccountingPage.ts",
+      "module": "general",
+      "chunkId": "pages/AccountingPage.ts#AccountingPage",
+      "startLine": 4,
+      "endLine": 115
+    },
     "page:pages/AddTempPage.ts": {
       "id": "page:pages/AddTempPage.ts",
       "type": "page_object",
@@ -134,7 +144,7 @@
       "module": "navigation",
       "chunkId": "pages/NavigationPage.ts#NavigationPage",
       "startLine": 4,
-      "endLine": 142
+      "endLine": 152
     },
     "page:pages/OrderTypesPage.ts": {
       "id": "page:pages/OrderTypesPage.ts",
@@ -235,6 +245,24 @@
       "chunkId": "pages/UserManagerPage.ts#UserManagerPage",
       "startLine": 4,
       "endLine": 125
+    },
+    "route:/accounting": {
+      "id": "route:/accounting",
+      "type": "route",
+      "name": "/accounting",
+      "module": "general"
+    },
+    "route:/accounting/invoicing": {
+      "id": "route:/accounting/invoicing",
+      "type": "route",
+      "name": "/accounting/invoicing",
+      "module": "general"
+    },
+    "route:/accounting/timecards": {
+      "id": "route:/accounting/timecards",
+      "type": "route",
+      "name": "/accounting/timecards",
+      "module": "general"
     },
     "route:/api/temps": {
       "id": "route:/api/temps",
@@ -458,6 +486,14 @@
       "file": "test-data/userDetailData.ts",
       "module": "users",
       "chunkId": "test-data/userDetailData.ts#uniqueId"
+    },
+    "data:test-data/accountingNavData.ts": {
+      "id": "data:test-data/accountingNavData.ts",
+      "type": "test_data",
+      "name": "accountingNavData",
+      "file": "test-data/accountingNavData.ts",
+      "module": "navigation",
+      "chunkId": "test-data/accountingNavData.ts#accountingNavData"
     },
     "data:test-data/addUserData.ts": {
       "id": "data:test-data/addUserData.ts",
@@ -753,8 +789,8 @@
       "name": "ensureAuthenticated",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#ensureAuthenticated",
-      "startLine": 41,
-      "endLine": 106
+      "startLine": 42,
+      "endLine": 107
     },
     "fixture:TestFixtures": {
       "id": "fixture:TestFixtures",
@@ -762,8 +798,8 @@
       "name": "TestFixtures",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#TestFixtures",
-      "startLine": 108,
-      "endLine": 149
+      "startLine": 109,
+      "endLine": 152
     },
     "fixture:loginPage": {
       "id": "fixture:loginPage",
@@ -771,8 +807,8 @@
       "name": "loginPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.loginPage",
-      "startLine": 152,
-      "endLine": 155
+      "startLine": 155,
+      "endLine": 158
     },
     "fixture:userManagerPage": {
       "id": "fixture:userManagerPage",
@@ -780,8 +816,8 @@
       "name": "userManagerPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.userManagerPage",
-      "startLine": 156,
-      "endLine": 159
+      "startLine": 159,
+      "endLine": 162
     },
     "fixture:addUserPage": {
       "id": "fixture:addUserPage",
@@ -789,8 +825,8 @@
       "name": "addUserPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.addUserPage",
-      "startLine": 160,
-      "endLine": 163
+      "startLine": 163,
+      "endLine": 166
     },
     "fixture:authenticatedUserManagerPage": {
       "id": "fixture:authenticatedUserManagerPage",
@@ -798,8 +834,8 @@
       "name": "authenticatedUserManagerPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedUserManagerPage",
-      "startLine": 164,
-      "endLine": 170
+      "startLine": 167,
+      "endLine": 173
     },
     "fixture:authenticatedAddUserPage": {
       "id": "fixture:authenticatedAddUserPage",
@@ -807,8 +843,8 @@
       "name": "authenticatedAddUserPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedAddUserPage",
-      "startLine": 171,
-      "endLine": 177
+      "startLine": 174,
+      "endLine": 180
     },
     "fixture:navigationPage": {
       "id": "fixture:navigationPage",
@@ -816,8 +852,8 @@
       "name": "navigationPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.navigationPage",
-      "startLine": 178,
-      "endLine": 181
+      "startLine": 181,
+      "endLine": 184
     },
     "fixture:authenticatedNavigationPage": {
       "id": "fixture:authenticatedNavigationPage",
@@ -825,8 +861,8 @@
       "name": "authenticatedNavigationPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedNavigationPage",
-      "startLine": 182,
-      "endLine": 187
+      "startLine": 185,
+      "endLine": 190
     },
     "fixture:tempPage": {
       "id": "fixture:tempPage",
@@ -834,8 +870,8 @@
       "name": "tempPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.tempPage",
-      "startLine": 188,
-      "endLine": 191
+      "startLine": 191,
+      "endLine": 194
     },
     "fixture:authenticatedTempPage": {
       "id": "fixture:authenticatedTempPage",
@@ -843,8 +879,8 @@
       "name": "authenticatedTempPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedTempPage",
-      "startLine": 192,
-      "endLine": 198
+      "startLine": 195,
+      "endLine": 201
     },
     "fixture:addTempPage": {
       "id": "fixture:addTempPage",
@@ -852,8 +888,8 @@
       "name": "addTempPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.addTempPage",
-      "startLine": 199,
-      "endLine": 202
+      "startLine": 202,
+      "endLine": 205
     },
     "fixture:authenticatedAddTempPage": {
       "id": "fixture:authenticatedAddTempPage",
@@ -861,8 +897,8 @@
       "name": "authenticatedAddTempPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedAddTempPage",
-      "startLine": 203,
-      "endLine": 214
+      "startLine": 206,
+      "endLine": 217
     },
     "fixture:tempDetailPage": {
       "id": "fixture:tempDetailPage",
@@ -870,8 +906,8 @@
       "name": "tempDetailPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.tempDetailPage",
-      "startLine": 215,
-      "endLine": 218
+      "startLine": 218,
+      "endLine": 221
     },
     "fixture:authenticatedTempDetailPage": {
       "id": "fixture:authenticatedTempDetailPage",
@@ -879,8 +915,8 @@
       "name": "authenticatedTempDetailPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedTempDetailPage",
-      "startLine": 219,
-      "endLine": 223
+      "startLine": 222,
+      "endLine": 226
     },
     "fixture:clientPage": {
       "id": "fixture:clientPage",
@@ -888,8 +924,8 @@
       "name": "clientPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.clientPage",
-      "startLine": 224,
-      "endLine": 227
+      "startLine": 227,
+      "endLine": 230
     },
     "fixture:authenticatedClientPage": {
       "id": "fixture:authenticatedClientPage",
@@ -897,8 +933,8 @@
       "name": "authenticatedClientPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedClientPage",
-      "startLine": 228,
-      "endLine": 234
+      "startLine": 231,
+      "endLine": 237
     },
     "fixture:clientDetailPage": {
       "id": "fixture:clientDetailPage",
@@ -906,8 +942,8 @@
       "name": "clientDetailPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.clientDetailPage",
-      "startLine": 235,
-      "endLine": 238
+      "startLine": 238,
+      "endLine": 241
     },
     "fixture:authenticatedClientDetailPage": {
       "id": "fixture:authenticatedClientDetailPage",
@@ -915,8 +951,8 @@
       "name": "authenticatedClientDetailPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedClientDetailPage",
-      "startLine": 239,
-      "endLine": 243
+      "startLine": 242,
+      "endLine": 246
     },
     "fixture:layoutPage": {
       "id": "fixture:layoutPage",
@@ -924,8 +960,8 @@
       "name": "layoutPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.layoutPage",
-      "startLine": 244,
-      "endLine": 247
+      "startLine": 247,
+      "endLine": 250
     },
     "fixture:authenticatedLayoutPage": {
       "id": "fixture:authenticatedLayoutPage",
@@ -933,8 +969,8 @@
       "name": "authenticatedLayoutPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedLayoutPage",
-      "startLine": 248,
-      "endLine": 253
+      "startLine": 251,
+      "endLine": 256
     },
     "fixture:adminPage": {
       "id": "fixture:adminPage",
@@ -942,8 +978,8 @@
       "name": "adminPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.adminPage",
-      "startLine": 254,
-      "endLine": 257
+      "startLine": 257,
+      "endLine": 260
     },
     "fixture:authenticatedAdminPage": {
       "id": "fixture:authenticatedAdminPage",
@@ -951,8 +987,8 @@
       "name": "authenticatedAdminPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedAdminPage",
-      "startLine": 258,
-      "endLine": 264
+      "startLine": 261,
+      "endLine": 267
     },
     "fixture:specialtiesPage": {
       "id": "fixture:specialtiesPage",
@@ -960,8 +996,8 @@
       "name": "specialtiesPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.specialtiesPage",
-      "startLine": 265,
-      "endLine": 268
+      "startLine": 268,
+      "endLine": 271
     },
     "fixture:authenticatedSpecialtiesPage": {
       "id": "fixture:authenticatedSpecialtiesPage",
@@ -969,8 +1005,8 @@
       "name": "authenticatedSpecialtiesPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedSpecialtiesPage",
-      "startLine": 269,
-      "endLine": 275
+      "startLine": 272,
+      "endLine": 278
     },
     "fixture:certificationsPage": {
       "id": "fixture:certificationsPage",
@@ -978,8 +1014,8 @@
       "name": "certificationsPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.certificationsPage",
-      "startLine": 276,
-      "endLine": 279
+      "startLine": 279,
+      "endLine": 282
     },
     "fixture:authenticatedCertificationsPage": {
       "id": "fixture:authenticatedCertificationsPage",
@@ -987,8 +1023,8 @@
       "name": "authenticatedCertificationsPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedCertificationsPage",
-      "startLine": 280,
-      "endLine": 286
+      "startLine": 283,
+      "endLine": 289
     },
     "fixture:shiftsPage": {
       "id": "fixture:shiftsPage",
@@ -996,8 +1032,8 @@
       "name": "shiftsPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.shiftsPage",
-      "startLine": 287,
-      "endLine": 290
+      "startLine": 290,
+      "endLine": 293
     },
     "fixture:authenticatedShiftsPage": {
       "id": "fixture:authenticatedShiftsPage",
@@ -1005,8 +1041,8 @@
       "name": "authenticatedShiftsPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedShiftsPage",
-      "startLine": 291,
-      "endLine": 297
+      "startLine": 294,
+      "endLine": 300
     },
     "fixture:orderTypesPage": {
       "id": "fixture:orderTypesPage",
@@ -1014,8 +1050,8 @@
       "name": "orderTypesPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.orderTypesPage",
-      "startLine": 298,
-      "endLine": 301
+      "startLine": 301,
+      "endLine": 304
     },
     "fixture:authenticatedOrderTypesPage": {
       "id": "fixture:authenticatedOrderTypesPage",
@@ -1023,8 +1059,8 @@
       "name": "authenticatedOrderTypesPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedOrderTypesPage",
-      "startLine": 302,
-      "endLine": 308
+      "startLine": 305,
+      "endLine": 311
     },
     "fixture:statusOptionsPage": {
       "id": "fixture:statusOptionsPage",
@@ -1032,8 +1068,8 @@
       "name": "statusOptionsPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.statusOptionsPage",
-      "startLine": 309,
-      "endLine": 312
+      "startLine": 312,
+      "endLine": 315
     },
     "fixture:authenticatedStatusOptionsPage": {
       "id": "fixture:authenticatedStatusOptionsPage",
@@ -1041,8 +1077,8 @@
       "name": "authenticatedStatusOptionsPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedStatusOptionsPage",
-      "startLine": 313,
-      "endLine": 319
+      "startLine": 316,
+      "endLine": 322
     },
     "fixture:userDetailPage": {
       "id": "fixture:userDetailPage",
@@ -1050,8 +1086,8 @@
       "name": "userDetailPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.userDetailPage",
-      "startLine": 320,
-      "endLine": 323
+      "startLine": 323,
+      "endLine": 326
     },
     "fixture:authenticatedUserDetailPage": {
       "id": "fixture:authenticatedUserDetailPage",
@@ -1059,8 +1095,8 @@
       "name": "authenticatedUserDetailPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedUserDetailPage",
-      "startLine": 324,
-      "endLine": 328
+      "startLine": 327,
+      "endLine": 331
     },
     "fixture:ordersPage": {
       "id": "fixture:ordersPage",
@@ -1068,8 +1104,8 @@
       "name": "ordersPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.ordersPage",
-      "startLine": 329,
-      "endLine": 332
+      "startLine": 332,
+      "endLine": 335
     },
     "fixture:authenticatedOrdersPage": {
       "id": "fixture:authenticatedOrdersPage",
@@ -1077,8 +1113,8 @@
       "name": "authenticatedOrdersPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedOrdersPage",
-      "startLine": 333,
-      "endLine": 339
+      "startLine": 336,
+      "endLine": 342
     },
     "fixture:authenticatedLongTermPage": {
       "id": "fixture:authenticatedLongTermPage",
@@ -1086,8 +1122,8 @@
       "name": "authenticatedLongTermPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedLongTermPage",
-      "startLine": 340,
-      "endLine": 346
+      "startLine": 343,
+      "endLine": 349
     },
     "fixture:reportsPage": {
       "id": "fixture:reportsPage",
@@ -1095,8 +1131,8 @@
       "name": "reportsPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.reportsPage",
-      "startLine": 347,
-      "endLine": 350
+      "startLine": 350,
+      "endLine": 353
     },
     "fixture:authenticatedReportsPage": {
       "id": "fixture:authenticatedReportsPage",
@@ -1104,8 +1140,26 @@
       "name": "authenticatedReportsPage",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedReportsPage",
-      "startLine": 351,
-      "endLine": 357
+      "startLine": 354,
+      "endLine": 360
+    },
+    "fixture:accountingPage": {
+      "id": "fixture:accountingPage",
+      "type": "fixture",
+      "name": "accountingPage",
+      "file": "fixtures/customFixtures.ts",
+      "chunkId": "fixtures/customFixtures.ts#fixture.accountingPage",
+      "startLine": 361,
+      "endLine": 364
+    },
+    "fixture:authenticatedAccountingPage": {
+      "id": "fixture:authenticatedAccountingPage",
+      "type": "fixture",
+      "name": "authenticatedAccountingPage",
+      "file": "fixtures/customFixtures.ts",
+      "chunkId": "fixtures/customFixtures.ts#fixture.authenticatedAccountingPage",
+      "startLine": 365,
+      "endLine": 371
     },
     "fixture:cleanup": {
       "id": "fixture:cleanup",
@@ -1113,8 +1167,8 @@
       "name": "cleanup",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.cleanup",
-      "startLine": 358,
-      "endLine": 365
+      "startLine": 372,
+      "endLine": 379
     },
     "fixture:apiSeeder": {
       "id": "fixture:apiSeeder",
@@ -1122,8 +1176,25 @@
       "name": "apiSeeder",
       "file": "fixtures/customFixtures.ts",
       "chunkId": "fixtures/customFixtures.ts#fixture.apiSeeder",
-      "startLine": 366,
-      "endLine": 369
+      "startLine": 380,
+      "endLine": 383
+    },
+    "spec:tests/accounting/accountingNavigation.spec.ts": {
+      "id": "spec:tests/accounting/accountingNavigation.spec.ts",
+      "type": "spec",
+      "name": "accountingNavigation.spec.ts",
+      "file": "tests/accounting/accountingNavigation.spec.ts",
+      "module": "navigation",
+      "testCount": 4,
+      "describes": [
+        "CTMQ-130 - Accounting Primary Tab, Submenu & Landing Page Cards"
+      ],
+      "chunkIds": [
+        "tests/accounting/accountingNavigation.spec.ts#TC-01___TC-02_-_Accounting_primary_tab_placement__",
+        "tests/accounting/accountingNavigation.spec.ts#TC-03_-_Timecard_and_Invoicing_navigation_via_land",
+        "tests/accounting/accountingNavigation.spec.ts#TC-04_-_Direct_URL_navigation__full_page_reload__b",
+        "tests/accounting/accountingNavigation.spec.ts#TC-05_-_Unauthenticated_direct_access_to_all__acco"
+      ]
     },
     "spec:tests/admin/adminGeneralSettings.spec.ts": {
       "id": "spec:tests/admin/adminGeneralSettings.spec.ts",
@@ -2512,19 +2583,35 @@
       "startLine": 345,
       "endLine": 357
     },
-    "gotcha:context_docs/app_gotchas.md#29_how_to_add_new_learnings_here": {
-      "id": "gotcha:context_docs/app_gotchas.md#29_how_to_add_new_learnings_here",
+    "gotcha:context_docs/app_gotchas.md#29_accounting_subnav_wrapper_parity_react_router_navlink_com": {
+      "id": "gotcha:context_docs/app_gotchas.md#29_accounting_subnav_wrapper_parity_react_router_navlink_com",
       "type": "gotcha",
-      "name": "29. How to Add New Learnings Here",
+      "name": "29. Accounting SubNav Wrapper Parity, React Router NavLink Commit Race & Staging Evolution (`CTMQ-130`)",
       "file": "context_docs/app_gotchas.md",
-      "module": "general",
-      "chunkId": "context_docs/app_gotchas.md#29_how_to_add_new_learnings_here",
+      "module": "users",
+      "chunkId": "context_docs/app_gotchas.md#29_accounting_subnav_wrapper_parity_react_router_navlink_com",
       "evidenceTier": "Active",
       "startLine": 358,
-      "endLine": 363
+      "endLine": 370
+    },
+    "gotcha:context_docs/app_gotchas.md#30_how_to_add_new_learnings_here": {
+      "id": "gotcha:context_docs/app_gotchas.md#30_how_to_add_new_learnings_here",
+      "type": "gotcha",
+      "name": "30. How to Add New Learnings Here",
+      "file": "context_docs/app_gotchas.md",
+      "module": "general",
+      "chunkId": "context_docs/app_gotchas.md#30_how_to_add_new_learnings_here",
+      "evidenceTier": "Active",
+      "startLine": 371,
+      "endLine": 376
     }
   },
   "edges": [
+    {
+      "from": "fixture:accountingPage",
+      "relation": "instantiates",
+      "to": "page:pages/AccountingPage.ts"
+    },
     {
       "from": "fixture:addTempPage",
       "relation": "instantiates",
@@ -2539,6 +2626,11 @@
       "from": "fixture:adminPage",
       "relation": "instantiates",
       "to": "page:pages/AdminPage.ts"
+    },
+    {
+      "from": "fixture:authenticatedAccountingPage",
+      "relation": "instantiates",
+      "to": "page:pages/AccountingPage.ts"
     },
     {
       "from": "fixture:authenticatedAddTempPage",
@@ -2718,6 +2810,11 @@
     {
       "from": "fixture:TestFixtures",
       "relation": "instantiates",
+      "to": "page:pages/AccountingPage.ts"
+    },
+    {
+      "from": "fixture:TestFixtures",
+      "relation": "instantiates",
       "to": "page:pages/AddTempPage.ts"
     },
     {
@@ -2826,6 +2923,36 @@
       "to": "page:pages/UserManagerPage.ts"
     },
     {
+      "from": "page:pages/AccountingPage.ts",
+      "relation": "extends",
+      "to": "page:pages/BasePage.ts"
+    },
+    {
+      "from": "page:pages/AccountingPage.ts",
+      "relation": "has_gotcha",
+      "to": "gotcha:context_docs/app_gotchas.md#29_accounting_subnav_wrapper_parity_react_router_navlink_com"
+    },
+    {
+      "from": "page:pages/AccountingPage.ts",
+      "relation": "imports_page",
+      "to": "page:pages/BasePage.ts"
+    },
+    {
+      "from": "page:pages/AccountingPage.ts",
+      "relation": "navigates_route",
+      "to": "route:/accounting"
+    },
+    {
+      "from": "page:pages/AccountingPage.ts",
+      "relation": "navigates_route",
+      "to": "route:/accounting/invoicing"
+    },
+    {
+      "from": "page:pages/AccountingPage.ts",
+      "relation": "navigates_route",
+      "to": "route:/accounting/timecards"
+    },
+    {
       "from": "page:pages/AddTempPage.ts",
       "relation": "extends",
       "to": "page:pages/BaseTempFormPage.ts"
@@ -2924,6 +3051,11 @@
       "from": "page:pages/AdminPage.ts",
       "relation": "has_gotcha",
       "to": "gotcha:context_docs/app_gotchas.md#28_linked_shift_orders_ctmq_110_api_admin_order_types_api_ad"
+    },
+    {
+      "from": "page:pages/AdminPage.ts",
+      "relation": "has_gotcha",
+      "to": "gotcha:context_docs/app_gotchas.md#29_accounting_subnav_wrapper_parity_react_router_navlink_com"
     },
     {
       "from": "page:pages/AdminPage.ts",
@@ -3188,6 +3320,11 @@
     {
       "from": "page:pages/LoginPage.ts",
       "relation": "has_gotcha",
+      "to": "gotcha:context_docs/app_gotchas.md#29_accounting_subnav_wrapper_parity_react_router_navlink_com"
+    },
+    {
+      "from": "page:pages/LoginPage.ts",
+      "relation": "has_gotcha",
       "to": "gotcha:context_docs/app_gotchas.md#4_delete_confirmations_cascade_warnings"
     },
     {
@@ -3224,6 +3361,11 @@
       "from": "page:pages/NavigationPage.ts",
       "relation": "imports_page",
       "to": "page:pages/BasePage.ts"
+    },
+    {
+      "from": "page:pages/NavigationPage.ts",
+      "relation": "navigates_route",
+      "to": "route:/accounting"
     },
     {
       "from": "page:pages/NavigationPage.ts",
@@ -3598,6 +3740,11 @@
     {
       "from": "page:pages/UserDetailPage.ts",
       "relation": "has_gotcha",
+      "to": "gotcha:context_docs/app_gotchas.md#29_accounting_subnav_wrapper_parity_react_router_navlink_com"
+    },
+    {
+      "from": "page:pages/UserDetailPage.ts",
+      "relation": "has_gotcha",
       "to": "gotcha:context_docs/app_gotchas.md#4_delete_confirmations_cascade_warnings"
     },
     {
@@ -3629,6 +3776,11 @@
       "from": "page:pages/UserManagerPage.ts",
       "relation": "has_gotcha",
       "to": "gotcha:context_docs/app_gotchas.md#19_user_manager_async_loading_row_race_condition_ctmq_5_tc_0"
+    },
+    {
+      "from": "page:pages/UserManagerPage.ts",
+      "relation": "has_gotcha",
+      "to": "gotcha:context_docs/app_gotchas.md#29_accounting_subnav_wrapper_parity_react_router_navlink_com"
     },
     {
       "from": "page:pages/UserManagerPage.ts",
@@ -3674,6 +3826,36 @@
       "from": "route:/api/clients",
       "relation": "has_gotcha",
       "to": "gotcha:context_docs/app_gotchas.md#7_dynamic_status_options_temp_client_status_length_constrain"
+    },
+    {
+      "from": "spec:tests/accounting/accountingNavigation.spec.ts",
+      "relation": "imports_data",
+      "to": "data:test-data/accountingNavData.ts"
+    },
+    {
+      "from": "spec:tests/accounting/accountingNavigation.spec.ts",
+      "relation": "uses_fixture",
+      "to": "fixture:accountingPage"
+    },
+    {
+      "from": "spec:tests/accounting/accountingNavigation.spec.ts",
+      "relation": "uses_fixture",
+      "to": "fixture:adminPage"
+    },
+    {
+      "from": "spec:tests/accounting/accountingNavigation.spec.ts",
+      "relation": "uses_fixture",
+      "to": "fixture:authenticatedAccountingPage"
+    },
+    {
+      "from": "spec:tests/accounting/accountingNavigation.spec.ts",
+      "relation": "uses_fixture",
+      "to": "fixture:authenticatedNavigationPage"
+    },
+    {
+      "from": "spec:tests/accounting/accountingNavigation.spec.ts",
+      "relation": "uses_fixture",
+      "to": "fixture:navigationPage"
     },
     {
       "from": "spec:tests/admin/adminGeneralSettings.spec.ts",
@@ -4872,6 +5054,12 @@
     }
   ],
   "adjacency": {
+    "fixture:accountingPage": [
+      {
+        "relation": "instantiates",
+        "to": "page:pages/AccountingPage.ts"
+      }
+    ],
     "fixture:addTempPage": [
       {
         "relation": "instantiates",
@@ -4888,6 +5076,12 @@
       {
         "relation": "instantiates",
         "to": "page:pages/AdminPage.ts"
+      }
+    ],
+    "fixture:authenticatedAccountingPage": [
+      {
+        "relation": "instantiates",
+        "to": "page:pages/AccountingPage.ts"
       }
     ],
     "fixture:authenticatedAddTempPage": [
@@ -5103,6 +5297,10 @@
     "fixture:TestFixtures": [
       {
         "relation": "instantiates",
+        "to": "page:pages/AccountingPage.ts"
+      },
+      {
+        "relation": "instantiates",
         "to": "page:pages/AddTempPage.ts"
       },
       {
@@ -5194,6 +5392,32 @@
         "to": "page:pages/UserManagerPage.ts"
       }
     ],
+    "page:pages/AccountingPage.ts": [
+      {
+        "relation": "extends",
+        "to": "page:pages/BasePage.ts"
+      },
+      {
+        "relation": "has_gotcha",
+        "to": "gotcha:context_docs/app_gotchas.md#29_accounting_subnav_wrapper_parity_react_router_navlink_com"
+      },
+      {
+        "relation": "imports_page",
+        "to": "page:pages/BasePage.ts"
+      },
+      {
+        "relation": "navigates_route",
+        "to": "route:/accounting"
+      },
+      {
+        "relation": "navigates_route",
+        "to": "route:/accounting/invoicing"
+      },
+      {
+        "relation": "navigates_route",
+        "to": "route:/accounting/timecards"
+      }
+    ],
     "page:pages/AddTempPage.ts": [
       {
         "relation": "extends",
@@ -5278,6 +5502,10 @@
       {
         "relation": "has_gotcha",
         "to": "gotcha:context_docs/app_gotchas.md#28_linked_shift_orders_ctmq_110_api_admin_order_types_api_ad"
+      },
+      {
+        "relation": "has_gotcha",
+        "to": "gotcha:context_docs/app_gotchas.md#29_accounting_subnav_wrapper_parity_react_router_navlink_com"
       },
       {
         "relation": "has_gotcha",
@@ -5505,6 +5733,10 @@
       },
       {
         "relation": "has_gotcha",
+        "to": "gotcha:context_docs/app_gotchas.md#29_accounting_subnav_wrapper_parity_react_router_navlink_com"
+      },
+      {
+        "relation": "has_gotcha",
         "to": "gotcha:context_docs/app_gotchas.md#4_delete_confirmations_cascade_warnings"
       },
       {
@@ -5536,6 +5768,10 @@
       {
         "relation": "imports_page",
         "to": "page:pages/BasePage.ts"
+      },
+      {
+        "relation": "navigates_route",
+        "to": "route:/accounting"
       },
       {
         "relation": "navigates_route",
@@ -5853,6 +6089,10 @@
       },
       {
         "relation": "has_gotcha",
+        "to": "gotcha:context_docs/app_gotchas.md#29_accounting_subnav_wrapper_parity_react_router_navlink_com"
+      },
+      {
+        "relation": "has_gotcha",
         "to": "gotcha:context_docs/app_gotchas.md#4_delete_confirmations_cascade_warnings"
       },
       {
@@ -5880,6 +6120,10 @@
       {
         "relation": "has_gotcha",
         "to": "gotcha:context_docs/app_gotchas.md#19_user_manager_async_loading_row_race_condition_ctmq_5_tc_0"
+      },
+      {
+        "relation": "has_gotcha",
+        "to": "gotcha:context_docs/app_gotchas.md#29_accounting_subnav_wrapper_parity_react_router_navlink_com"
       },
       {
         "relation": "has_gotcha",
@@ -5926,6 +6170,32 @@
       {
         "relation": "has_gotcha",
         "to": "gotcha:context_docs/app_gotchas.md#7_dynamic_status_options_temp_client_status_length_constrain"
+      }
+    ],
+    "spec:tests/accounting/accountingNavigation.spec.ts": [
+      {
+        "relation": "imports_data",
+        "to": "data:test-data/accountingNavData.ts"
+      },
+      {
+        "relation": "uses_fixture",
+        "to": "fixture:accountingPage"
+      },
+      {
+        "relation": "uses_fixture",
+        "to": "fixture:adminPage"
+      },
+      {
+        "relation": "uses_fixture",
+        "to": "fixture:authenticatedAccountingPage"
+      },
+      {
+        "relation": "uses_fixture",
+        "to": "fixture:authenticatedNavigationPage"
+      },
+      {
+        "relation": "uses_fixture",
+        "to": "fixture:navigationPage"
       }
     ],
     "spec:tests/admin/adminGeneralSettings.spec.ts": [
@@ -6978,6 +7248,20 @@
     ]
   },
   "reverseAdjacency": {
+    "page:pages/AccountingPage.ts": [
+      {
+        "relation": "instantiates",
+        "from": "fixture:accountingPage"
+      },
+      {
+        "relation": "instantiates",
+        "from": "fixture:authenticatedAccountingPage"
+      },
+      {
+        "relation": "instantiates",
+        "from": "fixture:TestFixtures"
+      }
+    ],
     "page:pages/AddTempPage.ts": [
       {
         "relation": "instantiates",
@@ -7262,6 +7546,172 @@
         "from": "fixture:TestFixtures"
       }
     ],
+    "page:pages/BasePage.ts": [
+      {
+        "relation": "extends",
+        "from": "page:pages/AccountingPage.ts"
+      },
+      {
+        "relation": "imports_page",
+        "from": "page:pages/AccountingPage.ts"
+      },
+      {
+        "relation": "extends",
+        "from": "page:pages/AddUserPage.ts"
+      },
+      {
+        "relation": "imports_page",
+        "from": "page:pages/AddUserPage.ts"
+      },
+      {
+        "relation": "extends",
+        "from": "page:pages/AdminPage.ts"
+      },
+      {
+        "relation": "imports_page",
+        "from": "page:pages/AdminPage.ts"
+      },
+      {
+        "relation": "extends",
+        "from": "page:pages/BaseAdminLookupPage.ts"
+      },
+      {
+        "relation": "imports_page",
+        "from": "page:pages/BaseAdminLookupPage.ts"
+      },
+      {
+        "relation": "extends",
+        "from": "page:pages/BaseTempFormPage.ts"
+      },
+      {
+        "relation": "imports_page",
+        "from": "page:pages/BaseTempFormPage.ts"
+      },
+      {
+        "relation": "extends",
+        "from": "page:pages/ClientDetailPage.ts"
+      },
+      {
+        "relation": "imports_page",
+        "from": "page:pages/ClientDetailPage.ts"
+      },
+      {
+        "relation": "extends",
+        "from": "page:pages/ClientPage.ts"
+      },
+      {
+        "relation": "imports_page",
+        "from": "page:pages/ClientPage.ts"
+      },
+      {
+        "relation": "extends",
+        "from": "page:pages/LayoutPage.ts"
+      },
+      {
+        "relation": "imports_page",
+        "from": "page:pages/LayoutPage.ts"
+      },
+      {
+        "relation": "extends",
+        "from": "page:pages/LoginPage.ts"
+      },
+      {
+        "relation": "imports_page",
+        "from": "page:pages/LoginPage.ts"
+      },
+      {
+        "relation": "extends",
+        "from": "page:pages/NavigationPage.ts"
+      },
+      {
+        "relation": "imports_page",
+        "from": "page:pages/NavigationPage.ts"
+      },
+      {
+        "relation": "extends",
+        "from": "page:pages/OrdersPage.ts"
+      },
+      {
+        "relation": "imports_page",
+        "from": "page:pages/OrdersPage.ts"
+      },
+      {
+        "relation": "extends",
+        "from": "page:pages/ReportsPage.ts"
+      },
+      {
+        "relation": "imports_page",
+        "from": "page:pages/ReportsPage.ts"
+      },
+      {
+        "relation": "extends",
+        "from": "page:pages/TempPage.ts"
+      },
+      {
+        "relation": "imports_page",
+        "from": "page:pages/TempPage.ts"
+      },
+      {
+        "relation": "extends",
+        "from": "page:pages/UserDetailPage.ts"
+      },
+      {
+        "relation": "imports_page",
+        "from": "page:pages/UserDetailPage.ts"
+      },
+      {
+        "relation": "extends",
+        "from": "page:pages/UserManagerPage.ts"
+      },
+      {
+        "relation": "imports_page",
+        "from": "page:pages/UserManagerPage.ts"
+      }
+    ],
+    "gotcha:context_docs/app_gotchas.md#29_accounting_subnav_wrapper_parity_react_router_navlink_com": [
+      {
+        "relation": "has_gotcha",
+        "from": "page:pages/AccountingPage.ts"
+      },
+      {
+        "relation": "has_gotcha",
+        "from": "page:pages/AdminPage.ts"
+      },
+      {
+        "relation": "has_gotcha",
+        "from": "page:pages/LoginPage.ts"
+      },
+      {
+        "relation": "has_gotcha",
+        "from": "page:pages/UserDetailPage.ts"
+      },
+      {
+        "relation": "has_gotcha",
+        "from": "page:pages/UserManagerPage.ts"
+      }
+    ],
+    "route:/accounting": [
+      {
+        "relation": "navigates_route",
+        "from": "page:pages/AccountingPage.ts"
+      },
+      {
+        "relation": "navigates_route",
+        "from": "page:pages/NavigationPage.ts"
+      }
+    ],
+    "route:/accounting/invoicing": [
+      {
+        "relation": "navigates_route",
+        "from": "page:pages/AccountingPage.ts"
+      }
+    ],
+    "route:/accounting/timecards": [
+      {
+        "relation": "navigates_route",
+        "from": "page:pages/AccountingPage.ts"
+      }
+    ],
     "page:pages/BaseTempFormPage.ts": [
       {
         "relation": "extends",
@@ -7310,120 +7760,6 @@
       {
         "relation": "navigates_route",
         "from": "page:pages/TempDetailPage.ts"
-      }
-    ],
-    "page:pages/BasePage.ts": [
-      {
-        "relation": "extends",
-        "from": "page:pages/AddUserPage.ts"
-      },
-      {
-        "relation": "imports_page",
-        "from": "page:pages/AddUserPage.ts"
-      },
-      {
-        "relation": "extends",
-        "from": "page:pages/AdminPage.ts"
-      },
-      {
-        "relation": "imports_page",
-        "from": "page:pages/AdminPage.ts"
-      },
-      {
-        "relation": "extends",
-        "from": "page:pages/BaseAdminLookupPage.ts"
-      },
-      {
-        "relation": "imports_page",
-        "from": "page:pages/BaseAdminLookupPage.ts"
-      },
-      {
-        "relation": "extends",
-        "from": "page:pages/BaseTempFormPage.ts"
-      },
-      {
-        "relation": "imports_page",
-        "from": "page:pages/BaseTempFormPage.ts"
-      },
-      {
-        "relation": "extends",
-        "from": "page:pages/ClientDetailPage.ts"
-      },
-      {
-        "relation": "imports_page",
-        "from": "page:pages/ClientDetailPage.ts"
-      },
-      {
-        "relation": "extends",
-        "from": "page:pages/ClientPage.ts"
-      },
-      {
-        "relation": "imports_page",
-        "from": "page:pages/ClientPage.ts"
-      },
-      {
-        "relation": "extends",
-        "from": "page:pages/LayoutPage.ts"
-      },
-      {
-        "relation": "imports_page",
-        "from": "page:pages/LayoutPage.ts"
-      },
-      {
-        "relation": "extends",
-        "from": "page:pages/LoginPage.ts"
-      },
-      {
-        "relation": "imports_page",
-        "from": "page:pages/LoginPage.ts"
-      },
-      {
-        "relation": "extends",
-        "from": "page:pages/NavigationPage.ts"
-      },
-      {
-        "relation": "imports_page",
-        "from": "page:pages/NavigationPage.ts"
-      },
-      {
-        "relation": "extends",
-        "from": "page:pages/OrdersPage.ts"
-      },
-      {
-        "relation": "imports_page",
-        "from": "page:pages/OrdersPage.ts"
-      },
-      {
-        "relation": "extends",
-        "from": "page:pages/ReportsPage.ts"
-      },
-      {
-        "relation": "imports_page",
-        "from": "page:pages/ReportsPage.ts"
-      },
-      {
-        "relation": "extends",
-        "from": "page:pages/TempPage.ts"
-      },
-      {
-        "relation": "imports_page",
-        "from": "page:pages/TempPage.ts"
-      },
-      {
-        "relation": "extends",
-        "from": "page:pages/UserDetailPage.ts"
-      },
-      {
-        "relation": "imports_page",
-        "from": "page:pages/UserDetailPage.ts"
-      },
-      {
-        "relation": "extends",
-        "from": "page:pages/UserManagerPage.ts"
-      },
-      {
-        "relation": "imports_page",
-        "from": "page:pages/UserManagerPage.ts"
       }
     ],
     "gotcha:context_docs/app_gotchas.md#17_fixture_promise_race_dangling_waits_mandatory_red_asteris": [
@@ -8246,13 +8582,23 @@
         "from": "spec:tests/users/userMandatoryFields.spec.ts"
       }
     ],
-    "data:test-data/adminGeneralSettingsData.ts": [
+    "data:test-data/accountingNavData.ts": [
       {
         "relation": "imports_data",
-        "from": "spec:tests/admin/adminGeneralSettings.spec.ts"
+        "from": "spec:tests/accounting/accountingNavigation.spec.ts"
+      }
+    ],
+    "fixture:accountingPage": [
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/accounting/accountingNavigation.spec.ts"
       }
     ],
     "fixture:adminPage": [
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/accounting/accountingNavigation.spec.ts"
+      },
       {
         "relation": "uses_fixture",
         "from": "spec:tests/admin/adminGeneralSettings.spec.ts"
@@ -8268,6 +8614,74 @@
       {
         "relation": "uses_fixture",
         "from": "spec:tests/reports/tempProfileReport.spec.ts"
+      }
+    ],
+    "fixture:authenticatedAccountingPage": [
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/accounting/accountingNavigation.spec.ts"
+      }
+    ],
+    "fixture:authenticatedNavigationPage": [
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/accounting/accountingNavigation.spec.ts"
+      },
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/clients/clientNavigation.spec.ts"
+      },
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/long-term-orders/ordersLongTermNavigation.spec.ts"
+      },
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/reports/reportsNavigation.spec.ts"
+      },
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/temps/tempNavigation.spec.ts"
+      }
+    ],
+    "fixture:navigationPage": [
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/accounting/accountingNavigation.spec.ts"
+      },
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/admin/adminNavigation.spec.ts"
+      },
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/clients/clientNavigation.spec.ts"
+      },
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/common/postCreateViewMode.spec.ts"
+      },
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/long-term-orders/ordersLongTermNavigation.spec.ts"
+      },
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/reports/reportsNavigation.spec.ts"
+      },
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/reports/tempProfileReport.spec.ts"
+      },
+      {
+        "relation": "uses_fixture",
+        "from": "spec:tests/temps/tempNavigation.spec.ts"
+      }
+    ],
+    "data:test-data/adminGeneralSettingsData.ts": [
+      {
+        "relation": "imports_data",
+        "from": "spec:tests/admin/adminGeneralSettings.spec.ts"
       }
     ],
     "fixture:authenticatedAdminPage": [
@@ -8586,36 +9000,6 @@
         "from": "spec:tests/users/userMandatoryFields.spec.ts"
       }
     ],
-    "fixture:navigationPage": [
-      {
-        "relation": "uses_fixture",
-        "from": "spec:tests/admin/adminNavigation.spec.ts"
-      },
-      {
-        "relation": "uses_fixture",
-        "from": "spec:tests/clients/clientNavigation.spec.ts"
-      },
-      {
-        "relation": "uses_fixture",
-        "from": "spec:tests/common/postCreateViewMode.spec.ts"
-      },
-      {
-        "relation": "uses_fixture",
-        "from": "spec:tests/long-term-orders/ordersLongTermNavigation.spec.ts"
-      },
-      {
-        "relation": "uses_fixture",
-        "from": "spec:tests/reports/reportsNavigation.spec.ts"
-      },
-      {
-        "relation": "uses_fixture",
-        "from": "spec:tests/reports/tempProfileReport.spec.ts"
-      },
-      {
-        "relation": "uses_fixture",
-        "from": "spec:tests/temps/tempNavigation.spec.ts"
-      }
-    ],
     "fixture:userManagerPage": [
       {
         "relation": "uses_fixture",
@@ -8886,24 +9270,6 @@
       {
         "relation": "imports_data",
         "from": "spec:tests/clients/clientNavigation.spec.ts"
-      }
-    ],
-    "fixture:authenticatedNavigationPage": [
-      {
-        "relation": "uses_fixture",
-        "from": "spec:tests/clients/clientNavigation.spec.ts"
-      },
-      {
-        "relation": "uses_fixture",
-        "from": "spec:tests/long-term-orders/ordersLongTermNavigation.spec.ts"
-      },
-      {
-        "relation": "uses_fixture",
-        "from": "spec:tests/reports/reportsNavigation.spec.ts"
-      },
-      {
-        "relation": "uses_fixture",
-        "from": "spec:tests/temps/tempNavigation.spec.ts"
       }
     ],
     "data:test-data/deleteConfirmationData.ts": [

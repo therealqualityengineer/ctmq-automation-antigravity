@@ -355,7 +355,20 @@ This living register records practical DOM quirks, timing workarounds, locator p
 
 ---
 
-## 29. How to Add New Learnings Here
+## 29. Accounting SubNav Wrapper Parity, React Router NavLink Commit Race & Staging Evolution (`CTMQ-130`)
+- **Symptom / Quirk**:
+  1. `AccountingSubNav` (`Timecard`, `Invoicing`) renders inside `<div class="border-b border-slate-200 bg-slate-100">` — the exact same wrapper class used by `AdminSubNav` (`User Manager`), without distinct `<nav aria-label>` attributes. Asserting `expect(adminPage.adminSubNav).toBeHidden()` on `/accounting*` fails because `div.bg-slate-100` matches `AccountingSubNav`.
+  2. Calling non-retrying attribute snapshots (`isSubTabActive()` / `isTabActive()`) immediately after `await expect(page).toHaveURL(...)` can race React Router's `<NavLink>` active class commit (`aria-current="page"` / `bg-blue-900 text-white`), yielding intermittent `false` right after navigation.
+  3. On shared Render staging, follow-up Accounting stories (`CTMQ-131` Timecard Manager and `CTMQ-135+` Rate/Holiday Groups) are already deployed: `/accounting` card 1 header evolved from `TIMECARDS` to `TIMECARDS AND RATES`, and `/accounting/timecards` renders `Timecard Manager` instead of the initial placeholder text while keeping `← Back to Accounting`.
+- **Solution**:
+  - Scope `AccountingPage.accountingSubNav` via `page.locator('div.bg-slate-100').filter({ has: page.locator('a[href="/accounting/timecards"]') }).first()`, and assert `AdminSubNav` isolation via `expect(adminPage.userManagerSubTab).toBeHidden()` / `toBeVisible()`.
+  - Use web-first auto-retrying assertions (`await expect(tab).toHaveAttribute('aria-current', 'page')` and `await expect(tab).toHaveClass(/bg-blue-900/)`) instead of instant `getAttribute()` snapshots after route transitions.
+  - Match the Timecards landing card header with `/^TIMECARDS/i` and verify `/accounting/timecards` heading visibility + `← Back to Accounting` rather than assuming the retired coming-soon placeholder body.
+- **Reference Probe**: [scratch/probe-ctmq130-manual.mjs](file:///Users/arunramalingam/Documents/GitHub/ctmq-automation-antigravity/scratch/probe-ctmq130-manual.mjs)
+
+---
+
+## 30. How to Add New Learnings Here
 When you complete RCA on a failed test or discover an application quirk:
 1. Provide a clear **Symptom / Quirk** description.
 2. Provide the verified **Solution / Workaround** implemented in Page Objects or fixtures.

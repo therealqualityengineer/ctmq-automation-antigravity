@@ -1,10 +1,10 @@
 {
   "metadata": {
     "project": "CTMQ",
-    "lastSyncedAt": "2026-12-27T16:27:46.822Z",
-    "highWaterUpdated": "2026-12-27T00:18:00.311+0530",
-    "source": "jira-rest-v3",
-    "issueCount": 143
+    "lastSyncedAt": "2026-12-29T02:46:34.639Z",
+    "highWaterUpdated": "2026-12-29T08:15:00+05:30",
+    "source": "import:jira-upsert-CTMQ-130.json",
+    "issueCount": 144
   },
   "issues": {
     "CTMQ-88": {
@@ -2283,24 +2283,17 @@
     },
     "CTMQ-130": {
       "key": "CTMQ-130",
-      "id": "10595",
+      "id": "CTMQ-130",
       "summary": "[Accounting] Add Accounting tab next to Reports with Timecard and Invoicing subtabs and landing page cards",
-      "description": "User storyAs a Staffing Admin, I want an \nAccounting\n tab next to \nReports\n in the primary navigation with \nTimecard\n and \nInvoicing\n subtabs and a structured Accounting landing page containing \nTIMECARDS\n (\nView/Edit Time Cards\n) and \nINVOICING\n (\nView/Print Invoices\n) cards, so that CTMQ has a clean, consistent Accounting navigation shell ready for upcoming Timecard and Invoicing workflows.ScopeIn scopePrimary Navigation (\nPrimaryNav.tsx\n):\nAdd a new \nAccounting\n tab right next to \nReports\n (between \nReports\n and \nAdmin\n), resulting in:\n\nHome\n | \nOrders\n | \nLong Term\n | \nTemp\n | \nClient\n | \nReports\n | \nAccounting\n | \nAdmin\nVisible to every authenticated \nStaffing Admin\n user.\nActive state highlighted whenever the current route is \n/accounting\n or any \n/accounting/*\n child route.\nHorizontal Accounting Submenu (\nAccountingSubNav.tsx\n in \nAppShell.tsx\n):\nMirrors \nAdminSubNav.tsx\n styling (\nborder-b border-slate-200 bg-slate-100\n, centered pill tabs, \nbg-blue-900 text-white\n when active).\nRendered conditionally by \nAppShell.tsx\n only when \nlocation.pathname.startsWith('/accounting')\n (never shown on other tabs; no left sidebar).\nContains only two subtabs for now:\nTimecard\n → \n/accounting/timecards\nInvoicing\n → \n/accounting/invoicing\nAccounting Landing Page (\n/accounting\n, \nAccountingPage.tsx\n):\nMirrors \nAdminPage.tsx\n and \nReportsPage.tsx\n category card grid (\nmax-w-7xl\n, responsive \ngrid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3\n, \nborder-slate-300 bg-white\n, \nbg-slate-200\n uppercase header bar).\nDisplays only two category cards for now:\nCard 1 — \nTIMECARDS\n:\nHeader bar: \nTIMECARDS\nSubheading: \nTimecards\nClickable link: \nView/Edit Time Cards\n → navigates to \n/accounting/timecards\nCard 2 — \nINVOICING\n:\nHeader bar: \nINVOICING\nSubheading: \nInvoicing\nClickable link: \nView/Print Invoices\n → navigates to \n/accounting/invoicing\nMinimal Placeholder Sub-Pages (mirroring \nTempProfileReportPage.tsx\n):\n/accounting/timecards\n (\nTimecardsPage.tsx\n):\nRendered inside \nAppShell\n (with \nAccounting\n active in \nPrimaryNav\n and \nTimecard\n active in \nAccountingSubNav\n).\nIncludes \n← Back to Accounting\n link (\n/accounting\n) and a clean white card with heading \nView/Edit Time Cards\n and placeholder text (e.g., \n\"View/Edit Time Cards coming soon.\"\n).\n/accounting/invoicing\n (\nInvoicingPage.tsx\n):\nRendered inside \nAppShell\n (with \nAccounting\n active in \nPrimaryNav\n and \nInvoicing\n active in \nAccountingSubNav\n).\nIncludes \n← Back to Accounting\n link (\n/accounting\n) and a clean white card with heading \nView/Print Invoices\n and placeholder text (e.g., \n\"View/Print Invoices coming soon.\"\n).\nRouting & Auth (\nApp.tsx\n):\nAdd \n/accounting\n, \n/accounting/timecards\n, and \n/accounting/invoicing\n inside \n<ProtectedRoute>\n / \n<AppShell>\n so direct URL navigation, page refresh, and browser back/forward all work reliably, and unauthenticated users are redirected to \n/login\n.\nFrontend-only change — no backend API changes or database migrations required.Out of scopeOther subtabs or cards shown in the reference screenshot (\nTimekeeping Hub\n, \nPayroll\n, \nPaychecks\n, \nRate Groups\n, \nHoliday Groups\n, \nAccounting Integration\n, \nAccounts Payable\n, \nReports\n, \nUtilities\n, etc.).\nActual Timecard or Invoicing business workflows, backend endpoints, database tables, or print/export functionality (to be covered in upcoming tickets).\nAny third-party branding, logos, or product names from the reference screenshot (structure-only reference).Acceptance CriteriaPrimary Navigation Placement & Active State\n:\nSigned in as a Staffing Admin, \nPrimaryNav\n displays \nAccounting\n immediately to the right of \nReports\n and to the left of \nAdmin\n.\nClicking \nAccounting\n navigates to \n/accounting\n and highlights the \nAccounting\n primary tab.\nConditional Accounting Submenu\n:\nWhile on \n/accounting\n, \n/accounting/timecards\n, or \n/accounting/invoicing\n, the horizontal \nAccountingSubNav\n bar renders below \nPrimaryNav\n showing only \nTimecard\n and \nInvoicing\n.\nNavigating away from \n/accounting/*\n hides \nAccountingSubNav\n (and \nAdminSubNav\n never appears under \n/accounting/*\n).\nAccounting Landing Page Cards (\n/accounting\n):\n/accounting\n displays two category cards styled consistently with \nAdminPage\n and \nReportsPage\n:\nTIMECARDS\n card containing section heading \nTimecards\n and link \nView/Edit Time Cards\n.\nINVOICING\n card containing section heading \nInvoicing\n and link \nView/Print Invoices\n.\nNo other Accounting cards, links, or third-party branding appear on the page.\nPlaceholder Pages & Navigation\n:\nClicking either the \nTimecard\n subtab or the \nView/Edit Time Cards\n link navigates to \n/accounting/timecards\n, highlights \nTimecard\n in \nAccountingSubNav\n and \nAccounting\n in \nPrimaryNav\n, displays the minimal \nView/Edit Time Cards\n placeholder card, and offers a working \n← Back to Accounting\n link back to \n/accounting\n.\nClicking either the \nInvoicing\n subtab or the \nView/Print Invoices\n link navigates to \n/accounting/invoicing\n, highlights \nInvoicing\n in \nAccountingSubNav\n and \nAccounting\n in \nPrimaryNav\n, displays the minimal \nView/Print Invoices\n placeholder card, and offers a working \n← Back to Accounting\n link back to \n/accounting\n.\nDirect Navigation, Refresh, Auth & Layout Compliance\n:\nDirect navigation, browser back/forward, and full page refresh work on \n/accounting\n, \n/accounting/timecards\n, and \n/accounting/invoicing\n.\nUnauthenticated visits to any \n/accounting*\n route redirect to \n/login\n.\nPreserves full-width layout, no left sidebar, and \nselect-none\n behavior on \nAppShell\n.Implementation NotesFrontend files to add/update\n:\nfrontend/src/layout/PrimaryNav.tsx\n: Add \n<NavLink to=\"/accounting\">Accounting</NavLink>\n between \nReports\n and \nAdmin\n.\nfrontend/src/layout/AccountingSubNav.tsx\n (new): Mirror \nAdminSubNav.tsx\n with \nTimecard\n (\n/accounting/timecards\n) and \nInvoicing\n (\n/accounting/invoicing\n).\nfrontend/src/layout/AppShell.tsx\n: Conditionally render \n<AccountingSubNav />\n when \nlocation.pathname.startsWith('/accounting')\n.\nfrontend/src/AccountingPage.tsx\n (new): Mirror \nAdminPage.tsx\n / \nReportsPage.tsx\n with the \nTIMECARDS\n and \nINVOICING\n cards.\nfrontend/src/accounting/TimecardsPage.tsx\n (new) and \nfrontend/src/accounting/InvoicingPage.tsx\n (new): Minimal placeholder pages mirroring \nfrontend/src/reports/TempProfileReportPage.tsx\n.\nfrontend/src/App.tsx\n: Register \n/accounting\n, \n/accounting/timecards\n, and \n/accounting/invoicing\n under \n<ProtectedRoute>\n / \n<AppShell>\n.\nScope Note\n: Per \nGEMINI.md\n, introducing the Accounting module shell (Timecard & Invoicing navigation/placeholders) expands scope into the Accounting area and is approved by the project owner via this ticket; all actual Timecard/Invoicing business workflows remain deferred to future tickets.",
+      "description": "",
       "issueType": "Story",
       "status": "QA Testing",
-      "priority": "Medium",
-      "labels": [
-        "accounting",
-        "ctmq",
-        "frontend",
-        "invoicing",
-        "timecard",
-        "ui"
-      ],
+      "priority": null,
+      "labels": [],
       "parentKey": null,
       "linkedIssues": [],
-      "createdAt": "2026-12-21T09:02:05.128+0530",
-      "updatedAt": "2026-12-21T09:21:21.295+0530",
+      "createdAt": null,
+      "updatedAt": "2026-12-29T08:06:00+05:30",
       "comments": []
     },
     "CTMQ-131": {
@@ -2585,6 +2578,21 @@
       "linkedIssues": [],
       "createdAt": "2026-12-27T00:14:06.355+0530",
       "updatedAt": "2026-12-27T00:18:00.311+0530",
+      "comments": []
+    },
+    "CTMQ-147": {
+      "key": "CTMQ-147",
+      "id": "CTMQ-147",
+      "summary": "QA Testing Antigravity",
+      "description": "",
+      "issueType": "Subtask",
+      "status": "To Do",
+      "priority": null,
+      "labels": [],
+      "parentKey": "CTMQ-130",
+      "linkedIssues": [],
+      "createdAt": null,
+      "updatedAt": "2026-12-29T08:15:00+05:30",
       "comments": []
     }
   }

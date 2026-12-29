@@ -18,6 +18,7 @@ import { StatusOptionsPage } from '../pages/StatusOptionsPage';
 import { UserDetailPage } from '../pages/UserDetailPage';
 import { OrdersPage } from '../pages/OrdersPage';
 import { ReportsPage } from '../pages/ReportsPage';
+import { AccountingPage } from '../pages/AccountingPage';
 import { authData } from '../test-data/authData';
 import { TestCleanup } from '../utils/testCleanup';
 import { getStagingHostname } from '../utils/envConfig';
@@ -144,6 +145,8 @@ type TestFixtures = {
   authenticatedLongTermPage: OrdersPage;
   reportsPage: ReportsPage;
   authenticatedReportsPage: ReportsPage;
+  accountingPage: AccountingPage;
+  authenticatedAccountingPage: AccountingPage;
   cleanup: TestCleanup;
   apiSeeder: ApiSeeder;
 };
@@ -354,6 +357,17 @@ export const test = baseTest.extend<TestFixtures>({
     await reportsPage.gotoReports();
     await page.waitForURL(/.*\/reports.*/);
     await use(reportsPage);
+  },
+  accountingPage: async ({ page }, use) => {
+    const accountingPage = new AccountingPage(page);
+    await use(accountingPage);
+  },
+  authenticatedAccountingPage: async ({ page, context }, use) => {
+    const accountingPage = new AccountingPage(page);
+    await ensureAuthenticated(page, context);
+    await accountingPage.gotoAccounting();
+    await page.waitForURL(/.*\/accounting.*/);
+    await use(accountingPage);
   },
   cleanup: async ({ page }, use) => {
     const cleanup = new TestCleanup(page);

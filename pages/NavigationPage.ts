@@ -10,6 +10,7 @@ export class NavigationPage extends BasePage {
   readonly tempLink: Locator;
   readonly clientLink: Locator;
   readonly reportsLink: Locator;
+  readonly accountingLink: Locator;
   readonly adminLink: Locator;
   readonly headerLogo: Locator;
   readonly logoutButton: Locator;
@@ -29,6 +30,7 @@ export class NavigationPage extends BasePage {
     this.tempLink = page.getByRole('link', { name: 'Temp', exact: true });
     this.clientLink = page.getByRole('link', { name: 'Client', exact: true });
     this.reportsLink = page.getByRole('link', { name: 'Reports', exact: true });
+    this.accountingLink = page.getByRole('link', { name: 'Accounting', exact: true });
     this.adminLink = page.getByRole('link', { name: 'Admin', exact: true });
     this.headerLogo = page.getByAltText('CTMQ — Contractor & Talent Management');
     this.logoutButton = page.getByRole('button', { name: /Logout/i });
@@ -61,6 +63,10 @@ export class NavigationPage extends BasePage {
 
   async gotoReports(): Promise<void> {
     await this.navigate('/reports');
+  }
+
+  async gotoAccounting(): Promise<void> {
+    await this.navigate('/accounting');
   }
 
   async gotoAdmin(): Promise<void> {
@@ -101,6 +107,10 @@ export class NavigationPage extends BasePage {
 
   async clickReports(): Promise<void> {
     await this.reportsLink.click();
+  }
+
+  async clickAccounting(): Promise<void> {
+    await this.accountingLink.click();
   }
 
   async clickAdmin(): Promise<void> {
