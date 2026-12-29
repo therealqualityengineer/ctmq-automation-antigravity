@@ -25,6 +25,7 @@
         <button class="tab-btn" data-tab="evaluation">Evaluation</button>
         <button class="tab-btn" data-tab="readiness">Readiness</button>
         <button class="tab-btn" data-tab="intelligence">Intelligence</button>
+        <button class="tab-btn" data-tab="evalops">EvalOps</button>
       </nav>
 
       <!-- Ticket & Branch Selectors -->
@@ -437,6 +438,127 @@
     </div>
   </main>
 
+  <!-- ======================================================================= -->
+  <!-- TAB 5: PHASE 16.2 EVALOPS & LIVE JSONL DECISION TRACE VIEWER            -->
+  <!-- ======================================================================= -->
+  <main id="tab-evalops" class="tab-panel">
+    <div class="section-heading-row">
+      <span class="section-num">1</span>
+      <div>
+        <h2 class="section-title">5-Number AI Trust Scorecard &amp; Fail-Closed EvalOps Gate</h2>
+        <p class="section-desc">End-to-end AI Agent correctness across Retrieval, First-Pass/Rework, AC Faithfulness, Mutation Kill Proof &amp; Human Calibration</p>
+      </div>
+      <div class="evalops-header-actions">
+        <button id="evalopsRefreshBtn" type="button" class="focus-toggle-btn">↻ Refresh EvalOps</button>
+        <div id="evalopsGateBanner" class="velocity-health-badge improving">● EVALOPS GATE: LOADING...</div>
+      </div>
+    </div>
+
+    <div id="evalopsScorecardGrid" class="kpi-strip-grid"></div>
+
+    <!-- SECTION 2: LIVE LINE-BY-LINE JSONL DECISION TRACE VIEWER -->
+    <div class="section-heading-row">
+      <span class="section-num">2</span>
+      <div>
+        <h2 class="section-title">Live Line-by-Line JSONL Decision Trace (<code>.context/eval-traces/*.jsonl</code>)</h2>
+        <p class="section-desc">Real-time streaming agent decisions with <code>PASS (true)</code> / <code>FAIL (false)</code> verdicts, expected vs. actual, rework &amp; error taxonomy</p>
+      </div>
+      <div id="evalopsTraceAccuracyBadge" class="speedup-badge">Decision Accuracy: --%</div>
+    </div>
+
+    <section class="card eval-card">
+      <div class="evalops-filter-bar">
+        <label class="evalops-filter-item">
+          <span>Ticket:</span>
+          <select id="evalopsTraceTicketFilter" class="pill-select"></select>
+        </label>
+        <label class="evalops-filter-item">
+          <span>Verdict:</span>
+          <select id="evalopsTraceStatusFilter" class="pill-select">
+            <option value="ALL">All (PASS / WARN / FAIL)</option>
+            <option value="FAIL">FAIL (correct=false)</option>
+            <option value="WARN">WARN (rework)</option>
+            <option value="PASS">PASS (correct=true)</option>
+          </select>
+        </label>
+        <label class="evalops-filter-item">
+          <span>Error Tag:</span>
+          <select id="evalopsTraceErrorFilter" class="pill-select">
+            <option value="ALL">All Error Types</option>
+            <option value="RAG_MISS">RAG_MISS</option>
+            <option value="AC_MISREAD">AC_MISREAD</option>
+            <option value="BAD_DECISION">BAD_DECISION</option>
+            <option value="REWORK_LOOP">REWORK_LOOP</option>
+            <option value="WEAK_ASSERTION">WEAK_ASSERTION</option>
+            <option value="HALLUCINATION">HALLUCINATION</option>
+            <option value="PROTOCOL_SKIP">PROTOCOL_SKIP</option>
+            <option value="POM_DUPLICATION">POM_DUPLICATION</option>
+          </select>
+        </label>
+        <span id="evalopsTraceCountLabel" class="ticket-subtitle">0 lines</span>
+      </div>
+      <div id="evalopsTraceTable" class="diagnostic-table-wrap evalops-trace-scroll"></div>
+    </section>
+
+    <!-- SECTION 3: PER-TICKET TRAJECTORY & RUBRIC + ERROR TAXONOMY + HUMAN AUDIT -->
+    <div class="section-heading-row">
+      <span class="section-num">3</span>
+      <div>
+        <h2 class="section-title">Per-Ticket Trajectory, Rubric Faithfulness &amp; Tier 3 Human Audit</h2>
+        <p class="section-desc">Compare Tier 1 deterministic scores, Tier 2 rubric faithfulness, error taxonomy counts &amp; record human review calibration</p>
+      </div>
+    </div>
+
+    <div class="eval-two-col">
+      <section class="card eval-card">
+        <div class="card-header-row">
+          <div>
+            <h3 class="card-title">Ticket Trajectory &amp; Semantic Rubric Matrix</h3>
+            <p class="card-subtitle">First-Pass (Pass@1), Rework Loops, AC Map %, Tier 1 Score &amp; Tier 2 Rubric (/5.0)</p>
+          </div>
+        </div>
+        <div id="evalopsTicketMatrix" class="diagnostic-table-wrap"></div>
+      </section>
+
+      <section class="card eval-card">
+        <div class="card-header-row">
+          <div>
+            <h3 class="card-title">Error Taxonomy &amp; Tier 3 Human Audit Calibration</h3>
+            <p class="card-subtitle">Log PR review verdicts to calibrate Judge-vs-Human agreement in <code>human-eval-audit.jsonl</code></p>
+          </div>
+        </div>
+        <div id="evalopsTaxonomyBars" class="intel-bars-wrap"></div>
+        <div id="evalopsGateChecksList" class="evalops-gate-list"></div>
+
+        <form id="evalopsAuditForm" class="evalops-audit-form">
+          <div class="evalops-audit-row">
+            <select id="auditTicketInput" class="pill-select" required></select>
+            <select id="auditVerdictInput" class="pill-select">
+              <option value="pass">PASS (Clean Accept)</option>
+              <option value="fail">FAIL (Needs Rework / Bug)</option>
+            </select>
+            <select id="auditTagInput" class="pill-select">
+              <option value="">No Error Tag</option>
+              <option value="AC_MISREAD">AC_MISREAD</option>
+              <option value="RAG_MISS">RAG_MISS</option>
+              <option value="BAD_DECISION">BAD_DECISION</option>
+              <option value="REWORK_LOOP">REWORK_LOOP</option>
+              <option value="WEAK_ASSERTION">WEAK_ASSERTION</option>
+              <option value="HALLUCINATION">HALLUCINATION</option>
+              <option value="PROTOCOL_SKIP">PROTOCOL_SKIP</option>
+              <option value="POM_DUPLICATION">POM_DUPLICATION</option>
+            </select>
+          </div>
+          <div class="evalops-audit-row">
+            <input id="auditNoteInput" class="evalops-text-input" type="text" placeholder="Review note (e.g. Clean PR merged without edits, or missed negative validation)" />
+            <button type="submit" class="focus-toggle-btn active-detail">Record Human Audit</button>
+          </div>
+          <div id="auditFeedbackMsg" class="ticket-subtitle"></div>
+        </form>
+      </section>
+    </div>
+  </main>
+
   <!-- STEP & ENGINE TECHNICAL INSPECTOR MODAL -->
   <div id="stepModal" class="modal-backdrop hidden">
     <div class="modal-card modal-wide">
@@ -453,5 +575,6 @@
 
   <script src="/phase-catalog.js"></script>
   <script src="/app.js"></script>
+  <script src="/evalops-panel.js"></script>
 </body>
 </html>

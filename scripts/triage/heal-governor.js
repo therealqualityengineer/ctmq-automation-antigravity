@@ -407,8 +407,42 @@ function main() {
   if (cmd === 'check-diff') {
     const baseIdx = args.indexOf('--base');
     const baseRef = baseIdx !== -1 ? args[baseIdx + 1] : null;
+    const ticketIdx = args.indexOf('--ticket');
+    let ticketId = ticketIdx !== -1 ? args[ticketIdx + 1] : null;
+    if (!ticketId) {
+      try {
+        const br = execSync('git rev-parse --abbrev-ref HEAD', { cwd: REPO_ROOT, stdio: ['ignore', 'pipe', 'ignore'] })
+          .toString('utf8')
+          .trim();
+        const m = br.match(/([A-Z]+-\d+)/i);
+        if (m) ticketId = m[1].toUpperCase();
+      } catch {
+        ticketId = null;
+      }
+    }
     const diffText = getWorkingTreeDiff(baseRef);
     const result = inspectDiffForAssertionWeakening(diffText, governor.policy);
+    if (ticketId) {
+      try {
+        const { appendDecisionTrace } = require('../evalops/trace-logger');
+        appendDecisionTrace({
+          ticket: ticketId,
+          agent: 'heal-governor',
+          stage: 'VERIFY',
+          decisionType: 'DIFF_GUARD',
+          action: 'Inspect git diff for assertion weakening or silent test bypasses',
+          expected: '0 assertion-integrity violations',
+          actual: result.allowed ? '0 violations (PASS)' : `${result.violations.length} violation(s) blocked`,
+          correct: result.allowed,
+          status: result.allowed ? 'PASS' : 'FAIL',
+          errorType: result.allowed ? null : 'WEAK_ASSERTION',
+          rework: false,
+          reason: result.allowed ? 'All assertions preserved cleanly' : result.violations.map(v => `${v.rule}@${v.file}`).join('; ')
+        });
+      } catch {
+        // Never break diff guard on trace failure
+      }
+    }
     if (asJson) {
       console.log(JSON.stringify(result, null, 2));
     } else if (result.allowed) {

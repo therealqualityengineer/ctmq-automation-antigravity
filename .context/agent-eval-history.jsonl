@@ -1,0 +1,1 @@
+{"evaluatedAt":"2026-12-29T02:06:11.680Z","ticketCount":8,"passedTickets":8,"avgOverallScore":92.88,"passAt1Rate":0.5,"avgReworkLoops":1.25,"avgRagGroundRate":1,"avgProtocolAdherence":1,"avgAcTraceability":1,"avgReuseScore":100,"decisionAccuracyRate":0.714,"totalDecisions":119,"passedDecisions":85,"errorTaxonomyCounts":{"REWORK_LOOP":34}}

@@ -1,0 +1,59 @@
+{
+  "ticket": "CTMQ-86",
+  "evaluatedAt": "2026-12-29T02:11:31.724Z",
+  "provider": "deterministic-rubric-v1",
+  "passed": true,
+  "averageScore": 4.85,
+  "threshold": 3.5,
+  "rubric": {
+    "acFaithfulness": 4.47,
+    "coverageCompleteness": 5,
+    "decisionSoundness": 5,
+    "assertionMeaningfulness": 4.93
+  },
+  "details": {
+    "acFaithfulness": {
+      "score": 4.47,
+      "clausesChecked": 15,
+      "matchedClauses": 13,
+      "missedClauses": [
+        {
+          "clause": "## Prerequisite / Dependency",
+          "coverage": 0
+        },
+        {
+          "clause": "Clicking the button opens a **New Order** popup modal over the Orders page using CTMQ's clean Tailwind styling (the atta",
+          "coverage": 44
+        }
+      ],
+      "note": "13/15 Jira requirement clauses grounded in test plan & specs."
+    },
+    "coverageCompleteness": {
+      "score": 5,
+      "signals": {
+        "hasPositive": true,
+        "hasNegative": true,
+        "hasEdge": true,
+        "hasMultipleTests": true,
+        "hasCleanup": true
+      },
+      "gaps": []
+    },
+    "decisionSoundness": {
+      "score": 5,
+      "hasManualReport": true,
+      "notes": []
+    },
+    "assertionMeaningfulness": {
+      "score": 4.93,
+      "expectsPerTest": 17,
+      "notes": [
+        "67 strict assertions across 6 test(s) (17.0 expects/test, weak=2%)"
+      ]
+    }
+  },
+  "misreadFlags": [],
+  "linkedSpecs": [
+    "tests/orders/ordersNewModal.spec.ts"
+  ]
+}

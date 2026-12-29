@@ -705,13 +705,17 @@ function selectBudgetedResults(ranked, profile, { limit, budget, explain }) {
   const fileCounts = Object.create(null);
   let tokensUsed = 0;
 
-  // Pass 1: Respect per-kind caps & per-file diversity (max 2 chunks/file) for balanced coverage
+  // Pass 1: Respect per-kind caps & per-file diversity (max 2 chunks/file) for balanced coverage.
+  // Allow a Page Object `class` outline chunk its own per-file slot so its own `method` chunks
+  // never crowd out the parent class outline.
   for (const item of ranked) {
     if (picked.length >= limit) break;
     const cap = quotas[item.chunk.kind] ?? 3;
     const cur = kindCounts[item.chunk.kind] || 0;
     if (cur >= cap) continue;
-    const fileKey = item.chunk.file || item.chunk.id;
+    const fileKey = item.chunk.kind === 'class'
+      ? `${item.chunk.file || item.chunk.id}::class`
+      : (item.chunk.file || item.chunk.id);
     const fCur = fileCounts[fileKey] || 0;
     if (fCur >= maxPerFilePass1) continue;
 
@@ -925,13 +929,24 @@ async function runHybridRagQuery(options = {}) {
   }
   fusedList.sort((a, b) => b.rrfScore - a.rrfScore);
 
-  // 7. Second-Pass Cross-Encoder Reranking on top 24 RRF candidates
-  let rerankPool = fusedList.slice(0, 24);
+  // 7. Second-Pass Cross-Encoder Reranking on top 30 RRF candidates (scaled for 1,900+ chunks)
+  let rerankPool = fusedList.slice(0, 30);
+  if (normalizedScope === 'automation') {
+    // Guarantee graph-linked parent Page Object `class` outlines enter the cross-encoder pool
+    // even when many spec/method chunks share high BM25+vector overlap.
+    const poolIds = new Set(rerankPool.map(c => c.chunk.id));
+    const graphClassCands = fusedList
+      .filter(c => c.chunk.kind === 'class' && c.ranks.graph && !poolIds.has(c.chunk.id))
+      .slice(0, 4);
+    if (graphClassCands.length > 0) {
+      rerankPool = [...rerankPool.slice(0, 30 - graphClassCands.length), ...graphClassCands];
+    }
+  }
   if (profile.corpora.length >= 3) {
     // Ensure balanced 3-corpus representation (jira + docs + code) in the cross-encoder pool
     const balanced = [];
     const seenIds = new Set();
-    const perCorpusMin = 8;
+    const perCorpusMin = 10;
     for (const corpusName of profile.corpora) {
       const slice = fusedList.filter(c => c.chunk.corpus === corpusName).slice(0, perCorpusMin);
       for (const item of slice) {
@@ -942,13 +957,13 @@ async function runHybridRagQuery(options = {}) {
       }
     }
     for (const item of fusedList) {
-      if (balanced.length >= 24) break;
+      if (balanced.length >= 30) break;
       if (!seenIds.has(item.chunk.id)) {
         seenIds.add(item.chunk.id);
         balanced.push(item);
       }
     }
-    rerankPool = balanced.slice(0, 24);
+    rerankPool = balanced.slice(0, 30);
   }
   let rerankerProvider = 'disabled';
   let rankedCandidates = rerankPool;
@@ -1202,6 +1217,7 @@ async function runCli() {
         ragHits: packet.results.length,
         ragAbstain: packet.abstain,
         ragDuplicates: dupCount,
+        skipEvalTrace: true,
         meta: {
           query: String(args.query || '').slice(0, 140),
           elapsedMs: packet.elapsedMs || 0,
@@ -1220,6 +1236,40 @@ async function runCli() {
           topHits: topHitsMeta
         }
       });
+
+      // Phase 16.2 — Emit line-by-line EvalOps JSONL decision trace for live RAG retrieval
+      try {
+        const { appendDecisionTrace } = require('../evalops/trace-logger');
+        const lexCov = packet.abstainMetrics?.lexicalCoverage ?? 0;
+        const grounded = !packet.abstain && packet.results.length > 0;
+        appendDecisionTrace({
+          ticket: args.ticket,
+          agent: isPlanning ? 'plan-agent' : packet.scope === 'general' ? 'general-chat' : 'script-agent',
+          stage: isPlanning ? 'DEFINE' : 'BUILD',
+          decisionType: 'RAG_RETRIEVAL',
+          action: `Hybrid RAG (${packet.scope}): "${String(args.query || '').slice(0, 100)}"`,
+          expected: 'Grounded top-K hits (abstain=false, hits>=1)',
+          actual: grounded
+            ? `${packet.results.length} hits | lex=${Math.round(lexCov * 100)}% | top=${topHitsMeta[0]?.name || 'n/a'}`
+            : `ABSTAIN (${packet.abstainReason || 'ungrounded'})`,
+          correct: grounded,
+          status: grounded ? 'PASS' : 'FAIL',
+          errorType: grounded ? null : 'RAG_MISS',
+          rework: false,
+          score: grounded ? Math.max(0.5, lexCov) : 0,
+          reason: grounded ? 'Grounded in scoped corpus evidence' : (packet.abstainReason || 'RAG missed expected context'),
+          evidence: topHitsMeta.slice(0, 3).map(h => `${h.file}${h.startLine ? ':' + h.startLine : ''}`),
+          meta: {
+            scope: packet.scope,
+            hits: packet.results.length,
+            abstain: packet.abstain,
+            lexicalCoverage: lexCov,
+            duplicates: dupCount
+          }
+        });
+      } catch {
+        // EvalOps trace emission must never break RAG retrieval
+      }
     } catch {
       // Telemetry emission must never break RAG retrieval
     }

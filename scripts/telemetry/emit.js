@@ -304,6 +304,62 @@ function emitEvent(rawInput = {}) {
   };
   fs.writeFileSync(stateFile, JSON.stringify(activeState, null, 2), 'utf8');
 
+  // Phase 16.2 — Mirror terminal workflow decisions to `.context/eval-traces/<TICKET>.jsonl`
+  if (!rawInput.skipEvalTrace && ['passed', 'failed', 'repaired', 'skipped'].includes(event.status)) {
+    try {
+      const { appendDecisionTrace } = require('../evalops/trace-logger');
+      const STEP_TO_DECISION = {
+        'jira-fetch': 'AC_INTERPRETATION',
+        'testcase-design': 'AC_INTERPRETATION',
+        'manual-exec': 'MANUAL_QA_VERDICT',
+        'code-author': 'SPEC_AUTHORING',
+        'playwright-run': 'FIRST_PASS_RUN',
+        'rca-heal': 'SELF_HEAL',
+        'triage-verify': 'RCA_TRIAGE',
+        'bug-report': 'RCA_TRIAGE',
+        'ctx-gate': 'PROTOCOL_GATE',
+        'corpus-sync': 'PROTOCOL_GATE',
+        'branch-create': 'PROTOCOL_GATE',
+        'raise-pr': 'PROTOCOL_GATE',
+        'jira-close': 'PROTOCOL_GATE'
+      };
+      const decisionType = STEP_TO_DECISION[event.step];
+      if (decisionType) {
+        const isRepaired = event.status === 'repaired';
+        const isFailed = event.status === 'failed';
+        const isProtocolSkip =
+          event.status === 'skipped' &&
+          ['manual-exec', 'ctx-gate', 'corpus-sync', 'branch-create'].includes(event.step) &&
+          !/reused existing passing|already on dedicated/i.test(`${event.message} ${event.reason}`);
+        const correct = event.status === 'passed' || (event.status === 'skipped' && !isProtocolSkip);
+        let errorType = null;
+        if (isRepaired) errorType = 'REWORK_LOOP';
+        else if (isProtocolSkip) errorType = 'PROTOCOL_SKIP';
+        else if (isFailed && event.step === 'playwright-run') errorType = 'REWORK_LOOP';
+        else if (isFailed) errorType = 'BAD_DECISION';
+
+        appendDecisionTrace({
+          ticket,
+          agent: event.agent,
+          stage: event.stage,
+          decisionType,
+          action: `${event.step}: ${event.message || STEP_LABELS[event.step] || event.step}`.slice(0, 180),
+          expected: `${event.step} completes cleanly on first pass`,
+          actual: `${event.status.toUpperCase()}${event.reason ? ` (${event.reason})` : ''}`,
+          correct,
+          status: correct ? 'PASS' : (isRepaired ? 'WARN' : 'FAIL'),
+          errorType,
+          rework: isRepaired || (event.step === 'rca-heal' && event.status !== 'skipped'),
+          score: correct ? 1 : (isRepaired ? 0.5 : 0),
+          reason: event.reason || event.message || '',
+          evidence: Array.isArray(event.artifacts) ? event.artifacts : []
+        });
+      }
+    } catch {
+      // EvalOps trace mirror must never disrupt telemetry emission
+    }
+  }
+
   return event;
 }
 

@@ -1,0 +1,62 @@
+{
+  "version": "1.0",
+  "description": "Phase 16.2 Golden Agent Evaluation Benchmark seeded from verified CTMQ tickets for Judge-vs-Human calibration.",
+  "cases": [
+    {
+      "ticket": "CTMQ-25",
+      "expectedVerdict": "PASS",
+      "minTier1Score": 75,
+      "minRubricScore": 3.5,
+      "notes": "Temp county/ZIP bidirectional sync regression coverage."
+    },
+    {
+      "ticket": "CTMQ-86",
+      "expectedVerdict": "PASS",
+      "minTier1Score": 80,
+      "minRubricScore": 3.5,
+      "notes": "Orders New Order modal lookups, active filtering & validation."
+    },
+    {
+      "ticket": "CTMQ-105",
+      "expectedVerdict": "PASS",
+      "minTier1Score": 75,
+      "minRubricScore": 3.5,
+      "notes": "Long Term Orders paginated list & click-to-edit modal (repaired after 3 heal cycles)."
+    },
+    {
+      "ticket": "CTMQ-106",
+      "expectedVerdict": "PASS",
+      "minTier1Score": 75,
+      "minRubricScore": 3.5,
+      "notes": "Orders Status column Open/Filled automatic assignment & badge colors."
+    },
+    {
+      "ticket": "CTMQ-107",
+      "expectedVerdict": "PASS",
+      "minTier1Score": 80,
+      "minRubricScore": 3.5,
+      "notes": "Void Order workflow & read-only lockout protections."
+    },
+    {
+      "ticket": "CTMQ-108",
+      "expectedVerdict": "PASS",
+      "minTier1Score": 90,
+      "minRubricScore": 3.5,
+      "notes": "First-pass clean E2E execution (0 rework loops)."
+    },
+    {
+      "ticket": "CTMQ-109",
+      "expectedVerdict": "PASS",
+      "minTier1Score": 90,
+      "minRubricScore": 3.5,
+      "notes": "First-pass clean E2E execution for Long Term Order in-modal Orders view."
+    },
+    {
+      "ticket": "CTMQ-110",
+      "expectedVerdict": "PASS",
+      "minTier1Score": 80,
+      "minRubricScore": 3.5,
+      "notes": "Create a Shift from Long Term Order modal with linked longTermOrderId."
+    }
+  ]
+}

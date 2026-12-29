@@ -1,0 +1,161 @@
+{
+  "ticket": "CTMQ-105",
+  "runMode": "orchestrated",
+  "evaluatedAt": "2026-12-29T02:11:31.680Z",
+  "traceSource": "live-jsonl",
+  "passed": true,
+  "overallScore": 80,
+  "criticalErrors": 0,
+  "scores": {
+    "firstPassAndRework": 25,
+    "ragGrounding": 100,
+    "protocolAdherence": 100,
+    "acAndAssertionQuality": 95,
+    "pomAndDataReuse": 100
+  },
+  "metrics": {
+    "passAt1": false,
+    "finalPlaywrightPassed": true,
+    "reworkLoops": 3,
+    "failedPlaywrightRuns": 3,
+    "rcaHealCount": 1,
+    "repairedEvents": 1,
+    "totalRagCalls": 4,
+    "ragAbstains": 0,
+    "ragGroundRate": 1,
+    "protocolAdherence": 1,
+    "planTcCount": 8,
+    "mappedTcCount": 8,
+    "missingPlanTCs": [],
+    "acTraceability": 1,
+    "linkedSpecCount": 1,
+    "linkedSpecs": [
+      "tests/long-term-orders/longTermList.spec.ts"
+    ],
+    "totalExpects": 119,
+    "strictAsserts": 91,
+    "visibilityAsserts": 7,
+    "weakAsserts": 1,
+    "assertionDepthRatio": 0.919,
+    "rawPageLocatorCalls": 0
+  },
+  "protocolChecks": [
+    {
+      "step": "branch-create",
+      "label": "Branch Safety",
+      "passed": true,
+      "status": "passed"
+    },
+    {
+      "step": "rag-plan-query",
+      "label": "Planning RAG",
+      "passed": true,
+      "status": "passed"
+    },
+    {
+      "step": "manual-exec",
+      "label": "Live Manual QA",
+      "passed": true,
+      "status": "passed"
+    },
+    {
+      "step": "corpus-query",
+      "label": "Automation RAG",
+      "passed": true,
+      "status": "passed"
+    },
+    {
+      "step": "playwright-run",
+      "label": "Playwright Verification",
+      "passed": true,
+      "status": "passed"
+    },
+    {
+      "step": "corpus-sync",
+      "label": "Knowledge Index Sync",
+      "passed": true,
+      "status": "passed"
+    }
+  ],
+  "traceSummary": {
+    "total": 19,
+    "passed": 14,
+    "failed": 3,
+    "warned": 2,
+    "reworkCount": 2,
+    "accuracyRate": 0.7368,
+    "byErrorType": {
+      "REWORK_LOOP": 5
+    },
+    "byDecisionType": {
+      "PROTOCOL_GATE": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0
+      },
+      "RAG_RETRIEVAL": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0
+      },
+      "AC_INTERPRETATION": {
+        "total": 2,
+        "passed": 2,
+        "failed": 0
+      },
+      "MANUAL_QA_VERDICT": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0
+      },
+      "SPEC_AUTHORING": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0
+      },
+      "FIRST_PASS_RUN": {
+        "total": 5,
+        "passed": 1,
+        "failed": 4
+      },
+      "SELF_HEAL": {
+        "total": 1,
+        "passed": 0,
+        "failed": 1
+      }
+    },
+    "byAgent": {
+      "git-agent": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "rework": 0
+      },
+      "plan-agent": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "rework": 0
+      },
+      "manual-qa-agent": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "rework": 0
+      },
+      "script-agent": {
+        "total": 11,
+        "passed": 6,
+        "failed": 5,
+        "rework": 2
+      },
+      "jira-agent": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "rework": 0
+      }
+    }
+  },
+  "findings": []
+}

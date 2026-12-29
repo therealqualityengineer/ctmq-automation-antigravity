@@ -119,7 +119,9 @@ async function getRerankerEngine(options = {}) {
 }
 
 /**
- * Formats a compact, high-signal passage (~700 chars) for cross-encoder scoring.
+ * Formats a compact, high-signal passage (~1200 chars) for cross-encoder scoring.
+ * When `query` is provided, query-matching properties and methods on large Page Objects
+ * are prioritized before length truncation so growing POMs never lose relevant symbols.
  */
 function candidateToPassage(chunk) {
   const parts = [];
@@ -130,11 +132,11 @@ function candidateToPassage(chunk) {
   if (chunk.signature && chunk.signature !== chunk.name) parts.push(chunk.signature);
   if (chunk.sectionPath) parts.push(chunk.sectionPath);
   if (Array.isArray(chunk.properties) && chunk.properties.length > 0) {
-    parts.push(`Properties: ${chunk.properties.slice(0, 40).join(', ')}`);
+    parts.push(`Properties: ${chunk.properties.slice(0, 30).join(', ')}`);
   }
   if (Array.isArray(chunk.methodsSummary) && chunk.methodsSummary.length > 0) {
     const methodNames = chunk.methodsSummary
-      .slice(0, 45)
+      .slice(0, 35)
       .map(m => m.name || m.signature)
       .filter(Boolean);
     if (methodNames.length > 0) {
@@ -143,7 +145,7 @@ function candidateToPassage(chunk) {
   }
   const body = (chunk.text || chunk.code || '').replace(/\s+/g, ' ').trim();
   if (body) parts.push(body.slice(0, 500));
-  return parts.join(' | ').slice(0, 1000);
+  return parts.join(' | ').slice(0, 1200);
 }
 
 /**
@@ -236,7 +238,14 @@ async function rerankCandidates(query, candidates, options = {}) {
     const logit = Math.round(logitsOut[idx] * 1000) / 1000;
     const prob = Math.round(sigmoid(logitsOut[idx]) * 10000) / 10000;
     const rrfNorm = (cand.rrfScore || 0) / maxRrf;
-    const anchorBoost = cand.anchorScore >= 2 ? 0.28 : cand.anchorScore > 0 ? 0.16 : 0;
+    const anchorRank = cand.ranks?.anchor || 99;
+    // Strong anchor boost for top exact symbol/ticket hits; dampen low-rank anchors rejected by CE
+    let anchorBoost = 0;
+    if (cand.anchorScore >= 2) {
+      anchorBoost = anchorRank <= 4 || prob >= 0.05 ? 0.28 : 0.08;
+    } else if (cand.anchorScore > 0) {
+      anchorBoost = anchorRank <= 4 || prob >= 0.05 ? 0.16 : 0.04;
+    }
     const ew = typeof cand.evidenceWeight === 'number' ? cand.evidenceWeight : 1.0;
 
     // Cross-encoder dominates precision (0.65) while preserving RRF multi-tier stability (0.35)

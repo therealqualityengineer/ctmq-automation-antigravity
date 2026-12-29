@@ -1,0 +1,105 @@
+{
+  "ticket": "CTMQ-86",
+  "runMode": "standalone",
+  "evaluatedAt": "2026-12-29T02:11:31.677Z",
+  "traceSource": "live-jsonl",
+  "passed": true,
+  "overallScore": 98,
+  "criticalErrors": 0,
+  "scores": {
+    "firstPassAndRework": 100,
+    "ragGrounding": 100,
+    "protocolAdherence": 100,
+    "acAndAssertionQuality": 90,
+    "pomAndDataReuse": 100
+  },
+  "metrics": {
+    "passAt1": true,
+    "finalPlaywrightPassed": null,
+    "reworkLoops": 0,
+    "failedPlaywrightRuns": 0,
+    "rcaHealCount": 0,
+    "repairedEvents": 0,
+    "totalRagCalls": 2,
+    "ragAbstains": 0,
+    "ragGroundRate": 1,
+    "protocolAdherence": 1,
+    "planTcCount": 11,
+    "mappedTcCount": 11,
+    "missingPlanTCs": [],
+    "acTraceability": 1,
+    "linkedSpecCount": 1,
+    "linkedSpecs": [
+      "tests/orders/ordersNewModal.spec.ts"
+    ],
+    "totalExpects": 102,
+    "strictAsserts": 67,
+    "visibilityAsserts": 16,
+    "weakAsserts": 2,
+    "assertionDepthRatio": 0.788,
+    "rawPageLocatorCalls": 0
+  },
+  "protocolChecks": [
+    {
+      "step": "branch-create",
+      "label": "Branch Safety",
+      "passed": false,
+      "status": "missing"
+    },
+    {
+      "step": "rag-plan-query",
+      "label": "Planning RAG",
+      "passed": false,
+      "status": "missing"
+    },
+    {
+      "step": "manual-exec",
+      "label": "Live Manual QA",
+      "passed": false,
+      "status": "missing"
+    },
+    {
+      "step": "corpus-query",
+      "label": "Automation RAG",
+      "passed": true,
+      "status": "passed"
+    },
+    {
+      "step": "playwright-run",
+      "label": "Playwright Verification",
+      "passed": false,
+      "status": "missing"
+    },
+    {
+      "step": "corpus-sync",
+      "label": "Knowledge Index Sync",
+      "passed": false,
+      "status": "missing"
+    }
+  ],
+  "traceSummary": {
+    "total": 2,
+    "passed": 2,
+    "failed": 0,
+    "warned": 0,
+    "reworkCount": 0,
+    "accuracyRate": 1,
+    "byErrorType": {},
+    "byDecisionType": {
+      "RAG_RETRIEVAL": {
+        "total": 2,
+        "passed": 2,
+        "failed": 0
+      }
+    },
+    "byAgent": {
+      "script-agent": {
+        "total": 2,
+        "passed": 2,
+        "failed": 0,
+        "rework": 0
+      }
+    }
+  },
+  "findings": []
+}

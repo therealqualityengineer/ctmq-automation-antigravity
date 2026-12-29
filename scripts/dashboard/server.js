@@ -30,6 +30,10 @@ const { runSecretScan } = require('../verify/secret-scan');
 const { runVerifyAnchors } = require('../verify/verify-anchors');
 const { runArchLint } = require('../verify/lint-arch');
 const { runContextHealthCheck } = require('../verify/context-health-check');
+const { EVAL_TRACES_DIR } = require('../evalops/schema');
+const { runEvalOps } = require('../evalops/eval-ops');
+const { readTicketTraces, listAllTraceTickets, summarizeTraces } = require('../evalops/trace-logger');
+const { recordHumanAudit } = require('../evalops/human-audit');
 
 const ROOT_DIR = path.resolve(__dirname, '../..');
 const PUBLIC_DIR = path.join(__dirname, 'public');
@@ -38,6 +42,8 @@ const HOST = process.env.DASHBOARD_HOST || '127.0.0.1';
 
 let cachedCtxGate = { ts: 0, data: null };
 const CTX_GATE_CACHE_TTL_MS = 30000;
+let cachedEvalOps = { ts: 0, data: null };
+const EVALOPS_CACHE_TTL_MS = 10000;
 
 if (!fs.existsSync(TELEMETRY_DIR)) {
   fs.mkdirSync(TELEMETRY_DIR, { recursive: true });
@@ -1545,6 +1551,25 @@ if (require.main === module && fs.existsSync(TELEMETRY_DIR)) {
   if (typeof watcher.unref === 'function') watcher.unref();
 }
 
+// Watch .context/eval-traces for real-time JSONL decision trace updates
+if (require.main === module) {
+  if (!fs.existsSync(EVAL_TRACES_DIR)) fs.mkdirSync(EVAL_TRACES_DIR, { recursive: true });
+  let evalDebounce = null;
+  const evalWatcher = fs.watch(EVAL_TRACES_DIR, (_eventType, filename) => {
+    if (!filename) return;
+    clearTimeout(evalDebounce);
+    evalDebounce = setTimeout(() => {
+      cachedEvalOps = { ts: 0, data: null };
+      broadcastSSE('evalops-update', {
+        filename,
+        ticket: String(filename).replace(/\.jsonl$/i, '').toUpperCase(),
+        timestamp: new Date().toISOString()
+      });
+    }, 80);
+  });
+  if (typeof evalWatcher.unref === 'function') evalWatcher.unref();
+}
+
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
@@ -1594,6 +1619,78 @@ const server = http.createServer((req, res) => {
     const intelligence = inspectPhase8Intelligence();
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
     res.end(JSON.stringify(intelligence));
+    return;
+  }
+
+  // Phase 16.2 EvalOps Full Scorecard & Live Decision Trace API
+  if (pathname === '/api/evalops' && req.method === 'GET') {
+    const forceRefresh = parsedUrl.searchParams.get('refresh') === '1';
+    const now = Date.now();
+    if (!forceRefresh && cachedEvalOps.data && now - cachedEvalOps.ts < EVALOPS_CACHE_TTL_MS) {
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.end(JSON.stringify(cachedEvalOps.data));
+      return;
+    }
+    runEvalOps()
+      .then((data) => {
+        cachedEvalOps = { ts: Date.now(), data };
+        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify(data));
+      })
+      .catch((err) => {
+        res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ ok: false, error: err.message }));
+      });
+    return;
+  }
+
+  // Phase 16.2 Raw Line-by-Line JSONL Decision Traces API
+  if (pathname === '/api/evalops/traces' && req.method === 'GET') {
+    const ticket = parsedUrl.searchParams.get('ticket');
+    const files = listAllTraceTickets();
+    let traces = [];
+    if (ticket && ticket.toUpperCase() !== 'ALL') {
+      traces = readTicketTraces(ticket);
+    } else {
+      for (const f of files.slice(0, 12)) {
+        traces.push(...readTicketTraces(f.ticket));
+      }
+      traces.sort((a, b) => new Date(b.ts || 0).getTime() - new Date(a.ts || 0).getTime());
+    }
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(
+      JSON.stringify({
+        ticket: ticket ? ticket.toUpperCase() : 'ALL',
+        tickets: files.map((f) => f.ticket),
+        summary: summarizeTraces(traces),
+        traces: traces.slice(0, 250)
+      })
+    );
+    return;
+  }
+
+  // Phase 16.2 Tier 3 Human Audit Submission API
+  if (pathname === '/api/evalops/audit' && req.method === 'POST') {
+    let body = '';
+    req.on('data', (chunk) => (body += chunk));
+    req.on('end', () => {
+      try {
+        const data = JSON.parse(body || '{}');
+        if (!data.ticket) throw new Error('Missing required field: ticket');
+        const entry = recordHumanAudit(data);
+        cachedEvalOps = { ts: 0, data: null };
+        broadcastSSE('evalops-update', {
+          ticket: entry.ticket,
+          source: 'human-audit',
+          timestamp: entry.ts
+        });
+        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ ok: true, audit: entry }));
+      } catch (err) {
+        res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ ok: false, error: err.message }));
+      }
+    });
     return;
   }
 
